@@ -114,7 +114,9 @@ FACTORY_OWNER_EMAIL=you@acme.com        # gets every permission on first sign-in
 
 ## Add your repositories
 
-OpenFlask works only on repositories you have declared, one file each in your configuration folder. Choose how:
+OpenFlask works only on repositories you have declared, one file each in your configuration folder. To try it on a
+repository on your own disk, without GitHub, see [step 5 of the Quickstart](/quickstart#5-connect-your-own-repository). Here is
+how a team does it:
 
 <Tabs>
   <Tab title="A whole GitHub organization">
@@ -148,40 +150,6 @@ OpenFlask works only on repositories you have declared, one file each in your co
 
     `checkCommand` is what the checks run: your test command, or leave the line out to skip them. Every setting is in
     [Repositories](/config/repositories).
-  </Tab>
-  <Tab title="A folder on your disk, to try it">
-    **No GitHub and no pull request:** agents work on a copy of your repository, and you read the result as a branch.
-    Good for trying OpenFlask on real code in a few minutes, on the machine where you ran the
-    [Quickstart](/quickstart).
-
-    In the `openflask` folder, with `~/code/web-app` standing for your repository:
-
-    ```bash
-    mkdir -p .flask/me/repositories
-    printf 'id: web-app\ntype: repo\ncheckCommand: npm test\n' > .flask/me/repositories/web-app.yaml
-    echo FACTORY_NAMESPACE=me >> .env
-    npm run factory -- mirror web-app ~/code/web-app
-    ```
-
-    - The first two lines create your [configuration folder](/concepts#your-configuration) (`me` is just its name) and
-      a file declaring the repository.
-    - The third tells OpenFlask to use that folder.
-    - `mirror` copies your repository into the `openflask` folder. Agents work on that copy and never touch yours.
-
-    Restart with Ctrl+C and `npm start`, then ask in the chat: *"In web-app, …"*. When the task is ready, bring its
-    branch into your repository (`~/openflask` stands for where you cloned OpenFlask):
-
-    ```bash
-    cd ~/code/web-app
-    git fetch ~/openflask/.factory/mirrors/web-app.git 'refs/heads/flask/*:refs/remotes/openflask/*'
-    git log -p main..openflask/<the branch name without flask/>
-    ```
-
-    The copy does not follow your repository. To give agents your latest commits, update it from the `openflask` folder:
-
-    ```bash
-    git --git-dir .factory/mirrors/web-app.git fetch ~/code/web-app main:main
-    ```
   </Tab>
 </Tabs>
 

@@ -1,6 +1,6 @@
 ---
 title: "Quickstart"
-description: "Run OpenFlask on your machine with one command, hand it a task, and read the code it wrote."
+description: "Run OpenFlask on your machine with one command, give it a task, read the code it wrote, and connect your own repository."
 ---
 
 About 10 minutes, most of it waiting for the first build. Everything runs on your machine: there is no sign-in, and the only account you need is a model provider's API key.
@@ -69,9 +69,44 @@ git log -p origin/flask/task-3f9a01bc-add-gcd-function
 
 Use the branch name from the panel. That's the whole loop: a request in, a checked and reviewed change out. On
 GitHub the same change arrives as a **pull request**; the practice repository has no GitHub, so you read the branch
-instead. See [Add your repositories](/install/team#add-your-repositories) to point OpenFlask at your own code.
+instead. Step 5 points OpenFlask at your own code.
 
 {/* Screenshot: the git log output: the builder's commit with the new gcd function and its tests. */}
+
+## 5. Connect your own repository
+
+Now use it on code of yours. Agents work on a copy of your repository, and you read the result as a branch, as above.
+In the `openflask` folder, with `~/code/web-app` standing for your repository:
+
+```bash
+mkdir -p .flask/me/repositories
+printf 'id: web-app\ntype: repo\ncheckCommand: npm test\n' > .flask/me/repositories/web-app.yaml
+echo FACTORY_NAMESPACE=me >> .env
+npm run factory -- mirror web-app ~/code/web-app
+```
+
+- The first two lines create your [configuration folder](/concepts#your-configuration) (`me` is just its name) and a
+  file declaring the repository. `checkCommand` is what the checks run: your test command, or leave the line out to
+  skip them.
+- The third tells OpenFlask to use that folder.
+- `mirror` copies your repository into the `openflask` folder. Agents work on that copy and never touch yours.
+
+Restart with Ctrl+C and `npm start`, then ask in the chat: *"In web-app, …"*. When the task is ready, bring its branch
+into your repository (`~/openflask` stands for where you cloned OpenFlask):
+
+```bash
+cd ~/code/web-app
+git fetch ~/openflask/.factory/mirrors/web-app.git 'refs/heads/flask/*:refs/remotes/openflask/*'
+git log -p main..openflask/<the branch name without flask/>
+```
+
+The copy does not follow your repository. To give agents your latest commits, update it from the `openflask` folder:
+
+```bash
+git --git-dir .factory/mirrors/web-app.git fetch ~/code/web-app main:main
+```
+
+For real branches and pull requests on GitHub, connect GitHub instead: see [Team setup](/install/team#add-your-repositories).
 
 ## Stop and start again
 
@@ -81,9 +116,6 @@ Docker until you run `docker compose down`.
 ## Next
 
 <CardGroup cols={2}>
-  <Card title="Use it on your own code" icon="code-branch" href="/install/team#add-your-repositories">
-    A repository on your disk, or your GitHub organization.
-  </Card>
   <Card title="Install the client" icon="terminal" href="/install/your-agent">
     The `flask` command and your coding agent, to hand over work from your own tools.
   </Card>

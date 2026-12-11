@@ -528,7 +528,7 @@
     },
     {
       "source": "/install/own-repository",
-      "destination": "/install/team#add-your-repositories"
+      "destination": "/quickstart#5-connect-your-own-repository"
     },
     {
       "source": "/team/decide",
