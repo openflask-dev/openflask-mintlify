@@ -3,6 +3,72 @@ title: "FAQ"
 description: "Common questions about OpenFlask."
 ---
 
+## Why use it?
+
+<AccordionGroup>
+  <Accordion title="Models are getting better. Why not just one-shot everything with Claude Code?">
+    You can, and a strong model does very well on its own: working with one in your own terminal is one of the ways
+    OpenFlask supports. The idea is different. OpenFlask is not a way to get better code; it is one standard for how
+    software gets built, the way CI is the standard for how it gets checked.
+
+    A better model makes the layer around it cheaper and makes it reject less often. It does not replace it: no model
+    can guarantee that the same checks were run, every time, for everyone.
+  </Accordion>
+  <Accordion title="What does OpenFlask add on top of a model?">
+    A layer that makes sure a change is done to the specification and checked the same way every time:
+
+    - your repository's tests, run in a fresh container;
+    - protected paths the agent may not change, and a scan for secrets;
+    - an independent review by a second agent;
+    - a person at the merge.
+
+    You write the prompt. You don't have to remember what to check. See [Concepts](/concepts#pipeline).
+  </Accordion>
+  <Accordion title="Why run work on a server instead of on my computer?">
+    A long, complicated feature then doesn't block your machine or your time. You hand it over and go back to your own
+    work, and you get a pull request when it is ready: on your laptop, or on your phone. See
+    [Perform a coding task](/features/task).
+  </Accordion>
+  <Accordion title="Why a team and not just me?">
+    A session in your own terminal is yours: if you can't finish it, nobody can take it over. In OpenFlask a task
+    belongs to the organization. One person asks, an agent does its part, and when a person is needed, anyone on the team
+    can take it over, with a summary of what was done and what is left. Work can move between people and agents in both
+    directions, even when unfinished. See [Review and iterate](/features/review) and
+    [Delegate your work](/features/delegate).
+  </Accordion>
+  <Accordion title="I always check everything myself. What do I gain?">
+    On your own you remember the tests on one feature, something else on the next, and on the third you can't be
+    bothered. A pipeline does the same steps every time, so quality doesn't depend on your mood or your memory.
+
+    In a team it matters more: you don't know what each person uses or how. With OpenFlask, everyone who asks for work
+    goes through the same process, whatever their tool or habits.
+  </Accordion>
+  <Accordion title="Does it cost less?">
+    It can. Without a layer like this you squeeze every rule into the prompt and hope the model keeps it in mind, which
+    is extra context in every session. In OpenFlask the rules live in the pipeline, not in tokens, and a budget per task
+    caps the rest. See [Budgets and limits](/features/budgets).
+  </Accordion>
+  <Accordion title="What record is kept?">
+    For every task: the steps taken, each verdict and each cost, so you can see what passed the checks and who approved
+    it. See [Execution history](/features/history).
+  </Accordion>
+  <Accordion title="Why was OpenFlask built?">
+    It was built first for its author's own daily work with AI. Getting good output meant spending a lot of attention on
+    prompting. On a good day you supervise closely: refine the prompts, run subagents to work independently, and have
+    one check another, and the quality is incomparably better. On other days you just want to write "do X and make no
+    mistakes" and be happy with the result.
+
+    OpenFlask puts the good-day habits into the pipeline, so you can relax while working with AI instead of being the
+    strategist who has to remember every good practice each time.
+  </Accordion>
+  <Accordion title="Can I still use Claude Code myself?">
+    Yes. Run the team's pipeline in your own agent, [on your own machine](/features/local-runs), have your own branch
+    [verified](/features/verify), or [hand the rest of a change to OpenFlask](/features/delegate).
+  </Accordion>
+</AccordionGroup>
+
+## General
+
 <AccordionGroup>
   <Accordion title="Is OpenFlask another coding agent?">
     No. It is the environment around the agents your team already uses: it runs them through your pipelines, with your
