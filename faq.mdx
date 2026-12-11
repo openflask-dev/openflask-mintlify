@@ -14,6 +14,18 @@ description: "Common questions about OpenFlask."
     A better model makes the layer around it cheaper and makes it reject less often. It does not replace it: no model
     can guarantee that the same checks were run, every time, for everyone.
   </Accordion>
+  <Accordion title="Does it lock me in to a vendor?">
+    No, and that is one of the main reasons to use it. A vendor's own environment will usually work best with that
+    vendor's models, and may not welcome a competitor's. OpenFlask is built to work with all of them:
+
+    - **Any model provider** OpenCode supports, with your own keys, chosen per agent. See
+      [Model providers](/integrations/models).
+    - **Any of your team's coding agents**: Claude Code, Codex, OpenCode and Cursor all work with the same pipelines.
+    - **Open source** (MIT) and **self-hosted**: it runs on your machine or your own servers, and your skills, agents
+      and pipelines are plain files you own.
+
+    Switch models, or mix them, without rebuilding how your team works.
+  </Accordion>
   <Accordion title="What does OpenFlask add on top of a model?">
     A layer that makes sure a change is done to the specification and checked the same way every time:
 
