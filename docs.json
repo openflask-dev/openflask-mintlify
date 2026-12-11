@@ -255,7 +255,7 @@
             ]
           },
           {
-            "group": "Hand over work",
+            "group": "Start work",
             "pages": [
               "cli/start",
               "cli/finish",
