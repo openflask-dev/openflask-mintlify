@@ -5,7 +5,7 @@ description: "Install the flask client and connect Claude Code, Codex, OpenCode 
 
 The client gives you the `flask` command and connects your coding agent to OpenFlask, so you can hand over work,
 follow it and pull it back without leaving your agent. It needs an OpenFlask server: your company's, or
-[the one on your machine](/install/local) at `http://127.0.0.1:4141`.
+[the one on your machine](/quickstart) at `http://127.0.0.1:4141`.
 
 ## Set it up with your agent
 
@@ -20,7 +20,7 @@ browser it opens.
 
 ## Set it up by hand
 
-You need Node.js 22 or newer and git, on Linux or macOS.
+You need Node.js 22 or newer and git, on Linux or macOS. (The server needs 20 or newer; 22 works for both.)
 
 <Steps>
   <Step title="Install the client">
@@ -32,10 +32,15 @@ You need Node.js 22 or newer and git, on Linux or macOS.
     ```
     If `npm link` fails with a permissions error, keep your commands in your home folder:
     `npm config set prefix ~/.local`, make sure `~/.local/bin` is on your `PATH`, and run it again.
+
+    <Warning>
+      Python's Flask framework also installs a command called `flask`. If you have it, whichever comes first on your
+      `PATH` wins. `flask doctor` (below) tells you when the `flask` it finds is not this client.
+    </Warning>
   </Step>
   <Step title="Sign in">
     ```bash
-    flask login https://openflask.acme.com
+    flask login https://openflask.acme.com     # or http://127.0.0.1:4141 for the one on your machine
     ```
     Your browser opens and you sign in as you do to the dashboard. A server on your own machine needs no sign-in.
 
@@ -70,29 +75,32 @@ You need Node.js 22 or newer and git, on Linux or macOS.
 In your coding agent, ask in plain words:
 
 ```text
-Delegate to OpenFlask on web-app: add a health endpoint.
+Delegate to OpenFlask on scratch: add a function that reverses a string, with tests.
 ```
 
 Or from a terminal:
 
 ```bash
-flask start web-app "Add a health endpoint"
+flask start scratch "Add a function that reverses a string, with tests" --fresh
 ```
+
+`scratch` is the practice repository of a server on your machine; on your company's server, use one of the
+repositories `flask projects` lists. `flask start` normally runs in your clone of the repository, to hand over any
+commits of yours; `--fresh` starts from the repository as it is, from any folder.
 
 {/* Screenshot: Claude Code calling the flask delegate tool and replying with the job id, the pipeline and the
 repository. */}
 
-## Without a browser
-
+<Accordion title="Signing in without a browser, and how long a sign-in lasts">
 Where there is no browser on the same computer, such as over SSH or in CI, create a personal access token in the
 dashboard (account menu → **Configure account**) and run `flask login <url> --token`, or set `OPENFLASK_URL` and
 `OPENFLASK_TOKEN`.
 
 A sign-in lapses after 3 days without use and after 30 days at most. Run `flask login` again; a running agent picks
 it up.
+</Accordion>
 
-## Update or remove
-
+<Accordion title="Update or remove the client">
 ```bash
 git pull && npm install                         # update, in the openflask-client folder
 flask logout && npm unlink -g openflask-client  # remove
@@ -100,6 +108,7 @@ flask logout && npm unlink -g openflask-client  # remove
 
 To remove it from your agents too, delete the `flask` MCP server from each and the `flask` skill link from
 `~/.claude/skills` and `~/.agents/skills`, then revoke any token you made in the dashboard.
+</Accordion>
 
 ## Next
 

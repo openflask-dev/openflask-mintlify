@@ -54,15 +54,15 @@ Tests that need services or credentials belong to the repository's own CI. Repos
 - Anything `setup` creates or changes in the checkout is left out of commits.
 - Repositories found by scanning an organization have no environment: add a `type: repo` file for them.
 
-### Prebuilt images
+<Accordion title="Prebuilt images: faster starts for repositories with a setup command">
+  A repository with a `setup` command gets a prebuilt image: the sandbox image with the checkout and setup already
+  done, kept in your local Docker. Jobs start from it and run `setup` again, which is quick when dependencies are
+  already there.
 
-A repository with a `setup` command gets a prebuilt image: the sandbox image with the checkout and setup already
-done, kept in your local Docker. Jobs start from it and run `setup` again, which is quick when dependencies are
-already there.
-
-- It is rebuilt every 15 minutes (`FACTORY_PREBUILD_MINUTES`) when the base branch, the setup command or the sandbox
-  image changed. `npm run factory -- prebuild web-app` rebuilds it now; `FACTORY_PREBUILDS=0` turns them off.
-- `npm ci` deletes `node_modules` first, so it only saves the downloads; `npm install` keeps them.
+  - It is rebuilt every 15 minutes (`FACTORY_PREBUILD_MINUTES`) when the base branch, the setup command or the sandbox
+    image changed. `npm run factory -- prebuild web-app` rebuilds it now; `FACTORY_PREBUILDS=0` turns them off.
+  - `npm ci` deletes `node_modules` first, so it only saves the downloads; `npm install` keeps them.
+</Accordion>
 
 ## Which branch tasks target
 

@@ -5,14 +5,32 @@ description: "Tasks, jobs, pipelines, agents, checks and outcomes: the ideas the
 
 ## Task and job
 
-A **task** is a request to change one repository: *add a health endpoint*, *fix issue #412*. Each time OpenFlask
-works on a task is a **job**, with its own id, budget and record. A task's first job opens a pull request;
-[follow-ups](/features/follow-ups), merges and CI fixes are more jobs on the same branch and pull request.
+These two words are all you need:
+
+- A **task** is a request to change one repository: *add a health endpoint*, *fix issue #412*. It has one branch and
+  one pull request.
+- A **job** is one go at a task. The first job builds it; [follow-ups](/features/follow-ups), merges and CI fixes are
+  more jobs on the same branch and pull request. Each job has its own budget and record.
 
 | Id | Names | Example |
 |---|---|---|
 | `tck-…` | A task. Its branch is `flask/<task id>-<what it does>` | `tck-3f9a01bc`, on `flask/tck-3f9a01bc-add-dark-mode` |
-| `run-…` | A job. Commands such as `flask status <job>` take this one | `run-77d2e410` |
+| `run-…` | A job. Commands that take `<job>`, such as `flask status`, take this one | `run-77d2e410` |
+
+Any job id of a task stands for the task's latest job. Some setting names still say *ticket* for a task, such as
+`ticketBudgetUsd`, the most one job may spend.
+
+## How the pieces fit
+
+| Part | What it is |
+|---|---|
+| **Server** | The dashboard, web chat, REST API and MCP server. One per company. |
+| **Worker** | Runs the pipelines, each agent in its own container. On the server, agents run in [OpenCode](https://opencode.ai), with the model you choose. |
+| **Client** | The `flask` command and MCP server developers install, to hand over work from their own coding agent. |
+| **Configuration** | The `.flask/` folder: agents, skills, pipelines, triggers, schedules and repositories. |
+
+Server settings start with `FACTORY_`, and the administrator's command is `npm run factory`: OpenFlask calls the whole
+system that builds, checks and reviews *the factory*.
 
 ## Pipeline
 
@@ -67,19 +85,15 @@ Every job ends in one of a few outcomes:
 | **Ready** | Checks passed and the review approved. A pull request is open. |
 | **Done** | Merged. |
 | **Unchanged** | Nothing needed changing. No pull request. |
-| **Taken over** | It could not finish. The branch and a written handoff are with a person. |
+| **Taken over** | The work is with a person now: it could not finish, a plan waits for a go-ahead, or a branch you asked to [verify](/features/verify) passed and is yours again. |
 | **Blocked** | Nothing moves until a person acts. |
 | **Rejected** | It touched a protected path or contained a secret. Nothing was pushed. |
 
 Nothing is merged unless someone asks, or a trigger you wrote does. All outcomes are in
 [Outcomes](/outcomes).
 
-## Durable by design
+## Your configuration
 
-Every job is a [Temporal](https://temporal.io) workflow. Each step is recorded as it finishes, so a crash, a timeout
-or a restart costs only the step it happened in. See [Execution history](/features/history).
-
-## Namespaces
-
-Your configuration lives in `.flask/<namespace>/`, layered over the shipped defaults in `.flask/default/`. You write
-only what differs. See [Configuration](/config/overview).
+Your settings live in a folder of your own, `.flask/<namespace>/`, inside the OpenFlask folder. The *namespace* is just
+that folder's name, usually your company's. It holds only what differs from the shipped defaults in `.flask/default/`.
+See [Configuration](/config/overview).

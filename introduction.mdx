@@ -3,75 +3,58 @@ title: "Introduction"
 description: "OpenFlask brings every coding agent your team uses, local or remote, under one way of working."
 ---
 
-Coding agents like Claude Code, Codex and OpenCode are good at writing code. What they lack is the environment
-around them: the same instructions for everyone, checks that always run, a review before anything reaches a person,
-and a record of what happened. OpenFlask is that environment.
+Coding agents are good at writing code. What they lack is the environment around them: the same instructions for
+everyone, checks that always run, a review before anything reaches a person, and a record of what happened. OpenFlask
+is that environment.
 
-You hand OpenFlask a task: from an issue, a chat message, your terminal or your own coding agent. It runs your team's
+You hand OpenFlask a task, from an issue, a chat message, your terminal or your own coding agent. It runs your team's
 **pipeline**: an agent builds the change in an isolated container, a fresh container runs your checks, another agent
-reviews the result, and you get a pull request that has already passed. Or you run the same pipeline on your own
-machine, in your own agent.
+reviews the result, and you get a pull request that has already passed.
+
+**Where agents run.** On the OpenFlask server, agents run in [OpenCode](https://opencode.ai), with the model you
+choose. On your own machine, the same pipelines run in your own Claude Code, Codex, OpenCode or Cursor.
 
 {/* Screenshot: the Live board with tasks in the Plan, Build, Review, Taken over and Ready columns, one card open
 showing its rounds, cost and pull request link. */}
 
-## Choose your path
-
 <CardGroup cols={2}>
-  <Card title="Try it on your machine" icon="laptop" href="/install/local">
-    One command starts everything. Run a first task in a few minutes.
+  <Card title="Try it in 10 minutes" icon="rocket" href="/quickstart">
+    One command on your machine. No accounts, no sign-in.
   </Card>
-  <Card title="Use it from your coding agent" icon="terminal" href="/install/your-agent">
-    Connect Claude Code, Codex, OpenCode or Cursor to an OpenFlask server: yours or your company's.
-  </Card>
-  <Card title="Deploy it for your team" icon="server" href="/install/docker">
-    For administrators: run OpenFlask on your own servers, with sign-in and your GitHub organization.
-  </Card>
-  <Card title="Configure how agents work" icon="sliders" href="/config/overview">
-    Agents, skills, pipelines and triggers are plain files your team owns.
+  <Card title="Set it up for your team" icon="users" href="/team/decide">
+    What it costs, what it needs, and how to deploy it.
   </Card>
 </CardGroup>
 
-## What you can do with it
+## What teams use it for
 
-| You want to | Use |
-|---|---|
-| Hand over a task and get a reviewed pull request | [Issues](/features/issues), [the web chat](/features/web-chat), [your terminal or agent](/features/terminal-and-agent) |
-| Think before building something large | [Plan first](/features/plan-first) |
-| Have a reported bug reproduced, then fixed | [Fix a reported bug](/features/bugfix) |
-| Hand over the rest of something you started | [Finish what you started](/features/finish) |
-| Ask for changes to finished work | [Follow-ups](/features/follow-ups) |
-| Stop thinking about failing CI | [Fix failed CI](/features/ci-fixes) |
-| Land a pull request, conflicts included | [Merge](/features/merge) |
-| Build a whole feature, sub-issue by sub-issue | [Work streams](/features/work-streams) |
-| Run maintenance on a timetable | [Schedules](/features/schedules) |
-| Work in your own agent, the team's way | [Run pipelines on your machine](/features/local-runs) |
-| Decide who may do what, and what it may cost | [Access](/features/access), [Budgets](/features/budgets) |
-| Know who changed what, and why | [Execution history](/features/history) |
+<CardGroup cols={3}>
+  <Card title="Ship a feature overnight" icon="moon" href="/use-cases/feature-overnight">
+    Sub-issues built one after another, one pull request in the morning.
+  </Card>
+  <Card title="Clear the bug backlog" icon="bug" href="/use-cases/bug-backlog">
+    Each bug reproduced, fixed with a test and reviewed.
+  </Card>
+  <Card title="Let anyone ask for a change" icon="comments" href="/use-cases/anyone-can-ask">
+    A product manager asks in chat; it gets the same checks as an engineer's work.
+  </Card>
+</CardGroup>
+
+[All use cases →](/use-cases/feature-overnight)
 
 ## What makes it different
 
 <CardGroup cols={3}>
   <Card title="Define once, reuse everywhere" icon="layer-group">
-    Skills, agents and pipelines are set up once for the organization and work in every project and on every
-    machine.
+    Skills, agents and pipelines are set up once for the organization and work in every project and on every machine.
   </Card>
   <Card title="Human-assisted or autonomous" icon="user-check">
     Decide which steps need a person, or none at all. Hand work between people and agents at any point.
   </Card>
   <Card title="Nothing lost" icon="clock-rotate-left">
-    Every task is a durable workflow. It survives restarts, and every step, prompt, result and cost is kept.
+    Every task survives restarts, and every step, prompt, result and cost is kept.
   </Card>
 </CardGroup>
 
-## How the pieces fit
-
-| Part | What it is |
-|---|---|
-| **Server** | The dashboard, the web chat, the REST API and the MCP server. One per company. |
-| **Worker** | Runs pipelines as [Temporal](https://temporal.io) workflows, each agent in its own container. |
-| **Client** | The `flask` command and MCP server developers install on their machines. |
-| **Configuration** | The `.flask/` folder: agents, skills, pipelines, triggers, schedules and repositories. |
-
-OpenFlask is free and open source under the MIT licence. It runs on your machine or your own servers; one
-deployment serves one company.
+OpenFlask is free and open source under the MIT licence. It runs on your machine or your own servers; one deployment
+serves one company.

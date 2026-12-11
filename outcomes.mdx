@@ -21,15 +21,8 @@ Work is pushed after a scan for secrets. The linked issue follows the outcome; s
 Nothing is ever merged unless someone asks, or a trigger you wrote does. Every outcome can start an
 [automation](/features/automations).
 
-## On the board
-
-| Column | Outcomes |
-|---|---|
-| **Taken over** | Taken over, blocked |
-| **Ready** | Ready |
-| Off the board, in [Streams](/dashboard/streams) | Done, unchanged, rejected, stopped, failed, cancelled, and any task whose pull request was merged or closed |
-
 ## Verify
 
-A [verify](/features/verify) job ends as **Taken over** when the branch passed ("checked"), or when only a protected
-path changed ("needs approval"); as **Blocked** with findings for you; or as **Rejected** for a secret.
+**Taken over** means the work is with a person, not that it failed. For a [verify](/features/verify) job it is good
+news: the branch passed ("checked"), or only a protected path changed ("needs approval"), and the branch is yours
+again. A verify job with findings for you ends **Blocked**; one with a secret, **Rejected**.

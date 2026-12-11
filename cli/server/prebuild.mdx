@@ -8,7 +8,7 @@ description: "Rebuild repositories' prebuilt images now."
 npm run factory -- prebuild [repository...]
 ```
 
-Builds the [prebuilt images](/config/repositories#prebuilt-images) now, instead of waiting for the worker's next pass.
+Builds the [prebuilt images](/config/repositories#what-building-the-code-needs) now, instead of waiting for the worker's next pass.
 Name repositories to build only theirs; left out, every repository with a `setup` command.
 
 Logs are in `.factory/prebuilds/<id>.log`.

@@ -6,6 +6,23 @@ description: "How a task is done, as a graph of steps and outcomes. The worker r
 One YAML file per pipeline, in `.flask/<namespace>/pipelines/`. The file name is its id. Your file of the same name
 replaces a shipped one; a file holding `enabled: false` removes it.
 
+## Common changes
+
+Start from the shipped file: copy it into your namespace and change only what you need.
+
+```bash
+cp .flask/default/pipelines/standard.yaml .flask/acme/pipelines/standard.yaml
+```
+
+| You want | Change |
+|---|---|
+| More build rounds before a person is asked | `max` on the `check-code` → `build` transition (3 shipped) |
+| More review rounds | `max` on the `review` → `build` transition (2 shipped) |
+| A second review | Add an agent step and wire it, as in [the example below](#a-pipeline) |
+| A different test command | Not here: it is the repository's `checkCommand`. See [Repositories](/config/repositories) |
+
+The dashboard's Pipelines tab draws your file, so check it there after a restart.
+
 ## Shipped pipelines
 
 | Pipeline | Use it for |
@@ -162,5 +179,5 @@ Earlier results are not pasted into prompts. Each agent gets a `.flask-run/` fol
 ## Checking a pipeline
 
 Loading fails, naming the file and field, when an outcome is not wired, a step is unreachable, a loop has no `max`, or
-a field is unknown. The dashboard's [Pipelines](/dashboard/configuration#pipelines) tab draws every pipeline from these
+a field is unknown. The dashboard's [Pipelines](/dashboard#configuration-tabs) tab draws every pipeline from these
 files.

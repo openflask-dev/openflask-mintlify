@@ -15,7 +15,8 @@ grants:
 
 - One source decides for each person: if their email has a GitHub account, GitHub decides and the entry is ignored.
 - The file is read again whenever it changes. A file with a mistake grants nothing until it is fixed.
-- It is never committed: keep it out of version control.
+- It holds people's email addresses. OpenFlask's own repository ignores it; in your
+  [configuration repository](/config/overview#where-it-lives), commit it or not as you choose.
 - Nothing shipped grants anyone anything.
 
 People with a grant sign in to the dashboard and use the web chat and the client like everyone else, and their

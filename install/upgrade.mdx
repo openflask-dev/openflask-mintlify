@@ -1,40 +1,22 @@
 ---
 title: "Upgrade"
-description: "Take a new version of OpenFlask on a running deployment."
+description: "Take a new version of OpenFlask."
 ---
 
-<Warning>
-  Let running tasks finish before you restart. A task started on the old version cannot continue on a worker that no
-  longer has its workflow.
-</Warning>
+Pick a quiet moment: let running tasks finish first. A task started on the old version cannot continue on the new
+one, and new tasks wait while OpenFlask restarts.
 
-<Steps>
-  <Step title="Get the new version">
-    ```bash
-    git pull
-    npm install && npm run build
-    ```
-  </Step>
-  <Step title="Update the database">
-    ```bash
-    npm run db:migrate
-    ```
-    Run it after every upgrade. It is safe to repeat.
-  </Step>
-  <Step title="Rebuild the agents' images">
-    ```bash
-    docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev .
-    ```
-    Rebuild every image you use: one per namespace with agents or skills of its own
-    (`--build-arg NAMESPACE=acme -t factory-sandbox:dev-acme`), and one per language image such as Rust
-    (`--build-arg BASE=rust:slim-bookworm -t factory-sandbox-rust:dev`).
-  </Step>
-  <Step title="Restart">
-    Restart the worker, the server and the web chat.
-  </Step>
-</Steps>
+```bash
+sudo systemctl stop openflask       # or Ctrl+C on your machine
+git pull
+sudo systemctl start openflask      # or npm start
+```
 
-On your own machine, stop OpenFlask, run `git pull`, then `npm start`. It installs, builds, updates the database, and
-rebuilds the agents' images only when what they are made from has changed.
+`npm start` installs, builds, updates the database, and rebuilds the agents' images when what they are made from has
+changed. One image it does not build: if a repository uses the Rust image, rebuild it yourself:
+
+```bash
+docker build -f src/sandbox/Dockerfile -t factory-sandbox-rust:dev --build-arg BASE=rust:slim-bookworm .
+```
 
 Developers update the client with `git pull && npm install` in its folder.

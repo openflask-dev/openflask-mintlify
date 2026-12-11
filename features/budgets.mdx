@@ -3,7 +3,11 @@ title: "Budgets and limits"
 description: "Cap what each task, agent run and schedule may spend, and how many agents work at once."
 ---
 
-Agents spend money on model calls. OpenFlask limits it at every level, and every task shows what it cost.
+Agents spend money on model calls. OpenFlask limits it at every level, and every task shows what it cost. For scale:
+a small task, such as a function with tests, costs about $0.02 on DeepSeek, the default model. Large tasks and
+stronger models cost more.
+
+The job budget is set as `ticketBudgetUsd`: some settings still say *ticket* for a task.
 
 ## The limits
 
@@ -24,8 +28,8 @@ work so far and a summary. See [When a person takes over](/features/handoffs).
 
 ## See what was spent
 
-Every card on the [Live board](/dashboard/live) shows its cost, and the task's panel shows the cost of every step.
-The [Agents](/dashboard/configuration) tab shows each agent's spending and its most expensive runs.
+Every card on the [Live board](/dashboard#live) shows its cost, and the task's panel shows the cost of every step.
+The [Agents](/dashboard#configuration-tabs) tab shows each agent's spending and its most expensive runs.
 
 {/* Screenshot: a task's panel with the cost of each step listed, and the total against the task budget. */}
 

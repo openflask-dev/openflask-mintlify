@@ -41,15 +41,15 @@ run did as context. It runs through the same checks and review.
   </Tab>
 </Tabs>
 
-## What happens
-
-- The follow-up is a new job of the same task. Jobs of one task run one at a time.
-- Each job has its own budget: asking for a follow-up is agreeing to spend that much again.
-- Commits people added to the branch are fetched first, so the follow-up builds on them. OpenFlask never force-pushes;
-  if both sides changed the branch, the follow-up stops and says so.
-- Once the pull request is merged, a follow-up starts a new branch (the same name ending `--2`) from the latest base,
-  with a new pull request.
-- Comments are read every 30 seconds, for 30 days after a task's last job, until its pull request is merged or closed.
+<Accordion title="Details: budgets, branches, comments">
+  - The follow-up is a new job of the same task. Jobs of one task run one at a time.
+  - Each job has its own budget: asking for a follow-up is agreeing to spend that much again.
+  - Commits people added to the branch are fetched first, so the follow-up builds on them. OpenFlask never force-pushes;
+    if both sides changed the branch, the follow-up stops and says so.
+  - Once the pull request is merged, a follow-up starts a new branch (the same name ending `--2`) from the latest base,
+    with a new pull request.
+  - Comments are read every 30 seconds, for 30 days after a task's last job, until its pull request is merged or closed.
+</Accordion>
 
 ## Stop, retry, cancel
 

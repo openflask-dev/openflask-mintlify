@@ -17,14 +17,14 @@ It is on wherever the server reads comments; there is nothing to ask for.
 {/* Screenshot: a pull request with a failed GitHub Actions check, OpenFlask's comment saying it is fixing it, and
 the new commit with the check passing. */}
 
-## The rules it follows
-
-- **Required checks decide.** The checks your branch rules require decide; where none are required, any failed check
-  does.
-- **It waits.** Nothing starts until those checks have finished.
-- **Two tries.** After two tries on a task it comments "over to you" and stops.
-- **It stays out of people's work.** Once someone else has pushed to the branch, it does not act. It never acts on a
-  branch you gave it to [verify](/features/verify).
+<Accordion title="The rules it follows">
+  - **Required checks decide.** The checks your branch rules require decide; where none are required, any failed check
+    does.
+  - **It waits.** Nothing starts until those checks have finished.
+  - **Two tries.** After two tries on a task it comments "over to you" and stops.
+  - **It stays out of people's work.** Once someone else has pushed to the branch, it does not act. It never acts on a
+    branch you gave it to [verify](/features/verify).
+</Accordion>
 
 ## What it needs
 

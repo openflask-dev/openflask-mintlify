@@ -45,17 +45,17 @@ request starts a job on the `merge` pipeline, which runs to the merge and shows 
   </Step>
 </Steps>
 
-## When it stops
+<Accordion title="When it stops without merging">
+  It merges nothing, and says why on the pull request, when:
 
-It merges nothing, and says why on the pull request, when:
+  - a check failed, or the pull request is a draft;
+  - checks never finished within 20 minutes, or none started within 3 minutes;
+  - someone else pushed to the branch;
+  - a conflict could not be resolved, or its resolution failed the checks or review.
 
-- a check failed, or the pull request is a draft;
-- checks never finished within 20 minutes, or none started within 3 minutes;
-- someone else pushed to the branch;
-- a conflict could not be resolved, or its resolution failed the checks or review.
-
-Your branch rules still apply: where an approving review is required, give it on GitHub first. A repository with no
-CI counts as passed, but only for the commit OpenFlask itself pushed.
+  Your branch rules still apply: where an approving review is required, give it on GitHub first. A repository with no
+  CI counts as passed, but only for the commit OpenFlask itself pushed.
+</Accordion>
 
 ## Who may ask
 

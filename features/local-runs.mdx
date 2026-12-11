@@ -40,7 +40,8 @@ when the server cannot be reached. Nothing runs on the server.
     flask done done "Added the pricing page"
     ```
 
-    This commits, runs the checks in your clone, and says what comes next. `flask next` shows it again.
+    The first `done` is the step's outcome (a build ends `done` or `blocked`, a review `approve` or `changes`), then a
+    summary. This commits, runs the checks in your clone, and says what comes next. `flask next` shows it again.
 
     {/* Screenshot: Claude Code running a local pipeline: flask run, the build in the conversation, flask done with the
     checks' output, and the review running in a subagent. */}

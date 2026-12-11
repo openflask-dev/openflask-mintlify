@@ -7,6 +7,9 @@ You start a change yourself, get the hard part right, and hand over the rest: th
 documentation. OpenFlask pushes your commits and continues from them on a branch of its own, through the usual checks
 and review.
 
+`flask finish` always means *hand what I have to the server*. What you have is your commits, or, if you were
+[running a pipeline on your machine](/features/local-runs), that run, which the server carries on at the step it is on.
+
 ## When to use it
 
 - You know how the change should go, and the remaining work is clear but tedious.
@@ -59,5 +62,5 @@ OpenFlask's agent changed one, the task is rejected. See [Repositories](/config/
 
 ## Related
 
-To hand over a run you started on your own machine at the step it is on, see
+For handing over a local run, and the opposite, `flask pull`, see
 [Move work between you and the server](/features/hand-over).

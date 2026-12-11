@@ -1,50 +1,53 @@
 ---
 title: "Model providers"
-description: "Use any model provider OpenCode supports, with your own keys, and choose a model per agent."
+description: "Agents use DeepSeek until you choose another. Any provider OpenCode supports works, with your own keys."
 ---
 
-Agents on the server run in [OpenCode](https://opencode.ai), so OpenFlask can use any provider OpenCode supports. You
-bring your own keys; nothing goes through a third party.
+On the server, agents run in [OpenCode](https://opencode.ai), so OpenFlask can use any provider OpenCode supports.
+You bring your own keys; nothing goes through a third party. On your own machine, [local runs](/features/local-runs)
+use your coding agent and its model instead.
 
-## Add a model
+## The default
 
-List the models agents may use in your [`factory.yaml`](/config/factory), each with the environment variable that
-holds its key:
+Every shipped agent uses `deepseek/deepseek-v4-pro`, with the key `DEEPSEEK_API_KEY`. That is the key
+[`npm start`](/quickstart) asks for. A small task costs about $0.02.
 
-```yaml .flask/acme/factory.yaml
-models:
-  anthropic/claude-sonnet-5-5:
-    keyEnv: ANTHROPIC_API_KEY
-  deepseek/deepseek-v4-pro:
-    keyEnv: DEEPSEEK_API_KEY
-```
+## Use another provider
 
-```bash .env
-ANTHROPIC_API_KEY=...
-DEEPSEEK_API_KEY=...
-```
+Each agent names its model, so switching means telling OpenFlask about the new model and pointing the agents at it.
+From the OpenFlask folder, with `me` as your [namespace](/concepts#your-configuration) and Anthropic as the example:
 
-Name `keyEnv` as OpenCode expects it for that provider. Listing any models replaces the shipped list, so agents never
-use a provider you did not name.
+<Steps>
+  <Step title="List the model and its key">
+    ```yaml .flask/me/factory.yaml
+    models:
+      anthropic/claude-sonnet-5-5:
+        keyEnv: ANTHROPIC_API_KEY
+    ```
+    Your list replaces the shipped one, so agents can use no provider you did not name.
+  </Step>
+  <Step title="Point the agents at it">
+    Copy the five shipped agents into your namespace with the model changed:
 
-## Choose a model per agent
+    ```bash
+    mkdir -p .flask/me/agents
+    for a in builder reviewer planner triage handoff; do
+      sed 's#deepseek/deepseek-v4-pro#anthropic/claude-sonnet-5-5#' .flask/default/agents/$a.yaml > .flask/me/agents/$a.yaml
+    done
+    ```
+    Or change only some, and give each its own model.
+  </Step>
+  <Step title="Name the namespace and add the key">
+    ```bash .env
+    FACTORY_NAMESPACE=me
+    ANTHROPIC_API_KEY=...
+    ```
+    Then restart with `npm start`. It builds an image for your namespace the first time.
+  </Step>
+</Steps>
 
-Each [agent](/config/agents) names its model. To change one, copy its file from `.flask/default/agents/` into your
-namespace and change `model`; your file replaces the shipped one whole:
-
-```yaml .flask/acme/agents/reviewer.yaml
-prototype: reviewer
-model: anthropic/claude-sonnet-5-5
-# ...the rest of the shipped reviewer.yaml, unchanged
-```
-
-A pipeline step can override it with `model`. The web chat's model is `manager.model` in `factory.yaml`, or the
-first listed model.
-
-## Providers and the network
-
-Agents' containers reach only the providers of the models you list. DeepSeek, Anthropic, OpenAI and Moonshot are
-known. For any other provider, add its API host:
+Name `keyEnv` as OpenCode expects it for that provider. DeepSeek, Anthropic, OpenAI and Moonshot are known to the
+agents' network. For any other provider, add its API host so the containers can reach it:
 
 ```yaml
 models:
@@ -53,6 +56,5 @@ models:
     hosts: [api.example.com]
 ```
 
-## Locally
-
-When you [run a pipeline on your machine](/features/local-runs), your own coding agent and its model do the work.
+The web chat uses `manager.model` in `factory.yaml`, or the first model listed. A pipeline step can also override its
+agent's model with `model`. See [Agents](/config/agents) and [Pipelines](/config/pipelines).

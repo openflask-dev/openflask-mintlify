@@ -1,0 +1,72 @@
+---
+title: "Dashboard"
+description: "One place to see every task, its history and how OpenFlask is configured."
+---
+
+The dashboard is where you look, decide and steer; developers do their work in their own tools. It is served by the
+OpenFlask server: [http://127.0.0.1:4141](http://127.0.0.1:4141) on your machine, or your company's address. You see
+only the tasks and repositories you have access to.
+
+{/* Screenshot: the whole dashboard on the Live tab, with the tab bar along the top and the account menu on the right. */}
+
+| Tab | Use it to |
+|---|---|
+| **Chat** | Ask for work in plain words. See [Web chat](/features/web-chat) |
+| **Live** | See every task as it works, and act on it |
+| **Streams** | Find any piece of work, past or present |
+| **Workflows** | Look inside what ran, step by step |
+| **Schedules** | Run, pause and follow recurring work |
+| **Queue** | See what waits for its time or for a free agent |
+| **Pipelines**, **Skills**, **Agents**, **Repos** | See how OpenFlask is configured, and what each part has done |
+
+## Live
+
+Every task that is working or waiting for a person, on a board with a column per step: **Plan**, **Build**,
+**Review**, **Taken over** and **Ready**. A switch at the top shows the same tasks as a list. Each card shows its rounds
+(a dashed one is in progress), its cost and time, and marks such as **local** or **scheduled**. Finished tasks leave
+the board and stay in Streams.
+
+{/* Screenshot: the Live board with cards in every column. */}
+
+## A task's panel
+
+Click a card for the whole story, step by step: the request and who asked, each build round with its check result,
+each review with its findings and the answers to them, the agents' conversations, the cost of every step, and the
+branch, pull request and issue. From here: **Send follow-up**, **Merge**, **Stop**, **Retry** and **Cancel**.
+
+{/* Screenshot: a task's panel with its trail of steps and the actions at the top. */}
+
+## Streams
+
+All work, newest first: [work streams](/features/work-streams) and single tasks. Search, or filter by state,
+repository, who started it and when. Open a stream to see its sub-issues and the task for each.
+
+## Workflows
+
+Every workflow that ran, with a timeline of its steps, retries and timings, its input and its result. Useful when a
+task behaved unexpectedly.
+
+## Schedules
+
+Each [schedule](/features/schedules): next run, this month's spending against its limit, and its history, with
+**Run now**, **Pause** and **Resume**.
+
+## Queue
+
+Tasks [asked for later](/features/start-later), with when each starts. The person who asked, or an administrator, can
+start one now, move it or take it back. Tasks whose next step is waiting for a free agent show here as **no agent**.
+
+## Configuration tabs
+
+**Pipelines** draws every pipeline from the files the worker runs. **Skills** lists skill sources and which agents use
+each skill. **Agents** shows each agent's settings next to its runs and spending. **Repos** lists every repository,
+its settings and latest tasks. Check a configuration change here before you rely on it.
+
+## Your account
+
+The account menu shows who you are. Under **Configure account** you link your GitHub or Linear account and create
+personal access tokens for the [client](/install/your-agent) and for CI.
+
+<Tip>
+  Open `/?mock` to see the dashboard filled with sample tasks in every state, without running any.
+</Tip>

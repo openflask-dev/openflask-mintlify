@@ -6,6 +6,18 @@ description: "What starts work, which pipeline it runs, and what each way of ask
 One YAML file per way work is asked for, in `.flask/<namespace>/triggers/`. A trigger says: *when this happens, start
 this pipeline, with these variables.*
 
+## Common changes
+
+| You want | Do |
+|---|---|
+| Merge automatically when a task is ready | Add a trigger `on: task.ready`. See [Automations](/features/automations) |
+| Let the web chat merge | Copy `manager.yaml` into your namespace and add `merge` to its `can` list |
+| Stop tokens from merging | Copy `cli.yaml` into your namespace and remove `merge` from its `can` list |
+| Switch off CI fixes | Add `ci.yaml` to your namespace holding only `enabled: false` |
+
+Copy shipped files from `.flask/default/triggers/` into `.flask/<namespace>/triggers/`; your file replaces the shipped
+one whole.
+
 ## Shipped triggers
 
 | Trigger | Fires on | Runs |
@@ -14,8 +26,8 @@ this pipeline, with these variables.*
 | `bug-confirmed` | A confirmed bug | `bugfix` |
 | `cli` | The command line and your own agent over MCP | `standard` |
 | `manager` | The web chat | `standard` |
-| `followup` | A `/flask` comment, or **Send follow-up** | `followup` |
-| `ci` | A required check failing on a pull request OpenFlask opened | a follow-up |
+| `followup` | A `/flask` comment, or **Send follow-up** | `standard`, on the task's branch |
+| `ci` | A required check failing on a pull request OpenFlask opened | a follow-up: the `followup` [request](#requests) |
 | `finish` | "Complete it with OpenFlask" | continues from your commits |
 | `maintenance` | A schedule | `standard`, allowed to end with nothing to change |
 | `merge` | **Merge**, `flask merge`, the MCP `merge` tool | `merge` |
