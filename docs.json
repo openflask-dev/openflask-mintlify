@@ -223,21 +223,6 @@
         ]
       },
       {
-        "tab": "MCP",
-        "groups": [
-          { "group": "MCP server", "pages": ["mcp/overview"] },
-          { "group": "Start work", "pages": ["mcp/delegate", "mcp/verify"] },
-          {
-            "group": "Find out",
-            "pages": ["mcp/projects", "mcp/pipelines", "mcp/list", "mcp/status", "mcp/task", "mcp/wait", "mcp/result", "mcp/checkout", "mcp/artifacts", "mcp/queue"]
-          },
-          {
-            "group": "Change work",
-            "pages": ["mcp/followup", "mcp/send-message", "mcp/stop", "mcp/retry", "mcp/cancel", "mcp/merge", "mcp/reschedule", "mcp/unschedule"]
-          }
-        ]
-      },
-      {
         "tab": "API",
         "groups": [
           { "group": "REST API", "pages": ["api/overview"] },
@@ -258,6 +243,21 @@
           { "group": "Repositories", "pages": ["api/projects", "api/pipelines", "api/standards", "api/get-issue", "api/get-sub-issues"] },
           { "group": "Account", "pages": ["api/me", "api/list-tokens", "api/create-token", "api/delete-token"] },
           { "group": "Server", "pages": ["api/health"] }
+        ]
+      },
+      {
+        "tab": "MCP",
+        "groups": [
+          { "group": "MCP server", "pages": ["mcp/overview"] },
+          { "group": "Start work", "pages": ["mcp/delegate", "mcp/verify"] },
+          {
+            "group": "Find out",
+            "pages": ["mcp/projects", "mcp/pipelines", "mcp/list", "mcp/status", "mcp/task", "mcp/wait", "mcp/result", "mcp/checkout", "mcp/artifacts", "mcp/queue"]
+          },
+          {
+            "group": "Change work",
+            "pages": ["mcp/followup", "mcp/send-message", "mcp/stop", "mcp/retry", "mcp/cancel", "mcp/merge", "mcp/reschedule", "mcp/unschedule"]
+          }
         ]
       }
     ]
