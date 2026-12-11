@@ -73,6 +73,7 @@ more, so start small and watch the numbers; every task shows its cost, and [budg
 | GitHub | An **OAuth app** for sign-in | If people sign in with GitHub |
 | GitHub | A second **OAuth app**, so people who sign in with Google can link their GitHub account | Optional. Without it, OpenFlask finds each person's GitHub account by their company email |
 | Linear | An **OAuth application** | If you use Linear for issues |
+| GitHub | A **token** (`GITHUB_TOKEN`), or the `gh` command signed in, to scan an organization's repositories | If you add a whole organization |
 
 ## Run it
 
@@ -244,6 +245,11 @@ GOOGLE_CLIENT_SECRET=...
 FACTORY_ADMISSION_DOMAINS=acme.com
 FACTORY_OWNER_EMAIL=you@acme.com
 
+# Optional: let Google users link their GitHub account, and scan an organization
+# GITHUB_OAUTH_CLIENT_ID=...
+# GITHUB_OAUTH_CLIENT_SECRET=...
+# GITHUB_TOKEN=...
+
 # Your configuration folder, and opening it to your team
 FACTORY_NAMESPACE=acme
 FACTORY_API_HOST=0.0.0.0
@@ -267,6 +273,11 @@ docker build -f src/sandbox/Dockerfile -t factory-sandbox-rust:dev --build-arg B
 ```
 
 Developers update the client with `git pull && npm install` in its folder.
+
+## The database
+
+MySQL listens only on `127.0.0.1`, so it is not reachable from the network. Its default password is for local use: to
+change it, set `MYSQL_ROOT_PASSWORD` for Docker and `FACTORY_DB_PASSWORD` for OpenFlask.
 
 ## Back up
 

@@ -10,6 +10,8 @@ About 10 minutes, most of it waiting for the first build. Everything runs on you
 - [Docker](https://docs.docker.com/get-docker/), running
 - [Node.js 22](https://nodejs.org) or newer, and git
 - Linux or macOS
+- OpenCode, which runs the web chat. If you don't have it, `npm start` downloads it into the `openflask` folder: nothing
+  is installed elsewhere.
 - A [DeepSeek API key](https://platform.deepseek.com/api_keys). Agents use DeepSeek until you
   [choose another model](/integrations/models). A small task like the one below costs about $0.02.
 
@@ -107,6 +109,10 @@ git --git-dir .factory/mirrors/web-app.git fetch ~/code/web-app main:main
 ```
 
 For real branches and pull requests on GitHub, connect GitHub instead: see [Team setup](/install/team#add-your-repositories).
+
+**Two commands.** `npm run flask -- …` is the administrator's tool: you run it inside the `openflask` folder. `flask …` is
+the client developers install on their own machines, from a second repository, to hand over work from their terminal or
+coding agent (see [Your coding agent](/install/your-agent)).
 
 ## Stop and start again
 
