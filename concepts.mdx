@@ -1,6 +1,6 @@
 ---
 title: "Concepts"
-description: "Tasks, jobs, pipelines, agents, checks and outcomes: the ideas the rest of the documentation builds on."
+description: "Tasks, jobs, work streams, workflows, pipelines, agents, checks and outcomes: the ideas the rest of the documentation builds on."
 ---
 
 ## Task and job
@@ -20,17 +20,20 @@ These two words are all you need:
 Any job id of a task stands for the task's latest job. Some setting names still say *ticket* for a task, such as
 `ticketBudgetUsd`, the most one job may spend.
 
-## How the pieces fit
+## Work stream
 
-| Part | What it is |
-|---|---|
-| **Server** | The dashboard, web chat, REST API and MCP server. One per company. |
-| **Worker** | Runs the pipelines, each agent in its own container. On the server, agents run in [OpenCode](https://opencode.ai), with the model you choose. |
-| **Client** | The `flask` command and MCP server developers install, to hand over work from their own coding agent. |
-| **Configuration** | The `.flask/` folder: agents, skills, pipelines, triggers, schedules and repositories. |
+A **work stream** is a larger piece of work made of several tasks: a parent issue and its sub-issues. OpenFlask
+builds the sub-issues one after another, each as an ordinary task with its own checks and review, merges each into a
+stream branch, and opens one pull request at the end. Stream ids start with `wst-`. See
+[Work streams](/features/work-streams).
 
-Server settings start with `FACTORY_`, and the administrator's command is `npm run factory`: OpenFlask calls the whole
-system that builds, checks and reviews *the factory*.
+## Workflow
+
+Every task, job and work stream runs as a **workflow**: a durable record, kept by [Temporal](https://temporal.io), of
+each step as it finishes. If the server restarts, an agent times out or a machine fails, the workflow carries on from
+the last finished step instead of starting over. The same record is the history of what happened: every step, its
+result and its cost. See it in the dashboard's [Workflows](/dashboard#workflows) tab, and read more in
+[Execution history](/features/history).
 
 ## Pipeline
 
@@ -97,3 +100,15 @@ Nothing is merged unless someone asks, or a trigger you wrote does. All outcomes
 Your settings live in a folder of your own, `.flask/<namespace>/`, inside the OpenFlask folder. The *namespace* is just
 that folder's name, usually your company's. It holds only what differs from the shipped defaults in `.flask/default/`.
 See [Configuration](/config/overview).
+
+## System components
+
+| Part | What it is |
+|---|---|
+| **Server** | The dashboard, web chat, REST API and MCP server. One per company. |
+| **Worker** | Runs the pipelines, each agent in its own container. On the server, agents run in [OpenCode](https://opencode.ai), with the model you choose. |
+| **Client** | The `flask` command and MCP server developers install, to hand over work from their own coding agent. |
+| **Configuration** | The `.flask/` folder: agents, skills, pipelines, triggers, schedules and repositories. |
+
+Server settings start with `FACTORY_`, and the administrator's command is `npm run factory`: OpenFlask calls the whole
+system that builds, checks and reviews *the factory*.
