@@ -212,78 +212,84 @@
         "tab": "CLI",
         "groups": [
           {
-            "group": "flask command",
+            "group": "Client: the flask command",
             "pages": [
-              "cli/overview"
+              "cli/overview",
+              {
+                "group": "Set up",
+                "pages": [
+                  "cli/login",
+                  "cli/logout",
+                  "cli/whoami",
+                  "cli/setup",
+                  "cli/doctor",
+                  "cli/projects"
+                ],
+                "expanded": true
+              },
+              {
+                "group": "Start work",
+                "pages": [
+                  "cli/start",
+                  "cli/finish",
+                  "cli/verify",
+                  "cli/stream"
+                ],
+                "expanded": true
+              },
+              {
+                "group": "Follow work",
+                "pages": [
+                  "cli/list",
+                  "cli/status",
+                  "cli/wait",
+                  "cli/result",
+                  "cli/artifacts",
+                  "cli/checkout",
+                  "cli/watch",
+                  "cli/streams",
+                  "cli/queue",
+                  "cli/schedules"
+                ],
+                "expanded": true
+              },
+              {
+                "group": "Change work",
+                "pages": [
+                  "cli/followup",
+                  "cli/say",
+                  "cli/stop",
+                  "cli/retry",
+                  "cli/cancel",
+                  "cli/merge",
+                  "cli/reschedule",
+                  "cli/unschedule"
+                ],
+                "expanded": true
+              },
+              {
+                "group": "Run on your machine",
+                "pages": [
+                  "cli/run",
+                  "cli/next",
+                  "cli/done",
+                  "cli/pull",
+                  "cli/standards",
+                  "cli/reporting"
+                ],
+                "expanded": true
+              },
+              {
+                "group": "For your agent",
+                "pages": [
+                  "cli/mcp"
+                ],
+                "expanded": true
+              }
             ]
           },
           {
-            "group": "Set up",
-            "pages": [
-              "cli/login",
-              "cli/logout",
-              "cli/whoami",
-              "cli/setup",
-              "cli/doctor",
-              "cli/projects"
-            ]
-          },
-          {
-            "group": "Start work",
-            "pages": [
-              "cli/start",
-              "cli/finish",
-              "cli/verify",
-              "cli/stream"
-            ]
-          },
-          {
-            "group": "Follow work",
-            "pages": [
-              "cli/list",
-              "cli/status",
-              "cli/wait",
-              "cli/result",
-              "cli/artifacts",
-              "cli/checkout",
-              "cli/watch",
-              "cli/streams",
-              "cli/queue",
-              "cli/schedules"
-            ]
-          },
-          {
-            "group": "Change work",
-            "pages": [
-              "cli/followup",
-              "cli/say",
-              "cli/stop",
-              "cli/retry",
-              "cli/cancel",
-              "cli/merge",
-              "cli/reschedule",
-              "cli/unschedule"
-            ]
-          },
-          {
-            "group": "Run on your machine",
-            "pages": [
-              "cli/run",
-              "cli/next",
-              "cli/done",
-              "cli/pull",
-              "cli/standards",
-              "cli/reporting"
-            ]
-          },
-          {
-            "group": "For your agent",
-            "pages": [
-              "cli/mcp"
-            ]
-          },
-          {
-            "group": "Server commands (administrators)",
+            "group": "Server: administrator commands",
             "pages": [
               "cli/server/overview",
               {
