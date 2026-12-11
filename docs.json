@@ -119,9 +119,14 @@
         "tab": "Use cases",
         "groups": [
           {
+            "group": "Introduction",
+            "pages": [
+              "use-cases/overview"
+            ]
+          },
+          {
             "group": "Use cases",
             "pages": [
-              "use-cases/overview",
               "use-cases/feature-overnight",
               "use-cases/bug-backlog",
               "use-cases/onboard-developer",
