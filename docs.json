@@ -50,9 +50,7 @@
             "pages": [
               "introduction",
               "quickstart",
-              "install/team",
-              "concepts",
-              "troubleshooting"
+              "install/team"
             ]
           },
           {
@@ -93,6 +91,13 @@
               "features/budgets",
               "features/sandboxes",
               "features/history"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "concepts",
+              "troubleshooting"
             ]
           }
         ]
