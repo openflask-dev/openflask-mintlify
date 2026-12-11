@@ -19,7 +19,7 @@ npx mint broken-links   # check links before pushing
 - `outcomes.mdx`, `troubleshooting.mdx`, `faq.mdx`: help
 - `install/`: with your coding agent, for a team (Docker; Kubernetes, AWS and Google Cloud planned), upgrades
 - `features/`: one page per feature: what it is, when to use it, how to use it
-- `use-cases/`: what teams use it for, one page per use case on the website
+- `use-cases/`: the Use cases tab, one page per use case on the website; `see-use-cases.mdx` links to it from Documentation
 - `integrations/`: one page per connection; planned ones are empty and tagged "Planned"
 - `config/`: every configuration file and environment variable, and scaling
 - `cli/`: the CLI tab: one page per `flask` command; `cli/server/`, one per server command

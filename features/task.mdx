@@ -1,0 +1,66 @@
+---
+title: "Hand over a task"
+description: "Describe a change; get back a pull request that has passed your checks and a review."
+---
+
+The everyday use of OpenFlask. You say what should change in a repository. An agent builds it in its own container, a
+fresh container runs your checks, another agent reviews it, and a pull request is opened. If the checks or the review
+find problems, the work goes back to the builder, a few times at most, before anyone is asked.
+
+## When to use it
+
+- The change is clear enough to describe in a few sentences: a feature, a fix, tests, a refactor.
+- You want it done to the team's standard without supervising it.
+- You want to keep working on something else meanwhile.
+
+For something large or vague, [plan first](/features/plan-first). For a reported bug, [fix a reported bug](/features/bugfix).
+
+## Start it
+
+<Tabs>
+  <Tab title="Web chat">
+    In the dashboard's **Chat** tab:
+
+    ```text
+    On web-app, add a health endpoint that returns 200 when the database answers.
+    ```
+  </Tab>
+  <Tab title="Issue">
+    Write the issue, then add the `flask` label. See [Issues](/features/issues).
+  </Tab>
+  <Tab title="Your coding agent">
+    ```text
+    Delegate to OpenFlask on web-app: add a health endpoint that returns 200 when the database answers.
+    ```
+  </Tab>
+  <Tab title="Terminal">
+    In your clone of the repository:
+
+    ```bash
+    flask start web-app "Add a health endpoint that returns 200 when the database answers"
+    ```
+  </Tab>
+  <Tab title="API">
+    ```bash
+    curl -X POST https://openflask.acme.com/v1/jobs -H "Authorization: Bearer $TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{"project": "web-app", "prompt": "Add a health endpoint that returns 200 when the database answers"}'
+    ```
+    See [Start a job](/api/start-job).
+  </Tab>
+</Tabs>
+
+{/* Screenshot: the Live board with the new task in Build, its card showing the repository and the first round. */}
+
+## Write a good task
+
+Say what should change, how you will know it is right, and anything the agent must not touch. The agent reads only
+what you wrote and the repository as it is pushed.
+
+## What you get
+
+When it ends **Ready**, the pull request is open, with a summary, the review's findings and their answers. It is never
+merged unless someone asks. If it could not finish, a person gets the branch and a written
+[handoff](/features/handoffs). Every step and its cost is on the task's panel in the [dashboard](/dashboard).
+
+Next: [ask for changes](/features/follow-ups), or [merge](/features/merge).

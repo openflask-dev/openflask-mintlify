@@ -15,13 +15,25 @@ is committed: it only judges your work. If it passes, a pull request is opened f
 
 ## How to use it
 
-```bash
-git push origin my-branch
-flask verify web-app my-branch "Adds rate limiting to the public API"
-```
+<Tabs>
+  <Tab title="Terminal">
+    ```bash
+    git push origin my-branch
+    flask verify web-app my-branch "Adds rate limiting to the public API"
+    ```
+    Add `--issue` to link an issue, and `--base` if it targets another branch.
+  </Tab>
+  <Tab title="Your coding agent">
+    In your clone, with the work committed:
 
-Say what the branch is meant to do: the reviewer judges the diff against it. Add `--issue` to link an issue, and
-`--base` if it targets another branch.
+    ```text
+    Have OpenFlask verify this branch: it adds rate limiting to the public API.
+    ```
+    Your agent pushes the branch for you.
+  </Tab>
+</Tabs>
+
+Say what the branch is meant to do: the reviewer judges the diff against it.
 
 {/* Screenshot: a verify job's panel: the branch check passed, the review approved with one minor finding, and the
 pull request opened from the person's branch. */}

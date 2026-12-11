@@ -50,62 +50,35 @@
             "pages": [
               "introduction",
               "quickstart",
-              "install/your-agent",
               "concepts"
             ]
           },
           {
-            "group": "What teams use it for",
+            "group": "Ways of working",
             "pages": [
-              "use-cases/feature-overnight",
-              "use-cases/bug-backlog",
-              "use-cases/onboard-developer",
-              "use-cases/anyone-can-ask",
-              "use-cases/fix-the-build",
-              "use-cases/many-repositories",
-              "use-cases/laptop-to-server",
-              "use-cases/who-changed-this"
-            ]
-          },
-          {
-            "group": "Set up for your team",
-            "pages": [
-              "team/decide",
-              "install/docker",
-              "install/upgrade",
-              {
-                "group": "Planned",
-                "pages": [
-                  "install/kubernetes",
-                  "install/aws",
-                  "install/gcp"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Ask for work",
-            "pages": [
-              "features/issues",
               "features/web-chat",
-              "features/terminal-and-agent",
-              "features/local-runs",
-              "features/finish",
-              "features/hand-over",
-              "features/start-later",
-              "features/plan-first",
-              "features/bugfix"
+              "dashboard",
+              "features/issues",
+              "features/terminal",
+              "install/your-agent",
+              "features/local-runs"
             ]
           },
           {
-            "group": "When the work is done",
+            "group": "What you can do",
             "pages": [
+              "features/task",
+              "features/plan-first",
+              "features/bugfix",
+              "features/finish",
+              "features/start-later",
               "features/follow-ups",
               "features/watch",
-              "features/ci-fixes",
-              "features/merge",
               "features/verify",
-              "features/handoffs"
+              "features/merge",
+              "features/ci-fixes",
+              "features/handoffs",
+              "features/hand-over"
             ]
           },
           {
@@ -119,7 +92,6 @@
           {
             "group": "Stay in control",
             "pages": [
-              "dashboard",
               "features/access",
               "features/budgets",
               "features/sandboxes",
@@ -127,11 +99,42 @@
             ]
           },
           {
+            "group": "Set up for your team",
+            "pages": [
+              "team/decide",
+              "install/docker",
+              "install/kubernetes",
+              "install/aws",
+              "install/gcp",
+              "install/upgrade"
+            ]
+          },
+          {
             "group": "Help",
             "pages": [
               "outcomes",
               "troubleshooting",
-              "faq"
+              "faq",
+              "see-use-cases"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Use cases",
+        "groups": [
+          {
+            "group": "Use cases",
+            "pages": [
+              "use-cases/overview",
+              "use-cases/feature-overnight",
+              "use-cases/bug-backlog",
+              "use-cases/onboard-developer",
+              "use-cases/anyone-can-ask",
+              "use-cases/fix-the-build",
+              "use-cases/many-repositories",
+              "use-cases/laptop-to-server",
+              "use-cases/who-changed-this"
             ]
           }
         ]
@@ -148,21 +151,27 @@
           {
             "group": "Code hosts",
             "pages": [
-              "integrations/github"
+              "integrations/github",
+              "integrations/gitlab",
+              "integrations/bitbucket"
             ]
           },
           {
             "group": "Issue trackers",
             "pages": [
               "integrations/github-issues",
-              "integrations/linear"
+              "integrations/linear",
+              "integrations/jira",
+              "integrations/notion"
             ]
           },
           {
             "group": "Sign-in",
             "pages": [
               "integrations/google-sign-in",
-              "integrations/github-sign-in"
+              "integrations/github-sign-in",
+              "integrations/saml",
+              "integrations/scim"
             ]
           },
           {
@@ -181,21 +190,10 @@
             ]
           },
           {
-            "group": "Roadmap",
+            "group": "Chat apps",
             "pages": [
-              {
-                "group": "Planned integrations",
-                "pages": [
-                  "integrations/gitlab",
-                  "integrations/bitbucket",
-                  "integrations/jira",
-                  "integrations/notion",
-                  "integrations/saml",
-                  "integrations/scim",
-                  "integrations/slack",
-                  "integrations/teams"
-                ]
-              }
+              "integrations/slack",
+              "integrations/teams"
             ]
           }
         ]

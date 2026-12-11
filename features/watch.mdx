@@ -14,17 +14,29 @@ as you would with an agent on your own machine.
 
 ## How to use it
 
-```bash
-flask watch run-77d2e410
-```
+<Tabs>
+  <Tab title="Dashboard">
+    Open the task on the **Live** board: its panel shows the agents' conversations.
+  </Tab>
+  <Tab title="Terminal">
+    ```bash
+    flask watch run-77d2e410
+    flask say run-77d2e410 "Use the existing retry helper in src/net/retry.ts"
+    ```
+    `watch` shows what the agent says and does, a few seconds behind. `say` sends it a message.
+  </Tab>
+  <Tab title="Your coding agent">
+    ```text
+    Tell the OpenFlask agent on that job: use the existing retry helper in src/net/retry.ts.
+    ```
+  </Tab>
+  <Tab title="API">
+    [`POST /jobs/{id}/message`](/api/message-job) sends a message; [`GET /jobs/{id}/conversation`](/api/job-conversation)
+    reads the conversation.
+  </Tab>
+</Tabs>
 
-Shows what the agent says and does, as it happens, a few seconds behind.
-
-```bash
-flask say run-77d2e410 "Use the existing retry helper in src/net/retry.ts"
-```
-
-The agent receives it within a few seconds and carries on with it in mind.
+The agent receives a message within a few seconds and carries on with it in mind.
 
 {/* Screenshot: a terminal running flask watch on a task: the builder's messages and tool calls streaming, and a
 message sent with flask say appearing in the conversation. */}

@@ -1,0 +1,43 @@
+---
+title: "Terminal"
+description: "Hand over work, follow it and bring it back with the flask command."
+---
+
+The `flask` command does everything from a terminal: start tasks, follow them, ask for changes, merge, and bring the
+result into your clone. It suits scripts and CI too.
+
+## Set it up
+
+The command comes with the OpenFlask client, the same one your coding agent uses. Install it and sign in as in
+[Your coding agent](/install/your-agent#set-it-up-by-hand); connecting an agent is optional.
+
+## A day with it
+
+```bash
+cd ~/code/web-app
+flask start web-app "Add a health endpoint that returns 200 when the database answers"
+flask wait run-77d2e410          # until it ends
+flask checkout run-77d2e410      # its branch in your clone, with the summary and open findings
+flask followup run-77d2e410 "Also return 503 while the database is starting"
+flask merge run-77d2e410
+```
+
+{/* Screenshot: a terminal running flask start and flask wait, ending with the task ready and its pull request address. */}
+
+Run `flask start` in your clone of the repository. Agents never see your folder, only what is pushed: if you have
+commits beyond the base branch, `flask start` pushes them and the task continues from them. Uncommitted changes are
+refused. From anywhere else, add `--fresh`.
+
+## The commands you'll use most
+
+| To | Run |
+|---|---|
+| See the repositories you can work on | [`flask projects`](/cli/projects) |
+| Start a task | [`flask start`](/cli/start) |
+| See your tasks | [`flask list`](/cli/list), [`flask status`](/cli/status) |
+| Wait for one | [`flask wait`](/cli/wait) |
+| Get its work | [`flask checkout`](/cli/checkout) |
+| Ask for changes | [`flask followup`](/cli/followup) |
+| Merge it | [`flask merge`](/cli/merge) |
+
+Every command is in the [CLI tab](/cli/overview). For everything you can do, see [What you can do](/features/task).
