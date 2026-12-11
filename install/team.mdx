@@ -124,7 +124,7 @@ how a team does it:
     [GitHub](/integrations/github) first, then:
 
     ```bash
-    npm run factory -- setup acme --namespace acme --tracker github
+    npm run flask -- setup acme --namespace acme --tracker github
     ```
 
     This writes `.flask/acme/repositories/acme.yaml`. The first `acme` names your [configuration
@@ -166,8 +166,8 @@ the `Host` header through unchanged. If the chat is reached at a different addre
 `FACTORY_MANAGER_PROXY_URL`. Restart, and check it:
 
 ```bash
-npm run factory -- doctor
-npm run factory -- start web-app "Add a health endpoint"
+npm run flask -- doctor
+npm run flask -- start web-app "Add a health endpoint"
 ```
 
 `doctor` checks every part live. The task should push a `flask/…` branch and open a pull request. To check work from issues too, label one `flask`.

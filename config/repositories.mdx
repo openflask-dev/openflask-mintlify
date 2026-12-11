@@ -24,7 +24,7 @@ To start a new namespace with one repository, the [setup wizard](/cli/server/set
 it names the namespace after the repository: this makes `.flask/web-app/repositories/web-app.yaml`.
 
 ```bash
-npm run factory -- setup web-app --repo git@github.com:acme/web-app.git --check "npm test" --tracker github
+npm run flask -- setup web-app --repo git@github.com:acme/web-app.git --check "npm test" --tracker github
 ```
 
 ## A whole GitHub organization
@@ -60,7 +60,7 @@ Tests that need services or credentials belong to the repository's own CI. Repos
   already there.
 
   - It is rebuilt every 15 minutes (`FACTORY_PREBUILD_MINUTES`) when the base branch, the setup command or the sandbox
-    image changed. `npm run factory -- prebuild web-app` rebuilds it now; `FACTORY_PREBUILDS=0` turns them off.
+    image changed. `npm run flask -- prebuild web-app` rebuilds it now; `FACTORY_PREBUILDS=0` turns them off.
   - `npm ci` deletes `node_modules` first, so it only saves the downloads; `npm install` keeps them.
 </Accordion>
 

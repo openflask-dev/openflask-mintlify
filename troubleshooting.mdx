@@ -6,7 +6,7 @@ description: "Common problems, what causes them and how to fix them."
 Start with the doctor. It checks every part live and says what is wrong:
 
 ```bash
-npm run factory -- doctor     # on the server
+npm run flask -- doctor     # on the server
 flask doctor                  # on a developer's machine
 ```
 
@@ -32,7 +32,7 @@ If `flask` says your sign-in lapsed, it was unused for 3 days or is 30 days old:
 | Problem | Cause | Fix |
 |---|---|---|
 | Labelled issues do nothing | Intake is off | `FACTORY_INTAKE=1` on the server |
-| Linear labels or states fail with 403 | The application may not create them | `npm run factory -- linear-labels` and `linear-states` with `LINEAR_API_KEY` |
+| Linear labels or states fail with 403 | The application may not create them | `npm run flask -- linear-labels` and `linear-states` with `LINEAR_API_KEY` |
 | A follow-up fails: both sides moved | People and OpenFlask both changed the branch | Bring the branch together by hand, then ask again |
 | The code check fails reaching a host | It is not on the allow list | Add it to the repository's `egress`. See the task's `egress-blocked.log` |
 | A merge stops: checks never started | CI did not start within 3 minutes, for example GitHub Actions being down | Ask again later |

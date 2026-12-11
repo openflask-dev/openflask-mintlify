@@ -82,7 +82,7 @@ In the `openflask` folder, with `~/code/web-app` standing for your repository:
 mkdir -p .flask/me/repositories
 printf 'id: web-app\ntype: repo\ncheckCommand: npm test\n' > .flask/me/repositories/web-app.yaml
 echo FACTORY_NAMESPACE=me >> .env
-npm run factory -- mirror web-app ~/code/web-app
+npm run flask -- mirror web-app ~/code/web-app
 ```
 
 - The first two lines create your [configuration folder](/concepts#your-configuration) (`me` is just its name) and a
@@ -159,5 +159,5 @@ Docker until you run `docker compose down`.
   npm run manager                              # in its own terminal: the web chat; needs opencode
   ```
 
-  `npm run factory -- doctor` checks every part and prints what is missing.
+  `npm run flask -- doctor` checks every part and prints what is missing.
 </Accordion>

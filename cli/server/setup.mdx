@@ -1,11 +1,11 @@
 ---
-title: "npm run factory -- setup"
+title: "npm run flask -- setup"
 sidebarTitle: "setup"
 description: "Register a repository, or a GitHub organization to scan, as a new namespace."
 ---
 
 ```bash
-npm run factory -- setup <name> [--repo <url> | --namespace <org>] [options]
+npm run flask -- setup <name> [--repo <url> | --namespace <org>] [options]
 ```
 
 A wizard that writes a namespace named `<name>`: `.flask/<name>/repositories/`, holding either one repository with the
@@ -27,10 +27,10 @@ id `<name>`, or a GitHub organization to scan. It asks for whatever you do not p
 
 ```bash
 # a whole organization, as the namespace "acme"
-npm run factory -- setup acme --namespace acme --tracker github
+npm run flask -- setup acme --namespace acme --tracker github
 
 # one repository, as the namespace "web-app"
-npm run factory -- setup web-app --repo git@github.com:acme/web-app.git --check "npm test" --tracker github
+npm run flask -- setup web-app --repo git@github.com:acme/web-app.git --check "npm test" --tracker github
 ```
 
 To add more repositories to a namespace you have, write their files by hand. See

@@ -1,11 +1,11 @@
 ---
-title: "npm run factory -- mirror"
+title: "npm run flask -- mirror"
 sidebarTitle: "mirror"
 description: "Make a local mirror of a repository, for working without GitHub."
 ---
 
 ```bash
-npm run factory -- mirror <project> [path]
+npm run flask -- mirror <project> [path]
 ```
 
 With a path, makes a bare mirror of the repository at that path in `.factory/mirrors/<project>.git`, and installs a push
@@ -14,7 +14,7 @@ hook that lets agents push only their own branches. Without a path, installs the
 ## Example
 
 ```bash
-npm run factory -- mirror web-app ~/code/web-app
+npm run flask -- mirror web-app ~/code/web-app
 ```
 
 ```text

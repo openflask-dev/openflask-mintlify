@@ -4,7 +4,7 @@ sidebarTitle: "Overview"
 description: "The administrator's tool: set up, jobs, issues and upkeep, run in the server's checkout."
 ---
 
-Administrators run these on the server, in the OpenFlask checkout, as `npm run factory -- <command>`. The tool talks to Temporal directly and is not checked against anyone's permissions.
+Administrators run these on the server, in the OpenFlask checkout, as `npm run flask -- <command>`. The tool talks to Temporal directly and is not checked against anyone's permissions.
 
 | Group | Commands |
 |---|---|
@@ -18,8 +18,8 @@ Administrators run these on the server, in the OpenFlask checkout, as `npm run f
 Every command reads `.env`. To use another, such as for a test instance:
 
 ```bash
-FACTORY_ENV_FILE=.env.test npm run factory -- doctor
-npm run factory -- --env .env.test doctor
+FACTORY_ENV_FILE=.env.test npm run flask -- doctor
+npm run flask -- --env .env.test doctor
 ```
 
 `--env` wins over `FACTORY_ENV_FILE`. A file that does not exist stops the command.
