@@ -109,7 +109,6 @@
             "pages": [
               "outcomes",
               "troubleshooting",
-              "faq",
               "see-use-cases"
             ]
           }
@@ -481,6 +480,17 @@
               "mcp/merge",
               "mcp/reschedule",
               "mcp/unschedule"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "FAQ",
+        "groups": [
+          {
+            "group": "FAQ",
+            "pages": [
+              "faq"
             ]
           }
         ]
