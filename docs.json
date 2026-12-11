@@ -286,24 +286,44 @@
             "group": "Server: npm run factory",
             "pages": [
               "cli/server/overview",
-              "cli/server/doctor",
-              "cli/server/setup",
-              "cli/server/mirror",
-              "cli/server/linear-labels",
-              "cli/server/linear-states",
-              "cli/server/start",
-              "cli/server/list",
-              "cli/server/status",
-              "cli/server/result",
-              "cli/server/retry",
-              "cli/server/cancel",
-              "cli/server/listen",
-              "cli/server/label-sync",
-              "cli/server/schedules",
-              "cli/server/prebuild",
-              "cli/server/storage-migrate",
-              "cli/server/backfill",
-              "cli/server/ask-chat"
+              {
+                "group": "Set up",
+                "pages": [
+                  "cli/server/doctor",
+                  "cli/server/setup",
+                  "cli/server/mirror",
+                  "cli/server/linear-labels",
+                  "cli/server/linear-states"
+                ]
+              },
+              {
+                "group": "Jobs",
+                "pages": [
+                  "cli/server/start",
+                  "cli/server/list",
+                  "cli/server/status",
+                  "cli/server/result",
+                  "cli/server/retry",
+                  "cli/server/cancel"
+                ]
+              },
+              {
+                "group": "Issues",
+                "pages": [
+                  "cli/server/listen",
+                  "cli/server/label-sync"
+                ]
+              },
+              {
+                "group": "Running it",
+                "pages": [
+                  "cli/server/schedules",
+                  "cli/server/prebuild",
+                  "cli/server/storage-migrate",
+                  "cli/server/backfill",
+                  "cli/server/ask-chat"
+                ]
+              }
             ]
           }
         ]
