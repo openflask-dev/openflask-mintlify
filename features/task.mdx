@@ -34,6 +34,7 @@ checks or the review find problems, the work goes back to the builder, a few tim
   </Tab>
   <Tab title="API">
     ```bash
+    # $TOKEN: a personal access token, made under Configure account in the dashboard
     curl -X POST https://openflask.acme.com/v1/jobs -H "Authorization: Bearer $TOKEN" \
       -H "Content-Type: application/json" \
       -d '{"project": "web-app", "prompt": "Add a health endpoint that returns 200 when the database answers"}'

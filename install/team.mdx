@@ -34,6 +34,7 @@ consoles; everything else is a few lines in one settings file.
 |---|---|
 | **A server** | Linux (macOS is fine for trying it), with Docker, Node.js 22 and git. Each agent works in its own container, so the server needs room for the agents you let run at once: see [Scaling](/config/scaling). |
 | **A host name and a TLS certificate** | Such as `openflask.acme.com`. OpenFlask only needs outbound access: it polls GitHub, so it needs no inbound webhooks. |
+| **A GitHub token, if you add a whole organization** | `GITHUB_TOKEN`, or the `gh` command signed in, on the server: the GitHub App alone does not list your repositories. |
 | **Admin rights on your GitHub organization** | To create a GitHub App. If you aren't an owner, ask one to create it for you and send you its App ID and private key. |
 | **Google Workspace or GitHub accounts** | For sign-in. For Google you also need a Google Cloud project, and an admin who can create the OAuth client. |
 | **A model provider key** | The key for the model your agents use. See [Model providers](/integrations/models). |
@@ -70,10 +71,10 @@ Choose how to run it. Whichever you choose, the rest of this page is the same.
     ```
 
     It asks for your model key and prepares everything, as in the Quickstart, and writes `.env` with a generated secret
-    and the local database. When it prints `Ready.`, press Ctrl+C. Everything else on this page goes in the same `.env`.
+    and the local database. When it prints `Ready.`, press Ctrl+C. (On a server with no browser, use `BROWSER=none npm start`.) Everything else on this page goes in the same `.env`.
 
-    `npm start` runs everything and brings the database and the build up to date each time it starts, so run it under
-    whatever keeps your services up, and restart it after each change to `.env` below. Logs are in `.factory/logs/`.
+    `npm start` runs everything and brings the database and the build up to date each time it starts, so restart it after each
+    change to `.env` below. Logs are in `.factory/logs/`.
     Until you turn on sign-in below, it listens only on its own machine.
   </Tab>
 </Tabs>
@@ -179,16 +180,18 @@ FACTORY_API_HOST=0.0.0.0
 FACTORY_MANAGER_PROXY_HOST=0.0.0.0
 ```
 
-Behind your TLS proxy, serve port 4141 (the dashboard) and port 4143 (the web chat) under the same host name, and pass
+This listens on every network interface over plain HTTP, so only your proxy should be able to reach ports 4141 and 4143: put
+them behind a firewall, or leave the host at `127.0.0.1` if the proxy runs on the same machine. Behind your TLS proxy, serve port 4141 (the dashboard) and port 4143 (the web chat) under the same host name, and pass
 the `Host` header through unchanged. If the chat is reached at a different address, set it with
 `FACTORY_MANAGER_PROXY_URL`. Restart, and check it:
 
 ```bash
 npm run flask -- doctor
-npm run flask -- start web-app "Add a health endpoint"
+npm run flask -- start <repository id> "Add a health endpoint"
 ```
 
-`doctor` checks every part live. The task should push a `flask/…` branch and open a pull request. To check work from issues too, label one `flask`.
+`doctor` checks every part live, and `<repository id>` is the id of a repository you added above. The sign-in test is the
+last step: open your address in a browser and sign in. The task should push a `flask/…` branch and open a pull request. To check work from issues too, label one `flask`.
 
 {/* Screenshot: the sign-in page at the company's address, with the "Sign in with Google" button. */}
 

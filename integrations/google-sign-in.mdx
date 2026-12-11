@@ -10,6 +10,10 @@ companies where people outside engineering ask for work too. See
 ## Connect it
 
 <Steps>
+  <Step title="Set the consent screen to internal">
+    **OAuth consent screen**: user type **Internal**, with the scopes `openid`, `email` and `profile`. Google asks for this
+    before it lets you create a client.
+  </Step>
   <Step title="Create an OAuth client">
     In Google Cloud: **APIs & Services → Credentials → Create credentials → OAuth client ID**, of type **Web
     application**.
@@ -23,9 +27,6 @@ companies where people outside engineering ask for work too. See
 
     {/* Screenshot: Google Cloud's OAuth client form with the type Web application and the redirect URI filled in. */}
   </Step>
-  <Step title="Set the consent screen to internal">
-    **OAuth consent screen**: user type **Internal**, with the scopes `openid`, `email` and `profile`.
-  </Step>
   <Step title="Add it to the server">
     ```bash .env
     FACTORY_IDENTITY_PROVIDER=google
@@ -37,7 +38,7 @@ companies where people outside engineering ask for work too. See
     Restart OpenFlask. Sign-in needs the database, which `npm start` has already set up.
   </Step>
   <Step title="Sign in">
-    Once the server is reachable at your address (see [Team setup](/install/team#open-it-to-your-team)), open the dashboard and sign in with the owner's account.
+    Do this last, after [Team setup](/install/team#open-it-to-your-team) has made the server reachable at your address. Open the dashboard and sign in with the owner's account.
 
     {/* Screenshot: OpenFlask's sign-in page with the "Sign in with Google" button. */}
   </Step>

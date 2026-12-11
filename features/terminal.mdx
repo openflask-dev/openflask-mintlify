@@ -16,6 +16,7 @@ The command comes with the OpenFlask client, the same one your coding agent uses
 ```bash
 cd ~/code/web-app
 flask start web-app "Add a health endpoint that returns 200 when the database answers"
+# `flask start` prints the job id, such as job-77d2e410, and the commands below take it
 flask wait job-77d2e410          # until it ends
 flask checkout job-77d2e410      # its branch in your clone, with the summary and open findings
 flask followup job-77d2e410 "Also return 503 while the database is starting"

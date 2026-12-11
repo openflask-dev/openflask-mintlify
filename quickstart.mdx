@@ -9,7 +9,7 @@ About 10 minutes, most of it waiting for the first build. Everything runs on you
 
 - [Docker](https://docs.docker.com/get-docker/), running
 - [Node.js 22](https://nodejs.org) or newer, and git
-- Linux or macOS
+- Linux or macOS (on Windows, use WSL)
 - OpenCode, which runs the web chat. If you don't have it, `npm start` downloads it into the `openflask` folder: nothing
   is installed elsewhere.
 - An API key for a model provider. The first run asks for the key your agents' configuration names: the configuration
@@ -62,10 +62,11 @@ check and the review in progress. */}
 ## 4. Read the code it wrote
 
 The task's panel shows its branch. The practice repository lives inside
-the `openflask` folder, so get your own copy of it to read, or open in your editor:
+the `openflask` folder (`~/openflask` below stands for where you cloned it), so from there get your own copy to read, or open
+it in your editor:
 
 ```bash
-git clone .factory/mirrors/scratch.git ~/scratch
+git clone ~/openflask/.factory/mirrors/scratch.git ~/scratch
 cd ~/scratch
 git log -p --remotes --not origin/main
 ```
@@ -104,10 +105,12 @@ git fetch ~/openflask/.factory/mirrors/web-app.git 'refs/heads/flask/*:refs/remo
 git log -p --remotes=openflask --not main
 ```
 
+These commands assume your repository's main branch is called `main`; use its name if it differs.
+
 The copy does not follow your repository. To give agents your latest commits, update it from the `openflask` folder:
 
 ```bash
-git --git-dir .factory/mirrors/web-app.git fetch ~/code/web-app main:main
+git --git-dir .factory/mirrors/web-app.git fetch ~/code/web-app main:main     # your repository's main branch
 ```
 
 For real branches and pull requests on GitHub, connect GitHub instead: see [Team setup](/install/team#add-your-repositories).

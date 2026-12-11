@@ -14,6 +14,8 @@ flask doctor                  # on a developer's machine
 
 | Problem | Cause | Fix |
 |---|---|---|
+| `npm start` stops at the first step | Docker is not running, Node is older than 22, or a port is taken | Start Docker, install Node 22 or newer, or free the port it names |
+| Agents fail on every call | The model key is missing or wrong | Check the key in `.env`, and that it belongs to the model your agents name |
 | The worker does not start | The sandbox image is missing | `docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev .` |
 | The server does not start, naming a file and field | A configuration file has a mistake or an unknown setting | Fix what it names |
 | The server does not start: no namespace | Namespace folders exist and none is named | Set `FACTORY_NAMESPACE` |

@@ -12,7 +12,7 @@ You give OpenFlask a coding task, from an issue, a chat message, your terminal o
 reviews the result, and you get a pull request that has already passed.
 
 **Same pipeline, two places.** On the OpenFlask server, agents run in [OpenCode](https://opencode.ai), an open-source coding agent, with the model
-you choose. On your own machine, the same pipelines run in your own Claude Code, Codex, OpenCode or Cursor.
+you choose. As local jobs, the same pipelines run on your machine, in your own Claude Code, Codex, OpenCode or Cursor.
 
 {/* Screenshot: the Live board with tasks in its columns, from Plan to Ready, one card open
 showing its rounds, cost and pull request link. */}
@@ -40,19 +40,19 @@ Use whichever is closest to where you already are. They all start the same kind 
   <Card title="Your coding agent" icon="robot" href="/install/your-agent">Delegate from Claude Code, Codex, OpenCode or Cursor.</Card>
   <Card title="Terminal" icon="terminal" href="/features/terminal">The `flask` command.</Card>
   <Card title="Dashboard" icon="table-columns" href="/dashboard">See every task and steer it.</Card>
-  <Card title="Your own machine" icon="laptop-code" href="/features/local-runs">The team's pipeline in your own agent.</Card>
+  <Card title="Local jobs" icon="laptop-code" href="/features/local-runs">The team's pipeline in your own agent.</Card>
 </CardGroup>
 
 Then see [what you can do](/features/task) with it.
 
 ## Works out of the box, yours to change
 
-OpenFlask ships with a working, autonomous software factory: agents that build, check and review, skills (the instructions they follow),
+OpenFlask ships with a working, autonomous software factory (agents that work through a pipeline on their own): agents that build, check and review, skills (the instructions they follow),
 pipelines that tie them together, and ways to start work from an issue, a chat or a schedule. You can use it as it is.
 
 When you want it to work differently, change it. Everything shipped by default is a plain file, and you can:
 
-- **adjust** any agent, skill, pipeline or trigger: another model, more review rounds, an extra step;
+- **adjust** any agent, skill, pipeline or trigger (what starts work): another model, more review rounds, an extra step;
 - **remove** what you don't need, or **replace** it with your own;
 - **add** your own agents, skills, pipelines, triggers and schedules.
 
