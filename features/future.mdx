@@ -1,0 +1,52 @@
+---
+title: "Schedule future tasks"
+description: "Ask for a task now and have it start later: in 15 minutes, at 4pm, or tomorrow morning."
+---
+
+A task can be asked for now and started later. It waits in the **Queue** until its time, then starts as an ordinary
+task. Nothing runs, and nothing is spent, until then. Use it to start a long task after working hours, to line up work
+once something else lands, or to spread work out instead of starting everything at once.
+
+For work that repeats, [set up a recurring task](/features/schedules) instead.
+
+## Schedule it
+
+<Tabs>
+  <Tab title="Terminal">
+    ```bash
+    flask start web-app "Update the changelog" --in 15m
+    flask start web-app "Update the changelog" --at 16:00
+    flask start web-app "Update the changelog" --at "2026-12-05 16:00"
+    ```
+    `--at` is read in your computer's time zone.
+  </Tab>
+  <Tab title="Your coding agent or the chat">
+    *"Send this to OpenFlask at 4pm: update the changelog."*
+  </Tab>
+  <Tab title="API">
+    `POST /v1/jobs` with `startIn` (such as `15m`) or `startAt` (a time with its zone, such as
+    `2026-12-03T16:00:00+01:00`). See [Start a job](/api/start-job).
+  </Tab>
+</Tabs>
+
+{/* Screenshot: the Queue tab with two waiting starts: title, repository, who asked, when it starts and the time left,
+with the actions to start, move or take back each one. */}
+
+## Change your mind
+
+| You want to | Terminal |
+|---|---|
+| See what is waiting | [`flask queue`](/cli/queue) |
+| Move it | [`flask reschedule <id> --in 1h`](/cli/reschedule) or `--at 18:00` |
+| Take it back | [`flask unschedule <id>`](/cli/unschedule) |
+
+In the dashboard's [Queue](/dashboard#queue) tab you can also start a waiting task now. The person who asked, or an
+administrator, can change it.
+
+<Accordion title="Limits">
+  - At most 30 days ahead, and 20 waiting starts per person.
+  - A time must say its zone: the server never guesses whose "4pm" it is. The `flask` command adds yours.
+  - It starts within about a second of its time. If the server was down then, it starts when the server is back, and
+    the Queue says how late.
+  - Your access to the repository is checked when you ask, not again when it starts.
+</Accordion>

@@ -79,6 +79,7 @@
             "group": "Software factory",
             "pages": [
               "features/work-streams",
+              "features/future",
               "features/schedules",
               "features/automations"
             ]
@@ -493,7 +494,7 @@
     },
     {
       "source": "/features/start-later",
-      "destination": "/features/task#start-it-later"
+      "destination": "/features/future"
     },
     {
       "source": "/features/follow-ups",

@@ -79,18 +79,7 @@ question it.
 
 ## Start it later
 
-Ask for a task now and have it start at a time: after working hours, or once something else lands. It waits in the
-Queue and costs nothing until it starts.
-
-```bash
-flask start web-app "Update the changelog" --in 15m
-flask start web-app "Update the changelog" --at 16:00
-```
-
-Or tell your agent or the chat: *"Send this to OpenFlask at 4pm: update the changelog."* Move or take back a waiting
-start with [`flask reschedule`](/cli/reschedule) and [`flask unschedule`](/cli/unschedule), or in the dashboard's
-[Queue](/dashboard#queue). Up to 30 days ahead, 20 waiting starts per person; the time needs its zone, which the
-`flask` command adds. For work that repeats, use [Set up recurring tasks](/features/schedules).
+To have a task start at a time, such as after working hours, see [Schedule future tasks](/features/future).
 
 ## Plan first
 
