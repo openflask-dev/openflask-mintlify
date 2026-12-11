@@ -1,0 +1,39 @@
+---
+title: "flask command"
+sidebarTitle: "Overview"
+description: "The command developers use to hand over work, follow it, and run the team's pipelines on their own machine."
+---
+
+Install it with [Use it from your coding agent](/install/your-agent). Every command talks to your company's server,
+and what you may do follows your role on each repository.
+
+```bash
+flask <command> [arguments] [options]
+flask --help
+```
+
+## Commands
+
+| Group | Commands |
+|---|---|
+| Set up | [login](/cli/login), [logout](/cli/logout), [whoami](/cli/whoami), [setup](/cli/setup), [doctor](/cli/doctor), [projects](/cli/projects) |
+| Hand over work | [start](/cli/start), [finish](/cli/finish), [verify](/cli/verify), [stream](/cli/stream) |
+| Follow work | [list](/cli/list), [status](/cli/status), [wait](/cli/wait), [result](/cli/result), [artifacts](/cli/artifacts), [checkout](/cli/checkout), [watch](/cli/watch), [streams](/cli/streams), [queue](/cli/queue), [schedules](/cli/schedules) |
+| Change work | [followup](/cli/followup), [say](/cli/say), [stop](/cli/stop), [retry](/cli/retry), [cancel](/cli/cancel), [merge](/cli/merge), [reschedule](/cli/reschedule), [unschedule](/cli/unschedule) |
+| Run on your machine | [run](/cli/run), [next](/cli/next), [done](/cli/done), [pull](/cli/pull), [standards](/cli/standards), [reporting](/cli/reporting) |
+| For your agent | [mcp](/cli/mcp) |
+
+## Job ids
+
+Commands that take a `<job>` take a run's id, such as `run-77d2e410`. Any run of a task will do: it stands for the
+task's latest run. See [Concepts](/concepts#task-and-job).
+
+## Settings
+
+Your sign-in is saved in `~/.config/openflask/config.json`.
+
+| Variable | Does |
+|---|---|
+| `OPENFLASK_URL` | The server's address, instead of the saved one |
+| `OPENFLASK_TOKEN` | A token, instead of the saved sign-in |
+| `BROWSER` | The browser `flask login` opens |

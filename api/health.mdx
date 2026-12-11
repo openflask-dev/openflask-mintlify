@@ -1,0 +1,19 @@
+---
+title: "Health"
+api: "GET /health"
+description: "Whether the server is up. Needs no authentication."
+---
+
+<ResponseField name="ok" type="boolean">`true`.</ResponseField>
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/health
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+{ "ok": true }
+```
+</ResponseExample>

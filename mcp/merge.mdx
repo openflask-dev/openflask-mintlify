@@ -1,0 +1,16 @@
+---
+title: "merge"
+description: "Merge a job's pull request, only when the person has asked. Returns the job that does it."
+---
+
+| Parameter | Type | Required | Meaning |
+|---|---|---|---|
+| `jobId` | string | yes | A job id |
+| `how` | string | | A way to merge from [`pipelines`](/mcp/pipelines). Left out, the usual one |
+
+The person's asking is the decision: OpenFlask brings the branch up to date, has an agent resolve any conflicts, waits
+for the checks and merges, asking nobody again. Follow the returned job with [`wait`](/mcp/wait). It stops, with the
+reason, if it cannot merge.
+
+Needs `merge` in the `cli` trigger's `can`, and the person's own GitHub account must be able to write to the
+repository. See [Merge](/features/merge).

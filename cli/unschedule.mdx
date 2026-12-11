@@ -1,0 +1,15 @@
+---
+title: "flask unschedule"
+sidebarTitle: "unschedule"
+description: "Take back a start that is waiting for its time."
+---
+
+```bash
+flask unschedule <id>
+```
+
+`id` is the id from [`flask queue`](/cli/queue). Too late once it has started: use [`flask cancel`](/cli/cancel) then.
+
+```text
+run-9e04b7c2 taken back
+```

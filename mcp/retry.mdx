@@ -1,0 +1,11 @@
+---
+title: "retry"
+description: "Run a job again with the same request."
+---
+
+| Parameter | Type | Required | Meaning |
+|---|---|---|---|
+| `jobId` | string | yes | A job id |
+
+A stopped job carries on from its kept work, on the same branch. Any other finished job starts over from the base
+branch. Returns the new job's `jobId` and `pipeline`. Needs `followup` in the `cli` trigger's `can`.

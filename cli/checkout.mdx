@@ -1,0 +1,33 @@
+---
+title: "flask checkout"
+sidebarTitle: "checkout"
+description: "Get a job's branch into the clone you are in."
+---
+
+```bash
+flask checkout <job> [--print]
+```
+
+Fetches the job's branch and switches to it, fast-forward only, then prints its state, the pull request, and the
+agents' notes: the summary and the open review findings.
+
+| Option | Meaning |
+|---|---|
+| `--print` | Print the git commands instead of running them |
+
+## Example
+
+```bash
+cd ~/code/web-app
+flask checkout run-77d2e410
+```
+
+```text
+ready  flask/tck-3f9a01bc-add-health-endpoint
+https://github.com/acme/web-app/pull/431
+
+Added GET /health, which returns 200 when the database answers and 503 otherwise.
+  F1: Consider a timeout on the database check
+```
+
+If the repository's setup command failed during the job, its output is printed too.

@@ -1,0 +1,15 @@
+---
+title: "Get the standards"
+api: "GET /standards"
+description: "Everything needed to run the company's pipelines on a developer's machine."
+---
+
+What [`flask standards`](/cli/standards) downloads: the pipelines, the roles with their instructions and skills, the
+check rules, and the repositories you can work on, with a `version`.
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/standards \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

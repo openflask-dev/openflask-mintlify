@@ -1,0 +1,23 @@
+---
+title: "flask standards"
+sidebarTitle: "standards"
+description: "The pipelines, roles and checks kept on this machine for local runs."
+---
+
+```bash
+flask standards
+flask standards refresh
+```
+
+Without `refresh`, shows the copy kept on this machine, fetching it if there is none. `refresh` fetches the latest
+from the server.
+
+```text
+fetched 12/11/2026, 3:18:05 PM from https://openflask.acme.com (version …)
+  standard         Standard pipeline - an ordinary task that should be checked and reviewed
+  plan             Plan pipeline - someone should approve the approach before anything is built
+roles: builder, reviewer, planner, triage, handoff
+repositories: web-app, billing
+```
+
+After a refresh, run [`flask setup`](/cli/setup) to bring your agent's subagents up to date with the roles.

@@ -1,0 +1,18 @@
+---
+title: "Get an issue"
+api: "GET /projects/{project}/issues/{issue}"
+description: "An issue from the tracker, as a task reads it."
+---
+
+What [`flask run --issue`](/cli/run) uses to start a local run from an issue. You need access to the repository, and,
+for Linear, an account that can see the issue's team.
+
+<ParamField path="project" type="string" required>A repository id.</ParamField>
+<ParamField path="issue" type="string" required>The issue: its number on GitHub, or a Linear id.</ParamField>
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/projects/web-app/issues/412 \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

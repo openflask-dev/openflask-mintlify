@@ -1,0 +1,37 @@
+---
+title: "npm run factory -- setup"
+sidebarTitle: "setup"
+description: "Register a repository, or a GitHub organization to scan, as a new namespace."
+---
+
+```bash
+npm run factory -- setup <name> [--repo <url> | --namespace <org>] [options]
+```
+
+A wizard that writes a namespace named `<name>`: `.flask/<name>/repositories/`, holding either one repository with the
+id `<name>`, or a GitHub organization to scan. It asks for whatever you do not pass, records the tracker choice in
+`.env`, prints every change, and ends by saying to run the namespace with `FACTORY_NAMESPACE=<name>`.
+
+| Argument or option | Meaning |
+|---|---|
+| `name` | The namespace, and the repository's id. Lowercase letters, digits, `.`, `_` or `-` |
+| `--repo <url>` | One repository: its git address |
+| `--namespace <org>` | Instead, a GitHub organization or user whose repositories are scanned |
+| `--branch <branch>` | The repository's default branch. `main` if left out |
+| `--check "<command>"` | The command the code check runs, such as `npm test`. Empty skips it |
+| `--image <image>` | The sandbox image |
+| `--tracker <github\|linear>` | The issue tracker. Writes `FACTORY_TRACKER=github`, or removes it for Linear |
+| `--yes` | Ask nothing: fail if something needed is missing |
+
+## Examples
+
+```bash
+# a whole organization, as the namespace "acme"
+npm run factory -- setup acme --namespace acme --tracker github
+
+# one repository, as the namespace "web-app"
+npm run factory -- setup web-app --repo git@github.com:acme/web-app.git --check "npm test" --tracker github
+```
+
+To add more repositories to a namespace you have, write their files by hand. See
+[Repositories](/config/repositories).

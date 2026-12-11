@@ -1,0 +1,14 @@
+---
+title: "Get a schedule"
+api: "GET /schedules/{id}"
+description: "One schedule, with its settings and its state."
+---
+
+<ParamField path="id" type="string" required>A schedule's id: its file name.</ParamField>
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/schedules/dependency-update \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

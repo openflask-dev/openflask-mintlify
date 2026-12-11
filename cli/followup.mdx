@@ -1,0 +1,25 @@
+---
+title: "flask followup"
+sidebarTitle: "followup"
+description: "More or different work on a job's branch and pull request."
+---
+
+```bash
+flask followup <job> "<message>"
+```
+
+Runs as a new job on the same branch and pull request, keeping what was done, after the current run if one is
+going. The message must stand on its own.
+
+## Example
+
+```bash
+flask followup run-77d2e410 "Also return 503 while the database is starting"
+```
+
+```text
+follow-up queued as job run-0b6f3d18
+  flask status run-0b6f3d18
+```
+
+Each follow-up has its own budget. See [Follow-ups](/features/follow-ups).

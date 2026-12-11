@@ -1,0 +1,12 @@
+---
+title: "followup"
+description: "More or different work on a job, keeping what it has done. Returns the new job id."
+---
+
+| Parameter | Type | Required | Meaning |
+|---|---|---|---|
+| `jobId` | string | yes | A job id |
+| `message` | string | yes | What to change or fix, self-contained |
+
+Runs on the same branch and pull request, after the current run if one is going. Needs `followup` in the `cli`
+trigger's `can`. See [Follow-ups](/features/follow-ups).

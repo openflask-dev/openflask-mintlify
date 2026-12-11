@@ -1,0 +1,20 @@
+---
+title: "List work streams"
+api: "GET /streams"
+description: "Every work stream on repositories you can see."
+---
+
+<ResponseField name="id" type="string">The stream, such as `wst-1a2b3c4d`.</ResponseField>
+<ResponseField name="issueId" type="string">The parent issue.</ResponseField>
+<ResponseField name="state" type="string">How it is going.</ResponseField>
+<ResponseField name="done" type="object[]">The sub-issues merged into the stream branch so far.</ResponseField>
+<ResponseField name="current" type="object">The sub-issue in hand: its `issueId` and `jobId`.</ResponseField>
+<ResponseField name="note" type="string">Why it paused, when it did.</ResponseField>
+<ResponseField name="prUrl" type="string">The stream's pull request, once it is open.</ResponseField>
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/streams \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

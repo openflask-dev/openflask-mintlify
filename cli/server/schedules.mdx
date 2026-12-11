@@ -1,0 +1,21 @@
+---
+title: "npm run factory -- schedules"
+sidebarTitle: "schedules"
+description: "List, run, pause or resume schedules from the server."
+---
+
+```bash
+npm run factory -- schedules
+npm run factory -- schedules run <id>
+npm run factory -- schedules pause <id>
+npm run factory -- schedules resume <id>
+```
+
+| Action | Does |
+|---|---|
+| (none) or `list` | Each schedule, its next run and what happened lately |
+| `run <id>` | Runs it now, with the same checks and limits |
+| `pause <id>` | Stops it until resumed |
+| `resume <id>` | Starts it again, including after three failures in a row |
+
+See [Schedules](/features/schedules).

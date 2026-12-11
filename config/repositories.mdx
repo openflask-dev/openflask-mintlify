@@ -20,7 +20,8 @@ protectedTestPaths:               # paths the builder may not change
   - tests/acceptance/**
 ```
 
-Or register one with the setup wizard, which writes this file:
+To start a new namespace with one repository, the [setup wizard](/cli/server/setup) writes the file for you. Note that
+it names the namespace after the repository: this makes `.flask/web-app/repositories/web-app.yaml`.
 
 ```bash
 npm run factory -- setup web-app --repo git@github.com:acme/web-app.git --check "npm test" --tracker github

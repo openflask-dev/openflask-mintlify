@@ -1,0 +1,24 @@
+---
+title: "flask doctor"
+sidebarTitle: "doctor"
+description: "What is set up on this computer, and what is missing."
+---
+
+```bash
+flask doctor [--json]
+```
+
+Checks each of these, and says how to fix what fails. It exits with an error when something is missing.
+
+| Check | Passes when |
+|---|---|
+| command | `flask` is on your `PATH`, and it is this client |
+| login | You are signed in and the server answers |
+| projects | There is at least one repository you may work on |
+| node | Node.js is new enough |
+| git | git is installed |
+| agents | Every coding agent found on this computer is connected |
+
+| Option | Meaning |
+|---|---|
+| `--json` | The report as JSON, for scripts |

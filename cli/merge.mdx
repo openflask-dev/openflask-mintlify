@@ -1,0 +1,24 @@
+---
+title: "flask merge"
+sidebarTitle: "merge"
+description: "Merge a job's pull request. Asking is the decision."
+---
+
+```bash
+flask merge <job> [--how <name>]
+```
+
+Starts a job that brings the branch up to date, has an agent resolve any conflicts, waits for the checks and merges,
+asking nobody again. It stops, with the reason on the pull request, if it cannot merge.
+
+| Option | Meaning |
+|---|---|
+| `--how <name>` | Another way to merge your company offers. Left out, the usual one |
+
+```text
+merging: job run-c4417a20 brings the branch up to date, resolves any conflicts, waits for the checks and merges
+  flask wait run-c4417a20
+```
+
+Your GitHub account must be able to write to the repository, and your company must allow merging from the command
+line. See [Merge](/features/merge).

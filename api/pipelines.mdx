@@ -1,0 +1,15 @@
+---
+title: "List pipelines"
+api: "GET /pipelines"
+description: "The pipelines and requests that can be asked for, and when to use each."
+---
+
+Their ids are what [`POST /jobs`](/api/start-job) takes as `pipeline`, and the ways to merge are what
+[`POST /jobs/{id}/merge`](/api/merge-job) takes as `request`.
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/pipelines \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

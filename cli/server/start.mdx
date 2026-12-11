@@ -1,0 +1,24 @@
+---
+title: "npm run factory -- start"
+sidebarTitle: "start"
+description: "Start a job from the server."
+---
+
+```bash
+npm run factory -- start <project> "<task>" [--issue <id>] [--pipeline <id>]
+```
+
+| Argument or option | Meaning |
+|---|---|
+| `project` | A repository id |
+| `task` | What to do |
+| `--issue <id>` | The issue it comes from: `owner/repo#number`, or a Linear id |
+| `--pipeline <id>` | Another pipeline or request |
+
+```text
+started job run-77d2e410 on web-app (standard)
+  status:  npm run factory -- status run-77d2e410
+  Temporal UI: http://localhost:8233/namespaces/default/workflows/run-77d2e410
+```
+
+It is not checked against anyone's permissions. Developers use [`flask start`](/cli/start).

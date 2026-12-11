@@ -1,0 +1,28 @@
+---
+title: "delegate"
+description: "Give work to OpenFlask. Returns the job id."
+---
+
+Starts a task. Through `flask mcp`, it looks at the person's clone first: with work of theirs committed beyond the base
+branch, it hands that work over to be finished on a branch of its own; with none, it starts a new task from the base
+branch; uncommitted changes are refused. It says which it did.
+
+| Parameter | Type | Required | Meaning |
+|---|---|---|---|
+| `project` | string | yes | A repository id from [`projects`](/mcp/projects) |
+| `prompt` | string | yes | What to build, change or finish, self-contained: the goal, what is done, what is left, how to know it is done |
+| `directory` | string | `flask mcp` only, yes | The absolute path of the person's clone |
+| `pipeline` | string | | A pipeline or request id from [`pipelines`](/mcp/pipelines). Left out, the usual one |
+| `baseBranch` | string | | The branch to start from and target |
+| `issue` | string | | The issue it comes from: `owner/repo#number` on GitHub, or a Linear id. Pass it whenever there is one |
+| `startAt` | string or number | | Start at a time: ISO 8601 with its zone, such as `2026-12-03T16:00:00+01:00`, or epoch milliseconds |
+| `startIn` | string | | Start after a while: `15m`, `2h`, `1h30m` or `1d`, up to 30 days |
+| `fresh` | boolean | `flask mcp` only | Ignore the work in the clone. Only when the person said so |
+
+Use `startAt` or `startIn`, not both. A start for later waits in the [Queue](/mcp/queue).
+
+## Example
+
+> Delegate to OpenFlask on web-app: add a health endpoint that returns 200 when the database answers.
+
+The CLI equivalent is [`flask start`](/cli/start); the API, [`POST /jobs`](/api/start-job).

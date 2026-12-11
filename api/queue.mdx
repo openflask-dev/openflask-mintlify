@@ -1,0 +1,23 @@
+---
+title: "List the Queue"
+api: "GET /jobs/queue"
+description: "Starts waiting for their time, and jobs waiting for a free agent."
+---
+
+<ResponseField name="kind" type="string">`scheduled`: waiting for its time. `waiting`: its next step is waiting for an agent.</ResponseField>
+<ResponseField name="id" type="string">The start's id. For a scheduled start, the same as `jobId`.</ResponseField>
+<ResponseField name="jobId" type="string">The job it is, or will be.</ResponseField>
+<ResponseField name="project" type="string" />
+<ResponseField name="title" type="string" />
+<ResponseField name="startsAt" type="number">When it starts, in epoch milliseconds.</ResponseField>
+<ResponseField name="state" type="string">`failed` for a start that could not begin.</ResponseField>
+<ResponseField name="requestedBy" type="string">Who asked.</ResponseField>
+<ResponseField name="note" type="string">More about its state, such as why it could not start.</ResponseField>
+<ResponseField name="pipeline" type="string" />
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/jobs/queue \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

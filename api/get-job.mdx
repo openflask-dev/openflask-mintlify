@@ -1,0 +1,27 @@
+---
+title: "Get a job"
+api: "GET /jobs/{id}"
+description: "A job's step, cost, branch and the steps so far."
+---
+
+<ParamField path="id" type="string" required>A job id.</ParamField>
+<ParamField query="exact" type="string">Any value: this job, rather than the latest job of its task.</ParamField>
+
+<ResponseField name="jobId" type="string" />
+<ResponseField name="workflowStatus" type="string">Such as `RUNNING` or `COMPLETED`.</ResponseField>
+<ResponseField name="phase" type="string">Its step, or how it ended.</ResponseField>
+<ResponseField name="takenOver" type="boolean">Whether a person has it.</ResponseField>
+<ResponseField name="attempt" type="number">The attempt number.</ResponseField>
+<ResponseField name="costUsd" type="number">What it has spent.</ResponseField>
+<ResponseField name="branch" type="string">The branch the work is on.</ResponseField>
+<ResponseField name="summary" type="string | null">The latest summary.</ResponseField>
+<ResponseField name="failure" type="string | null">Why it failed, when it did.</ResponseField>
+<ResponseField name="trail" type="object[]">Every step so far.</ResponseField>
+<ResponseField name="setupFailure" type="string">The output of the repository's setup command, when it failed.</ResponseField>
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/jobs/run-77d2e410 \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

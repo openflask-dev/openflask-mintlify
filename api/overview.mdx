@@ -1,0 +1,57 @@
+---
+title: "REST API"
+sidebarTitle: "Overview"
+description: "The server's HTTP API. The dashboard, the flask command and MCP all use it."
+---
+
+## Base URL
+
+```text
+https://openflask.acme.com/v1
+```
+
+The same routes also answer without the `/v1` prefix, for the dashboard; use `/v1`.
+
+## Authentication
+
+Send a personal access token from the dashboard (**Configure account**, or [`POST /tokens`](/api/create-token)):
+
+```bash
+curl https://openflask.acme.com/v1/me -H "Authorization: Bearer $TOKEN"
+```
+
+| Scope | Allows |
+|---|---|
+| `jobs:read` | Reading |
+| `jobs:write` | Starting and changing work |
+
+A token acts as the person who made it, with their access to each repository. Beyond starting work, what it may do
+follows the `cli` trigger's `can` list: following up and retrying (`followup`), stopping and cancelling (`stop`),
+sending messages (`steer`) and merging (`merge`). See [Triggers](/config/triggers#what-a-way-of-asking-may-do-can).
+
+A server without sign-in has no users or tokens: the API is open on its own machine, and `FACTORY_API_TOKEN`, when set,
+is the token writes need.
+
+## Errors
+
+Errors answer with an HTTP status and a JSON body:
+
+```json
+{ "error": "what went wrong, in words" }
+```
+
+| Status | Means |
+|---|---|
+| `400` | The request is not valid, such as a missing or unknown field |
+| `401` | No valid sign-in or token |
+| `403` | You may not do this, on this repository or with this token |
+| `404` | Not found |
+| `500` | Something failed on the server |
+
+## Ids
+
+Job ids look like `run-77d2e410`, task ids like `tck-3f9a01bc`. Any job of a task stands for the task's latest job,
+unless a request says `exact`.
+
+The dashboard uses further routes of its own, for its board, workflows and configuration views. They are not listed
+here and may change.

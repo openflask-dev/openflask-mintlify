@@ -1,0 +1,25 @@
+---
+title: "flask status"
+sidebarTitle: "status"
+description: "A job's step, cost, branch and the steps so far."
+---
+
+```bash
+flask status <job>
+```
+
+Prints the job's state as JSON:
+
+| Field | Meaning |
+|---|---|
+| `jobId` | The job |
+| `workflowStatus` | The workflow's state, such as `RUNNING` or `COMPLETED` |
+| `phase` | The step it is on, or how it ended |
+| `takenOver` | Whether a person has it now |
+| `attempt` | The attempt number |
+| `costUsd` | What it has spent |
+| `branch` | The branch the work is on |
+| `summary` | The latest summary, when there is one |
+| `failure` | Why it failed, when it did |
+| `trail` | Every step so far |
+| `setupFailure` | The output of the repository's setup command, when it failed |

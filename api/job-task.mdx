@@ -1,0 +1,18 @@
+---
+title: "Get a job's task"
+api: "GET /jobs/{id}/task"
+description: "The whole task a job belongs to, across all its runs, and what can be done next."
+---
+
+<ParamField path="id" type="string" required>Any job of the task.</ParamField>
+
+Returns the task as a person reads it: its state (running, a plan waiting for a go-ahead, ready to merge, needs a
+person, done, closed), its pull request as the repository says it is (so a merge made by hand shows), every run and how
+it ended, and what can be done next.
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/jobs/run-77d2e410/task \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

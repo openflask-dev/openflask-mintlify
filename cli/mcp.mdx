@@ -1,0 +1,13 @@
+---
+title: "flask mcp"
+sidebarTitle: "mcp"
+description: "The MCP server your coding agent runs."
+---
+
+```bash
+flask mcp
+```
+
+Serves the [MCP tools](/mcp/overview) to a coding agent over standard input and output. You don't run it yourself:
+[`flask setup`](/cli/setup) adds it to your agents. It reads your sign-in at every call, so signing in again takes
+effect without restarting the agent.

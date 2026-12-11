@@ -1,0 +1,22 @@
+---
+title: "Message a job's agent"
+api: "POST /jobs/{id}/message"
+description: "Send the agent working on a job a message, without stopping it."
+---
+
+Review steps take no messages. With a token, needs `steer` in the `cli` trigger's `can`.
+
+<ParamField path="id" type="string" required>A job id.</ParamField>
+<ParamField body="text" type="string" required>The message.</ParamField>
+
+<ResponseField name="node" type="string">The step it went to.</ResponseField>
+<ResponseField name="delivered" type="boolean">`true` when the agent has it now; `false` when it waits for that agent's next step.</ResponseField>
+
+<RequestExample>
+```bash
+curl -X POST https://openflask.acme.com/v1/jobs/run-77d2e410/message \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Use the existing retry helper in src/net/retry.ts"}'
+```
+</RequestExample>

@@ -1,0 +1,16 @@
+---
+title: "Create a token"
+api: "POST /tokens"
+description: "A personal access token that acts as you."
+---
+
+The answer is the only time the token itself is shown: keep it. Tokens cannot create tokens, so this needs a signed-in
+browser session; the dashboard's **Configure account** does the same.
+
+<ParamField body="name" type="string" required>What it is for, up to 128 characters.</ParamField>
+<ParamField body="scopes" type="string[]">`jobs:read`, `jobs:write`, or both. Left out, both.</ParamField>
+<ParamField body="expiresInDays" type="integer">1 to 365. Left out, 90.</ParamField>
+
+<ResponseField name="token" type="string">The token.</ResponseField>
+
+The answer also describes the token: its id, name, scopes and expiry.

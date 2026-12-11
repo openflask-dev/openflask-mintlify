@@ -1,0 +1,44 @@
+---
+title: "flask start"
+sidebarTitle: "start"
+description: "Give a task to OpenFlask from your clone."
+---
+
+```bash
+flask start <project> "<task>" [options]
+```
+
+Run it in your clone of the repository. It looks at the clone and decides:
+
+| Your clone has | What happens |
+|---|---|
+| Commits of yours beyond the base branch | They are pushed, and OpenFlask finishes the work on a branch of its own. Yours is not changed |
+| Nothing of yours | A new task from the base branch |
+| Uncommitted changes | Refused: commit first |
+
+It says which it did.
+
+| Argument or option | Meaning |
+|---|---|
+| `project` | A repository id from [`flask projects`](/cli/projects) |
+| `task` | What to build or change, self-contained, and how to know it is done |
+| `--pipeline <id>` | Another pipeline or request, such as `plan` or `bugfix` |
+| `--base <branch>` | The branch to start from and target |
+| `--issue <id>` | The issue it comes from: `owner/repo#number` on GitHub, or a Linear id |
+| `--fresh` | Leave your commits out and start from the base branch |
+| `--in <15m>` | [Start later](/features/start-later): in `15m`, `2h`, `1h30m`, `1d` (up to 30 days) |
+| `--at <16:00>` | Start at a time, read in this computer's time zone. Also `"2026-12-05 16:00"` |
+
+## Example
+
+```bash
+flask start web-app "Add a health endpoint that returns 200 when the database is reachable"
+```
+
+```text
+…
+  job run-77d2e410 (standard)
+  flask wait run-77d2e410
+```
+
+Use `--in` or `--at`, not both. A start asked for later waits in the [Queue](/cli/queue).

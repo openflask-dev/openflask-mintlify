@@ -1,0 +1,25 @@
+---
+title: "npm run factory -- mirror"
+sidebarTitle: "mirror"
+description: "Make a local mirror of a repository, for working without GitHub."
+---
+
+```bash
+npm run factory -- mirror <project> [path]
+```
+
+With a path, makes a bare mirror of the repository at that path in `.factory/mirrors/<project>.git`, and installs a push
+hook that lets agents push only their own branches. Without a path, installs the hook on a mirror that already exists.
+
+## Example
+
+```bash
+npm run factory -- mirror web-app ~/code/web-app
+```
+
+```text
+created .factory/mirrors/web-app.git
+installed the push hook in .factory/mirrors/web-app.git (only factory/* branches can be pushed)
+```
+
+Work on a repository with only a local mirror stays on this machine. `FACTORY_MIRRORS` moves the folder.

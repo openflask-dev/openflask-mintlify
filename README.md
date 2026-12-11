@@ -21,9 +21,11 @@ npx mint broken-links   # check links before pushing
 - `use-cases/`: the appendix, one page per use case on the website
 - `integrations/`: one page per connection; planned ones are empty and tagged "Planned"
 - `config/`: every configuration file and environment variable, and scaling
-- `cli/`: the CLI tab: the `flask` command, and the server's commands
-- `mcp/`: the MCP tab: connecting and the tools
-- `api/`: the API tab: the REST API
+- `cli/`: the CLI tab: one page per `flask` command; `cli/server/`, one per server command
+- `mcp/`: the MCP tab: one page per tool
+- `api/`: the API tab: one page per request, with `api:` in its frontmatter; the base URL is in `docs.json`
+
+Every command, tool and request was checked against the code (`faber`, `faber-client`) under its current name.
 
 ## Screenshots
 

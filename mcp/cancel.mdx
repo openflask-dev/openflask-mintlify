@@ -1,0 +1,11 @@
+---
+title: "cancel"
+description: "Cancel a running job."
+---
+
+| Parameter | Type | Required | Meaning |
+|---|---|---|---|
+| `jobId` | string | yes | A job id |
+
+Cancelled work is not pushed. To end it and keep the work, use [`stop`](/mcp/stop). Needs `stop` in the `cli`
+trigger's `can`.

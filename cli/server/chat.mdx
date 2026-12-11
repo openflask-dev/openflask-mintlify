@@ -1,0 +1,21 @@
+---
+title: "npm run manager"
+sidebarTitle: "manager"
+description: "The web chat's agent."
+---
+
+```bash
+npm run manager
+```
+
+Builds, then starts the agent behind the dashboard's **Chat** tab: an OpenCode server on `127.0.0.1:4199` that can only
+use OpenFlask's tools. The server's proxy on port 4143 is what people reach; never expose port 4199 itself.
+
+Needs the `opencode` command on the `PATH`. [`npm start`](/cli/server/npm-start) downloads it when it is missing.
+
+| Setting | Default |
+|---|---|
+| `FACTORY_MANAGER_HOST`, `FACTORY_MANAGER_PORT` | `127.0.0.1`, `4199` |
+| `FACTORY_MANAGER_DATA` | Where conversations are kept: `~/.local/share/opencode-manager` |
+
+The chat's model is `manager.model` in [`factory.yaml`](/config/factory).

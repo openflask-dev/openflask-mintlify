@@ -1,0 +1,21 @@
+---
+title: "flask wait"
+sidebarTitle: "wait"
+description: "Wait until a job ends."
+---
+
+```bash
+flask wait <job>
+```
+
+Checks every 5 seconds, for up to a day, printing each step as the job reaches it. Then prints how it ended.
+
+```text
+  build
+  check-code
+  review
+run-77d2e410  completed (ready)
+```
+
+It exits with `0` when the job ended well (ready, done, unchanged, a plan waiting for you, or a branch that passed
+its checks) and `2` otherwise, so scripts can tell.

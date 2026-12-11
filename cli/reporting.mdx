@@ -1,0 +1,15 @@
+---
+title: "flask reporting"
+sidebarTitle: "reporting"
+description: "Whether local runs show on the team's board."
+---
+
+```bash
+flask reporting
+flask reporting on
+flask reporting off
+```
+
+Without an argument, says which it is. On, the default, each [local run](/cli/run) shows on the team's board, marked
+local; what happens while the server cannot be reached waits on this machine and is sent later. Off, local runs send
+nothing.

@@ -1,0 +1,34 @@
+---
+title: "List jobs"
+api: "GET /jobs"
+description: "Jobs you may see, a page at a time."
+---
+
+<ParamField query="pageSize" type="integer">How many to return.</ParamField>
+<ParamField query="pageToken" type="string">The `nextPageToken` of the previous page.</ParamField>
+<ParamField query="phases" type="string">Only jobs on these steps or outcomes, comma-separated, such as `build,review`.</ParamField>
+<ParamField query="doneSince" type="integer">Only jobs that ended after this time, in epoch milliseconds.</ParamField>
+<ParamField query="tasks" type="string">Any value: one row per task instead of per job.</ParamField>
+
+<ResponseField name="items" type="object[]">
+  The jobs.
+  <Expandable title="each job">
+    <ResponseField name="jobId" type="string" />
+    <ResponseField name="workflowStatus" type="string">Such as `RUNNING` or `COMPLETED`.</ResponseField>
+    <ResponseField name="phase" type="string | null">Its step, or how it ended.</ResponseField>
+    <ResponseField name="project" type="string | null" />
+    <ResponseField name="title" type="string | null" />
+    <ResponseField name="costUsd" type="number" />
+    <ResponseField name="takenOver" type="boolean">Whether a person has it.</ResponseField>
+    <ResponseField name="startTime" type="string | null" />
+    <ResponseField name="closeTime" type="string | null" />
+  </Expandable>
+</ResponseField>
+<ResponseField name="nextPageToken" type="string | null">Pass it as `pageToken` for the next page. `null` on the last.</ResponseField>
+
+<RequestExample>
+```bash
+curl "https://openflask.acme.com/v1/jobs?pageSize=20" \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

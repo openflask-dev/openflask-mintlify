@@ -1,0 +1,12 @@
+---
+title: "reschedule"
+description: "Change when a waiting start begins, only when the person asks."
+---
+
+| Parameter | Type | Required | Meaning |
+|---|---|---|---|
+| `id` | string | yes | The id from [`queue`](/mcp/queue) |
+| `startAt` | string or number | | A time: ISO 8601 with its zone, or epoch milliseconds |
+| `startIn` | string | | A length of time from now: `15m`, `2h`, `1h30m`, `1d` |
+
+Give one of `startAt` or `startIn`. Returns when it now starts.

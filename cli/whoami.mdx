@@ -1,0 +1,26 @@
+---
+title: "flask whoami"
+sidebarTitle: "whoami"
+description: "Who you are signed in as, and where."
+---
+
+```bash
+flask whoami
+```
+
+Prints the server's address and your account: your id, name, email, role, and the scopes of your sign-in.
+
+```json
+{
+  "url": "https://openflask.acme.com",
+  "user": {
+    "id": "…",
+    "displayName": "Maria Kowalska",
+    "email": "maria@acme.com",
+    "role": "member",
+    "scopes": ["jobs:read", "jobs:write"]
+  }
+}
+```
+
+`user` is `null` when the server has no sign-in.

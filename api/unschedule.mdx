@@ -1,0 +1,17 @@
+---
+title: "Take back a waiting start"
+api: "POST /jobs/scheduled/{id}/cancel"
+description: "Remove a job from the Queue before it starts."
+---
+
+The person who asked for it, or an administrator, may. Too late once it has started: [cancel the job](/api/cancel-job)
+then.
+
+<ParamField path="id" type="string" required>The id from [`GET /jobs/queue`](/api/queue).</ParamField>
+
+<RequestExample>
+```bash
+curl -X POST https://openflask.acme.com/v1/jobs/scheduled/run-9e04b7c2/cancel \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

@@ -74,17 +74,26 @@ after each step. You add every key and secret yourself; they never pass through 
     ```
   </Step>
   <Step title="Create your namespace">
-    Your company's configuration lives in `.flask/<namespace>/`, over the shipped defaults:
+    Your company's configuration lives in `.flask/<namespace>/`, over the shipped defaults. Create it with your GitHub
+    organization's repositories in it:
+
+    ```bash
+    npm run factory -- setup acme --namespace acme --tracker github
+    ```
+
+    This writes `.flask/acme/repositories/acme.yaml`, which makes every repository of the `acme` organization
+    available, with settings for its language. Scanning the organization uses `GITHUB_TOKEN`, or the `gh` command's
+    sign-in. Then name the namespace in `.env`:
 
     ```bash .env
     FACTORY_NAMESPACE=acme
     ```
 
-    Keep it in its own repository or in version control. See [Configuration](/config/overview).
+    Keep `.flask/acme/` in version control. To change a repository's settings, such as its check command, add a file
+    for it. See [Repositories](/config/repositories).
   </Step>
-  <Step title="Register a repository and test the loop">
+  <Step title="Test the loop">
     ```bash
-    npm run factory -- setup web-app --repo git@github.com:acme/web-app.git --check "npm test" --tracker github
     npm run factory -- doctor
     npm run factory -- start web-app "Add a health endpoint" --issue acme/web-app#123
     ```

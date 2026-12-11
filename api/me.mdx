@@ -1,0 +1,20 @@
+---
+title: "Get me"
+api: "GET /me"
+description: "Who the request is signed in as."
+---
+
+<ResponseField name="id" type="string" />
+<ResponseField name="displayName" type="string" />
+<ResponseField name="email" type="string" />
+<ResponseField name="role" type="string">`owner`, `admin` or `member`.</ResponseField>
+<ResponseField name="scopes" type="string[]">What this sign-in or token may do: `jobs:read`, `jobs:write`.</ResponseField>
+
+`null` on a server without sign-in.
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/me \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

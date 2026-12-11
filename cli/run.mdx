@@ -1,0 +1,43 @@
+---
+title: "flask run"
+sidebarTitle: "run"
+description: "Run one of your company's pipelines in the clone you are in, with your own agent."
+---
+
+```bash
+flask run "<task>" [options]
+flask run --issue <id> [options]
+flask run --stream <issue> [options]
+flask run --stop
+```
+
+Starts a [local run](/features/local-runs) on a branch of its own and says what the first step is. Your coding agent
+does the steps; [`flask done`](/cli/done) ends each one. The pipelines come from the copy kept by
+[`flask standards`](/cli/standards), so a run works even when the server cannot be reached.
+
+| Argument or option | Meaning |
+|---|---|
+| `task` | What to do. Words given with `--issue` are added to the issue's text |
+| `--issue <id>` | Start from an issue. Its pull request will close it. A task that starts "fix issue #61" names its issue too |
+| `--stream <issue>` | Work through a parent issue's sub-issues here, one by one, into one pull request |
+| `--pipeline <id>` | Another pipeline |
+| `--project <id>` | The repository, when the clone does not say which it is |
+| `--base <branch>` | The branch to start from |
+| `--report`, `--no-report` | Whether this run shows on the team's board. Left out, your [`flask reporting`](/cli/reporting) setting |
+| `--stop` | End the run here at its last step, keeping its branch |
+
+`--local` is accepted and changes nothing: every `flask run` is local.
+
+## Example
+
+```bash
+flask run "Add a pricing page"
+```
+
+```text
+run <id> of "Standard pipeline" on <its branch>
+```
+
+followed by the first step and what to do for it.
+
+Usually your agent runs these for you when you ask it to *"do this here, the company's way"*.

@@ -1,0 +1,17 @@
+---
+title: "Cancel a job"
+api: "POST /jobs/{id}/cancel"
+description: "End a job and drop what is queued for it."
+---
+
+Cancelled work is not pushed. To keep the work, [stop](/api/stop-job) it instead. With a token, needs `stop` in the
+`cli` trigger's `can`.
+
+<ParamField path="id" type="string" required>A job id.</ParamField>
+
+<RequestExample>
+```bash
+curl -X POST https://openflask.acme.com/v1/jobs/run-77d2e410/cancel \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

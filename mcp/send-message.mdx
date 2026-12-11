@@ -1,0 +1,12 @@
+---
+title: "send_message"
+description: "Send a message to the agent working on a job now."
+---
+
+| Parameter | Type | Required | Meaning |
+|---|---|---|---|
+| `jobId` | string | yes | A job id |
+| `text` | string | yes | The message: only what the person asks to say |
+
+The agent gets it while it works. Review steps take no messages. Returns the step it went to (`node`) and whether it was
+delivered now (`delivered`) or waits for that agent's next step. Needs `steer` in the `cli` trigger's `can`.

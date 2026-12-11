@@ -1,0 +1,20 @@
+---
+title: "npm run control"
+sidebarTitle: "control"
+description: "The server: dashboard, REST API, MCP server and the web chat's proxy."
+---
+
+```bash
+npm run control
+```
+
+Serves the dashboard, the [REST API](/api/overview) and the [MCP server](/mcp/overview) on `127.0.0.1:4141`, and the web
+chat on port 4143. It also reads comments, failed checks and, with `FACTORY_INTAKE=1`, labelled issues every 30
+seconds. Needs `npm run build` first.
+
+| Setting | Default |
+|---|---|
+| `FACTORY_API_HOST`, `FACTORY_API_PORT` | `127.0.0.1`, `4141` |
+| `FACTORY_MANAGER_PROXY_HOST`, `FACTORY_MANAGER_PROXY_PORT` | `127.0.0.1`, `4143` |
+
+Without sign-in it refuses to listen beyond this machine. Run one at a time.

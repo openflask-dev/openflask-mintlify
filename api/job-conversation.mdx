@@ -1,0 +1,22 @@
+---
+title: "Get a job's conversations"
+api: "GET /jobs/{id}/conversation"
+description: "What the agents said and did, step by step."
+---
+
+<ParamField path="id" type="string" required>A job id.</ParamField>
+<ParamField query="exact" type="string">Any value: this job, rather than the latest job of its task.</ParamField>
+
+Returns one entry per agent run:
+
+<ResponseField name="stage" type="string">The step.</ResponseField>
+<ResponseField name="round" type="number">Which visit to the step.</ResponseField>
+<ResponseField name="role" type="string">The agent's role.</ResponseField>
+<ResponseField name="entries" type="object[]">Its conversation.</ResponseField>
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/jobs/run-77d2e410/conversation \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

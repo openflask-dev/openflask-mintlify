@@ -1,0 +1,21 @@
+---
+title: "Retry a job"
+api: "POST /jobs/{id}/retry"
+description: "Run a job again with the same request."
+---
+
+A stopped job carries on from its kept work, on the same branch. Any other finished job starts over from the base
+branch. With a token, needs `followup` in the `cli` trigger's `can`.
+
+<ParamField path="id" type="string" required>A job id.</ParamField>
+
+<ResponseField name="jobId" type="string">The new job.</ResponseField>
+<ResponseField name="workflowId" type="string">Its workflow in Temporal.</ResponseField>
+<ResponseField name="pipeline" type="string">The pipeline it runs.</ResponseField>
+
+<RequestExample>
+```bash
+curl -X POST https://openflask.acme.com/v1/jobs/run-77d2e410/retry \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

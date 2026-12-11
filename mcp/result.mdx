@@ -1,0 +1,11 @@
+---
+title: "result"
+description: "The final result of a finished job."
+---
+
+| Parameter | Type | Required | Meaning |
+|---|---|---|---|
+| `jobId` | string | yes | A job id |
+
+Returns the outcome (`status`), `summary`, `branch`, `sha`, `prUrl`, `costUsd`, `rounds` and `trail`. To get the work
+onto this machine, use [`checkout`](/mcp/checkout).

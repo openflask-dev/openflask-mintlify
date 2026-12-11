@@ -1,0 +1,20 @@
+---
+title: "verify"
+description: "Have code the person wrote checked and reviewed, changing nothing."
+---
+
+Checks the code on the person's branch and has it reviewed. Passing opens a pull request from the branch; otherwise the
+findings come back: use [`wait`](/mcp/wait), then [`checkout`](/mcp/checkout). After fixing and pushing,
+[`retry`](/mcp/retry) checks it again.
+
+| Parameter | Type | Required | Meaning |
+|---|---|---|---|
+| `project` | string | yes | A repository id |
+| `description` | string | yes | What the change is meant to do, so the review can tell. The first line titles the pull request |
+| `directory` | string | `flask mcp` only, yes | The person's clone, with the work committed. Its branch is pushed for you |
+| `branch` | string | remote only, yes | The pushed branch to check |
+| `issue` | string | | The issue it comes from |
+| `baseBranch` | string | | The branch it targets |
+
+To have OpenFlask finish the work instead, use [`delegate`](/mcp/delegate). See
+[Check a branch you wrote](/features/verify).

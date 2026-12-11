@@ -16,6 +16,13 @@
   "appearance": {
     "default": "dark"
   },
+  "api": {
+    "mdx": {
+      "server": "https://openflask.acme.com/v1",
+      "auth": { "method": "bearer" }
+    },
+    "playground": { "display": "simple" }
+  },
   "navbar": {
     "links": [
       { "label": "Code", "href": "https://github.com/embleo/openflask" }
@@ -167,17 +174,91 @@
       {
         "tab": "CLI",
         "groups": [
-          { "group": "For everyone", "pages": ["cli/flask"] },
-          { "group": "For administrators", "pages": ["cli/server"] }
+          { "group": "flask command", "pages": ["cli/overview"] },
+          { "group": "Set up", "pages": ["cli/login", "cli/logout", "cli/whoami", "cli/setup", "cli/doctor", "cli/projects"] },
+          { "group": "Hand over work", "pages": ["cli/start", "cli/finish", "cli/verify", "cli/stream"] },
+          {
+            "group": "Follow work",
+            "pages": ["cli/list", "cli/status", "cli/wait", "cli/result", "cli/artifacts", "cli/checkout", "cli/watch", "cli/streams", "cli/queue", "cli/schedules"]
+          },
+          {
+            "group": "Change work",
+            "pages": ["cli/followup", "cli/say", "cli/stop", "cli/retry", "cli/cancel", "cli/merge", "cli/reschedule", "cli/unschedule"]
+          },
+          { "group": "Run on your machine", "pages": ["cli/run", "cli/next", "cli/done", "cli/pull", "cli/standards", "cli/reporting"] },
+          { "group": "For your agent", "pages": ["cli/mcp"] },
+          {
+            "group": "Server commands",
+            "pages": [
+              "cli/server/overview",
+              {
+                "group": "Services",
+                "pages": ["cli/server/npm-start", "cli/server/worker", "cli/server/control", "cli/server/chat", "cli/server/db-migrate"]
+              },
+              {
+                "group": "npm run factory",
+                "pages": [
+                  "cli/server/doctor",
+                  "cli/server/setup",
+                  "cli/server/mirror",
+                  "cli/server/linear-labels",
+                  "cli/server/linear-states",
+                  "cli/server/start",
+                  "cli/server/list",
+                  "cli/server/status",
+                  "cli/server/result",
+                  "cli/server/retry",
+                  "cli/server/cancel",
+                  "cli/server/listen",
+                  "cli/server/label-sync",
+                  "cli/server/schedules",
+                  "cli/server/prebuild",
+                  "cli/server/storage-migrate",
+                  "cli/server/backfill",
+                  "cli/server/ask-chat"
+                ]
+              }
+            ]
+          }
         ]
       },
       {
         "tab": "MCP",
-        "groups": [{ "group": "MCP", "pages": ["mcp/tools"] }]
+        "groups": [
+          { "group": "MCP server", "pages": ["mcp/overview"] },
+          { "group": "Start work", "pages": ["mcp/delegate", "mcp/verify"] },
+          {
+            "group": "Find out",
+            "pages": ["mcp/projects", "mcp/pipelines", "mcp/list", "mcp/status", "mcp/task", "mcp/wait", "mcp/result", "mcp/checkout", "mcp/artifacts", "mcp/queue"]
+          },
+          {
+            "group": "Change work",
+            "pages": ["mcp/followup", "mcp/send-message", "mcp/stop", "mcp/retry", "mcp/cancel", "mcp/merge", "mcp/reschedule", "mcp/unschedule"]
+          }
+        ]
       },
       {
         "tab": "API",
-        "groups": [{ "group": "REST API", "pages": ["api/rest"] }]
+        "groups": [
+          { "group": "REST API", "pages": ["api/overview"] },
+          {
+            "group": "Jobs",
+            "pages": ["api/list-jobs", "api/start-job", "api/get-job", "api/job-result", "api/job-conversation", "api/job-task", "api/job-ticket", "api/job-checkout", "api/job-artifacts", "api/job-artifact"]
+          },
+          {
+            "group": "Job actions",
+            "pages": ["api/followup", "api/stop-job", "api/cancel-job", "api/retry-job", "api/merge-job", "api/message-job", "api/pull-job"]
+          },
+          { "group": "Queue", "pages": ["api/queue", "api/start-now", "api/move-start", "api/unschedule"] },
+          { "group": "Work streams", "pages": ["api/list-streams", "api/start-stream"] },
+          {
+            "group": "Schedules",
+            "pages": ["api/list-schedules", "api/get-schedule", "api/schedule-runs", "api/run-schedule", "api/pause-schedule", "api/resume-schedule"]
+          },
+          { "group": "Repositories", "pages": ["api/projects", "api/pipelines", "api/standards", "api/get-issue", "api/get-sub-issues"] },
+          { "group": "Account", "pages": ["api/me", "api/list-tokens", "api/create-token", "api/delete-token"] },
+          { "group": "Server", "pages": ["api/health"] }
+        ]
       }
     ]
   },

@@ -1,0 +1,44 @@
+---
+title: "List repositories"
+api: "GET /projects"
+description: "The repositories you can work on."
+---
+
+<ResponseField name="id" type="string">What other requests take as `project`.</ResponseField>
+<ResponseField name="name" type="string" />
+<ResponseField name="repoUrl" type="string">Its git address. Empty for a local mirror.</ResponseField>
+<ResponseField name="defaultBranch" type="string" />
+<ResponseField name="checkCommand" type="string">What the code check runs.</ResponseField>
+<ResponseField name="protectedTestPaths" type="string[]" />
+<ResponseField name="sandboxImage" type="string" />
+<ResponseField name="gateImage" type="string">The image the code check runs in.</ResponseField>
+<ResponseField name="mirrorExists" type="boolean" />
+<ResponseField name="language" type="string | null" />
+<ResponseField name="configured" type="boolean">`true` when a file declares it; `false` when it was found by scanning.</ResponseField>
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/projects \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+[
+  {
+    "id": "scratch",
+    "name": "Scratchpad",
+    "repoUrl": "",
+    "defaultBranch": "main",
+    "checkCommand": "npm test",
+    "protectedTestPaths": ["tests/acceptance/**"],
+    "sandboxImage": "factory-sandbox:dev",
+    "gateImage": "factory-sandbox:dev",
+    "mirrorExists": true,
+    "language": null,
+    "configured": true
+  }
+]
+```
+</ResponseExample>

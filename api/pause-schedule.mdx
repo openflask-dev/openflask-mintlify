@@ -1,0 +1,17 @@
+---
+title: "Pause a schedule"
+api: "POST /schedules/{id}/pause"
+description: "Stop a schedule running until it is resumed."
+---
+
+Pausing only stops it, so a token may. With a token, needs `stop` in the `cli` trigger's `can`, and you must be
+allowed to run work on all its repositories.
+
+<ParamField path="id" type="string" required>A schedule's id.</ParamField>
+
+<RequestExample>
+```bash
+curl -X POST https://openflask.acme.com/v1/schedules/dependency-update/pause \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

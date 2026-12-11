@@ -1,0 +1,18 @@
+---
+title: "List a schedule's runs"
+api: "GET /schedules/{id}/runs"
+description: "What a schedule has run, 25 at a time."
+---
+
+<ParamField path="id" type="string" required>A schedule's id.</ParamField>
+<ParamField query="page" type="integer">The page, from 1.</ParamField>
+
+<ResponseField name="items" type="object[]">The runs, each with its repository and how it went.</ResponseField>
+<ResponseField name="total" type="number">How many there are on every page.</ResponseField>
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/schedules/dependency-update/runs \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

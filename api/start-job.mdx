@@ -1,0 +1,39 @@
+---
+title: "Start a job"
+api: "POST /jobs"
+description: "Start a task, now or at a time."
+---
+
+Who asked is always the token's owner, never a field of the body.
+
+<ParamField body="project" type="string" required>A repository id from [`GET /projects`](/api/projects).</ParamField>
+<ParamField body="prompt" type="string" required>What to build or change, self-contained, and how to know it is done.</ParamField>
+<ParamField body="pipeline" type="string">A pipeline or request id from [`GET /pipelines`](/api/pipelines). Left out, the usual one.</ParamField>
+<ParamField body="baseBranch" type="string">The branch to start from and target.</ParamField>
+<ParamField body="issue" type="string">The issue it comes from: `owner/repo#number` on GitHub, or a Linear id.</ParamField>
+<ParamField body="branch" type="string">For a pipeline that checks a branch, such as `verify`: the pushed branch to check.</ParamField>
+<ParamField body="continue" type="string">A pushed branch of the person's to finish, on a branch of OpenFlask's own.</ParamField>
+<ParamField body="startIn" type="string">Start after a while: `15m`, `2h`, `1h30m`, `1d`, up to 30 days.</ParamField>
+<ParamField body="startAt" type="string | number">Start at a time: ISO 8601 with its zone, or epoch milliseconds.</ParamField>
+
+<ResponseField name="jobId" type="string">The job.</ResponseField>
+<ResponseField name="workflowId" type="string">Its workflow in Temporal.</ResponseField>
+<ResponseField name="pipeline" type="string">The pipeline it runs.</ResponseField>
+
+With `startIn` or `startAt`, it waits in the Queue instead, and the answer is `{ "scheduled": true, "id", "jobId",
+"startsAt" }`.
+
+<RequestExample>
+```bash
+curl -X POST https://openflask.acme.com/v1/jobs \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"project": "web-app", "prompt": "Add a health endpoint that returns 200 when the database answers"}'
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+{ "jobId": "run-77d2e410", "workflowId": "run-77d2e410", "pipeline": "standard" }
+```
+</ResponseExample>

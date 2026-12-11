@@ -1,0 +1,27 @@
+---
+title: "Get a job's ticket"
+api: "GET /jobs/{id}/ticket"
+description: "The state of the task's workflow: its runs, and what is queued."
+---
+
+<ParamField path="id" type="string" required>Any job of the task.</ParamField>
+
+Returns the state the task's workflow holds, or `null` when there is none. For a person-readable view, use
+[`GET /jobs/{id}/task`](/api/job-task).
+
+<ResponseField name="ticketId" type="string">The task, such as `tck-3f9a01bc`.</ResponseField>
+<ResponseField name="projectId" type="string">Its repository.</ResponseField>
+<ResponseField name="branch" type="string">Its branch.</ResponseField>
+<ResponseField name="issueId" type="string">Its issue, when it has one.</ResponseField>
+<ResponseField name="prUrl" type="string | null">Its pull request.</ResponseField>
+<ResponseField name="createdAt" type="number">When it was created, in epoch milliseconds.</ResponseField>
+<ResponseField name="running" type="string | null">The job running now.</ResponseField>
+<ResponseField name="queued" type="string[]">Jobs waiting to run after it.</ResponseField>
+<ResponseField name="runs" type="object[]">Every job so far, and how each ended.</ResponseField>
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/jobs/run-77d2e410/ticket \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

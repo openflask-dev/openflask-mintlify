@@ -1,0 +1,12 @@
+---
+title: "artifacts"
+description: "What a job's agents produced."
+---
+
+| Parameter | Type | Required | Meaning |
+|---|---|---|---|
+| `jobId` | string | yes | A job id |
+| `path` | string | | A file from the list |
+
+Without a path, lists the job's files: diffs, reports, findings, the handoff and transcripts. With one, returns its
+content.

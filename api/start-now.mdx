@@ -1,0 +1,16 @@
+---
+title: "Start a waiting job now"
+api: "POST /jobs/scheduled/{id}/start-now"
+description: "Start a job waiting in the Queue without waiting for its time."
+---
+
+The person who asked for it, or an administrator, may.
+
+<ParamField path="id" type="string" required>The id from [`GET /jobs/queue`](/api/queue).</ParamField>
+
+<RequestExample>
+```bash
+curl -X POST https://openflask.acme.com/v1/jobs/scheduled/run-9e04b7c2/start-now \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

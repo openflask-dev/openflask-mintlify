@@ -1,0 +1,14 @@
+---
+title: "List tokens"
+api: "GET /tokens"
+description: "Your personal access tokens, without their secrets."
+---
+
+Needs sign-in and the database: without them there is nobody to own a token, and the answer is `401`.
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/tokens \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

@@ -1,0 +1,19 @@
+---
+title: "npm run factory -- listen"
+sidebarTitle: "listen"
+description: "Start jobs for labelled issues, checking on an interval."
+---
+
+```bash
+npm run factory -- listen [seconds]
+```
+
+Checks the issue tracker for issues labelled `flask` every so many seconds (30 if left out, at least 5), and starts a
+job for each new one. Runs until stopped.
+
+```text
+[listen] polling github for `flask`-labelled issues every 30s
+```
+
+On a running server, `FACTORY_INTAKE=1` does the same without this command. See
+[Start work from issues](/features/issues).

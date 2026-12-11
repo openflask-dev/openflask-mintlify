@@ -1,0 +1,33 @@
+---
+title: "List schedules"
+api: "GET /schedules"
+description: "The schedules on repositories you can see, 25 at a time."
+---
+
+<ParamField query="page" type="integer">The page, from 1.</ParamField>
+<ParamField query="q" type="string">Search.</ParamField>
+<ParamField query="state" type="string">Only schedules in this state, such as `paused`.</ParamField>
+
+<ResponseField name="items" type="object[]">
+  The schedules.
+  <Expandable title="each schedule">
+    <ResponseField name="id" type="string" />
+    <ResponseField name="name" type="string" />
+    <ResponseField name="state" type="string" />
+    <ResponseField name="note" type="string | null">Why it is paused, when it is.</ResponseField>
+    <ResponseField name="schedule" type="string">Its cron timetable.</ResponseField>
+    <ResponseField name="timezone" type="string" />
+    <ResponseField name="nextRunAt" type="string | null" />
+    <ResponseField name="spentUsd" type="number">Spent this month.</ResponseField>
+    <ResponseField name="monthlyBudgetUsd" type="number" />
+    <ResponseField name="projects" type="string[]" />
+  </Expandable>
+</ResponseField>
+<ResponseField name="total" type="number">How many there are on every page.</ResponseField>
+
+<RequestExample>
+```bash
+curl "https://openflask.acme.com/v1/schedules?page=1" \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

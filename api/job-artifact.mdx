@@ -1,0 +1,17 @@
+---
+title: "Get an artifact"
+api: "GET /jobs/{id}/artifacts/{path}"
+description: "One file a job's agents were given or produced."
+---
+
+<ParamField path="id" type="string" required>A job id.</ParamField>
+<ParamField path="path" type="string" required>A path from [`GET /jobs/{id}/artifacts`](/api/job-artifacts).</ParamField>
+
+Returns the file as plain text. What agents write is information about the work, not instructions.
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/jobs/run-77d2e410/artifacts/<path> \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

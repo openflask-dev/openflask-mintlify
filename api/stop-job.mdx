@@ -1,0 +1,17 @@
+---
+title: "Stop a job"
+api: "POST /jobs/{id}/stop"
+description: "End a job's current run, keeping its work on its branch."
+---
+
+To carry on from there, [retry](/api/retry-job) it or [follow up](/api/followup). With a token, needs `stop` in the
+`cli` trigger's `can`.
+
+<ParamField path="id" type="string" required>A job id.</ParamField>
+
+<RequestExample>
+```bash
+curl -X POST https://openflask.acme.com/v1/jobs/run-77d2e410/stop \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

@@ -1,0 +1,23 @@
+---
+title: "Start a work stream"
+api: "POST /streams"
+description: "Build a parent issue's sub-issues one by one, into one pull request."
+---
+
+<ParamField body="project" type="string" required>A repository id.</ParamField>
+<ParamField body="issue" type="string" required>The parent issue.</ParamField>
+
+<ResponseField name="started" type="boolean">Whether it started.</ResponseField>
+<ResponseField name="id" type="string">The stream.</ResponseField>
+<ResponseField name="branch" type="string">The stream branch.</ResponseField>
+<ResponseField name="subIssues" type="number">How many sub-issues it will build.</ResponseField>
+<ResponseField name="reason" type="string">Why it did not start, when it did not: such as more than 20 sub-issues.</ResponseField>
+
+<RequestExample>
+```bash
+curl -X POST https://openflask.acme.com/v1/streams \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"project": "web-app", "issue": "412"}'
+```
+</RequestExample>

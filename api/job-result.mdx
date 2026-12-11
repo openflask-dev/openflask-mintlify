@@ -1,0 +1,24 @@
+---
+title: "Get a job's result"
+api: "GET /jobs/{id}/result"
+description: "How a finished job ended."
+---
+
+<ParamField path="id" type="string" required>A job id.</ParamField>
+
+<ResponseField name="status" type="string">The [outcome](/outcomes), or `cancelled` or `stopped`.</ResponseField>
+<ResponseField name="summary" type="string">What was done.</ResponseField>
+<ResponseField name="branch" type="string | null">Where the work is.</ResponseField>
+<ResponseField name="sha" type="string | null">Its last commit.</ResponseField>
+<ResponseField name="prUrl" type="string | null">The pull request.</ResponseField>
+<ResponseField name="changes" type="string | null">A description of what changed.</ResponseField>
+<ResponseField name="costUsd" type="number">What it cost.</ResponseField>
+<ResponseField name="rounds" type="number">How many build rounds it took.</ResponseField>
+<ResponseField name="trail" type="object[]">Every step.</ResponseField>
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/jobs/run-77d2e410/result \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

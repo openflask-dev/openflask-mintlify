@@ -1,0 +1,22 @@
+---
+title: "flask schedules"
+sidebarTitle: "schedules"
+description: "List the schedules you can see, or pause one."
+---
+
+```bash
+flask schedules
+flask schedules pause <id>
+```
+
+Without an action, lists each [schedule](/features/schedules): its id and name, timetable and time zone, its next run
+or why it is paused, what it spent this month against its limit, and its repositories.
+
+```text
+dependency-update            Weekday dependency update
+  0 3 * * 1-5 Europe/Warsaw, next 12/12/2026, 3:00:00 AM
+  $12.40 of $40 this month, on web-app, billing
+```
+
+`pause` stops one until someone resumes it. Running and resuming spend money, so they are done in the signed-in
+dashboard: `flask schedules run <id>` and `resume <id>` print the dashboard's address instead.

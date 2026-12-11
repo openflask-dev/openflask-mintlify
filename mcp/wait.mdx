@@ -1,0 +1,12 @@
+---
+title: "wait"
+description: "Wait up to 50 seconds for a job to end, or to need a person."
+---
+
+| Parameter | Type | Required | Meaning |
+|---|---|---|---|
+| `jobId` | string | yes | A job id |
+| `seconds` | integer | | How long to wait, 1 to 50. 50 if left out |
+
+Returns when the job ends, or when it needs a person (`yourStep`). If neither happened in time, it is still working:
+call it again.

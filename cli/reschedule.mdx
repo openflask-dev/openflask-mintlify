@@ -1,0 +1,22 @@
+---
+title: "flask reschedule"
+sidebarTitle: "reschedule"
+description: "Change when a waiting start begins."
+---
+
+```bash
+flask reschedule <id> --in <15m>
+flask reschedule <id> --at <16:00>
+```
+
+| Argument or option | Meaning |
+|---|---|
+| `id` | The id from [`flask queue`](/cli/queue) |
+| `--in` | A length of time from now: `15m`, `2h`, `1h30m`, `1d` |
+| `--at` | A time, read in this computer's time zone |
+
+Give one of `--in` or `--at`.
+
+```text
+run-9e04b7c2 now starts at 12/11/2026, 6:00:00 PM
+```

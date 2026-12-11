@@ -1,0 +1,16 @@
+---
+title: "flask stop"
+sidebarTitle: "stop"
+description: "End a job's current run, keeping its work."
+---
+
+```bash
+flask stop <job>
+```
+
+The work so far stays on the job's branch. To carry on from there, use [`flask retry`](/cli/retry) with the same
+request, or [`flask followup`](/cli/followup) with new instructions.
+
+```text
+stop sent to job run-77d2e410
+```

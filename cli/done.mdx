@@ -1,0 +1,29 @@
+---
+title: "flask done"
+sidebarTitle: "done"
+description: "Finish the step in hand of a local run."
+---
+
+```bash
+flask done <outcome> "<summary>" [--commit "<message>"]
+```
+
+Records how the step ended, commits the work where the step commits, runs the checks in your clone, and says what is
+next.
+
+| Argument or option | Meaning |
+|---|---|
+| `outcome` | One of the step's outcomes, as the step says: such as `done` or `blocked` for a build, `approve` or `changes` for a review |
+| `summary` | What was done |
+| `--commit "<message>"` | The commit message |
+
+## Example
+
+```bash
+flask done done "Added the pricing page with tests"
+```
+
+```text
+build: done (committed)
+…
+```

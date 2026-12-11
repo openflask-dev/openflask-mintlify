@@ -1,0 +1,34 @@
+---
+title: "flask login"
+sidebarTitle: "login"
+description: "Sign in to your company's server."
+---
+
+```bash
+flask login [url]
+flask login <url> --token
+```
+
+Opens your browser, where you sign in as you do to the dashboard. The client receives a token that nobody sees or
+copies, and saves it with the address. A server with no sign-in needs none.
+
+| Argument or option | Meaning |
+|---|---|
+| `url` | The server's address. Left out, the saved one |
+| `--token` | Paste a personal access token instead of using the browser, for SSH or CI. Create one in the dashboard under **Configure account** |
+
+## Example
+
+```bash
+flask login https://openflask.acme.com
+```
+
+```text
+Opening your browser to sign in. If it does not open, go to:
+  https://openflask.acme.com/...
+logged in to https://openflask.acme.com as you@acme.com (saved in ~/.config/openflask/config.json)
+signed in until 3 days pass without use, and 30 days at most
+```
+
+The browser must be on the same computer as the command. A sign-in lapses after 3 days without use and after 30
+days at most: run `flask login` again, and a running agent picks it up.

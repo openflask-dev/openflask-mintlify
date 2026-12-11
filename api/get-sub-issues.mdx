@@ -1,0 +1,17 @@
+---
+title: "Get an issue's sub-issues"
+api: "GET /projects/{project}/issues/{issue}/sub-issues"
+description: "A parent issue and its sub-issues, for a work stream."
+---
+
+What [`flask run --stream`](/cli/run) uses to work through a work stream locally.
+
+<ParamField path="project" type="string" required>A repository id.</ParamField>
+<ParamField path="issue" type="string" required>The parent issue.</ParamField>
+
+<RequestExample>
+```bash
+curl https://openflask.acme.com/v1/projects/web-app/issues/412/sub-issues \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

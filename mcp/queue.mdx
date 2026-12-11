@@ -1,0 +1,7 @@
+---
+title: "queue"
+description: "Starts waiting for their time, and any that could not start."
+---
+
+No parameters. Returns each start asked for later, with its `id`, `project`, `title`, when it starts (`startsAt`) and
+its `state`, and for any that could not start, why (`note`). The `id` is also the job id it will have.

@@ -1,0 +1,9 @@
+---
+title: "Resume a schedule"
+api: "POST /schedules/{id}/resume"
+description: "Start a paused schedule again."
+---
+
+Resuming spends money, so it is a person's decision in the signed-in dashboard. A token is refused with `403`.
+
+<ParamField path="id" type="string" required>A schedule's id.</ParamField>

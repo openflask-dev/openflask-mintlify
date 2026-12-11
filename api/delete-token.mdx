@@ -1,0 +1,16 @@
+---
+title: "Revoke a token"
+api: "DELETE /tokens/{id}"
+description: "Revoke one of your tokens."
+---
+
+<ParamField path="id" type="string" required>The token's id, from [`GET /tokens`](/api/list-tokens).</ParamField>
+
+<ResponseField name="ok" type="boolean">`true`. An unknown id answers `404`.</ResponseField>
+
+<RequestExample>
+```bash
+curl -X DELETE https://openflask.acme.com/v1/tokens/<id> \
+  -H "Authorization: Bearer $TOKEN"
+```
+</RequestExample>

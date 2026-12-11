@@ -1,0 +1,12 @@
+---
+title: "task"
+description: "The whole task a job belongs to, and what can be done next."
+---
+
+| Parameter | Type | Required | Meaning |
+|---|---|---|---|
+| `jobId` | string | yes | Any job of the task |
+
+Returns, across all the task's runs: its state (running, a plan waiting for a go-ahead, ready to merge, needs a person,
+done, closed), its pull request as the repository says it is (so a merge made by hand shows), every run and how it
+ended, and what can be done next. The tool to answer *"where is this, and what now?"*.

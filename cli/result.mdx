@@ -1,0 +1,24 @@
+---
+title: "flask result"
+sidebarTitle: "result"
+description: "How a finished job ended."
+---
+
+```bash
+flask result <job>
+```
+
+Prints the result as JSON:
+
+| Field | Meaning |
+|---|---|
+| `status` | The [outcome](/outcomes), or `cancelled` or `stopped` |
+| `summary` | What was done |
+| `branch`, `sha` | Where the work is |
+| `prUrl` | The pull request, when there is one |
+| `changes` | A description of what changed |
+| `costUsd` | What it cost |
+| `rounds` | How many build rounds it took |
+| `trail` | Every step |
+
+To get the work onto your machine, use [`flask checkout`](/cli/checkout).
