@@ -212,7 +212,7 @@
         "tab": "CLI",
         "groups": [
           {
-            "group": "Flask client",
+            "group": "Client commands",
             "pages": [
               "cli/overview",
               {
@@ -277,7 +277,7 @@
             ]
           },
           {
-            "group": "OpenFlask server",
+            "group": "Server commands",
             "pages": [
               "cli/server/overview",
               {
