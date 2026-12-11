@@ -196,19 +196,24 @@
             ]
           },
           {
-            "group": "What agents do",
+            "group": "Agents and pipelines",
             "pages": [
               "config/agents",
               "config/skills",
-              "config/pipelines",
-              "config/triggers"
+              "config/pipelines"
             ]
           },
           {
-            "group": "What they work on",
+            "group": "Triggers and schedules",
+            "pages": [
+              "config/triggers",
+              "config/schedules"
+            ]
+          },
+          {
+            "group": "Repositories and access",
             "pages": [
               "config/repositories",
-              "config/schedules",
               "config/access"
             ]
           },
