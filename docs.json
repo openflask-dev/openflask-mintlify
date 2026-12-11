@@ -180,22 +180,22 @@
             ]
           },
           {
-            "group": "Agents and pipelines",
+            "group": "Agents configuration",
             "pages": [
               "config/agents",
-              "config/skills",
-              "config/pipelines"
+              "config/skills"
             ]
           },
           {
-            "group": "Triggers and schedules",
+            "group": "Workflow configuration",
             "pages": [
+              "config/pipelines",
               "config/triggers",
               "config/schedules"
             ]
           },
           {
-            "group": "Repositories and access",
+            "group": "Organization configuration",
             "pages": [
               "config/repositories",
               "config/access"
