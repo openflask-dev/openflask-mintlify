@@ -224,8 +224,7 @@
                   "cli/setup",
                   "cli/doctor",
                   "cli/projects"
-                ],
-                "expanded": true
+                ]
               },
               {
                 "group": "Start work",
@@ -234,8 +233,7 @@
                   "cli/finish",
                   "cli/verify",
                   "cli/stream"
-                ],
-                "expanded": true
+                ]
               },
               {
                 "group": "Follow work",
@@ -250,8 +248,7 @@
                   "cli/streams",
                   "cli/queue",
                   "cli/schedules"
-                ],
-                "expanded": true
+                ]
               },
               {
                 "group": "Change work",
@@ -264,8 +261,7 @@
                   "cli/merge",
                   "cli/reschedule",
                   "cli/unschedule"
-                ],
-                "expanded": true
+                ]
               },
               {
                 "group": "Run on your machine",
@@ -276,15 +272,13 @@
                   "cli/pull",
                   "cli/standards",
                   "cli/reporting"
-                ],
-                "expanded": true
+                ]
               },
               {
                 "group": "For your agent",
                 "pages": [
                   "cli/mcp"
-                ],
-                "expanded": true
+                ]
               }
             ]
           },
