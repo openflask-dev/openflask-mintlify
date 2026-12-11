@@ -15,9 +15,8 @@ consoles; everything else is a few lines in one settings file.
 
 ## Is it right for your team?
 
-- **Cost.** Free (MIT); you pay only your model provider. From one small task at about $0.02 (see
-  [Budgets and limits](/features/budgets)): 20 people each running 5 such tasks a day is about $2 a day. Real tasks are
-  larger and a stronger model costs more, so start small and watch the numbers. Every task shows its cost and has a budget.
+- **Cost.** OpenFlask is free (MIT). You pay your model provider, at its pricing: refer to the provider's price list. Every
+  task shows what it cost, and [budgets](/features/budgets) cap it.
 - **Where your code goes.** OpenFlask has no hosted service of its own. Code goes to the model provider you choose, to
   GitHub, and to the package registries and hosts you allow; agents' containers can reach nothing else, and the
   database and task files stay on your server. See [Sandboxes and network access](/features/sandboxes).
@@ -33,15 +32,11 @@ consoles; everything else is a few lines in one settings file.
 
 | You need | Notes |
 |---|---|
-| **A server** | Linux (macOS is fine for trying it), with Docker, Node.js 22 and git. Each agent works in a container of up to 4 GB and 2 CPUs. By default 10 builders and 3 reviewers may work at once: at full load up to 52 GB and 26 CPUs, or 24 GB and 12 CPUs if you [limit it](/config/scaling) to 4 and 2. Disk for the agents' image (about 0.6 GB, as built here), the database and a copy of each repository. |
+| **A server** | Linux (macOS is fine for trying it), with Docker, Node.js 22 and git. Each agent works in its own container, so the server needs room for the agents you let run at once: see [Scaling](/config/scaling). |
 | **A host name and a TLS certificate** | Such as `openflask.acme.com`. OpenFlask only needs outbound access: it polls GitHub, so it needs no inbound webhooks. |
 | **Admin rights on your GitHub organization** | To create a GitHub App. If you aren't an owner, ask one to create it for you and send you its App ID and private key. |
 | **Google Workspace or GitHub accounts** | For sign-in. For Google you also need a Google Cloud project, and an admin who can create the OAuth client. |
 | **A model provider key** | The key for the model your agents use. See [Model providers](/integrations/models). |
-
-**A starting point for a team of 20.** Limit it to 4 builders and 2 reviewers (24 GB and 12 CPUs, from the arithmetic
-above) and raise it if tasks wait: they show as **no agent** in the dashboard's Queue. This is a starting point, not a
-measurement.
 
 **Before you start,** check the server has what it needs:
 
@@ -177,8 +172,7 @@ sign in, and create the client it needs in Google or GitHub (the linked page wal
 
 ## Open it to your team
 
-Sign-in is set; now make the server reachable. You can only sign in once it is, so the sign-in test is at the end of this
-section.
+Sign-in is set; now make the server reachable. You can only sign in once it is, so the sign-in test is at the end of this section.
 
 ```bash .env
 FACTORY_API_HOST=0.0.0.0
