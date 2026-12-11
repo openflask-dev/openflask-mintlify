@@ -13,13 +13,24 @@ consoles; everything else is a few lines in one settings file.
   through the steps below with you and checks each one. You add every key and secret yourself.
 </Tip>
 
+## Is it right for your team?
+
+- **Cost:** free (MIT). You pay only your model provider, and every task shows its cost and has a budget.
+- **Where it runs:** on one server you own, one deployment per company. Your code goes only to the model provider you
+  choose, to GitHub and to the hosts you allow.
+- **Who may do what:** it follows your GitHub roles, so there is no separate user list to maintain.
+- **What it needs today:** GitHub, and Google or GitHub accounts for sign-in. GitLab and SAML single sign-on are not
+  supported yet.
+
+Requirements, sizing and the details a lead usually asks about follow.
+
 ## Requirements
 
 | You need | Notes |
 |---|---|
 | **A server** | Linux (macOS is fine for trying it), with Docker, Node.js 22 and git. Each agent works in a container of up to 4 GB and 2 CPUs. By default 10 builders and 3 reviewers may work at once: at full load up to 52 GB and 26 CPUs, or 24 GB and 12 CPUs if you [limit it](/config/scaling) to 4 and 2. Disk for the agents' image (about 0.6 GB), the database and a copy of each repository. |
 | **A host name and a TLS certificate** | Such as `openflask.acme.com`. OpenFlask only needs outbound access: it checks GitHub and Linear every 30 seconds, so there are no inbound webhooks and it works behind a firewall. |
-| **Admin rights on your GitHub organization** | To create a GitHub App. |
+| **Admin rights on your GitHub organization** | To create a GitHub App. If you aren't an owner, ask one to create it for you and send you its App ID and private key. |
 | **Google Workspace or GitHub accounts** | For sign-in. |
 | **A model provider key** | DeepSeek by default. See [Model providers](/integrations/models). |
 
@@ -98,19 +109,42 @@ FACTORY_TRACKER=github            # leave this out only if you use Linear
 
 Using Linear instead? See [Linear](/integrations/linear).
 
-## Turn on sign-in
-
-Until you do, OpenFlask has no sign-in at all: one user, and it only listens on its own machine. Choose
-[Google](/integrations/google-sign-in) or [GitHub](/integrations/github-sign-in), and add its settings, such as for
-Google:
+To start work from issues labelled `flask`, turn on issue intake. It spends money, so it is off until you set it:
 
 ```bash .env
-FACTORY_IDENTITY_PROVIDER=google
-GOOGLE_CLIENT_ID=...
-GOOGLE_CLIENT_SECRET=...
-FACTORY_ADMISSION_DOMAINS=acme.com
-FACTORY_OWNER_EMAIL=you@acme.com        # gets every permission on first sign-in
+FACTORY_INTAKE=1
 ```
+
+## Turn on sign-in
+
+Until you do, OpenFlask has no sign-in at all: one user, and it only listens on its own machine. Choose how your people
+sign in, and create the client it needs in Google or GitHub (the linked page walks through it):
+
+<Tabs>
+  <Tab title="Google">
+    For companies on Google Workspace. Create the client as in [Google sign-in](/integrations/google-sign-in), then:
+
+    ```bash .env
+    FACTORY_IDENTITY_PROVIDER=google
+    GOOGLE_CLIENT_ID=...
+    GOOGLE_CLIENT_SECRET=...
+    FACTORY_ADMISSION_DOMAINS=acme.com
+    FACTORY_OWNER_EMAIL=you@acme.com        # gets every permission on first sign-in
+    ```
+  </Tab>
+  <Tab title="GitHub">
+    Everyone signs in with their GitHub account. Create the OAuth app as in
+    [GitHub sign-in](/integrations/github-sign-in), then:
+
+    ```bash .env
+    FACTORY_IDENTITY_PROVIDER=github
+    GITHUB_LOGIN_CLIENT_ID=...
+    GITHUB_LOGIN_CLIENT_SECRET=...
+    FACTORY_ADMISSION_GITHUB_ORGS=acme      # members of these organizations get in
+    FACTORY_OWNER_EMAIL=you@acme.com        # gets every permission on first sign-in
+    ```
+  </Tab>
+</Tabs>
 
 ## Add your repositories
 
@@ -158,7 +192,6 @@ how a team does it:
 ```bash .env
 FACTORY_API_HOST=0.0.0.0
 FACTORY_MANAGER_PROXY_HOST=0.0.0.0
-FACTORY_INTAKE=1                  # start work from issues labelled flask
 ```
 
 Behind your TLS proxy, serve port 4141 (the dashboard) and port 4143 (the web chat) under the same host name, and pass
@@ -202,6 +235,7 @@ DEEPSEEK_API_KEY=...
 GITHUB_APP_ID=123456
 GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem
 FACTORY_TRACKER=github
+FACTORY_INTAKE=1
 
 # Sign-in with Google
 FACTORY_IDENTITY_PROVIDER=google
@@ -214,7 +248,6 @@ FACTORY_OWNER_EMAIL=you@acme.com
 FACTORY_NAMESPACE=acme
 FACTORY_API_HOST=0.0.0.0
 FACTORY_MANAGER_PROXY_HOST=0.0.0.0
-FACTORY_INTAKE=1
 ```
 
 Every setting is in [Environment](/config/environment).

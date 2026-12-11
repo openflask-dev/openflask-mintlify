@@ -55,6 +55,11 @@ One agent serves each role, so `acme/agents/my-builder.yaml` with `prototype: bu
 builder; put its instructions in `acme/agents/prototypes/builder.md`. A file holding `enabled: false` removes an
 agent, and OpenFlask then starts only if no active pipeline uses its role.
 
-<Note>
-  Instructions are baked into the sandbox image: rebuild it after changing them.
-</Note>
+<Accordion title="Instructions are baked into the agents' image">
+  A namespace with agents or skills of its own runs agents in an image of its own, `factory-sandbox:dev-<namespace>`.
+  `npm start` builds and rebuilds it when its agents or skills change. To build it by hand:
+
+  ```bash
+  docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev-acme --build-arg NAMESPACE=acme .
+  ```
+</Accordion>

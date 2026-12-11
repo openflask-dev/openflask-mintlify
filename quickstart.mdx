@@ -15,8 +15,8 @@ About 10 minutes, most of it waiting for the first build. Everything runs on you
 
 ## 1. Start it
 
-This installs a complete OpenFlask server on your machine, in Docker containers: a database, a workflow engine and the
-agents' container image. If a step fails, see [Troubleshooting](/troubleshooting).
+This installs a complete OpenFlask server on your machine, in Docker containers: a database, a workflow engine
+(Temporal, which lets tasks survive restarts) and the agents' container image. If a step fails, see [Troubleshooting](/troubleshooting).
 
 
 ```bash
@@ -135,7 +135,7 @@ Docker until you run `docker compose down`.
   |---|---|
   | Dashboard, REST API and MCP server | [http://127.0.0.1:4141](http://127.0.0.1:4141) |
   | Web chat | Port 4143, inside the dashboard's **Chat** tab |
-  | Temporal UI | [http://localhost:8233](http://localhost:8233) |
+  | Temporal UI, the workflow engine's own interface | [http://localhost:8233](http://localhost:8233) |
   | MySQL | `127.0.0.1:3307` |
 
   - Logs are in `.factory/logs/`.

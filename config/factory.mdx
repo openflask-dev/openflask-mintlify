@@ -79,3 +79,8 @@ Repositories found by scanning a GitHub organization get settings by their langu
 | Python | compiles every `.py` file | the default |
 
 A repository's own file overrides them. See [Repositories](/config/repositories).
+
+<Accordion title="Settings and access files in git">
+  OpenFlask's own repository ignores every namespace's `factory.yaml` and `access.yaml`, so they are never pushed to it
+  by mistake. In your repository, commit them or not as you choose: `access.yaml` holds people's email addresses.
+</Accordion>

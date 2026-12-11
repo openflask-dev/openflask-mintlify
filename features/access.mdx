@@ -12,6 +12,17 @@ and roles are the permissions. For people without a GitHub account, a small file
 - A product manager or designer without a GitHub account needs to ask for changes.
 - Someone leaves the company.
 
+## Who decides what, and where to set it up
+
+Access has four parts. Each is set in one place:
+
+| Question | Decided by | Set up in |
+|---|---|---|
+| Who may sign in at all? | Your sign-in provider and its admission rules | [Google sign-in](/integrations/google-sign-in) or [GitHub sign-in](/integrations/github-sign-in) |
+| What may someone do on a repository? | Their GitHub role: the rules below | GitHub itself |
+| What may someone without a GitHub account do? | The access file | [Access](/config/access) |
+| Who is the owner, and what role do new people get? | `FACTORY_OWNER_EMAIL` and `FACTORY_DEFAULT_ROLE` | [Environment](/config/environment#sign-in) |
+
 ## The rules
 
 Every request is checked the same way, whether it comes from the dashboard, the chat, the terminal, an agent, a label

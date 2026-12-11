@@ -32,11 +32,6 @@ git clone git@github.com:acme/openflask-config.git .flask/acme
 
 After changing agents or skills, restart with `npm start`, which rebuilds what they need.
 
-<Accordion title="About factory.yaml and access.yaml in git">
-  OpenFlask's own repository ignores every namespace's `factory.yaml` and `access.yaml`, so they are never pushed to it
-  by mistake. In your repository, commit them or not as you choose: `access.yaml` holds people's email addresses.
-</Accordion>
-
 <Accordion title="How overriding works, and one folder per instance">
   **One configuration folder per instance.**
 
@@ -81,12 +76,3 @@ Every file refuses a setting it does not know, and says which.
 - Every file refuses a setting it does not know, and the server refuses to start, naming the file and the field.
 - The dashboard's [Pipelines, Skills, Agents and Repos](/dashboard#configuration-tabs) tabs draw what the files say.
 - `npm run flask -- doctor` checks the whole setup.
-
-<Accordion title="Sandbox images">
-  A namespace with agents or skills of its own runs agents in an image of its own, `factory-sandbox:dev-<namespace>`.
-  `npm start` builds and rebuilds it when its agents or skills change. To build it by hand:
-
-  ```bash
-  docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev-acme --build-arg NAMESPACE=acme .
-  ```
-</Accordion>

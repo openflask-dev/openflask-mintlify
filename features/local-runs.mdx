@@ -38,14 +38,13 @@ server when a run starts.
   </Step>
   <Step title="Work through the steps">
     Build steps continue your conversation, so you work on them with your agent. Review steps start fresh, in a
-    subagent for that role. When a step is finished:
+    subagent for that role. Each step ends with `flask done <outcome> "<summary>"`, which your agent runs for you. The
+    outcome is how the step went: a build ends `done` or `blocked`, a review `approve` or `changes`. It commits, runs the
+    checks in your clone, and says what comes next (`flask next` shows it again). Ending a build:
 
     ```bash
     flask done done "Added the pricing page"
     ```
-
-    The first `done` is the step's outcome (a build ends `done` or `blocked`, a review `approve` or `changes`), then a
-    summary. This commits, runs the checks in your clone, and says what comes next. `flask next` shows it again.
 
     {/* Screenshot: Claude Code running a local pipeline: flask run, the build in the conversation, flask done with the
     checks' output, and the review running in a subagent. */}
@@ -55,6 +54,8 @@ server when a run starts.
     [hand to the server](/features/delegate).
   </Step>
 </Steps>
+
+New to the team? See [Onboard a developer in a day](/use-cases/onboard-developer).
 
 ## Options
 
