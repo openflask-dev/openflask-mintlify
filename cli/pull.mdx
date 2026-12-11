@@ -9,15 +9,15 @@ flask pull <job> [--report | --no-report]
 ```
 
 Stops the job on the server, brings its work into the clone you are in, and carries the pipeline on here as a
-[local run](/cli/run), at the step it was on.
+[local job](/cli/run), at the step it was on.
 
 | Option | Meaning |
 |---|---|
-| `--report`, `--no-report` | Whether the run shows on the team's board. Left out, your [`flask reporting`](/cli/reporting) setting |
+| `--report`, `--no-report` | Whether the job shows on the team's board. Left out, your [`flask reporting`](/cli/reporting) setting |
 
 ```text
-stopping job run-77d2e410 on OpenFlask and bringing it here...
-run … carries on "Standard pipeline" here, on flask/tck-3f9a01bc-add-health-endpoint
+stopping job job-77d2e410 on OpenFlask and bringing it here...
+run … carries on "Standard pipeline" here, on flask/task-3f9a01bc-add-health-endpoint
 ```
 
 The opposite is [`flask finish`](/cli/finish). See [Delegate your work](/features/delegate).

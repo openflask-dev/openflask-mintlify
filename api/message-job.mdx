@@ -14,7 +14,7 @@ Review steps take no messages. With a token, needs `steer` in the `cli` trigger'
 
 <RequestExample>
 ```bash
-curl -X POST https://openflask.acme.com/v1/jobs/run-77d2e410/message \
+curl -X POST https://openflask.acme.com/v1/jobs/job-77d2e410/message \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"text": "Use the existing retry helper in src/net/retry.ts"}'

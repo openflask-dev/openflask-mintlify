@@ -10,11 +10,11 @@ Runs as a new job, after the current one if one is going. With a token, needs `f
 <ParamField body="message" type="string" required>What to change or fix, self-contained. Up to 20,000 characters.</ParamField>
 
 <ResponseField name="jobId" type="string">The new job.</ResponseField>
-<ResponseField name="ticketId" type="string">Its task.</ResponseField>
+<ResponseField name="taskId" type="string">Its task.</ResponseField>
 
 <RequestExample>
 ```bash
-curl -X POST https://openflask.acme.com/v1/jobs/run-77d2e410/followup \
+curl -X POST https://openflask.acme.com/v1/jobs/job-77d2e410/followup \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"message": "Also return 503 while the database is starting"}'

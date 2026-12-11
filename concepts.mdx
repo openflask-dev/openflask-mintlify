@@ -12,8 +12,8 @@ description: "The few ideas the rest of the documentation builds on, and the oth
 
 | Id | Names | Example |
 |---|---|---|
-| `tck-…` | A task. Its branch is `flask/<task id>-<what it does>` | `tck-3f9a01bc`, on `flask/tck-3f9a01bc-add-dark-mode` |
-| `run-…` | A job. Commands that take `<job>`, such as `flask status`, take this one | `run-77d2e410` |
+| `task-…` | A task. Its branch is `flask/<task id>-<what it does>` | `task-3f9a01bc`, on `flask/task-3f9a01bc-add-dark-mode` |
+| `job-…` | A job. Commands that take `<job>`, such as `flask status`, take this one | `job-77d2e410` |
 
 Any job id of a task stands for the task's latest job.
 
@@ -110,8 +110,6 @@ Commands, settings and the dashboard sometimes use other words for the same thin
 
 | You see | It means |
 |---|---|
-| `ticket`, `tck-…`, `ticketBudgetUsd` | A task |
-| `run`, `run-…` | A job |
 | **Streams** tab | All work: every task, not only work streams |
 | **Namespace**, `FACTORY_NAMESPACE` | Your configuration folder |
 | `type: namespace`, `setup --namespace` | A repository file that makes every repository of a GitHub organization available. Not a configuration folder |

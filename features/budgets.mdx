@@ -7,13 +7,11 @@ Agents spend money on model calls. OpenFlask limits it at every level, and every
 a small task, such as a function with tests, costs about $0.02 on DeepSeek, the default model. Large tasks and
 stronger models cost more.
 
-The job budget is set as `ticketBudgetUsd`: some settings still say *ticket* for a task.
-
 ## The limits
 
 | Limit | Applies to | Default | Set in |
 |---|---|---|---|
-| Task budget | All agent steps of one job | $10 | `limits.ticketBudgetUsd` in [`factory.yaml`](/config/factory) |
+| Job budget | All agent steps of one job | $10 | `limits.jobBudgetUsd` in [`factory.yaml`](/config/factory) |
 | Agent budget | One step of one agent | $3 for the builder | `budgetUsd` in the [agent](/config/agents) |
 | Agent time | One step of one agent | 2 hours for the builder | `timeout` in the agent |
 | Agents at once | Each role | 10 builders | `maxConcurrent` in the agent |

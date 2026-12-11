@@ -5,12 +5,12 @@ description: "Stop a job on the server and get what is needed to carry it on loc
 ---
 
 What [`flask pull`](/cli/pull) uses. Stops the job, and returns its task, pipeline, the step it was on, its branch and
-base branch, and its steps so far, so a local run can carry it on at that step.
+base branch, and its steps so far, so a local job can carry it on at that step.
 
 <ParamField path="id" type="string" required>A job id.</ParamField>
 
 <ResponseField name="jobId" type="string" />
-<ResponseField name="ticketId" type="string" />
+<ResponseField name="taskId" type="string" />
 <ResponseField name="project" type="string" />
 <ResponseField name="task" type="string">What was asked.</ResponseField>
 <ResponseField name="pipeline" type="string" />
@@ -21,7 +21,7 @@ base branch, and its steps so far, so a local run can carry it on at that step.
 
 <RequestExample>
 ```bash
-curl -X POST https://openflask.acme.com/v1/jobs/run-77d2e410/pull \
+curl -X POST https://openflask.acme.com/v1/jobs/job-77d2e410/pull \
   -H "Authorization: Bearer $TOKEN"
 ```
 </RequestExample>

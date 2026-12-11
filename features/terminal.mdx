@@ -16,10 +16,10 @@ The command comes with the OpenFlask client, the same one your coding agent uses
 ```bash
 cd ~/code/web-app
 flask start web-app "Add a health endpoint that returns 200 when the database answers"
-flask wait run-77d2e410          # until it ends
-flask checkout run-77d2e410      # its branch in your clone, with the summary and open findings
-flask followup run-77d2e410 "Also return 503 while the database is starting"
-flask merge run-77d2e410
+flask wait job-77d2e410          # until it ends
+flask checkout job-77d2e410      # its branch in your clone, with the summary and open findings
+flask followup job-77d2e410 "Also return 503 while the database is starting"
+flask merge job-77d2e410
 ```
 
 {/* Screenshot: a terminal running flask start and flask wait, ending with the task ready and its pull request address. */}

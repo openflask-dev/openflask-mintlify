@@ -11,9 +11,9 @@ flask run --stream <issue> [options]
 flask run --stop
 ```
 
-Starts a [local run](/features/local-runs) on a branch of its own and says what the first step is. Your coding agent
+Starts a [local job](/features/local-runs) on a branch of its own and says what the first step is. Your coding agent
 does the steps; [`flask done`](/cli/done) ends each one. The pipelines come from the copy kept by
-[`flask standards`](/cli/standards), so a run works even when the server cannot be reached.
+[`flask standards`](/cli/standards), so it works even when the server cannot be reached.
 
 | Argument or option | Meaning |
 |---|---|
@@ -24,7 +24,7 @@ does the steps; [`flask done`](/cli/done) ends each one. The pipelines come from
 | `--project <id>` | The repository, when the clone does not say which it is |
 | `--base <branch>` | The branch to start from |
 | `--report`, `--no-report` | Whether this run shows on the team's board. Left out, your [`flask reporting`](/cli/reporting) setting |
-| `--stop` | End the run here at its last step, keeping its branch |
+| `--stop` | End the job here at its last step, keeping its branch |
 
 `--local` is accepted and changes nothing: every `flask run` is local.
 

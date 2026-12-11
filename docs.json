@@ -355,7 +355,6 @@
               "api/job-result",
               "api/job-conversation",
               "api/job-task",
-              "api/job-ticket",
               "api/job-checkout",
               "api/job-artifacts",
               "api/job-artifact"
@@ -563,6 +562,10 @@
     {
       "source": "/glossary",
       "destination": "/concepts#other-names-you-may-meet"
+    },
+    {
+      "source": "/api/job-ticket",
+      "destination": "/api/job-task"
     }
   ]
 }

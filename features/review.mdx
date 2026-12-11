@@ -27,7 +27,7 @@ request runs through the same checks and review.
   </Tab>
   <Tab title="Terminal">
     ```bash
-    flask followup run-77d2e410 "Also return 503 while the database is starting"
+    flask followup job-77d2e410 "Also return 503 while the database is starting"
     ```
   </Tab>
 </Tabs>
@@ -49,7 +49,7 @@ the branch are kept: OpenFlask never force-pushes.
 
 | To | Terminal | Effect |
 |---|---|---|
-| Stop it, keeping the work | `flask stop <job>` | Ends the current run; the work stays on the branch |
+| Stop it, keeping the work | `flask stop <job>` | Ends the job; the work stays on the branch |
 | Run it again | `flask retry <job>` | A stopped task carries on; any other starts over |
 | Cancel it | `flask cancel <job>` | Ends it and drops what is queued; nothing is pushed |
 
@@ -63,8 +63,8 @@ stopping it, such as *"use the existing retry helper"*:
 <Tabs>
   <Tab title="Terminal">
     ```bash
-    flask watch run-77d2e410
-    flask say run-77d2e410 "Use the existing retry helper in src/net/retry.ts"
+    flask watch job-77d2e410
+    flask say job-77d2e410 "Use the existing retry helper in src/net/retry.ts"
     ```
   </Tab>
   <Tab title="Your coding agent">

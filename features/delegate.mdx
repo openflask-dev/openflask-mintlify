@@ -45,28 +45,28 @@ want OpenFlask to carry on from where you are. Pick the situation:
     **You are running the team's pipeline on your own machine and have to go.** The server can carry on at the step you
     reached, with its context and round counts.
 
-    In your clone, with a [local run](/features/local-runs):
+    In your clone, with a [local job](/features/local-runs):
 
     ```bash
     flask finish web-app "Finish the tests and the docs"
     ```
 
-    Your branch is pushed, and the server carries the run on at its step. Tomorrow, pick it up with
+    Your branch is pushed, and the server carries the job on at its step. Tomorrow, pick it up with
     `flask checkout <job>`, with every step recorded.
 
-    {/* Screenshot: the Live board with a task marked as moved from a local run: its first round marked local, the next
+    {/* Screenshot: the Live board with a task marked as moved from a local job: its first round marked local, the next
     ones on the server. */}
   </Tab>
   <Tab title="The server is going the wrong way">
     **A task on the server is heading the wrong way, and it is quicker to take it yourself.**
 
     ```bash
-    flask pull run-77d2e410
+    flask pull job-77d2e410
     ```
 
-    Stops the task on the server and carries it on in your clone, at its step, as a [local run](/features/local-runs).
+    Stops the task on the server and carries it on in your clone, at its step, as a [local job](/features/local-runs).
   </Tab>
 </Tabs>
 
-`flask finish` always means *hand what I have to the server*: your commits, or the local run in progress. While the
+`flask finish` always means *hand what I have to the server*: your commits, or the local job in progress. While the
 server works, you can [follow along and send it a message](/features/review#follow-along-and-send-a-message).

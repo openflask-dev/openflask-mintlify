@@ -50,25 +50,25 @@ nodes:
     outcomes: [done, blocked]
     commit: true                 # commit and push the work afterwards
     tracker: { state: In Progress }
-    prompt: "Do the task in .flask-run/task.md."
+    prompt: "Do the task in .flask-job/task.md."
   check-code:
     type: check-code
   review:
     type: agent
     role: reviewer
     outcomes: [approve, changes]
-    prompt: "Review .flask-run/review/{visit}/diff.patch against .flask-run/task.md."
+    prompt: "Review .flask-job/review/{visit}/diff.patch against .flask-job/task.md."
   second-review:
     type: agent
     role: reviewer
     model: anthropic/claude-sonnet-5-5
     outcomes: [approve, changes]
-    prompt: "Review .flask-run/second-review/{visit}/diff.patch against .flask-run/task.md, for security only."
+    prompt: "Review .flask-job/second-review/{visit}/diff.patch against .flask-job/task.md, for security only."
   handoff:
     type: agent
     role: handoff
     outcomes: [done]
-    prompt: "Write the handoff for a person from .flask-run/."
+    prompt: "Write the handoff for a person from .flask-job/."
   ready: { type: terminal, outcome: ready }
   rejected: { type: terminal, outcome: rejected }
   taken-over: { type: terminal, outcome: taken-over }
@@ -113,7 +113,7 @@ A code check runs in a fresh container, on committed work. You wire every output
 
 ## Merge steps
 
-A `merge` step lands the job's pull request, in one run that asks nobody.
+A `merge` step lands the job's pull request, in one job that asks nobody.
 
 | Setting | Required | Meaning |
 |---|---|---|
@@ -172,7 +172,7 @@ transitions:
 
 ## What agents are given
 
-Earlier results are not pasted into prompts. Each agent gets a `.flask-run/` folder in its checkout, never committed:
+Earlier results are not pasted into prompts. Each agent gets a `.flask-job/` folder in its checkout, never committed:
 `task.md`, and for each step `<step>/<visit>/` with `output.md`, `result.json`, `diff.patch`, and where they exist
 `findings.json`, `responses.md`, `report.json` and `log.txt`.
 

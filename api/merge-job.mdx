@@ -14,11 +14,11 @@ Your own GitHub account must be able to write to the repository. With a token, n
 <ParamField body="request" type="string">Another way to merge your company offers. Left out, the usual one.</ParamField>
 
 <ResponseField name="jobId" type="string">The job that merges.</ResponseField>
-<ResponseField name="ticketId" type="string">Its task.</ResponseField>
+<ResponseField name="taskId" type="string">Its task.</ResponseField>
 
 <RequestExample>
 ```bash
-curl -X POST https://openflask.acme.com/v1/jobs/run-77d2e410/merge \
+curl -X POST https://openflask.acme.com/v1/jobs/job-77d2e410/merge \
   -H "Authorization: Bearer $TOKEN"
 ```
 </RequestExample>

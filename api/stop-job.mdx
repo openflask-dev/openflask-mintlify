@@ -1,7 +1,7 @@
 ---
 title: "Stop a job"
 api: "POST /jobs/{id}/stop"
-description: "End a job's current run, keeping its work on its branch."
+description: "End a job, keeping its work on its branch."
 ---
 
 To carry on from there, [retry](/api/retry-job) it or [follow up](/api/followup). With a token, needs `stop` in the
@@ -11,7 +11,7 @@ To carry on from there, [retry](/api/retry-job) it or [follow up](/api/followup)
 
 <RequestExample>
 ```bash
-curl -X POST https://openflask.acme.com/v1/jobs/run-77d2e410/stop \
+curl -X POST https://openflask.acme.com/v1/jobs/job-77d2e410/stop \
   -H "Authorization: Bearer $TOKEN"
 ```
 </RequestExample>
