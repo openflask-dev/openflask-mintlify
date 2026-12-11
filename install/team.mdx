@@ -65,32 +65,9 @@ Choose how to run it. Whichever you choose, the rest of this page is the same.
     It asks for your model key and prepares everything, as in the Quickstart, and writes `.env` with a generated secret
     and the local database. When it prints `Ready.`, press Ctrl+C. Everything else on this page goes in the same `.env`.
 
-    Then run it as a service. One service runs everything, and `npm start` brings the database and the build up to date
-    each time it starts. For example, with systemd:
-
-    ```ini /etc/systemd/system/openflask.service
-    [Unit]
-    Description=OpenFlask
-    After=docker.service network-online.target
-    Requires=docker.service
-
-    [Service]
-    User=openflask
-    WorkingDirectory=/home/openflask/openflask
-    Environment=BROWSER=none
-    ExecStart=/usr/bin/npm start
-    Restart=on-failure
-
-    [Install]
-    WantedBy=multi-user.target
-    ```
-
-    ```bash
-    sudo systemctl enable --now openflask
-    ```
-
-    The user must be able to use Docker. Logs are in `.factory/logs/`. Until you turn on sign-in below, it listens only
-    on its own machine. After each change to `.env` below, run `sudo systemctl restart openflask`.
+    `npm start` runs everything and brings the database and the build up to date each time it starts, so run it under
+    whatever keeps your services up, and restart it after each change to `.env` below. Logs are in `.factory/logs/`.
+    Until you turn on sign-in below, it listens only on its own machine.
   </Tab>
 </Tabs>
 
@@ -264,11 +241,7 @@ Every setting is in [Environment variables](/config/environment).
 Pick a quiet moment: let running tasks finish first. A task started on the old version cannot continue on the new one,
 and new tasks wait while OpenFlask restarts.
 
-```bash
-sudo systemctl stop openflask
-git pull
-sudo systemctl start openflask
-```
+Stop OpenFlask, run `git pull`, and start it again with `npm start`.
 
 `npm start` installs, builds, updates the database, and rebuilds the agents' images when what they are made from has
 changed. One image it does not build: if a repository uses the Rust image, rebuild it yourself:
