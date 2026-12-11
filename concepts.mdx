@@ -51,18 +51,25 @@ repository's check command, such as `npm test`.
 
 ## Outcomes
 
-Every job ends in one of a few outcomes:
+Every job ends in one of these outcomes:
 
-| Outcome | Meaning |
-|---|---|
-| **Ready** | Checks passed and the review approved. A pull request is open. |
-| **Done** | Merged. |
-| **Unchanged** | Nothing needed changing. No pull request. |
-| **Taken over** | The work is with a person now: it could not finish, a plan waits for a go-ahead, or a branch you asked to [verify](/features/verify) passed and is yours again. The written summary that comes with it is the **handoff**. |
-| **Blocked** | Nothing moves until a person acts. |
-| **Rejected** | It touched a protected path or contained a secret. Nothing was pushed. |
+| Outcome | Meaning | Work pushed |
+|---|---|---|
+| **Ready** | Checks passed and the review approved. A pull request is open. | Yes |
+| **Done** | Merged, by the merge pipeline or by anyone. | Yes |
+| **Unchanged** | Nothing needed changing. No pull request. | Nothing to push |
+| **Taken over** | The work is with a person now: it could not finish, a plan waits for a go-ahead, or a branch you asked to [verify](/features/verify) passed and is yours again. The written summary that comes with it is the **handoff**. | Yes |
+| **Blocked** | Nothing moves until a person acts. | Yes |
+| **Rejected** | A protected path was changed or a secret was found. | No |
+| **Stopped** | Someone stopped it; its work is kept. | Yes |
+| **Failed** | Something broke, such as an agent error. | Yes |
+| **Cancelled** | Someone cancelled it. | No |
 
-Nothing is merged unless someone asks, or a trigger you wrote does. All outcomes are in [Outcomes](/outcomes).
+Work is pushed after a scan for secrets, and the linked issue follows the outcome: see
+[Issues](/features/issues#what-the-issue-shows). Nothing is merged unless someone asks, or a trigger you wrote does, and
+every outcome can start an [automation](/features/automations). **Taken over** is not a failure: for a verify job it
+means the branch passed, or only a protected path changed. A verify job with findings for you ends **Blocked**; one with
+a secret, **Rejected**.
 
 ## Workstream
 

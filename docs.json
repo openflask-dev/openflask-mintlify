@@ -97,7 +97,6 @@
           {
             "group": "Help",
             "pages": [
-              "outcomes",
               "troubleshooting"
             ]
           }
@@ -566,6 +565,10 @@
     {
       "source": "/api/job-ticket",
       "destination": "/api/job-task"
+    },
+    {
+      "source": "/outcomes",
+      "destination": "/concepts#outcomes"
     }
   ]
 }
