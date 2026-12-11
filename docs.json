@@ -223,7 +223,9 @@
                   "cli/whoami",
                   "cli/setup",
                   "cli/doctor",
-                  "cli/projects"
+                  "cli/projects",
+                  "cli/standards",
+                  "cli/reporting"
                 ]
               },
               {
@@ -260,24 +262,16 @@
                   "cli/cancel",
                   "cli/merge",
                   "cli/reschedule",
-                  "cli/unschedule"
+                  "cli/unschedule",
+                  "cli/pull"
                 ]
               },
               {
-                "group": "Run on your machine",
+                "group": "Local jobs",
                 "pages": [
                   "cli/run",
                   "cli/next",
-                  "cli/done",
-                  "cli/pull",
-                  "cli/standards",
-                  "cli/reporting"
-                ]
-              },
-              {
-                "group": "For your agent",
-                "pages": [
-                  "cli/mcp"
+                  "cli/done"
                 ]
               }
             ]
@@ -613,6 +607,10 @@
     {
       "source": "/cli/server/db-migrate",
       "destination": "/cli/server/overview"
+    },
+    {
+      "source": "/cli/mcp",
+      "destination": "/mcp/overview"
     }
   ]
 }
