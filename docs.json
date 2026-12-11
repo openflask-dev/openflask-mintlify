@@ -76,7 +76,7 @@
             ]
           },
           {
-            "group": "Automate",
+            "group": "Software factory",
             "pages": [
               "features/work-streams",
               "features/schedules",
