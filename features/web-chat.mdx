@@ -1,0 +1,63 @@
+---
+title: "Web chat"
+description: "Ask for a change in plain words. Anyone your company lets in can use it, with or without a GitHub account."
+---
+
+The web chat is the **Chat** tab of the dashboard. You describe what you want; the chat's assistant picks the
+repository and pipeline, starts the task and tells you how it is going. It can only start and steer work: it has no
+shell and cannot change files itself.
+
+## When to use it
+
+- You know what you want but have no issue for it, and no terminal open.
+- You are not a developer: a product manager, a designer, a director. The change still goes through the same checks
+  and review as an engineer's.
+- You want to ask how things are going: *"what is running on web-app?"*, *"why did the health endpoint task stop?"*
+
+## How to use it
+
+<Steps>
+  <Step title="Open the Chat tab">
+    Sign in to the dashboard and open **Chat**. Each conversation is yours alone.
+
+    {/* Screenshot: the Chat tab, empty, with the message box and a list of earlier conversations on the left. */}
+  </Step>
+  <Step title="Ask for the change">
+    ```text
+    On web-app, add a health endpoint that returns 200 when the database is reachable.
+    ```
+    Name the repository, or let the assistant ask which one you mean.
+  </Step>
+  <Step title="Follow it">
+    The assistant replies with the task's id. Ask it for an update at any time, or open the **Live** tab.
+
+    {/* Screenshot: the conversation with the request, the assistant's reply naming the task and its pipeline, and a
+    later "how is it going?" answered with the task's current step. */}
+  </Step>
+</Steps>
+
+## What you can ask for
+
+| Ask | What happens |
+|---|---|
+| A change | A task on the standard pipeline |
+| *"Plan it first"* | A [plan](/features/plan-first) that waits for your go-ahead |
+| *"This is a bug"* | [Fix a reported bug](/features/bugfix) |
+| *"Also handle empty input"* about a task | A [follow-up](/features/follow-ups) |
+| *"Stop the health endpoint task"* | The task stops, keeping its work |
+| *"Build this at 4pm"* | [A start later](/features/start-later) |
+| *"Create an issue for this"* | A Linear issue, where your company uses Linear |
+
+Merging from the chat is off unless your administrator allows it. See [Triggers](/config/triggers#what-a-way-of-asking-may-do-can).
+
+## Who can use it
+
+Everyone who can sign in to the dashboard, with the same permissions as anywhere else. People without a GitHub
+account need a grant in your company's [access file](/config/access).
+
+## Settings
+
+- The chat's model is `manager.model` in [`factory.yaml`](/config/factory); the first listed model if left out.
+- What the chat may do beyond starting tasks is the `manager` trigger's `can` list. See
+  [Triggers](/config/triggers).
+- Serving it to your team is in [Docker](/install/docker).

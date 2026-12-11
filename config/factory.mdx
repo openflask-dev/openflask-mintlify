@@ -1,9 +1,10 @@
 ---
 title: "factory.yaml"
-description: "Models, the task budget, the board's columns, work streams and repository defaults."
+description: "Models, the web chat's model, the task budget, the default branch, the board, work streams and repository defaults."
 ---
 
-Write only what differs from the shipped file into `.flask/<namespace>/factory.yaml`; it is merged over it.
+Write only what differs from the shipped file into `.flask/<namespace>/factory.yaml`; it is merged over it, setting by
+setting. An unknown setting stops the start.
 
 ```yaml .flask/acme/factory.yaml
 models:
@@ -14,46 +15,67 @@ manager:
   model: anthropic/claude-sonnet-5-5     # the web chat's model
 
 limits:
-  ticketBudgetUsd: 10                    # total across every agent run of one job
+  ticketBudgetUsd: 10                    # the most one job may spend
 
-defaultBranch: dev                       # where jobs start and pull requests go, unless a repository says otherwise
+defaultBranch: dev
 
 repoDefaults:
   typescript:
     checkCommand: npm test
-  rust:
-    checkCommand: cargo test
-    sandboxImage: factory-sandbox-rust:dev
 ```
 
-## Models
+## Settings
 
-Any provider OpenCode supports, with your own keys. Agents may only use the models listed here, and listing any
-replaces the shipped list. For a provider other than DeepSeek, Anthropic, OpenAI or Moonshot, add
-`hosts: [api.example.com]` to its model so the sandbox network lets it through.
-
-## Budgets
-
-| Setting | Where | Meaning |
+| Setting | Meaning | Shipped |
 |---|---|---|
-| `limits.ticketBudgetUsd` | `factory.yaml` | The most one job may spend across all its agent runs |
-| `budgetUsd` | each agent | A ceiling for one run of that agent |
-| `budgetUsd`, `monthlyBudgetUsd` | each schedule | Per run, and for all its runs in a month |
+| `models` | The models agents may use, each with `keyEnv` and, for unknown providers, `hosts`. Your list replaces the shipped one | `deepseek/deepseek-v4-pro` |
+| `manager.model` | The web chat's model | The first listed model |
+| `limits.ticketBudgetUsd` | The most one job may spend across all its agent runs | `10` |
+| `defaultBranch` | The branch tasks start from and pull requests go to, unless a repository says otherwise | GitHub's default, or `main` |
+| `board.columns` | The Live board's columns | See below |
+| `streams` | Work streams | See below |
+| `repoDefaults` | Settings for repositories found by scanning, by language | See below |
 
-A job that reaches its budget goes where the pipeline's `onBudgetExhausted` says, usually the handoff.
+See [Model providers](/integrations/models) and [Budgets and limits](/features/budgets).
 
 ## The board
 
-`board.columns` sets the dashboard's columns, in order. A column lists `stages` (steps of any pipeline) for tasks
-still working, or `outcomes` for tasks that ended. `pr: [merged, closed]` takes tasks by their pull request, and
-`show: false` keeps a column off the board.
+```yaml
+board:
+  columns:
+    - { label: Plan, stages: [triage, plan] }
+    - { label: Build, stages: [build, resolve] }
+    - { label: Review, stages: [check-code, check-branch, review, merge, handoff] }
+    - { label: Taken over, outcomes: [taken-over, blocked] }
+    - { label: Ready, outcomes: [ready] }
+    - { label: History, outcomes: [done, unchanged, failed, rejected, cancelled, stopped], pr: [merged, closed], show: false }
+```
+
+- A column lists `stages`, the steps of any pipeline, for tasks still working, or `outcomes` for tasks that ended.
+- `pr: [merged, closed]` takes tasks by their pull request, whatever their last run ended as, so a task merged by
+  hand leaves the board.
+- `show: false` keeps a column off the board; finished work is in [Streams](/dashboard/streams).
+- A step or outcome in no column gets a column of its own, so nothing is ever hidden by mistake.
 
 ## Work streams
 
 ```yaml
 streams:
-  merge: stream-merge
+  merge: stream-merge      # the pipeline that merges a sub-task into the stream branch
   maxSubIssues: 20
 ```
 
-Remove the block to switch [work streams](/usage/work-streams) off.
+Remove the block to switch [work streams](/features/work-streams) off: a parent issue then starts as an ordinary task.
+
+## Repository defaults
+
+Repositories found by scanning a GitHub organization get settings by their language:
+
+| Language | `checkCommand` | `sandboxImage` |
+|---|---|---|
+| TypeScript, JavaScript | `npm test` | the default |
+| Rust | `cargo test` | `factory-sandbox-rust:dev` |
+| Go | `go test ./...` | the default |
+| Python | compiles every `.py` file | the default |
+
+A repository's own file overrides them. See [Repositories](/config/repositories).

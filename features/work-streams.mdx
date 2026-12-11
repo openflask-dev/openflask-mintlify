@@ -1,0 +1,70 @@
+---
+title: "Work streams"
+description: "A parent issue split into sub-issues, built one after another on one branch, delivered as one pull request."
+---
+
+A work stream builds a whole feature without anyone watching. You write a parent issue and split it into
+sub-issues. OpenFlask builds the sub-issues one after another, each through the usual checks and review, merges
+each into a stream branch, and opens one pull request at the end.
+
+## When to use it
+
+- A feature too large for one task, which splits naturally into steps: the model, then the API, then the UI.
+- Work you want done overnight or over a weekend, reviewed once at the end.
+- Steps that depend on each other: each sub-task starts from what the earlier ones built.
+
+## How to use it
+
+<Steps>
+  <Step title="Write the parent issue">
+    Describe the feature as a whole: the goal, the constraints, what done looks like. Every sub-task sees it as
+    background.
+  </Step>
+  <Step title="Split it into sub-issues">
+    One sub-issue per step, each written to make sense on its own. Use "blocked by" relations to set the order;
+    otherwise they are built in order. Up to 20, all in the same repository, none with sub-issues of its own.
+
+    {/* Screenshot: a GitHub parent issue with five sub-issues listed, two marked as blocked by earlier ones. */}
+  </Step>
+  <Step title="Start the stream">
+    <Tabs>
+      <Tab title="Issue">Add the `flask` label to the parent issue.</Tab>
+      <Tab title="Terminal">`flask stream web-app 412`, with the parent issue's number.</Tab>
+    </Tabs>
+  </Step>
+  <Step title="Follow it">
+    `flask streams` shows how each stream is going; so does the dashboard's [Streams](/dashboard/streams) tab. Each
+    sub-task also appears on the Live board, marked with the stream's id.
+
+    {/* Screenshot: the Streams tab with a stream open: its sub-issues, the task for each, and which are merged into the
+    stream branch. */}
+  </Step>
+  <Step title="Review one pull request">
+    After the last sub-issue, a pull request from the stream branch to the base is opened. Merging it is yours.
+  </Step>
+</Steps>
+
+## What happens along the way
+
+- A stream branch `flask/wst-<id>-<title>` is made from the repository's default branch.
+- The first open sub-issue that nothing open blocks starts as an ordinary task, based on the stream branch.
+- When it is ready, its pull request is merged into the stream branch and the sub-issue is closed. Then the next one
+  starts.
+- A stream is a durable workflow: it survives restarts and carries on from the sub-issue it was on.
+
+## When it stops
+
+- **Refused**, with a comment on the parent: more than 20 sub-issues, a sub-issue with sub-issues of its own, or one in
+  another repository.
+- **Paused**, with a comment on the parent: a sub-task that did not end ready or unchanged, or a merge into the stream
+  branch that did not go through. Fix it with a follow-up, or by hand, and the stream continues.
+
+## Run it on your machine
+
+`flask run --stream <issue>` works through the sub-issues in your own coding agent. See
+[Run pipelines on your machine](/features/local-runs).
+
+## Settings
+
+The `streams` block in [`factory.yaml`](/config/factory#work-streams) sets the pipeline that merges each sub-task
+and the most sub-issues allowed. Remove it to switch streams off.

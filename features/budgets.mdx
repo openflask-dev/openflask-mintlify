@@ -1,0 +1,35 @@
+---
+title: "Budgets and limits"
+description: "Cap what each task, agent run and schedule may spend, and how many agents work at once."
+---
+
+Agents spend money on model calls. OpenFlask limits it at every level, and every task shows what it cost.
+
+## The limits
+
+| Limit | Applies to | Default | Set in |
+|---|---|---|---|
+| Task budget | All agent runs of one job | $10 | `limits.ticketBudgetUsd` in [`factory.yaml`](/config/factory) |
+| Agent budget | One run of one agent | $3 for the builder | `budgetUsd` in the [agent](/config/agents) |
+| Agent time | One run of one agent | 2 hours for the builder | `timeout` in the agent |
+| Agents at once | Each role | 10 builders | `maxConcurrent` in the agent |
+| Schedule budget | Each run, and each month | Set per schedule | [Schedules](/config/schedules) |
+
+Each [follow-up](/features/follow-ups) is a new job, with its own task budget.
+
+## When a budget runs out
+
+A job that reaches its budget stops building and goes where its pipeline says, usually to the handoff: you get the
+work so far and a summary. See [When a person takes over](/features/handoffs).
+
+## See what was spent
+
+Every card on the [Live board](/dashboard/live) shows its cost, and the task's panel shows the cost of every step.
+The [Agents](/dashboard/configuration) tab shows each agent's spending and its most expensive runs.
+
+{/* Screenshot: a task's panel with the cost of each step listed, and the total against the task budget. */}
+
+## Per deployment
+
+Agent limits can be changed per deployment, without editing files, through environment variables such as
+`FACTORY_MAX_BUILDERS` and `FACTORY_BUDGET_BUILDER_USD`. See [Environment variables](/config/environment).

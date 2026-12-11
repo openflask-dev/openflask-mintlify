@@ -1,0 +1,58 @@
+---
+title: "Model providers"
+description: "Use any model provider OpenCode supports, with your own keys, and choose a model per agent."
+---
+
+Agents on the server run in [OpenCode](https://opencode.ai), so OpenFlask can use any provider OpenCode supports. You
+bring your own keys; nothing goes through a third party.
+
+## Add a model
+
+List the models agents may use in your [`factory.yaml`](/config/factory), each with the environment variable that
+holds its key:
+
+```yaml .flask/acme/factory.yaml
+models:
+  anthropic/claude-sonnet-5-5:
+    keyEnv: ANTHROPIC_API_KEY
+  deepseek/deepseek-v4-pro:
+    keyEnv: DEEPSEEK_API_KEY
+```
+
+```bash .env
+ANTHROPIC_API_KEY=...
+DEEPSEEK_API_KEY=...
+```
+
+Name `keyEnv` as OpenCode expects it for that provider. Listing any models replaces the shipped list, so agents never
+use a provider you did not name.
+
+## Choose a model per agent
+
+Each [agent](/config/agents) names its model. To change one, copy its file from `.flask/default/agents/` into your
+namespace and change `model`; your file replaces the shipped one whole:
+
+```yaml .flask/acme/agents/reviewer.yaml
+prototype: reviewer
+model: anthropic/claude-sonnet-5-5
+# ...the rest of the shipped reviewer.yaml, unchanged
+```
+
+A pipeline step can override it with `model`. The web chat's model is `manager.model` in `factory.yaml`, or the
+first listed model.
+
+## Providers and the network
+
+Agents' containers reach only the providers of the models you list. DeepSeek, Anthropic, OpenAI and Moonshot are
+known. For any other provider, add its API host:
+
+```yaml
+models:
+  example/model-x:
+    keyEnv: EXAMPLE_API_KEY
+    hosts: [api.example.com]
+```
+
+## Locally
+
+When you [run a pipeline on your machine](/features/local-runs), your own coding agent and its model do the work.

@@ -1,0 +1,37 @@
+---
+title: "Watch and message an agent"
+description: "Follow what an agent is doing as it works, and tell it something without stopping it."
+---
+
+While OpenFlask's agent works on a task, you can follow its conversation from your terminal and send it a message,
+as you would with an agent on your own machine.
+
+## When to use it
+
+- You want to see how a long task is going, step by step.
+- You notice it heading the wrong way and want to correct it before it finishes: *"use the existing retry helper"*.
+- You remember something it should know: *"the staging config is in config/staging.yaml"*.
+
+## How to use it
+
+```bash
+flask watch run-77d2e410
+```
+
+Shows what the agent says and does, as it happens, a few seconds behind.
+
+```bash
+flask say run-77d2e410 "Use the existing retry helper in src/net/retry.ts"
+```
+
+The agent receives it within a few seconds and carries on with it in mind.
+
+{/* Screenshot: a terminal running flask watch on a task: the builder's messages and tool calls streaming, and a
+message sent with flask say appearing in the conversation. */}
+
+## Good to know
+
+- What you send is kept with the task, and the reviewer judges the work against it too.
+- Review steps take no messages: a review is meant to be independent.
+- The dashboard shows the same conversation in the task's panel.
+- Sending messages is the `steer` permission of the `cli` trigger. See [Triggers](/config/triggers).

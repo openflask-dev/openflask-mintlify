@@ -1,0 +1,55 @@
+---
+title: "Who can do what"
+description: "Permissions come from GitHub. There is no separate list of users to keep up to date."
+---
+
+OpenFlask asks GitHub what each person may do on each repository, and follows the answer. Your organization's teams
+and roles are the permissions. For people without a GitHub account, a small file grants access by email.
+
+## When you need this page
+
+- You are deciding who may start work, and on which repositories.
+- A product manager or designer without a GitHub account needs to ask for changes.
+- Someone leaves the company.
+
+## The rules
+
+Every request is checked the same way, whether it comes from the dashboard, the chat, the terminal, an agent, a label
+or a comment:
+
+<Steps>
+  <Step title="Owners and administrators may do everything">
+    The owner is named by `FACTORY_OWNER_EMAIL`. Everyone else starts as a member.
+  </Step>
+  <Step title="People with a GitHub account get what their role allows">
+    **Triage** or higher on a repository may start work there, follow up, retry, stop and cancel. **Read** may see
+    its tasks. **Write** is needed to [merge](/features/merge). The account is the one linked on their profile, or
+    the one found by their company email.
+  </Step>
+  <Step title="People without a GitHub account get what the access file grants">
+    `run` to start and follow work, or `view` to see it, per repository. See [Access](/config/access).
+  </Step>
+  <Step title="Everyone else gets nothing">
+    Tasks you may not see do not appear and cannot be opened.
+  </Step>
+</Steps>
+
+{/* Screenshot: the account menu in the dashboard showing the signed-in person's role and linked GitHub account. */}
+
+## Good to know
+
+- If your organization's base permission on GitHub is **Write**, every member may run work on every repository,
+  because that is what GitHub says.
+- GitHub's answer is kept for 5 minutes. If GitHub cannot be reached, nothing is granted.
+- When someone is removed from the organization, their access, tokens included, ends within 10 minutes, if the
+  GitHub App can read organization members.
+
+## Who can sign in at all
+
+Sign-in decides who exists in OpenFlask: company Google accounts, members of your GitHub organization, or listed
+addresses. See [Google](/integrations/google-sign-in) and [GitHub](/integrations/github-sign-in).
+
+## Limit what each way of asking may do
+
+Separately from people, your company can limit what the terminal, agents and the chat may do, for example that a
+token may not merge. See [Triggers](/config/triggers#what-a-way-of-asking-may-do-can).

@@ -1,0 +1,45 @@
+---
+title: "Let anyone ask for a change"
+description: "A product manager asks in the chat, without a GitHub account. The change gets the same checks and review."
+---
+
+**The situation.** Product managers, designers and support leads see small things that need changing: a label, a
+default, a message. Each one becomes a ticket in an engineer's queue.
+
+**What you get.** They ask in the web chat, in plain words. The change goes through the same checks and review as an
+engineer's, and an engineer only looks at a finished pull request.
+
+## How to set it up
+
+<Steps>
+  <Step title="Let them sign in">
+    Use [Google sign-in](/integrations/google-sign-in): everyone with a company address can sign in. With GitHub
+    sign-in, everyone needs a GitHub account.
+  </Step>
+  <Step title="Grant them repositories">
+    People without a GitHub account get access from your company's access file:
+
+    ```yaml .flask/acme/access.yaml
+    grants:
+      - person: maria@acme.com
+        repos: [web-app, marketing-site]
+        role: run
+    ```
+
+    See [Access](/config/access).
+  </Step>
+  <Step title="They ask in the chat">
+    *"On marketing-site, change the pricing page's headline to 'Plans for every team'."* See
+    [Web chat](/features/web-chat).
+  </Step>
+</Steps>
+
+{/* Screenshot: the Chat tab with a product manager's request, the assistant starting the task, and the task ready
+with its pull request a few minutes later. */}
+
+## Tips
+
+- Engineers keep the last word: nothing is merged until someone with write access merges it.
+- Start with `view` for people who only want to follow work, and `run` for those who ask for it.
+
+**Uses:** [Web chat](/features/web-chat), [Who can do what](/features/access), [Access](/config/access).

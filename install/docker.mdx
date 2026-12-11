@@ -1,0 +1,133 @@
+---
+title: "Docker"
+description: "For administrators: deploy OpenFlask for your company on a server with Docker."
+---
+
+A team deployment runs on a server that is always on, so agents keep working while laptops are off. Everyone signs in
+with their company account, shares one board, and may do what their role on GitHub allows.
+
+<Info>
+  One deployment serves one company. To serve several organizations, run an instance for each.
+</Info>
+
+## What you need
+
+| | For |
+|---|---|
+| A Linux server with Docker and Node.js 22+ | The worker, the server and the agents' containers |
+| A domain name and TLS certificate | Serving the dashboard and the web chat to your team |
+| A GitHub organization | Repositories, branches and pull requests |
+| GitHub Issues or Linear | Starting work from issues |
+| Google Workspace or GitHub | Sign-in |
+| A model provider key | The agents |
+
+Size the server for the agents you run at once: each works in its own container, sized by `FACTORY_SANDBOX_MEMORY`
+and `FACTORY_SANDBOX_CPUS`. See [Scaling](/config/scaling).
+
+## Deploy
+
+<Steps>
+  <Step title="Install and start">
+    On the server:
+
+    ```bash
+    git clone https://github.com/embleo/openflask.git && cd openflask
+    touch .env
+    docker compose up -d                         # MySQL and Temporal
+    bash scripts/setup-temporal.sh
+    npm install && npm run build
+    npm run db:migrate
+    docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev .
+    ```
+
+    Add your model key and a secret to `.env`:
+
+    ```bash .env
+    DEEPSEEK_API_KEY=sk-...
+    FACTORY_SECRET=...                           # openssl rand -hex 24
+    ```
+  </Step>
+  <Step title="Connect GitHub">
+    Create the GitHub App OpenFlask works as. See [GitHub](/integrations/github).
+  </Step>
+  <Step title="Connect your issue tracker">
+    [GitHub Issues](/integrations/github-issues) or [Linear](/integrations/linear).
+  </Step>
+  <Step title="Turn on sign-in">
+    [Google](/integrations/google-sign-in) or [GitHub](/integrations/github-sign-in). Name the owner, who gets
+    every permission on first sign-in:
+
+    ```bash .env
+    FACTORY_OWNER_EMAIL=you@acme.com
+    ```
+  </Step>
+  <Step title="Create your namespace">
+    Your company's configuration lives in `.flask/<namespace>/`, over the shipped defaults:
+
+    ```bash .env
+    FACTORY_NAMESPACE=acme
+    ```
+
+    Keep it in its own repository or in version control. See [Configuration](/config/overview).
+  </Step>
+  <Step title="Register a repository and test the loop">
+    ```bash
+    npm run factory -- setup web-app --repo git@github.com:acme/web-app.git --check "npm test" --tracker github
+    npm run factory -- doctor
+    npm run factory -- start web-app "Add a health endpoint" --issue acme/web-app#123
+    ```
+
+    `doctor` checks every part live. The task should push a `flask/…` branch, open a pull request and update the
+    issue.
+  </Step>
+  <Step title="Run the services">
+    Run these three under your process manager, such as systemd, so they restart with the server:
+
+    | Command | Runs |
+    |---|---|
+    | `npm run worker` | The worker |
+    | `npm run control` | Dashboard, API and MCP on port 4141 |
+    | `npm run manager` | The web chat's agent |
+  </Step>
+  <Step title="Serve it to your team">
+    Let the server listen beyond the machine, and turn on work from issues:
+
+    ```bash .env
+    FACTORY_API_HOST=0.0.0.0
+    FACTORY_MANAGER_PROXY_HOST=0.0.0.0
+    FACTORY_INTAKE=1
+    ```
+
+    Put both ports behind your TLS proxy under the same host name: port 4141 for the dashboard and port 4143 for
+    the web chat. Pass the `Host` header on unchanged. Without sign-in, the server refuses to listen beyond the
+    machine.
+
+    {/* Screenshot: the sign-in page at the company's address, with the "Sign in with Google" button. */}
+  </Step>
+  <Step title="Invite your team">
+    There are no invitations: people who match your sign-in rules are let in on first sign-in. Send developers to
+    [Use it from your coding agent](/install/your-agent).
+  </Step>
+</Steps>
+
+## A test instance beside production
+
+An instance is set apart by its `.env` file and its namespace. Run a second one from the same checkout:
+
+```bash
+cp .env .env.test               # a different database name, tracker and namespace
+FACTORY_ENV_FILE=.env.test npm run db:migrate
+FACTORY_ENV_FILE=.env.test npm run worker
+FACTORY_ENV_FILE=.env.test npm run control
+```
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Configuration" icon="sliders" href="/config/overview">
+    Agents, pipelines, triggers and repositories for your company.
+  </Card>
+  <Card title="Scaling" icon="arrows-up-down" href="/config/scaling">
+    More workers, more agents at once, shared storage.
+  </Card>
+</CardGroup>

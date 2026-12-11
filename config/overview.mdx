@@ -43,9 +43,17 @@ Every file refuses a setting it does not know, and says which.
   <Card title="Pipelines" icon="diagram-project" href="/config/pipelines">How a task is done, as a graph.</Card>
   <Card title="Triggers" icon="bolt" href="/config/triggers">What starts work, and what each way may do.</Card>
   <Card title="Repositories" icon="code-branch" href="/config/repositories">What OpenFlask works on, and how to build it.</Card>
+  <Card title="Schedules" icon="calendar" href="/config/schedules">Work on a timetable.</Card>
   <Card title="Access" icon="key" href="/config/access">People without a GitHub account.</Card>
-  <Card title="Schedules" icon="calendar" href="/usage/schedules">Work on a timetable.</Card>
+  <Card title="Environment variables" icon="terminal" href="/config/environment">Keys, sign-in and server settings.</Card>
+  <Card title="Scaling" icon="arrows-up-down" href="/config/scaling">More workers, more agents, shared storage.</Card>
 </CardGroup>
+
+## Check a change before it runs
+
+- Every file refuses a setting it does not know, and the server refuses to start, naming the file and the field.
+- The dashboard's [Pipelines, Skills, Agents and Repos](/dashboard/configuration) tabs draw what the files say.
+- `npm run factory -- doctor` checks the whole setup.
 
 ## Sandbox images
 

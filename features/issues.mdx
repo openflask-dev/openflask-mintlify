@@ -1,0 +1,94 @@
+---
+title: "Start work from issues"
+description: "Label an issue and OpenFlask works on it, keeping the issue up to date until the pull request is merged."
+---
+
+Add the `flask` label to a GitHub or Linear issue, and OpenFlask starts a task for it. The issue's title and text
+are the task. The issue then follows the work: its state moves along, one status comment is kept up to date, and it is
+closed when the pull request is merged.
+
+## When to use it
+
+- Your team already plans work as issues, and you want agents to pick up some of them.
+- Someone triaging a backlog decides which issues an agent should take, by labelling them.
+- You want a record of the request, the discussion and the pull request in one place.
+
+For something you have not written down yet, [the web chat](/features/web-chat) or
+[your terminal](/features/terminal-and-agent) is quicker.
+
+## How to use it
+
+<Steps>
+  <Step title="Write the issue so it stands on its own">
+    Say what should change, how you will know it is right, and anything the agent must not touch. The agent reads
+    the issue, not your mind.
+  </Step>
+  <Step title="Add the label">
+    Add `flask` to the issue. Within about 30 seconds a task starts, and OpenFlask adds a status comment to the issue.
+
+    {/* Screenshot: a GitHub issue with the flask label, and OpenFlask's status comment below it showing the task
+    in Build. */}
+  </Step>
+  <Step title="Follow it on the issue or the dashboard">
+    The status comment is edited in place as the task moves: building, checking, reviewing, ready. When the task is
+    ready, the comment links the pull request.
+
+    {/* Screenshot: the same status comment once the task is Ready: rounds, review approved, cost and the pull
+    request link. */}
+  </Step>
+  <Step title="Merge the pull request">
+    Review it as you would any other, then merge it yourself or [ask OpenFlask to](/features/merge). The issue is
+    marked done.
+  </Step>
+</Steps>
+
+## Choose the pipeline with a label
+
+| Labels on the issue | What runs |
+|---|---|
+| `flask` | The [standard](/concepts#pipeline) pipeline: build, check, review |
+| `flask` and `bug` | [Fix a reported bug](/features/bugfix): reproduce it first |
+| `flask:plan` | [Plan first](/features/plan-first), then wait for your go-ahead |
+| `flask:bugfix` | Fix a reported bug |
+| `flask` on an issue with sub-issues | A [work stream](/features/work-streams): every sub-issue, into one pull request |
+
+OpenFlask creates the labels it accepts in the GitHub repositories it watches. For Linear, see
+[Linear](/integrations/linear).
+
+## What the issue shows
+
+| Task | GitHub issue | Linear issue |
+|---|---|---|
+| Working | Status comment updated | **In Progress** |
+| Ready, pull request open | Comment links the pull request | **In Review** |
+| Merged | Closed | **Done** |
+| Handed to a person | Comment with the handoff | **Taken over** |
+
+The pull request says `Closes owner/repo#n` on GitHub, or `Fixes ENG-12` for Linear, so the issue is linked both
+ways.
+
+## Talk to it from the issue
+
+A comment that starts with `/flask` asks for a [follow-up](/features/follow-ups) on the same branch and pull request:
+
+```text
+/flask also return 503 while the database is starting
+```
+
+## Who may start work
+
+The person who added the label is checked like anyone else: by their role on the repository on GitHub, or by what
+your company grants them. People who label issues before ever signing in are recognized by their GitHub account or
+Linear email, and the work is credited to them. See [Access](/features/access).
+
+## Turn it on
+
+Starting work from issues spends money, so a deployment starts with it off. The administrator sets
+`FACTORY_INTAKE=1` on the server. See [Environment variables](/config/environment).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="GitHub Issues" icon="github" href="/integrations/github-issues">Connect GitHub Issues.</Card>
+  <Card title="Linear" icon="list-check" href="/integrations/linear">Connect Linear.</Card>
+</CardGroup>

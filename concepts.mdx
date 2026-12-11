@@ -1,0 +1,85 @@
+---
+title: "Concepts"
+description: "Tasks, jobs, pipelines, agents, checks and outcomes: the ideas the rest of the documentation builds on."
+---
+
+## Task and job
+
+A **task** is a request to change one repository: *add a health endpoint*, *fix issue #412*. Each time OpenFlask
+works on a task is a **job**, with its own id, budget and record. A task's first job opens a pull request;
+[follow-ups](/features/follow-ups), merges and CI fixes are more jobs on the same branch and pull request.
+
+| Id | Names | Example |
+|---|---|---|
+| `tck-…` | A task. Its branch is `flask/<task id>-<what it does>` | `tck-3f9a01bc`, on `flask/tck-3f9a01bc-add-dark-mode` |
+| `run-…` | A job. Commands such as `flask status <job>` take this one | `run-77d2e410` |
+
+## Pipeline
+
+A **pipeline** decides how a task is done: which agent builds, which checks run, who reviews, and what happens on
+every outcome. It is a YAML file your team owns. The worker runs exactly that file, and the dashboard draws it.
+
+The `standard` pipeline:
+
+```mermaid
+flowchart LR
+  build[Build] -->|done| check[Check code]
+  check -->|pass| review[Review]
+  check -->|fail, up to 3 times| build
+  review -->|changes, up to 2 times| build
+  review -->|approve| ready([Ready])
+  check -->|protected path or secret| rejected([Rejected])
+  build -->|blocked| handoff[Handoff]
+  handoff --> taken([Taken over])
+```
+
+| Pipeline | Use it for |
+|---|---|
+| `standard` | A clear task: build, check, review, pull request. |
+| `plan` | A large or vague task: [plan first](/features/plan-first) and wait for a go-ahead. |
+| `bugfix` | A reported bug: [reproduce it first](/features/bugfix), then fix it. |
+| `verify` | A branch you wrote: [have it checked and reviewed](/features/verify). |
+| `merge` | Land a finished pull request, [resolving conflicts](/features/merge). |
+
+## Agents and skills
+
+An **agent** is a role with a model, a budget, a time limit and instructions. Five roles ship: **builder** (the only
+one that writes code), **reviewer**, **planner**, **triage** and **handoff**. **Skills** are instructions agents
+follow, such as test-driven development or code review, pinned to a version so every agent uses the same one.
+
+## Checks
+
+The **code check** is a script, not an agent. It runs in a fresh container after every build: it confirms something
+changed, that no protected path was touched and no secret was added, and runs the repository's check command, such as
+`npm test`.
+
+## Triggers
+
+A **trigger** says what starts work and which pipeline it runs: a labelled issue, a chat message, the command line, a
+failed CI check, a schedule, or another task finishing. See [Automations](/features/automations).
+
+## Outcomes
+
+Every job ends in one of a few outcomes:
+
+| Outcome | Meaning |
+|---|---|
+| **Ready** | Checks passed and the review approved. A pull request is open. |
+| **Done** | Merged. |
+| **Unchanged** | Nothing needed changing. No pull request. |
+| **Taken over** | It could not finish. The branch and a written handoff are with a person. |
+| **Blocked** | Nothing moves until a person acts. |
+| **Rejected** | It touched a protected path or contained a secret. Nothing was pushed. |
+
+Nothing is merged unless someone asks, or a trigger you wrote does. All outcomes are in
+[Outcomes](/reference/outcomes).
+
+## Durable by design
+
+Every job is a [Temporal](https://temporal.io) workflow. Each step is recorded as it finishes, so a crash, a timeout
+or a restart costs only the step it happened in. See [Execution history](/features/history).
+
+## Namespaces
+
+Your configuration lives in `.flask/<namespace>/`, layered over the shipped defaults in `.flask/default/`. You write
+only what differs. See [Configuration](/config/overview).

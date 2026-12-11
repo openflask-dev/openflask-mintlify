@@ -1,0 +1,70 @@
+---
+title: "Schedules"
+description: "Recurring work on a timetable, with an owner and a budget per run and per month."
+---
+
+A schedule starts the same task on a timetable, on one or many repositories: every weekday at 3am, every Monday, the
+first of the month. Each schedule has an owner who is accountable for it, and limits on what it may spend.
+
+## When to use it
+
+- Dependency updates across many repositories.
+- Routine checks: documentation that drifted from the code, flaky tests, unused feature flags.
+- Anything you would otherwise put on a calendar reminder.
+
+For a single task at a later time, use [Start later](/features/start-later).
+
+## How to use it
+
+<Steps>
+  <Step title="Write the schedule">
+    An administrator adds one file per schedule to your company's configuration:
+
+    ```yaml .flask/acme/schedules/dependency-update.yaml
+    name: Weekday dependency update
+    schedule: "0 3 * * 1-5"          # every weekday at 03:00
+    timezone: Europe/Warsaw
+    projects: [web-app, api, billing]
+    pipeline: maintenance
+    prompt: Update dependencies to the latest compatible versions and fix what breaks.
+    owner: you@acme.com
+    budgetUsd: 3                     # per run and repository
+    monthlyBudgetUsd: 40             # all its runs this month
+    ```
+
+    Every option is in [Schedules configuration](/config/schedules).
+  </Step>
+  <Step title="Restart the worker">
+    The timetable is set when the worker starts.
+  </Step>
+  <Step title="Follow and steer it">
+    The dashboard's [Schedules](/dashboard/schedules) tab shows each schedule, its next run, what it spent this month
+    and its history, with **Run now**, **Pause** and **Resume**. Tasks it starts are marked **scheduled** on the
+    board.
+
+    {/* Screenshot: the Schedules tab with the dependency update schedule open: next run, the month's spending against
+    its limit, and the last five runs per repository. */}
+  </Step>
+</Steps>
+
+## When a run is skipped
+
+- The previous run on that repository is still working, or its pull request is still open.
+- The owner has never signed in, is no longer admitted, or may not run work on the repository.
+- The month's budget is spent.
+- Three failed runs in a row on a repository pause it until someone resumes it.
+
+If the server was off at the time, the run happens once it is back, within a day.
+
+## Nothing to do is fine
+
+Use the `maintenance` request, as above. A run that finds nothing to change ends **Unchanged**, with no pull request.
+
+## From the terminal
+
+```bash
+flask schedules               # the schedules you can see
+flask schedules pause <id>    # stop one
+```
+
+Running and resuming spend money, so they are done in the signed-in dashboard only.

@@ -1,0 +1,35 @@
+---
+title: "Outcomes"
+description: "How a job can end, and what OpenFlask does in each case."
+---
+
+| Outcome | Meaning | Work pushed |
+|---|---|---|
+| **Ready** | Checks passed and the review approved. A pull request is open | Yes |
+| **Done** | Merged, by the merge pipeline or by anyone | Yes |
+| **Unchanged** | Nothing needed changing. No pull request | Nothing to push |
+| **Taken over** | It could not finish, a plan waits for a go-ahead, or a branch of yours passed its checks. A person has it now | Yes |
+| **Blocked** | Nothing moves until a person acts | Yes |
+| **Rejected** | A protected path was changed or a secret was found | No |
+| **Stopped** | Someone stopped it; its work is kept | Yes |
+| **Failed** | Something broke, such as an agent error | Yes |
+| **Cancelled** | Someone cancelled it | No |
+
+Work is pushed after a scan for secrets. The linked issue follows the outcome; see
+[Start work from issues](/features/issues#what-the-issue-shows).
+
+Nothing is ever merged unless someone asks, or a trigger you wrote does. Every outcome can start an
+[automation](/features/automations).
+
+## On the board
+
+| Column | Outcomes |
+|---|---|
+| **Taken over** | Taken over, blocked |
+| **Ready** | Ready |
+| Off the board, in [Streams](/dashboard/streams) | Done, unchanged, rejected, stopped, failed, cancelled, and any task whose pull request was merged or closed |
+
+## Verify
+
+A [verify](/features/verify) job ends as **Taken over** when the branch passed ("checked"), or when only a protected
+path changed ("needs approval"); as **Blocked** with findings for you; or as **Rejected** for a secret.

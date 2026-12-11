@@ -1,85 +1,98 @@
 ---
-title: "Run it locally"
-description: "The whole platform on one machine, with Docker. No sign-in; it listens on your machine only."
+title: "Try it on your machine"
+description: "Run the whole of OpenFlask on one machine with a single command. No accounts, no sign-in."
 ---
 
-Running locally is the quickest way to try OpenFlask, to work alone, or to develop pipelines before you share them.
-Everything binds to `localhost` and nothing asks you to sign in.
+Use this to try OpenFlask, to work on your own, or to develop your team's pipelines before you share them. Everything
+runs on your machine and listens only there.
+
+## Before you start
+
+| You need | Check with |
+|---|---|
+| Docker, running | `docker info` |
+| Node.js 22 or newer | `node --version` |
+| git | `git --version` |
+| An API key for a model provider | DeepSeek by default; see [Models](/integrations/models) for others |
+
+## Start
+
+```bash
+git clone https://github.com/embleo/openflask.git && cd openflask && npm start
+```
+
+The first run asks for your model key, then:
+
+1. writes your settings to `.env`, with a generated secret,
+2. starts the database and Temporal in Docker,
+3. prepares the database,
+4. builds the image agents work in (this takes a few minutes, once),
+5. creates the `scratch` practice repository,
+6. starts the worker, the server and the web chat, and opens the dashboard.
+
+Press **Ctrl+C** to stop. Run `npm start` again to carry on: your tasks and settings are kept.
+
+{/* Screenshot: the terminal during the first npm start, showing each of the six steps reported as it completes. */}
 
 ## What runs
 
-| Service | Address | Started by |
-|---|---|---|
-| Temporal and its UI | gRPC `localhost:7233`, UI [localhost:8233](http://localhost:8233) | `docker compose up -d` |
-| MySQL 8 | `127.0.0.1:3307` (user `root`, password `factory-local`) | `docker compose up -d` |
-| Worker | runs pipelines, starts sandboxes | `npm run worker` |
-| Server | dashboard, REST API, MCP on [127.0.0.1:4141](http://127.0.0.1:4141) | `npm run control` |
-| Web chat | its own port, 4143 | `npm run manager` |
+| Part | Address |
+|---|---|
+| Dashboard, REST API and MCP server | [http://127.0.0.1:4141](http://127.0.0.1:4141) |
+| Web chat | Port 4143, shown in the dashboard's **Chat** tab |
+| Temporal UI | [http://localhost:8233](http://localhost:8233) |
+| MySQL | `127.0.0.1:3307` |
 
-## Install
+<Tip>
+  Open [http://127.0.0.1:4141/?mock](http://127.0.0.1:4141/?mock) to see the dashboard filled with sample tasks in
+  every state, without running any.
+</Tip>
 
-<Steps>
-  <Step title="Clone and start the stack">
-    ```bash
-    git clone https://github.com/embleo/openflask.git && cd openflask
-    touch .env
-    docker compose up -d
-    bash scripts/setup-temporal.sh
-    npm install && npm run build
-    npm run db:migrate
-    ```
-  </Step>
-  <Step title="Add your keys">
-    ```bash .env
-    DEEPSEEK_API_KEY=sk-...
-    FACTORY_SECRET=any-long-random-string
-    ```
-    Start with an empty `.env` and add variables as you need them. `.env.example` lists every one, see
-    [Environment variables](/reference/environment).
-  </Step>
-  <Step title="Build the sandbox image">
-    ```bash
-    docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev .
-    ```
-    Rebuild it after changing agent instructions or skills.
-  </Step>
-  <Step title="Start the services">
-    ```bash
-    npm run worker     # terminal 1
-    npm run control    # terminal 2
-    npm run manager    # terminal 3, optional: the web chat
-    ```
-  </Step>
-  <Step title="Check everything">
-    ```bash
-    npm run factory -- doctor
-    ```
-    `doctor` checks each part live and prints a pass or fail list. Fix every failure before going on.
-  </Step>
-</Steps>
+## Work on your own repositories
 
-## Your first repository
+`scratch` is a local repository; its work stays on your machine. To work on a repository on GitHub, with branches
+pushed and pull requests opened, [connect GitHub](/integrations/github) and
+[register the repository](/config/repositories).
 
-Agents push to bare git mirrors kept in `.factory/mirrors/`. Make one for a repository on your machine:
+To work on a repository on your disk without GitHub, make a local mirror of it:
 
 ```bash
 npm run factory -- mirror web-app ~/code/web-app
-npm run factory -- start web-app "Add a health endpoint"
-npm run factory -- status <job>
 ```
 
-To work on GitHub repositories, with branches pushed and pull requests opened, connect a
-[GitHub App](/install/github).
+## Start each part yourself
 
-## Stop and clean up
+<Accordion title="The steps npm start runs, one by one">
+  ```bash
+  touch .env                                   # then add DEEPSEEK_API_KEY and FACTORY_SECRET
+  docker compose up -d                         # MySQL and Temporal
+  bash scripts/setup-temporal.sh               # once per database
+  npm install && npm run build
+  npm run db:migrate
+  docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev .
+  npm run factory -- mirror scratch
+  npm run worker                               # in its own terminal
+  npm run control                              # in its own terminal
+  npm run manager                              # in its own terminal: the web chat
+  ```
+
+  `npm run factory -- doctor` checks every part and prints what is missing.
+</Accordion>
+
+## Stop and remove
 
 ```bash
-docker compose down        # stop
-docker compose down -v     # stop and delete the data volume
+docker compose down        # stop the database and Temporal
+docker compose down -v     # stop them and delete all data
 ```
 
-<Note>
-  The data lives in the `factory_mysql-data` Docker volume. Docker gives each sandbox network its own subnet and has
-  room for about 30 by default; for more jobs at once, add address pools in Docker's `daemon.json`
-  (`default-address-pools`).
-</Note>
+## Next
+
+<CardGroup cols={2}>
+  <Card title="Use it from your coding agent" icon="terminal" href="/install/your-agent">
+    Point the `flask` client at `http://127.0.0.1:4141`.
+  </Card>
+  <Card title="Deploy it for your team" icon="server" href="/install/docker">
+    Sign-in, GitHub and a server that is always on.
+  </Card>
+</CardGroup>

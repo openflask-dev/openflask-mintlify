@@ -1,0 +1,49 @@
+---
+title: "Plan first"
+description: "For large or vague tasks: an agent writes a plan and waits for your go-ahead before anything is built."
+---
+
+The `plan` pipeline runs a planner instead of a builder. It reads the repository and the task, writes a short plan,
+and stops. Nothing is built until you answer: approve it as written, or correct it.
+
+## When to use it
+
+- The task is large: several files, a new module, a migration.
+- The task is vague, and you want to see what the agent understood before it spends money building it.
+- Several approaches are possible and you want to choose.
+
+For a clear, contained task, the standard pipeline is faster.
+
+## How to use it
+
+<Steps>
+  <Step title="Ask for a plan">
+    <Tabs>
+      <Tab title="Issue">Add the label `flask:plan`.</Tab>
+      <Tab title="Terminal">`flask start web-app "Rework the billing module" --pipeline plan`</Tab>
+      <Tab title="Chat or agent">*"Plan it first: rework the billing module."*</Tab>
+    </Tabs>
+  </Step>
+  <Step title="Read the plan">
+    The plan is posted on the issue and in the task's panel on the dashboard. The task ends **Taken over**: it is
+    waiting for you.
+
+    {/* Screenshot: an issue with the planner's plan as a comment: the approach, the files it will change, the risks
+    and open questions. */}
+  </Step>
+  <Step title="Answer it">
+    Reply with a follow-up. To build it as written:
+
+    ```text
+    /flask go ahead
+    ```
+
+    Or correct it: *"/flask go ahead, but keep the old endpoint for one release"*. The plan is built as a follow-up,
+    on the same branch and pull request, through the usual checks and review.
+  </Step>
+</Steps>
+
+## Build approved plans automatically
+
+To skip the wait for a repository, write a trigger that builds a plan as soon as it is proposed. See
+[Automations](/features/automations).

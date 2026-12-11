@@ -1,0 +1,37 @@
+---
+title: "Fix failed CI"
+description: "When a check fails on a pull request OpenFlask opened, an agent reads the log and pushes a fix to the same branch."
+---
+
+OpenFlask's own code check builds the code and runs its quick tests. Everything else, such as integration tests,
+linters and deployments, is your repository's CI. When one of those checks fails on a pull request OpenFlask opened,
+the server starts a follow-up with the check's name and the end of its log, and says so on the pull request.
+
+## When it helps
+
+- Your CI runs tests OpenFlask's quick check does not: integration tests, end-to-end tests, other platforms.
+- A dependency or the base branch changed under the pull request.
+
+It is on wherever the server reads comments; there is nothing to ask for.
+
+{/* Screenshot: a pull request with a failed GitHub Actions check, OpenFlask's comment saying it is fixing it, and
+the new commit with the check passing. */}
+
+## The rules it follows
+
+- **Required checks decide.** The checks your branch rules require decide; where none are required, any failed check
+  does.
+- **It waits.** Nothing starts until those checks have finished.
+- **Two tries.** After two tries on a task it comments "over to you" and stops.
+- **It stays out of people's work.** Once someone else has pushed to the branch, it does not act. It never acts on a
+  branch you gave it to [verify](/features/verify).
+
+## What it needs
+
+The GitHub App needs read access to **Checks** and **Actions**. Logs are read for GitHub Actions; other CI gives its
+summary. See [GitHub](/integrations/github).
+
+## Settings
+
+The number of tries is `attempts` in the `ci` trigger. To switch it off, give the `ci` trigger `enabled: false`. See
+[Triggers](/config/triggers).

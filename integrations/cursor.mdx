@@ -1,0 +1,41 @@
+---
+title: "Cursor"
+description: "Hand work to OpenFlask from Cursor, and run the team's pipelines in it."
+---
+
+## Connect it
+
+With the [client](/install/your-agent) installed and signed in:
+
+```bash
+flask setup cursor
+```
+
+This:
+
+- adds an MCP server named `flask` to `~/.cursor/mcp.json`, with full paths, since Cursor is often started without
+  your shell's `PATH`;
+- links the OpenFlask skill into `~/.agents/skills`.
+
+Restart Cursor, then check with `flask doctor`.
+
+{/* Screenshot: Cursor's MCP settings showing the flask server enabled, with its tools. */}
+
+## Use it
+
+Ask in plain words, in Cursor's agent:
+
+```text
+Delegate to OpenFlask on web-app: add a health endpoint.
+```
+
+See [From your terminal or agent](/features/terminal-and-agent).
+
+## Local runs in Cursor
+
+Cursor has no subagents, so in a [local run](/features/local-runs) the review steps also run in the main
+conversation.
+
+## Remove it
+
+Delete the `flask` entry from `~/.cursor/mcp.json`, and the `flask` link in `~/.agents/skills`.

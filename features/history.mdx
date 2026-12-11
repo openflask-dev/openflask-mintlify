@@ -1,0 +1,42 @@
+---
+title: "Execution history"
+description: "Every task is a durable workflow. Nothing is lost on a restart, and every step is on record."
+---
+
+Every task runs as a [Temporal](https://temporal.io) workflow. Each step is recorded as it finishes, so a crash, a
+model timeout or a server restart costs only the step it happened in, and the task carries on from there. The same
+record answers, for any change an agent made: who asked, which agent wrote it, what the checks and review found, and
+what it cost.
+
+## When to use it
+
+- Someone asks why a line of code changed, and an agent wrote it.
+- You are reviewing how agents are doing: where they get stuck, what reviews keep finding, what things cost.
+- Something went wrong and you want to see exactly what an agent was told and what it did.
+
+## Where to find it
+
+| You want | Look at |
+|---|---|
+| A task's story, step by step | Its panel on the [Live board](/dashboard/live) |
+| Every piece of work, newest first | [Streams](/dashboard/streams) |
+| Every workflow, with its timeline and events | [Workflows](/dashboard/workflows) |
+| An agent's record: runs, spending, recent work | [Agents](/dashboard/configuration) |
+| The files an agent was given and produced | `flask artifacts <job>` |
+
+{/* Screenshot: a task's panel showing its full trail: who asked, build round 1 with a failed code check, round 2
+passing, the review with one finding and its answer, and the cost of each step. */}
+
+## What is kept for each task
+
+- The task as asked, and who asked.
+- For every step: the agent and model, its output, the diff, the code check's report, the review's findings and the
+  answers to them.
+- The agents' conversations.
+- The cost of every step.
+
+`flask artifacts <job>` lists the files, and `flask artifacts <job> <path>` prints one.
+
+## How long it is kept
+
+Finished workflows are kept in Temporal for 30 days. Task files are kept until you remove them.

@@ -1,0 +1,42 @@
+---
+title: "Troubleshooting"
+description: "Common problems, what causes them and how to fix them."
+---
+
+Start with the doctor. It checks every part live and says what is wrong:
+
+```bash
+npm run factory -- doctor     # on the server
+flask doctor                  # on a developer's machine
+```
+
+## Installing and running
+
+| Problem | Cause | Fix |
+|---|---|---|
+| The worker does not start | The sandbox image is missing | `docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev .` |
+| The server does not start, naming a file and field | A configuration file has a mistake or an unknown setting | Fix what it names |
+| The server does not start: no namespace | Namespace folders exist and none is named | Set `FACTORY_NAMESPACE` |
+| An agent names a skill that is not installed | A skill source changed, or the image is old | Rebuild the sandbox image |
+| Tasks wait with **no agent** in the Queue | All agents of that role are busy, or no worker runs | Raise `maxConcurrent`, or start a worker. See [Scaling](/config/scaling) |
+| New containers fail with an address error | Docker has run out of network subnets | Add `default-address-pools` in Docker's `daemon.json` |
+
+## Signing in
+
+| Problem | Cause | Fix |
+|---|---|---|
+| No sign-in page | `FACTORY_DB_HOST` is not set | Set it and run `npm run db:migrate` |
+| `redirect_uri is not associated` | The callback address does not match the OAuth app | Register the exact address you opened, ending in `/auth/google/callback` or `/auth/github/callback` |
+| `email domain is not allowed` | A Google account outside your Workspace domains | Add the domain, or the address to `FACTORY_ADMISSION_EMAILS` |
+| `flask` says the sign-in lapsed | 3 days unused, or 30 days old | `flask login` again |
+
+## Work
+
+| Problem | Cause | Fix |
+|---|---|---|
+| Labelled issues do nothing | Intake is off | `FACTORY_INTAKE=1` on the server |
+| Linear labels or states fail with 403 | The application may not create them | `npm run factory -- linear-labels` and `linear-states` with `LINEAR_API_KEY` |
+| A follow-up fails: both sides moved | People and OpenFlask both changed the branch | Bring the branch together by hand, then ask again |
+| The code check fails reaching a host | It is not on the allow list | Add it to the repository's `egress`. See the task's `egress-blocked.log` |
+| A merge stops: checks never started | CI did not start within 3 minutes, for example GitHub Actions being down | Ask again later |
+| A task was rejected | A protected path was changed, or a secret was found | Read the code check's report in the task's panel |

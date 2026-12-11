@@ -1,55 +1,85 @@
 ---
-title: "CLI"
-description: "Every command of the flask client, and the operator's commands on the server."
+title: "flask command"
+description: "Every command of the flask client. What you may do follows your role on each repository."
 ---
 
-## The client
+Install it with [Use it from your coding agent](/install/your-agent).
 
-Install it with [Install the client](/usage/client). What you may do follows your role on each repository.
+## Set up
 
 | Command | What it does |
 |---|---|
-| `flask login [url]` / `logout` / `whoami` | Sign in through the browser, sign out, show who you are |
-| `flask setup [agent...]` | Connect your coding agents and install the skill |
+| `flask login [url]` | Sign in through the browser. `--token` to paste a personal access token instead |
+| `flask logout` | Sign out, here and on the server |
+| `flask whoami` | Who you are signed in as |
+| `flask setup [agent...]` | Connect your coding agents: `claude`, `codex`, `opencode`, `cursor`. All found, if none named |
 | `flask doctor [--json]` | What is set up and what is missing |
 | `flask projects` | The repositories you can work on |
-| `flask start <project> "<task>"` | Give work to OpenFlask from your clone: finishes yours, or starts new |
-| `flask finish <project> "<what is left>"` | Continue from your commits; never starts anything new |
-| `flask run [--local] "<task>"` / `next` / `done <outcome> "<summary>"` / `run --stop` | Run a pipeline on your machine |
-| `flask pull <job>` | Carry a job from the server on here |
-| `flask standards [refresh]` | The pipelines kept on your machine |
-| `flask reporting [on\|off]` | Whether local runs are recorded on the server |
-| `flask watch <job>` / `say <job> "<message>"` | Follow the agent, tell it something |
-| `flask verify <project> <branch> "<what it does>"` | Have a branch you pushed checked |
-| `flask list` / `status <job>` / `result <job>` | Follow jobs |
-| `flask wait <job>` | Wait until it ends |
-| `flask artifacts <job> [path]` | Its diffs, reports and transcripts |
-| `flask checkout <job> [--print]` | Get its branch into the clone you are in |
-| `flask followup <job> "<message>"` | More work on the same branch and pull request |
-| `flask stop <job>` / `retry <job>` / `cancel <job>` | End and keep the work, run again, cancel |
-| `flask schedules` / `schedules pause <id>` | List scheduled work, or pause one |
-| `flask merge <job> [--how <name>]` | Merge the job's pull request |
-| `flask mcp` | The MCP server your agent runs |
 
-Your sign-in is saved in `~/.config/openflask/config.json`; `OPENFLASK_URL` and `OPENFLASK_TOKEN` override it.
-
-## The server
-
-The operator's commands run in the server's checkout and talk to Temporal directly:
+## Hand over work
 
 | Command | What it does |
 |---|---|
-| `npm run worker` | The worker that runs pipelines |
-| `npm run control` | Dashboard, REST API and MCP on port 4141 |
-| `npm run manager` | The web chat's agent |
-| `npm run db:migrate` | Create or update the database tables |
-| `npm run factory -- doctor` | Check every part of the setup, live |
-| `npm run factory -- setup <id> --repo <url> --check "<cmd>" --tracker <github\|linear>` | Register a repository |
-| `npm run factory -- mirror <id> [path]` | Make a local mirror of a repository |
-| `npm run factory -- start <project> "<task>" [--pipeline <id>] [--issue <ref>]` | Start a job |
-| `npm run factory -- listen 30` | Start jobs for labelled issues, every 30 seconds |
-| `npm run factory -- schedules` / `schedules run\|pause\|resume <id>` | Scheduled work |
-| `npm run factory -- prebuild <id>` | Rebuild a repository's prebuilt image now |
-| `npm run factory -- linear-states` | Create the Linear workflow states |
+| `flask start <project> "<task>"` | Start a task. Continues from your commits if your clone has some |
+| `flask start ... --pipeline <name>` | Run another pipeline, such as `plan` or `bugfix` |
+| `flask start ... --issue <id>` | Link an issue |
+| `flask start ... --base <branch>` | Start from, and target, another branch |
+| `flask start ... --fresh` | Start from the base branch even though your clone has commits |
+| `flask start ... --in 15m` or `--at 16:00` | [Start later](/features/start-later) |
+| `flask finish <project> "<what is left>"` | [Finish what you started](/features/finish). Never starts anything new |
+| `flask verify <project> <branch> "<what it does>"` | [Check a branch you wrote](/features/verify) |
+| `flask stream <project> <issue>` | Start a [work stream](/features/work-streams) |
 
-`--env <file>` or `FACTORY_ENV_FILE` picks the environment file.
+## Follow work
+
+| Command | What it does |
+|---|---|
+| `flask list` | Your tasks and their state |
+| `flask status <job>` | Its step, round, cost and branch |
+| `flask wait <job>` | Wait until it ends |
+| `flask result <job>` | How it ended: outcome, branch, commit and cost |
+| `flask artifacts <job> [path]` | Its diffs, reports and transcripts |
+| `flask checkout <job> [--print]` | Get its branch into the clone you are in, with the summary and open findings |
+| `flask watch <job>` | Follow its agent as it works |
+| `flask say <job> "<message>"` | Send its agent a message |
+| `flask streams` | How your work streams are going |
+| `flask queue` | Starts waiting for their time |
+| `flask schedules` | Schedules you can see |
+
+## Change work
+
+| Command | What it does |
+|---|---|
+| `flask followup <job> "<message>"` | More work on the same branch and pull request |
+| `flask stop <job>` | End the run, keep the work |
+| `flask retry <job>` | Run it again |
+| `flask cancel <job>` | End it and drop what is queued |
+| `flask merge <job> [--how <name>]` | Merge its pull request. Asking is the decision |
+| `flask reschedule <id> --in <15m> \| --at <16:00>` | Move a waiting start |
+| `flask unschedule <id>` | Take back a waiting start |
+| `flask schedules pause <id>` | Pause a schedule |
+
+## Run pipelines on your machine
+
+| Command | What it does |
+|---|---|
+| `flask run "<task>"` | Start a run in your clone, on a branch of its own. Takes `--pipeline`, `--issue`, `--project` and `--base` |
+| `flask run --stream <issue>` | Work through a work stream's sub-issues here |
+| `flask next [--accept]` | Run the checks and say what the next step is |
+| `flask done <outcome> "<summary>" [--commit "<message>"]` | The step in hand is finished |
+| `flask run --stop` | End the run here, keeping the branch |
+| `flask finish <project> "<what is left>"` | In a run here: the server carries it on at its step |
+| `flask pull <job>` | Stop a task on the server and carry it on here |
+| `flask standards [refresh]` | The pipelines kept on this machine; `refresh` takes the latest |
+| `flask reporting [on\|off]` | Whether local runs show on the team's board. On by default |
+
+## For your coding agent
+
+| Command | What it does |
+|---|---|
+| `flask mcp` | The MCP server your agent runs. See [MCP tools](/reference/mcp) |
+
+## Settings
+
+Your sign-in is saved in `~/.config/openflask/config.json`. `OPENFLASK_URL` and `OPENFLASK_TOKEN` override it.
+`BROWSER` names the browser to open.

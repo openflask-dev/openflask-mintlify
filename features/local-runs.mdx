@@ -1,0 +1,76 @@
+---
+title: "Run pipelines on your machine"
+description: "The team's pipelines, run in your own coding agent with your own model, recorded on the team's board."
+---
+
+Every pipeline your company runs on the server also runs on your machine, in your own coding agent. The pipelines,
+agent instructions, skills and check rules come from the server and are kept on your machine, so a run works even
+when the server cannot be reached. Nothing runs on the server.
+
+## When to use it
+
+- You want to work on the change yourself, with an agent beside you, but the team's way: the same steps, checks and
+  review.
+- The change needs your machine: local services, data or devices.
+- You are new to the team and want to work the way everyone else does from the first task.
+
+## How to use it
+
+<Steps>
+  <Step title="Take the team's pipelines">
+    ```bash
+    flask standards refresh
+    ```
+  </Step>
+  <Step title="Start a run in your clone">
+    Ask your agent:
+
+    ```text
+    Do this here, the company's way: add a pricing page.
+    ```
+
+    Or run `flask run "Add a pricing page"` in your clone. The run gets a branch of its own and says what the first
+    step is.
+  </Step>
+  <Step title="Work through the steps">
+    Build steps continue your conversation, so you work on them with your agent. Review steps start fresh, in a
+    subagent for that role. When a step is finished:
+
+    ```bash
+    flask done done "Added the pricing page"
+    ```
+
+    This commits, runs the checks in your clone, and says what comes next. `flask next` shows it again.
+
+    {/* Screenshot: Claude Code running a local pipeline: flask run, the build in the conversation, flask done with the
+    checks' output, and the review running in a subagent. */}
+  </Step>
+  <Step title="Finish">
+    When the pipeline ends, the branch is yours to push and open a pull request from, or to
+    [hand to the server](/features/hand-over).
+  </Step>
+</Steps>
+
+## Options
+
+| Command | Does |
+|---|---|
+| `flask run "<task>" --pipeline bugfix` | Run another pipeline |
+| `flask run --issue <id>` | Start from an issue |
+| `flask run --stream <issue>` | Work through a [work stream](/features/work-streams) here |
+| `flask run --stop` | End the run, keeping its branch |
+
+## Reported, or private
+
+```bash
+flask reporting on      # the default
+flask reporting off
+```
+
+With reporting on, each run shows on the team's board, marked **local**. What happens while the server cannot be
+reached is kept and sent later. With it off, nothing is sent.
+
+## What the checks run
+
+The same checks as on the server: protected paths, a scan for secrets and the repository's check command, in your
+clone. You see their output.

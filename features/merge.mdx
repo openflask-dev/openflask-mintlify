@@ -1,0 +1,73 @@
+---
+title: "Merge"
+description: "Land a finished pull request: the branch brought up to date, conflicts resolved and checked, all in one run."
+---
+
+When a task is ready, ask OpenFlask to merge its pull request. **Asking is the decision**: nothing asks again. The
+request starts a job on the `merge` pipeline, which runs to the merge and shows on the board like any job.
+
+## When to use it
+
+- The pull request is approved and you don't want to babysit it through a moving base branch.
+- There are conflicts, and resolving them is routine.
+- You merge many pull requests a day and want each one landed the same way.
+
+## How to use it
+
+<Tabs>
+  <Tab title="Dashboard">
+    Open the task and use **Merge**.
+
+    {/* Screenshot: a Ready task's panel with the Merge button, and the merge job that follows on the board. */}
+  </Tab>
+  <Tab title="Terminal">
+    ```bash
+    flask merge run-77d2e410
+    ```
+  </Tab>
+  <Tab title="Your agent">
+    *"Merge the health endpoint task."*
+  </Tab>
+</Tabs>
+
+## What happens
+
+<Steps>
+  <Step title="The branch is brought up to date">
+    If the base has moved, the branch is put on top of it, and OpenFlask waits for that commit's checks. If the base
+    moves again meanwhile, it looks again.
+  </Step>
+  <Step title="Conflicts are resolved">
+    An agent resolves them on OpenFlask's own branch. The code check and a review check the resolution.
+  </Step>
+  <Step title="It merges">
+    The pull request says who asked. The linked issue is marked done.
+  </Step>
+</Steps>
+
+## When it stops
+
+It merges nothing, and says why on the pull request, when:
+
+- a check failed, or the pull request is a draft;
+- checks never finished within 20 minutes, or none started within 3 minutes;
+- someone else pushed to the branch;
+- a conflict could not be resolved, or its resolution failed the checks or review.
+
+Your branch rules still apply: where an approving review is required, give it on GitHub first. A repository with no
+CI counts as passed, but only for the commit OpenFlask itself pushed.
+
+## Who may ask
+
+Your own GitHub account must be able to write to the repository. From the terminal or your agent, a token may merge
+only where your company allows it. From the web chat, merging is off unless your administrator turns it on.
+
+## Merge automatically
+
+For a repository that trusts its checks, a trigger can merge every task as soon as it is ready. See
+[Automations](/features/automations).
+
+## Settings
+
+The method (`rebase`, `squash` or `merge`), how long to wait, what to do when CI never starts, and whether to delete
+the branch afterwards are in the `merge` pipeline. See [Pipelines](/config/pipelines#merge-steps).

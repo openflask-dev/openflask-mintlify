@@ -1,0 +1,33 @@
+---
+title: "Workflows"
+description: "Every workflow OpenFlask has run, with a timeline of its activities, its events, input and result."
+---
+
+Every task, stream, schedule and local run is a [Temporal](https://temporal.io) workflow. The Workflows tab lists them
+all, so you can see what happened without opening Temporal's own interface.
+
+## When to use it
+
+- A task behaved unexpectedly and you want to see exactly what ran, in which order, and what failed.
+- You want to know how long steps take, or how often they are retried.
+
+## The list
+
+Filter and sort by status, type, repository, step, start, duration, number of events and cost.
+
+{/* Screenshot: the Workflows tab: the filter bar and a list of workflows with status, type, repository, duration and
+cost columns. */}
+
+## A workflow
+
+Click one for:
+
+- a **timeline** of its activities: queued, running, failed, cancelled, retried;
+- its **events**, as Temporal recorded them;
+- its **input** and **result**;
+- a link to the task.
+
+{/* Screenshot: one workflow's timeline: activities as bars across time, one retry marked, and the events list
+below. */}
+
+Link to a workflow directly with `/#workflows/<id>`.

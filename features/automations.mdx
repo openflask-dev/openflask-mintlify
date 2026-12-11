@@ -1,0 +1,71 @@
+---
+title: "Automations"
+description: "Chain work together: start a pipeline when a task becomes ready, a plan is proposed, or a pull request is merged."
+---
+
+Every task moves through events: a plan is proposed, a task becomes ready, a pull request is merged. A **trigger** can
+start a pipeline on any of them, so longer flows run without a person in between. Nothing like this is on until you
+write it.
+
+## When to use it
+
+- Merge automatically in repositories that trust their checks.
+- Build plans as soon as they are proposed, for a team that only wants plans as a record.
+- Start a follow-up task whenever a person comments on a pull request.
+
+## How to use it
+
+An administrator adds one file per automation to your company's triggers.
+
+<Tabs>
+  <Tab title="Merge when ready">
+    ```yaml .flask/acme/triggers/auto-merge.yaml
+    on: task.ready
+    repositories: [web-app]
+    takes: job
+    pipeline: merge
+    display:
+      name: Merge when ready
+      description: Merges web-app pull requests once checks and review pass.
+      behavior: Starts the merge pipeline for every task that ends ready.
+    ```
+  </Tab>
+  <Tab title="Build approved plans">
+    ```yaml .flask/acme/triggers/build-plan.yaml
+    on: task.plan-proposed
+    repositories: [web-app]
+    takes: job
+    pipeline: standard
+    instructions: The plan is approved as written. Build it.
+    display:
+      name: Build the plan
+      description: Builds every plan as soon as it is proposed.
+      behavior: Starts a follow-up that builds the plan.
+    ```
+  </Tab>
+</Tabs>
+
+{/* Screenshot: the Pipelines tab showing the "Merge when ready" trigger drawn from task.ready to the merge pipeline. */}
+
+## Events you can use
+
+| `on` | Fires when |
+|---|---|
+| `task.ready` | A task became ready to merge |
+| `task.plan-proposed` | A plan is waiting for a go-ahead |
+| `task.needs-person` | A task ended taken over or blocked |
+| `task.done` | A task was merged |
+| `task.closed` | A task's pull request was closed without merging |
+| `pr.merged`, `pr.closed` | The task's pull request was merged or closed, by anyone |
+| `pr.review-commented` | A person commented on the task's pull request |
+
+## Safe by design
+
+- **Off unless written.** Only issue intake, comments and CI fixes ship turned on.
+- **Only new changes.** Turning a trigger on does not act on every task that is already ready, and a restart repeats
+  nothing.
+- **Once per event.** Each event fires a trigger once per run.
+- **Merging names its repositories.** A trigger that merges must list `repositories`.
+- **It signs its work.** The run names the trigger as who asked: `automatic: Merge when ready`.
+
+Every trigger option is in [Triggers](/config/triggers).

@@ -3,6 +3,11 @@ title: "Upgrade"
 description: "Take a new version of OpenFlask on a running deployment."
 ---
 
+<Warning>
+  Let running tasks finish before you restart. A task started on the old version cannot continue on a worker that no
+  longer has its workflow.
+</Warning>
+
 <Steps>
   <Step title="Get the new version">
     ```bash
@@ -10,22 +15,25 @@ description: "Take a new version of OpenFlask on a running deployment."
     npm install && npm run build
     ```
   </Step>
-  <Step title="Migrate the database">
+  <Step title="Update the database">
     ```bash
     npm run db:migrate
     ```
-    Run it after every upgrade; it does nothing when there is nothing to change.
+    Run it after every upgrade. It is safe to repeat.
   </Step>
-  <Step title="Rebuild the sandbox image">
+  <Step title="Rebuild the agents' images">
     ```bash
     docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev .
     ```
-    A namespace with its own agents or skills needs its own image:
-    `--build-arg NAMESPACE=acme -t factory-sandbox:dev-acme`.
+    Rebuild every image you use: one per namespace with agents or skills of its own
+    (`--build-arg NAMESPACE=acme -t factory-sandbox:dev-acme`), and one per language image such as Rust
+    (`--build-arg BASE=rust:slim-bookworm -t factory-sandbox-rust:dev`).
   </Step>
   <Step title="Restart">
-    Restart the worker and the server. Jobs that were running carry on from their last finished step.
+    Restart the worker, the server and the web chat.
   </Step>
 </Steps>
+
+On your own machine, `npm start` does all of this.
 
 Developers update the client with `git pull && npm install` in its folder.

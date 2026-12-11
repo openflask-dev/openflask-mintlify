@@ -1,0 +1,50 @@
+---
+title: "Claude Code"
+description: "Hand work to OpenFlask from Claude Code, and run the team's pipelines in it."
+---
+
+## Connect it
+
+With the [client](/install/your-agent) installed and signed in:
+
+```bash
+flask setup claude
+```
+
+This:
+
+- adds an MCP server named `flask` for your user, the same as `claude mcp add --scope user flask -- flask mcp`;
+- links the OpenFlask skill into `~/.claude/skills`, so Claude knows when and how to use it;
+- writes a subagent for each review role into `~/.claude/agents`, for the steps of a
+  [local run](/features/local-runs) that need a fresh context.
+
+Restart Claude Code, then check with `flask doctor`.
+
+{/* Screenshot: Claude Code's /mcp list showing the flask server connected, with its tools. */}
+
+## Use it
+
+Ask in plain words:
+
+```text
+Delegate to OpenFlask on web-app: add a health endpoint.
+```
+
+```text
+Do this here, the company's way: add a pricing page.
+```
+
+See [From your terminal or agent](/features/terminal-and-agent) and [Run pipelines on your machine](/features/local-runs).
+
+## Keep it current
+
+The subagents are written from your company's roles. `flask standards refresh` takes the latest, and `flask setup`
+rewrites them.
+
+## Remove it
+
+```bash
+claude mcp remove flask --scope user
+```
+
+Then delete the `flask` link in `~/.claude/skills`.

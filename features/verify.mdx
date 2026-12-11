@@ -1,0 +1,38 @@
+---
+title: "Check a branch you wrote"
+description: "Have your own branch checked and reviewed the team's way before it is merged."
+---
+
+`flask verify` runs the team's checks and an independent review on a branch you pushed. Nothing is built and nothing
+is committed: it only judges your work. If it passes, a pull request is opened from your branch.
+
+## When to use it
+
+- You wrote the change yourself, by hand or with your own agent, and want the same checks and review an agent's work
+  gets.
+- You want a second opinion before asking a colleague to review.
+- Your team requires every change to pass the same bar, whoever wrote it.
+
+## How to use it
+
+```bash
+git push origin my-branch
+flask verify web-app my-branch "Adds rate limiting to the public API"
+```
+
+Say what the branch is meant to do: the reviewer judges the diff against it. Add `--issue` to link an issue, and
+`--base` if it targets another branch.
+
+{/* Screenshot: a verify job's panel: the branch check passed, the review approved with one minor finding, and the
+pull request opened from the person's branch. */}
+
+## How it ends
+
+| Result | What it means | What to do |
+|---|---|---|
+| **Checked** | Checks passed and the reviewer approved. A pull request is open from your branch | Get it reviewed and merged as usual |
+| **Needs approval** | Only a protected path changed. The pull request says a person must approve it | Ask whoever owns that path |
+| **Findings for you** | Checks failed or the reviewer asked for changes | Fix, push, and run `flask retry <job>` |
+| **Rejected** | The diff contains something that looks like a secret | Remove it from the branch's history |
+
+The branch stays yours throughout. OpenFlask never pushes to it, and [CI fixes](/features/ci-fixes) leave it alone.

@@ -1,0 +1,36 @@
+---
+title: "Dashboard"
+description: "One place to see every task, its history and your configuration."
+---
+
+The dashboard is where you look, decide and steer. Developers do their work in their own tools; the dashboard shows
+what everyone's agents are doing. It is served by the OpenFlask server: at
+[http://127.0.0.1:4141](http://127.0.0.1:4141) on your machine, or your company's address.
+
+{/* Screenshot: the whole dashboard on the Live tab, with the tab bar along the top and the account menu on the
+right. */}
+
+## Tabs
+
+| Tab | Use it to |
+|---|---|
+| **Chat** | Ask for work in plain words. See [Web chat](/features/web-chat) |
+| [**Live**](/dashboard/live) | See every task as it works, and act on it |
+| [**Streams**](/dashboard/streams) | Find any piece of work, past or present |
+| [**Workflows**](/dashboard/workflows) | Look inside the workflows that ran |
+| [**Schedules**](/dashboard/schedules) | Run, pause and follow recurring work |
+| [**Queue**](/dashboard/queue) | See what waits for its time or for a free agent |
+| [**Pipelines**, **Skills**, **Agents**, **Repos**](/dashboard/configuration) | See how OpenFlask is configured, and what each part has done |
+
+You see only the tasks and repositories you have access to. See [Who can do what](/features/access).
+
+## Your account
+
+The account menu shows who you are signed in as. Under **Configure account** you link your GitHub or Linear account
+and create personal access tokens for the [client](/install/your-agent) and for CI.
+
+{/* Screenshot: the Configure account page with the linked GitHub account and the list of personal access tokens. */}
+
+## Try it with sample data
+
+Open `/?mock` to see the dashboard filled with sample tasks in every state, without running any.

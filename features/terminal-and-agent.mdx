@@ -1,0 +1,85 @@
+---
+title: "From your terminal or agent"
+description: "Hand over work, follow it and pull it back with the flask command, or by asking your own coding agent."
+---
+
+Developers hand work to OpenFlask without leaving their tools. Your coding agent talks to OpenFlask over MCP, so you
+can ask it in plain words; the `flask` command does the same from a terminal.
+
+## When to use it
+
+- You are in the middle of something and want a side task done in parallel: *"add tests for the parser"*.
+- You want a task done to the team's standard without supervising it.
+- You want to bring the result back into your own clone to run and inspect.
+
+## Before you start
+
+Install the client and connect your agent. See [Use it from your coding agent](/install/your-agent).
+
+## How to use it
+
+<Tabs>
+  <Tab title="In your coding agent">
+    Ask in plain words:
+
+    ```text
+    Delegate to OpenFlask on web-app: add a health endpoint.
+    ```
+
+    ```text
+    Wait for that job, then check its branch out here.
+    ```
+
+    ```text
+    Follow up on it: also return 503 while the database is starting.
+    ```
+
+    {/* Screenshot: a Claude Code session where the agent calls delegate, then wait, then checkout, and summarizes the
+    review findings. */}
+  </Tab>
+  <Tab title="In a terminal">
+    ```bash
+    flask start web-app "Add a health endpoint"
+    flask wait run-77d2e410                                   # until it ends
+    cd ~/code/web-app && flask checkout run-77d2e410          # its branch, with the summary and open findings
+    flask followup run-77d2e410 "also return 503 while the database is starting"
+    ```
+
+    {/* Screenshot: a terminal running flask start and flask wait, ending with the task ready and its pull request
+    address. */}
+  </Tab>
+</Tabs>
+
+## Choose a pipeline
+
+```bash
+flask start web-app "Rework the billing module" --pipeline plan
+flask start web-app "Login fails with a + in the email" --pipeline bugfix
+```
+
+Your company decides which pipelines can be asked for from here; `flask projects` lists the repositories you can work
+on.
+
+## Follow your work
+
+| Command | Shows |
+|---|---|
+| `flask list` | Your tasks and their state |
+| `flask status <job>` | Its step, round, cost and branch |
+| `flask result <job>` | How it ended: outcome, branch, commit and cost |
+| `flask artifacts <job>` | Its diffs, check reports and transcripts |
+| `flask watch <job>` | What its agent is doing right now. See [Watch an agent](/features/watch) |
+
+## Good to know
+
+- OpenFlask works on the repository as it is on GitHub, not on your files. Push what you want it to see.
+- Write each task so it makes sense on its own.
+- If your clone has commits of your own beyond the base branch, `flask start` continues from them. See
+  [Finish what you started](/features/finish).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="CLI reference" icon="terminal" href="/reference/cli">Every command.</Card>
+  <Card title="MCP tools" icon="plug" href="/reference/mcp">What your agent can call.</Card>
+</CardGroup>

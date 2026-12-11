@@ -1,0 +1,113 @@
+---
+title: "Use it from your coding agent"
+description: "Install the flask client and connect Claude Code, Codex, OpenCode or Cursor to an OpenFlask server."
+---
+
+The client gives you the `flask` command and connects your coding agent to OpenFlask, so you can hand over work,
+follow it and pull it back without leaving your agent. It needs an OpenFlask server: your company's, or
+[the one on your machine](/install/local) at `http://127.0.0.1:4141`.
+
+## Set it up with your agent
+
+Give your coding agent this sentence, with your server's address:
+
+```text
+Set up OpenFlask from https://github.com/embleo/openflask-client for https://openflask.acme.com
+```
+
+It installs the client, connects itself and checks the result. The one thing you do yourself is sign in, in the
+browser it opens.
+
+## Set it up by hand
+
+You need Node.js 22 or newer and git, on Linux or macOS.
+
+<Steps>
+  <Step title="Install the client">
+    ```bash
+    git clone https://github.com/embleo/openflask-client.git
+    cd openflask-client
+    npm install
+    npm link            # makes flask a command
+    ```
+    If `npm link` fails with a permissions error, keep your commands in your home folder:
+    `npm config set prefix ~/.local`, make sure `~/.local/bin` is on your `PATH`, and run it again.
+  </Step>
+  <Step title="Sign in">
+    ```bash
+    flask login https://openflask.acme.com
+    ```
+    Your browser opens and you sign in as you do to the dashboard. A server on your own machine needs no sign-in.
+
+    {/* Screenshot: the browser page after signing in, saying the terminal is now signed in and the tab can be
+    closed. */}
+  </Step>
+  <Step title="Take your team's pipelines">
+    ```bash
+    flask standards refresh
+    ```
+    Downloads the pipelines, agent instructions, skills and check rules, so you can also
+    [run them on your machine](/features/local-runs).
+  </Step>
+  <Step title="Connect your coding agents">
+    ```bash
+    flask setup                 # every agent it finds, or name some: flask setup claude codex
+    ```
+    Adds an MCP server named `flask` to each agent, installs the OpenFlask skill, and a subagent for each review
+    role. See your agent's page under [Coding agents](/integrations/claude-code).
+  </Step>
+  <Step title="Check">
+    ```bash
+    flask doctor
+    flask projects
+    ```
+    Restart your coding agent so it loads the new server and skill.
+  </Step>
+</Steps>
+
+## Try it
+
+In your coding agent, ask in plain words:
+
+```text
+Delegate to OpenFlask on web-app: add a health endpoint.
+```
+
+Or from a terminal:
+
+```bash
+flask start web-app "Add a health endpoint"
+```
+
+{/* Screenshot: Claude Code calling the flask delegate tool and replying with the job id, the pipeline and the
+repository. */}
+
+## Without a browser
+
+Where there is no browser on the same computer, such as over SSH or in CI, create a personal access token in the
+dashboard (account menu → **Configure account**) and run `flask login <url> --token`, or set `OPENFLASK_URL` and
+`OPENFLASK_TOKEN`.
+
+A sign-in lapses after 3 days without use and after 30 days at most. Run `flask login` again; a running agent picks
+it up.
+
+## Update or remove
+
+```bash
+git pull && npm install                         # update, in the openflask-client folder
+flask logout && npm unlink -g openflask-client  # remove
+```
+
+To remove it from your agents too, delete the `flask` MCP server from each and the `flask` skill link from
+`~/.claude/skills` and `~/.agents/skills`, then revoke any token you made in the dashboard.
+
+## Next
+
+<CardGroup cols={2}>
+  <Card title="From your terminal or agent" icon="terminal" href="/features/terminal-and-agent">
+    Everything you can ask for, and how.
+  </Card>
+  <Card title="Run pipelines on your machine" icon="laptop-code" href="/features/local-runs">
+    The team's pipeline in your own agent, with your own model.
+  </Card>
+</CardGroup>

@@ -1,0 +1,39 @@
+---
+title: "Answer “who changed this, and why?”"
+description: "For any change an agent made: who asked, which agent wrote it, what the checks and review found, what it cost."
+---
+
+**The situation.** Months later, someone finds a line of code an agent wrote and asks why it is there.
+
+**What you get.** From the commit to the whole story: the request and who made it, the agent and model that wrote
+it, each round of checks, the review's findings and how they were answered, and the cost.
+
+## How to find it
+
+<Steps>
+  <Step title="From the code to the pull request">
+    `git blame` the line and open the pull request of its commit. OpenFlask's branch names start with the task's id,
+    such as `flask/tck-3f9a01bc-add-health-endpoint`.
+  </Step>
+  <Step title="From the pull request to the task">
+    Search for that id in [Streams](/dashboard/streams) and open the task.
+  </Step>
+  <Step title="Read the trail">
+    The task's panel shows every step. For the files themselves, such as the diff each round produced or the
+    reviewer's findings:
+
+    ```bash
+    flask artifacts run-77d2e410      # the job id the task's panel shows
+    ```
+  </Step>
+</Steps>
+
+{/* Screenshot: a task's panel used as an audit record: asked by, written by builder round 2, checks passed, one
+review finding answered, total cost. */}
+
+## Tips
+
+- Nothing needs turning on: every task is recorded.
+- For workflow-level detail, such as retries and timings, see [Workflows](/dashboard/workflows).
+
+**Uses:** [Execution history](/features/history), [Live](/dashboard/live).

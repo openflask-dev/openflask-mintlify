@@ -1,0 +1,46 @@
+---
+title: "Keep forty repositories current"
+description: "A weekly schedule updates dependencies everywhere, within a monthly budget."
+---
+
+**The situation.** Dozens of repositories, each with dependencies that drift. Updating them is easy, tedious and
+always last on the list.
+
+**What you get.** Every week, each repository gets a task that updates its dependencies and fixes what breaks, with a
+pull request where something changed. Repositories with nothing to update end quietly. A repository whose last update
+is still in review is skipped. The month's spending never goes over the limit you set.
+
+## How to set it up
+
+<Steps>
+  <Step title="Declare the repositories">
+    Declare your GitHub organization once, and every repository in it is available with defaults for its language.
+    See [Repositories](/config/repositories#a-whole-github-organization).
+  </Step>
+  <Step title="Write the schedule">
+    ```yaml .flask/acme/schedules/weekly-dependencies.yaml
+    name: Weekly dependency update
+    schedule: "0 2 * * 1"            # Mondays at 02:00
+    timezone: Europe/Warsaw
+    projects: [web-app, api, billing, admin, docs-site]
+    pipeline: maintenance
+    prompt: Update dependencies to the latest compatible versions. Fix what breaks. Change nothing else.
+    owner: platform-lead@acme.com
+    budgetUsd: 2
+    monthlyBudgetUsd: 150
+    ```
+  </Step>
+  <Step title="Restart the worker, then watch the first run">
+    See [Schedules](/dashboard/schedules).
+  </Step>
+</Steps>
+
+{/* Screenshot: the Schedules tab after a Monday run: forty repositories, most Unchanged, eight with pull requests,
+two skipped because last week's update is still open. */}
+
+## Tips
+
+- For repositories whose checks you trust, add an [automation](/features/automations) that merges ready tasks.
+- Three failed runs in a row pause a repository until someone resumes it, so a broken one does not keep spending.
+
+**Uses:** [Schedules](/features/schedules), [Budgets](/features/budgets), [Automations](/features/automations).

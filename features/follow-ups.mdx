@@ -1,0 +1,66 @@
+---
+title: "Follow-ups"
+description: "Ask for more work on a task's branch and pull request, and stop, retry or cancel a task."
+---
+
+A follow-up is more work on a task that already ran: on the same branch and pull request, with everything the earlier
+run did as context. It runs through the same checks and review.
+
+## When to use it
+
+- The task is ready but you want something changed: *"also handle empty input"*.
+- The reviewer's findings or your own review need answering.
+- A plan is waiting for your go-ahead: the answer is a follow-up.
+- A task was handed to you, and you have made the decision it needed.
+
+## How to use it
+
+<Tabs>
+  <Tab title="Pull request or issue">
+    Comment, starting with `/flask`:
+
+    ```text
+    /flask also return 503 while the database is starting
+    ```
+
+    {/* Screenshot: a pull request comment starting with /flask, and OpenFlask's status comment updated to show the
+    follow-up building. */}
+  </Tab>
+  <Tab title="Dashboard">
+    Open the task and use **Send follow-up**.
+
+    {/* Screenshot: the task's panel on the Live board with the follow-up box filled in. */}
+  </Tab>
+  <Tab title="Terminal">
+    ```bash
+    flask followup run-77d2e410 "also return 503 while the database is starting"
+    ```
+  </Tab>
+  <Tab title="Your agent or the chat">
+    *"Follow up on the health endpoint task: also return 503 while the database is starting."*
+  </Tab>
+</Tabs>
+
+## What happens
+
+- The follow-up is a new job of the same task. Jobs of one task run one at a time.
+- Each job has its own budget: asking for a follow-up is agreeing to spend that much again.
+- Commits people added to the branch are fetched first, so the follow-up builds on them. OpenFlask never force-pushes;
+  if both sides changed the branch, the follow-up stops and says so.
+- Once the pull request is merged, a follow-up starts a new branch (the same name ending `--2`) from the latest base,
+  with a new pull request.
+- Comments are read every 30 seconds, for 30 days after a task's last job, until its pull request is merged or closed.
+
+## Stop, retry, cancel
+
+| You want to | Terminal | Effect |
+|---|---|---|
+| Stop it | `flask stop <job>` | Ends the current run and keeps its work |
+| Run it again | `flask retry <job>` | A new run of the same task |
+| Cancel it | `flask cancel <job>` | Ends it and drops anything queued for it |
+
+The same actions are in the task's panel on the dashboard, and in your agent and the chat.
+
+## Who may ask
+
+Anyone who may run work on the repository. See [Access](/features/access).

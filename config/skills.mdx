@@ -22,6 +22,12 @@ A folder with a `SKILL.md` in your namespace, for example `.flask/acme/skills/ho
 is the skill's id; `name` and `description` in its frontmatter are what the dashboard shows. It replaces a downloaded
 skill of the same id.
 
+## How skills reach agents and the dashboard
+
+- Skills are fetched into the sandbox image when it is built, so agents get them from the image.
+- For the dashboard, OpenFlask fetches each pinned version it has not seen when it starts, and keeps the list in its
+  storage. That first start needs access to GitHub.
+
 ## Give a skill to an agent
 
 Name it in the agent's wrapper: `skills: [house-style, tdd]`. OpenFlask does not start if an agent names a skill that

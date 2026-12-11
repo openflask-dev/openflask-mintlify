@@ -1,0 +1,40 @@
+---
+title: "Move work between you and the server"
+description: "Hand a run on your machine to the server at the step it is on, or pull a server task down to finish here."
+---
+
+A task is not tied to where it started. A run on your machine can move to the server and carry on at the step it was
+on, with its context and round counts. A task on the server can move to your machine.
+
+## When to use it
+
+- You started a change on your laptop and are leaving: the server finishes it overnight.
+- A task on the server is going the wrong way, and it is quicker to take it yourself.
+- Tomorrow you want to pick it up again where the server left it, with every step recorded.
+
+## From your machine to the server
+
+In a clone with a [local run](/features/local-runs):
+
+```bash
+flask finish web-app "Finish the tests and the docs"
+```
+
+Your branch is pushed, and the server carries the run on at its step. A run that already ended is finished from its
+work.
+
+{/* Screenshot: the Live board with a task marked as moved from a local run: its first round marked local, the next
+ones on the server. */}
+
+## From the server to your machine
+
+```bash
+flask pull run-77d2e410
+```
+
+Stops the task on the server and carries it on in your clone, at its step.
+
+## Keep an eye on it
+
+While the server works, `flask watch <job>` follows its agent in your terminal, and `flask say <job> "<message>"`
+tells it something. See [Watch and message an agent](/features/watch).

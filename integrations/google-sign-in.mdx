@@ -1,0 +1,62 @@
+---
+title: "Google sign-in"
+description: "People sign in with their company Google account. Everyone on your Google Workspace domain can get in."
+---
+
+Use Google sign-in when your company is on Google Workspace. Nobody needs a GitHub account to sign in, so it suits
+companies where people outside engineering ask for work too. See
+[Let anyone ask for a change](/use-cases/anyone-can-ask).
+
+## Connect it
+
+<Steps>
+  <Step title="Create an OAuth client">
+    In Google Cloud: **APIs & Services → Credentials → Create credentials → OAuth client ID**, of type **Web
+    application**.
+
+    Under **Authorized redirect URIs**, add every address people open the dashboard with, ending in
+    `/auth/google/callback`:
+
+    ```text
+    https://openflask.acme.com/auth/google/callback
+    ```
+
+    {/* Screenshot: Google Cloud's OAuth client form with the type Web application and the redirect URI filled in. */}
+  </Step>
+  <Step title="Set the consent screen to internal">
+    **OAuth consent screen**: user type **Internal**, with the scopes `openid`, `email` and `profile`.
+  </Step>
+  <Step title="Add it to the server">
+    ```bash .env
+    FACTORY_IDENTITY_PROVIDER=google
+    GOOGLE_CLIENT_ID=...
+    GOOGLE_CLIENT_SECRET=...
+    FACTORY_ADMISSION_DOMAINS=acme.com          # your Workspace domains, comma-separated
+    FACTORY_OWNER_EMAIL=you@acme.com
+    FACTORY_DB_HOST=127.0.0.1                    # sign-in needs the database
+    ```
+    Run `npm run db:migrate`, then restart the server.
+  </Step>
+  <Step title="Sign in">
+    Open the dashboard and sign in with the owner's account.
+
+    {/* Screenshot: OpenFlask's sign-in page with the "Sign in with Google" button. */}
+  </Step>
+</Steps>
+
+## Who gets in
+
+- Accounts on the domains in `FACTORY_ADMISSION_DOMAINS`. This matches Google's Workspace domain, which personal
+  `@gmail.com` accounts do not have.
+- Single addresses in `FACTORY_ADMISSION_EMAILS`, such as a contractor's or your own for testing.
+
+New people start as members (`FACTORY_DEFAULT_ROLE`). What they may do on each repository comes from their linked
+GitHub account or the [access file](/config/access). See [Who can do what](/features/access).
+
+## If something goes wrong
+
+| You see | Fix |
+|---|---|
+| `redirect_uri is not associated` | Add the exact address you opened, ending in `/auth/google/callback`, to the OAuth client |
+| `email domain is not allowed` | The account is not on a Workspace domain you listed. Add the domain, or the address to `FACTORY_ADMISSION_EMAILS` |
+| No sign-in page at all | Set `FACTORY_DB_HOST` and run `npm run db:migrate` |

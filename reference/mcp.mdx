@@ -3,24 +3,31 @@ title: "MCP tools"
 description: "The tools OpenFlask gives a coding agent, over a local command or remote HTTP."
 ---
 
+## Connect
+
 | Route | Setting |
 |---|---|
-| Local command | `flask mcp`, added to your agents by `flask setup` |
-| Remote | URL `<server>/v1/mcp`, header `Authorization: Bearer <token>` |
+| Local command | `flask mcp`, added to your agents by `flask setup`. Uses your saved sign-in |
+| Remote | URL `https://openflask.acme.com/v1/mcp`, header `Authorization: Bearer <token>`. Nothing to install |
+
+Create a token in the dashboard under **Configure account**. A token can be read-only.
+
+## Tools
 
 | Tool | What it does |
 |---|---|
 | `projects` | The repositories you can work on |
-| `delegate` | Start a job: a project, a task, optionally an issue and a pipeline |
+| `delegate` | Start a task: a project and a task, optionally an issue, a pipeline, and `startIn` or `startAt` to start later |
 | `status` | A job's step, round, cost and branch |
 | `wait` | Wait until a job ends |
-| `checkout` | The git commands to get a job's branch, with its summary and open findings |
 | `list` | The jobs you may see |
 | `result` | A finished job's outcome, branch, commit and cost |
-| `followup` | More work on a job's branch and pull request |
-| `stop` / `cancel` / `retry` | End and keep the work, cancel, run again |
+| `checkout` | The git commands to get a job's branch, with its summary and open findings |
 | `artifacts` | A job's diffs, reports and transcripts |
-| `merge` | Merge a job's pull request, where the `cli` trigger allows it |
+| `followup` | More work on a job's branch and pull request |
+| `stop`, `cancel`, `retry` | End and keep the work, cancel, run again |
+| `merge` | Merge a job's pull request, where allowed |
+| `queue`, `reschedule`, `unschedule` | Starts waiting for their time |
 
-A token can be read-only. What the tools may do beyond starting and reading is set by the `cli` trigger's `can` list;
-see [Triggers](/config/triggers).
+What the tools may do beyond starting and reading is the `cli` trigger's `can` list, for example whether a token may
+merge. See [Triggers](/config/triggers#what-a-way-of-asking-may-do-can).

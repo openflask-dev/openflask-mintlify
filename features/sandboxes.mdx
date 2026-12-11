@@ -1,0 +1,41 @@
+---
+title: "Sandboxes and network access"
+description: "Every agent works in its own container, on a sealed network, seeing only its own repository."
+---
+
+Agents run code. OpenFlask keeps that code away from everything it does not need.
+
+## How agents are isolated
+
+- **A container per agent.** Each agent works in a fresh container made from the sandbox image, with its repository
+  checked out.
+- **A sealed network.** Each container sits on a network of its own. It has no route to OpenFlask's database,
+  Temporal, the host or other containers.
+- **A short list of destinations.** Through a small gateway, it reaches only the model provider, the package
+  registries (npm, PyPI, crates.io, Go) and the hosts your repository declares.
+- **Its own repository only.** An agent sees nothing of your other repositories.
+- **Checks in a fresh container.** The code check never runs in the container the agent used.
+
+## What is checked before anything leaves
+
+- **Secrets.** Every change is scanned for secrets before it is pushed. A change with one is rejected and never pushed.
+- **Protected paths.** Paths such as acceptance tests can be protected: an agent that changes one is rejected.
+- **No force-pushes.** OpenFlask never rewrites a branch people have pushed to.
+
+## When to change it
+
+| You need | Do |
+|---|---|
+| A repository's tests call an outside service | Add the host to the repository's `egress` list. See [Repositories](/config/repositories#what-building-the-code-needs) |
+| Every task needs a host | `FACTORY_EGRESS_ALLOW` |
+| No restriction, for trusted local use | `FACTORY_SANDBOX_EGRESS=open` |
+
+A listed host can receive anything an agent sends it, so keep the list short. Refused destinations are listed in the
+task's `egress-blocked.log`.
+
+{/* Screenshot: a failed code check report listing a refused destination and the hint to add it to egress. */}
+
+## Good to know
+
+- Only HTTP and HTTPS go through. Tools must honour `HTTPS_PROXY`; npm, pip, cargo, git and curl do.
+- Tests that need databases or credentials belong in your own CI. See [Fix failed CI](/features/ci-fixes).

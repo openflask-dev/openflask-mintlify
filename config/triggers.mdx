@@ -60,14 +60,80 @@ pipeline: merge
 
 Starting the pipeline and reading are always allowed. Anything more is listed under `can`:
 
-| `can` | Allows |
-|---|---|
-| `followup` | Ask for more work on a job, or retry it |
-| `stop` | Stop or cancel a job |
-| `merge` | Merge a pull request. A token may only where this is listed. |
-| `issues` | Create and label Linear issues (web chat) |
+| `can` | Allows | Shipped on `cli` | Shipped on `manager` |
+|---|---|---|---|
+| `followup` | Ask for more work on a job, or retry it | yes | yes |
+| `stop` | Stop or cancel a job | yes | yes |
+| `merge` | Merge a pull request. A token may only where this is listed | yes | no |
+| `steer` | Send a running agent a message (`flask say`) | yes | no |
+| `issues` | Create and label Linear issues | no | yes |
 
 `cli` covers the command line and your own agent over MCP; `manager` is the web chat. The dashboard is not held to
-either list: it acts as the signed-in person, with their repository access.
+either list: it acts as the signed-in person, with their repository access. The other triggers each do one thing and
+take no `can`.
 
-A file holding `enabled: false` removes a trigger and switches that way of asking off.
+## Which pipelines can be asked for
+
+A trigger runs its `pipeline` when none is named. `choices` lists the others it may be asked for by name, and nothing
+else is accepted:
+
+```yaml .flask/default/triggers/issue-tracker.yaml
+on: issue.labeled
+pipeline: standard
+choices: [plan, bugfix]
+byLabel: { bug: bugfix }         # an issue also labelled "bug" runs bugfix
+```
+
+- On an issue, `flask:<name>` asks for one by name, and wins over `byLabel`.
+- From the terminal, `--pipeline <name>`; from the chat or an agent, by asking.
+- A new pipeline must be listed in `choices` before it can be asked for.
+- `from:` on a request lists where it can be called from (`cli`, `chat`, `dashboard`, `comment`), so it is offered
+  there without being listed again.
+
+## Requests
+
+A trigger with `takes` is a **request**: a named kind of work, which says what it starts from and what agents are
+told. Its name can be used wherever a pipeline's can.
+
+```yaml .flask/default/triggers/finish.yaml
+on: asked
+from: [cli]
+takes: commits                   # task, job (an earlier job) or commits (a pushed branch)
+pipeline: standard
+instructions: |                  # added in front of every agent step's prompt
+  Their commits are already on this branch. Read them first, finish what is left, keep what they did.
+```
+
+| Shipped request | Takes | Runs |
+|---|---|---|
+| `standard` | a task | `standard` |
+| `finish` | your commits | `standard` |
+| `followup` | an earlier job | `standard` |
+| `maintenance` | a task, which may end with nothing to change | `standard` |
+| `bug-confirmed` | a task known to be a bug | `bugfix` |
+| `merge` | an earlier job | `merge` |
+
+`with: { name: value }` sets the variables the pipeline declares; `maintenance` sets `mayEndUnchanged: true`. See
+[Pipelines](/config/pipelines#variables). To run a pipeline differently, write a request with its own `with`, not a
+copy of the pipeline.
+
+A **way to merge** is any request with `takes: job` whose pipeline has a `merge` step. Add your own beside the shipped
+one, such as a squash variant, and each is offered as its own button and as `flask merge <job> --how <name>`.
+
+## How it is shown
+
+Under `display:`, `name`, `description` and `behavior` are required; `subtitle`, `useWhen`, `commands`, `edgeLabel`
+and `edgeWhen` are optional. Nothing under `display:` changes what runs.
+
+## Switch one off
+
+A file holding `enabled: false` removes a trigger and switches that way of asking off:
+
+| Switched off | Effect |
+|---|---|
+| `issue-tracker` | No work from labelled issues |
+| `followup` | No follow-ups, retries of stopped jobs or CI fixes |
+| `ci` | No CI fixes |
+| `finish` | "Complete it with OpenFlask" is refused |
+| `merge` | No merging, unless another way to merge exists |
+| `cli`, `manager` | No work from the terminal and agents, or from the chat |

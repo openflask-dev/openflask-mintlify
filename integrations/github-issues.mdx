@@ -1,0 +1,42 @@
+---
+title: "GitHub Issues"
+description: "Start work from GitHub issues and keep each issue up to date as the work moves."
+---
+
+With GitHub Issues as your tracker, a `flask` label on an issue starts a task, and the issue follows it to the merge.
+See [Start work from issues](/features/issues) for how people use it.
+
+## Connect it
+
+GitHub Issues works through the [GitHub App](/integrations/github): there is nothing else to create.
+
+<Steps>
+  <Step title="Make sure the App can write issues">
+    The App needs **Issues: Read and write**.
+  </Step>
+  <Step title="Choose GitHub as the tracker">
+    ```bash .env
+    FACTORY_TRACKER=github
+    ```
+    Or pass `--tracker github` when you register a repository with `npm run factory -- setup`.
+  </Step>
+  <Step title="Turn on work from issues">
+    ```bash .env
+    FACTORY_INTAKE=1
+    ```
+    Restart the server. It looks for labelled issues every 30 seconds.
+  </Step>
+</Steps>
+
+## Labels
+
+OpenFlask creates the labels it accepts in the repositories it watches: `flask`, and `flask:<pipeline>` for each
+pipeline that can be asked for from issues, such as `flask:plan` and `flask:bugfix`. An issue labelled `bug` as well as
+`flask` runs the bugfix pipeline.
+
+{/* Screenshot: a repository's labels page on GitHub showing flask, flask:plan and flask:bugfix. */}
+
+## Sub-issues
+
+An issue with sub-issues labelled `flask` starts a [work stream](/features/work-streams). Sub-issues must be in the
+same repository.

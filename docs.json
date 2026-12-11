@@ -20,11 +20,7 @@
     "links": [
       { "label": "Code", "href": "https://github.com/embleo/openflask" }
     ],
-    "primary": {
-      "type": "button",
-      "label": "Get started",
-      "href": "/quickstart"
-    }
+    "primary": { "type": "button", "label": "Try it", "href": "/quickstart" }
   },
   "navigation": {
     "tabs": [
@@ -33,40 +29,135 @@
         "groups": [
           {
             "group": "Get started",
-            "pages": ["introduction", "quickstart", "how-it-works", "use-cases"]
+            "pages": ["introduction", "quickstart", "concepts"]
           },
           {
             "group": "Install",
-            "pages": ["install/local", "install/self-managed", "install/github", "install/sign-in", "install/upgrade"]
-          },
-          {
-            "group": "Use",
             "pages": [
-              "usage/start-work",
-              "usage/client",
-              "usage/your-agent",
-              "usage/local-runs",
-              "usage/follow-ups",
-              "usage/merge",
-              "usage/work-streams",
-              "usage/schedules",
-              "usage/handoffs",
-              "usage/dashboard"
+              "install/local",
+              "install/your-agent",
+              {
+                "group": "Deploy for your team",
+                "expanded": true,
+                "pages": ["install/docker", "install/kubernetes", "install/aws", "install/gcp"]
+              },
+              "install/upgrade"
             ]
           },
           {
-            "group": "Configure",
+            "group": "Start work",
             "pages": [
-              "config/overview",
-              "config/factory",
-              "config/agents",
-              "config/skills",
-              "config/pipelines",
-              "config/triggers",
-              "config/repositories",
-              "config/access"
+              "features/issues",
+              "features/web-chat",
+              "features/terminal-and-agent",
+              "features/start-later",
+              "features/plan-first",
+              "features/bugfix",
+              "features/finish"
+            ]
+          },
+          {
+            "group": "Follow and finish work",
+            "pages": [
+              "features/follow-ups",
+              "features/watch",
+              "features/ci-fixes",
+              "features/merge",
+              "features/verify",
+              "features/handoffs"
+            ]
+          },
+          {
+            "group": "Automate",
+            "pages": ["features/work-streams", "features/schedules", "features/automations"]
+          },
+          {
+            "group": "Work on your machine",
+            "pages": ["features/local-runs", "features/hand-over"]
+          },
+          {
+            "group": "Stay in control",
+            "pages": ["features/access", "features/budgets", "features/sandboxes", "features/history"]
+          },
+          {
+            "group": "Dashboard",
+            "pages": [
+              "dashboard/overview",
+              "dashboard/live",
+              "dashboard/streams",
+              "dashboard/workflows",
+              "dashboard/schedules",
+              "dashboard/queue",
+              "dashboard/configuration"
+            ]
+          },
+          {
+            "group": "Appendix: use cases",
+            "pages": [
+              "use-cases/feature-overnight",
+              "use-cases/bug-backlog",
+              "use-cases/onboard-developer",
+              "use-cases/anyone-can-ask",
+              "use-cases/fix-the-build",
+              "use-cases/many-repositories",
+              "use-cases/laptop-to-server",
+              "use-cases/who-changed-this"
             ]
           }
+        ]
+      },
+      {
+        "tab": "Integrations",
+        "groups": [
+          { "group": "Overview", "pages": ["integrations/overview"] },
+          {
+            "group": "Code hosts",
+            "pages": ["integrations/github", "integrations/gitlab", "integrations/bitbucket"]
+          },
+          {
+            "group": "Issue trackers",
+            "pages": [
+              "integrations/github-issues",
+              "integrations/linear",
+              "integrations/jira",
+              "integrations/notion"
+            ]
+          },
+          {
+            "group": "Sign-in",
+            "pages": [
+              "integrations/google-sign-in",
+              "integrations/github-sign-in",
+              "integrations/saml",
+              "integrations/scim"
+            ]
+          },
+          {
+            "group": "Coding agents",
+            "pages": [
+              "integrations/claude-code",
+              "integrations/codex",
+              "integrations/opencode",
+              "integrations/cursor"
+            ]
+          },
+          { "group": "Models", "pages": ["integrations/models"] },
+          { "group": "Chat apps", "pages": ["integrations/slack", "integrations/teams"] }
+        ]
+      },
+      {
+        "tab": "Configuration",
+        "groups": [
+          { "group": "Basics", "pages": ["config/overview", "config/factory"] },
+          {
+            "group": "What agents do",
+            "pages": ["config/agents", "config/skills", "config/pipelines", "config/triggers"]
+          },
+          {
+            "group": "What they work on",
+            "pages": ["config/repositories", "config/schedules", "config/access"]
+          },
+          { "group": "Running it", "pages": ["config/environment", "config/scaling"] }
         ]
       },
       {
@@ -74,7 +165,15 @@
         "groups": [
           {
             "group": "Reference",
-            "pages": ["reference/cli", "reference/mcp", "reference/rest-api", "reference/environment", "reference/integrations", "faq"]
+            "pages": [
+              "reference/cli",
+              "reference/server-cli",
+              "reference/mcp",
+              "reference/rest-api",
+              "reference/outcomes",
+              "reference/troubleshooting",
+              "faq"
+            ]
           }
         ]
       }

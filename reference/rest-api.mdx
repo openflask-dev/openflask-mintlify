@@ -1,23 +1,30 @@
 ---
 title: "REST API"
-description: "The server's HTTP API, used by the dashboard, the client and MCP."
+description: "The server's HTTP API. The dashboard, the client and MCP all use it."
 ---
 
-One server is the interface for everyone: the dashboard, the client and MCP all use it, so a job is started and
-followed the same way from any of them.
+One server is the interface for everyone, so a task is started and followed the same way from any of them.
 
-**Base:** `https://openflask.acme.com/v1`. **Authentication:** `Authorization: Bearer <token>`, a personal access token
-from the dashboard. Without a sign-in provider the API is open on localhost; `FACTORY_API_TOKEN` then makes writes
+**Base URL:** `https://openflask.acme.com/v1`
+
+**Authentication:** `Authorization: Bearer <token>`, a personal access token from the dashboard (**Configure
+account**). Without sign-in, the API is open on the server's own machine; `FACTORY_API_TOKEN` then makes writes
 require that token.
+
+## Resources
 
 | Resource | Endpoints |
 |---|---|
-| `jobs` | list and start; `/:id`, `/:id/result`, `/:id/conversation`, `/:id/artifacts`, `/:id/followup`, `/:id/stop`, `/:id/ticket`, `/:id/cancel`, `/:id/retry` |
+| `jobs` | `GET` lists jobs; `POST` starts one, or with `startIn` or `startAt` queues it |
+| `jobs/:id` | The job, and `/result`, `/conversation`, `/artifacts`, `/ticket` |
+| `jobs/:id/...` | `POST` to `/followup`, `/stop`, `/cancel`, `/retry` |
 | `projects` | The repositories you can work on |
-| `pipelines` | The pipelines and what they are for |
-| `standards` | Pipelines, roles, skills, check rules and repositories, for running locally |
-| `me` | Who you are and your role |
+| `pipelines` | The pipelines and what each is for |
+| `standards` | Pipelines, agent instructions, skills, check rules and repositories, for running locally |
+| `me` | Who you are, and your role |
 | `tokens` | Your personal access tokens |
-| `mcp` | The MCP server over HTTP |
+| `mcp` | The [MCP server](/reference/mcp) over HTTP |
+
+A queued start answers `{ scheduled: true, id, jobId, startsAt }`.
 
 `GET /health` answers without authentication.

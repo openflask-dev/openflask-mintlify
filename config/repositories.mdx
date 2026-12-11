@@ -46,8 +46,30 @@ environment:
   egress: [api.stripe.com]         # hosts reachable besides package registries
 ```
 
-A repository with a `setup` command gets a prebuilt image, refreshed every 15 minutes when the base branch, the
-command or the sandbox image changed, so jobs start quickly.
+Tests that need services or credentials belong to the repository's own CI. Repositories need no changes.
+
+- A failed `setup` does not end the job: the agent is given the log and can react. In the code check it fails the
+  round. `flask status` shows the command, the end of its output and its exit code.
+- Anything `setup` creates or changes in the checkout is left out of commits.
+- Repositories found by scanning an organization have no environment: add a `type: repo` file for them.
+
+### Prebuilt images
+
+A repository with a `setup` command gets a prebuilt image: the sandbox image with the checkout and setup already
+done, kept in your local Docker. Jobs start from it and run `setup` again, which is quick when dependencies are
+already there.
+
+- It is rebuilt every 15 minutes (`FACTORY_PREBUILD_MINUTES`) when the base branch, the setup command or the sandbox
+  image changed. `npm run factory -- prebuild web-app` rebuilds it now; `FACTORY_PREBUILDS=0` turns them off.
+- `npm ci` deletes `node_modules` first, so it only saves the downloads; `npm install` keeps them.
+
+## Which branch tasks target
+
+`defaultBranch` is what every task on the repository starts from and what its pull requests go to, however it was
+asked for. A request can still name another with `--base`. The branch must exist.
+
+The order is: the repository's own file; else `defaultBranch` in [`factory.yaml`](/config/factory); else, for a
+repository found on GitHub, the branch GitHub calls its default; else `main`.
 
 ## What sandboxes may reach
 
@@ -55,4 +77,20 @@ Each sandbox and code check runs on a sealed network of its own. Through a small
 provider, the package registries and the hosts a repository declares in `egress`. It has no route to OpenFlask's
 database, Temporal, the host or the rest of the internet, and it sees only its own repository.
 
-`FACTORY_EGRESS_ALLOW` adds hosts for every job; `FACTORY_SANDBOX_EGRESS=open` removes the restriction.
+`FACTORY_EGRESS_ALLOW` adds hosts for every job; `FACTORY_SANDBOX_EGRESS=open` removes the restriction. See
+[Sandboxes and network access](/features/sandboxes).
+
+## All settings
+
+| Setting | Meaning |
+|---|---|
+| `id` | The name people use for it, such as `flask start web-app` |
+| `type` | `repo` or `namespace` |
+| `name` | Shown in the dashboard. Defaults to the id |
+| `repoUrl` | Its git address. Defaults to the local mirror |
+| `defaultBranch` | See above |
+| `checkCommand` | What the code check runs. Empty skips it |
+| `sandboxImage` | The image agents work in |
+| `gateImage` | The image the code check runs in. Defaults to `sandboxImage` |
+| `protectedTestPaths` | Paths agents may not change, such as acceptance tests |
+| `environment` | `setup`, `env` and `egress`, above |

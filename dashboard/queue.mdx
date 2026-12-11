@@ -1,0 +1,22 @@
+---
+title: "Queue"
+description: "Tasks waiting for their start time, and tasks waiting for a free agent."
+---
+
+The Queue shows work that is waiting.
+
+## Waiting for a time
+
+Tasks asked for [later](/features/start-later): the title, the repository, who asked, when it starts and how long
+that is. The person who asked, or an administrator, can start one now, move it or take it back.
+
+{/* Screenshot: the Queue tab with two starts waiting for their time and one marked "could not start" with its
+reason. */}
+
+A start that could not begin, for example because the repository has gone, stays here for a day, marked **could not
+start** with the reason.
+
+## Waiting for an agent
+
+Tasks whose next step has waited more than 5 seconds for an agent, marked **no agent**. All agents of that role are
+busy, or a worker is missing. See [Scaling](/config/scaling).
