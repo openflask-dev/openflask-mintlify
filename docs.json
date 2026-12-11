@@ -99,8 +99,7 @@
             "pages": [
               "glossary",
               "outcomes",
-              "troubleshooting",
-              "see-use-cases"
+              "troubleshooting"
             ]
           }
         ]
@@ -557,6 +556,10 @@
     {
       "source": "/install/gcp",
       "destination": "/install/team#run-it"
+    },
+    {
+      "source": "/see-use-cases",
+      "destination": "/use-cases/overview"
     }
   ]
 }
