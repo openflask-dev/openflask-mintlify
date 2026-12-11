@@ -51,8 +51,8 @@ You need Node.js 22 or newer and git, on Linux or macOS. (The server needs 20 or
     ```bash
     flask standards refresh
     ```
-    Downloads the pipelines, agent instructions, skills and check rules, so you can also
-    [run them on your machine](/features/local-runs).
+    Downloads the pipelines, agent instructions, skills and check rules, so the next step can create a subagent for each
+    review role.
   </Step>
   <Step title="Connect your coding agents">
     ```bash
@@ -80,12 +80,13 @@ Ask your agent in plain words. It calls OpenFlask's [tools](/mcp/overview) for y
 | *"Wait for that job, then check its branch out here."* | Your agent waits, then brings the work into your clone |
 | *"Follow up on it: also handle empty strings."* | More work on the same branch and pull request |
 | *"Complete it with OpenFlask."* | Your commits are handed over to be finished |
-| *"Use OpenFlask here to add a pricing page."* | The team's pipeline runs in your agent, on your machine. See [On your own machine](/features/local-runs) |
 | *"Merge it."* | The pull request is merged |
 
 Just say what you want, as you would to a colleague. Run your agent in your clone of the repository, so it knows which
-one you mean; elsewhere, name it, such as *"in scratch"* for the practice repository on your machine. *"Here"* or
-*"locally"* means on your machine, *"send"* means to the server, and if it is not clear, your agent asks once.
+one you mean; elsewhere, name it, such as *"in scratch"* for the practice repository on your machine.
+
+*"Send"* means to the server. *"Here"* or *"locally"* means on your machine, with the team's pipeline running in your
+own agent: that is [On your own machine](/features/local-runs). If it is not clear, your agent asks once.
 
 {/* Screenshot: Claude Code calling the flask delegate tool and replying with the job id, the pipeline and the
 repository. */}

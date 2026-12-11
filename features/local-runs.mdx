@@ -16,21 +16,25 @@ when the server cannot be reached. Nothing runs on the server.
 
 ## How to use it
 
+You need the client and a connected agent: see [Your coding agent](/install/your-agent). The pipelines come from the
+server when a run starts.
+
 <Steps>
-  <Step title="Take the team's pipelines">
-    ```bash
-    flask standards refresh
-    ```
-  </Step>
   <Step title="Start a run in your clone">
-    Ask your agent:
+    <Tabs>
+      <Tab title="Your coding agent">
+        ```text
+        Use OpenFlask here to add a pricing page.
+        ```
+      </Tab>
+      <Tab title="Terminal">
+        ```bash
+        flask run "Add a pricing page"
+        ```
+      </Tab>
+    </Tabs>
 
-    ```text
-    Use OpenFlask here to add a pricing page.
-    ```
-
-    Or run `flask run "Add a pricing page"` in your clone. The run gets a branch of its own and says what the first
-    step is.
+    The run gets a branch of its own and says what the first step is.
   </Step>
   <Step title="Work through the steps">
     Build steps continue your conversation, so you work on them with your agent. Review steps start fresh, in a
