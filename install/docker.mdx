@@ -14,7 +14,7 @@ with their company account, shares one board, and may do what their role on GitH
 
 | | For |
 |---|---|
-| A Linux server with Docker and Node.js 22+ | The worker, the server and the agents' containers |
+| A Linux server with Docker and Node.js 20+ | The worker, the server and the agents' containers |
 | A domain name and TLS certificate | Serving the dashboard and the web chat to your team |
 | A GitHub organization | Repositories, branches and pull requests |
 | GitHub Issues or Linear | Starting work from issues |
@@ -23,6 +23,18 @@ with their company account, shares one board, and may do what their role on GitH
 
 Size the server for the agents you run at once: each works in its own container, sized by `FACTORY_SANDBOX_MEMORY`
 and `FACTORY_SANDBOX_CPUS`. See [Scaling](/config/scaling).
+
+## Let your coding agent guide you
+
+On the server, give Claude Code, Codex, OpenCode or Cursor this sentence:
+
+```text
+Set up OpenFlask for our team from https://github.com/embleo/openflask, following its guided install.
+```
+
+It asks for your decisions first (your address, issue tracker and sign-in), then goes through the steps below with
+you: what to create in GitHub, Google or Linear, with each field's exact value, which settings to add, and a check
+after each step. You add every key and secret yourself; they never pass through the agent.
 
 ## Deploy
 

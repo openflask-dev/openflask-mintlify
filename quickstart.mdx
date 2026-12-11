@@ -3,7 +3,7 @@ title: "Quickstart"
 description: "Start OpenFlask with one command and run your first task in a few minutes."
 ---
 
-You need [Docker](https://docs.docker.com/get-docker/), [Node.js 22](https://nodejs.org) or newer, git, and an API
+You need [Docker](https://docs.docker.com/get-docker/), [Node.js 20](https://nodejs.org) or newer, git, and an API
 key for a model provider.
 
 ## 1. Start OpenFlask
@@ -11,6 +11,9 @@ key for a model provider.
 ```bash
 git clone https://github.com/embleo/openflask.git && cd openflask && npm start
 ```
+
+Prefer to be guided? Give your coding agent this sentence instead:
+*"Install OpenFlask on this machine from https://github.com/embleo/openflask, following its guided install."*
 
 The first time, it asks for your model provider key and takes a few minutes to prepare everything. When it is ready,
 it opens the dashboard at [http://127.0.0.1:4141](http://127.0.0.1:4141).
@@ -27,6 +30,12 @@ In scratch, add a function that returns the greatest common divisor of two numbe
 ```
 
 `scratch` is a practice repository that comes with the local install, so nothing you own is touched.
+
+Or start it from a terminal in the same folder:
+
+```bash
+npm run factory -- start scratch "Add a function that returns the greatest common divisor of two numbers, with tests"
+```
 
 {/* Screenshot: the Chat tab with that request sent and the assistant's reply saying the task has started, with the
 task's id. */}

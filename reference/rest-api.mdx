@@ -16,8 +16,10 @@ require that token.
 | Resource | Endpoints |
 |---|---|
 | `jobs` | `GET` lists jobs; `POST` starts one, or with `startIn` or `startAt` queues it |
-| `jobs/:id` | The job, and `/result`, `/conversation`, `/artifacts`, `/ticket` |
-| `jobs/:id/...` | `POST` to `/followup`, `/stop`, `/cancel`, `/retry` |
+| `jobs/:id` | `GET` the job, and `/result`, `/conversation`, `/artifacts`, `/checkout`, `/task`, `/ticket` |
+| `jobs/:id/...` | `POST` to `/followup`, `/stop`, `/cancel`, `/retry`, `/merge`, `/message`, `/pull` |
+| `jobs/queue` | `GET` the starts waiting for their time |
+| `jobs/scheduled/:id/...` | `POST` to `/start-now`, `/move`, `/cancel` |
 | `projects` | The repositories you can work on |
 | `pipelines` | The pipelines and what each is for |
 | `standards` | Pipelines, agent instructions, skills, check rules and repositories, for running locally |

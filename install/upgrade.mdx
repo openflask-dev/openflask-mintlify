@@ -34,6 +34,7 @@ description: "Take a new version of OpenFlask on a running deployment."
   </Step>
 </Steps>
 
-On your own machine, `npm start` does all of this.
+On your own machine, stop OpenFlask, run `git pull`, then `npm start`. It installs, builds, updates the database, and
+rebuilds the agents' images only when what they are made from has changed.
 
 Developers update the client with `git pull && npm install` in its folder.

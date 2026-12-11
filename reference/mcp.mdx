@@ -17,8 +17,11 @@ Create a token in the dashboard under **Configure account**. A token can be read
 | Tool | What it does |
 |---|---|
 | `projects` | The repositories you can work on |
+| `pipelines` | The pipelines a job can run, and when to pick each |
 | `delegate` | Start a task: a project and a task, optionally an issue, a pipeline, and `startIn` or `startAt` to start later |
-| `status` | A job's step, round, cost and branch |
+| `verify` | [Check a branch you wrote](/features/verify): a project, a pushed branch and what it is meant to do |
+| `status` | A job's step, cost, branch and the steps so far |
+| `task` | The whole task a job belongs to, across all its runs: its state, its pull request, and what can be done next |
 | `wait` | Wait until a job ends |
 | `list` | The jobs you may see |
 | `result` | A finished job's outcome, branch, commit and cost |
@@ -26,6 +29,7 @@ Create a token in the dashboard under **Configure account**. A token can be read
 | `artifacts` | A job's diffs, reports and transcripts |
 | `followup` | More work on a job's branch and pull request |
 | `stop`, `cancel`, `retry` | End and keep the work, cancel, run again |
+| `send_message` | Send the agent working on a job a message. Not for review steps |
 | `merge` | Merge a job's pull request, where allowed |
 | `queue`, `reschedule`, `unschedule` | Starts waiting for their time |
 
