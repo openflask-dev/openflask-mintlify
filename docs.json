@@ -97,7 +97,6 @@
           {
             "group": "Help",
             "pages": [
-              "glossary",
               "outcomes",
               "troubleshooting"
             ]
@@ -560,6 +559,10 @@
     {
       "source": "/see-use-cases",
       "destination": "/use-cases/overview"
+    },
+    {
+      "source": "/glossary",
+      "destination": "/concepts#other-names-you-may-meet"
     }
   ]
 }
