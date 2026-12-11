@@ -50,6 +50,7 @@
             "pages": [
               "introduction",
               "quickstart",
+              "install/own-repository",
               "concepts"
             ]
           },
@@ -85,6 +86,17 @@
             ]
           },
           {
+            "group": "Set up for your team",
+            "pages": [
+              "team/decide",
+              "install/docker",
+              "install/upgrade",
+              "install/kubernetes",
+              "install/aws",
+              "install/gcp"
+            ]
+          },
+          {
             "group": "Stay in control",
             "pages": [
               "features/access",
@@ -94,19 +106,9 @@
             ]
           },
           {
-            "group": "Set up for your team",
-            "pages": [
-              "team/decide",
-              "install/docker",
-              "install/kubernetes",
-              "install/aws",
-              "install/gcp",
-              "install/upgrade"
-            ]
-          },
-          {
             "group": "Help",
             "pages": [
+              "glossary",
               "outcomes",
               "troubleshooting",
               "see-use-cases"

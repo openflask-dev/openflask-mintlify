@@ -11,15 +11,15 @@ You give OpenFlask a coding task, from an issue, a chat message, your terminal o
 **pipeline**: an agent builds the change in an isolated container, a fresh container runs your checks, another agent
 reviews the result, and you get a pull request that has already passed.
 
-**Where agents run.** On the OpenFlask server, agents run in [OpenCode](https://opencode.ai), with the model you
-choose. On your own machine, the same pipelines run in your own Claude Code, Codex, OpenCode or Cursor.
+**Same pipeline, two places.** On the OpenFlask server, agents run in [OpenCode](https://opencode.ai), with the model
+you choose. On your own machine, the same pipelines run in your own Claude Code, Codex, OpenCode or Cursor.
 
 {/* Screenshot: the Live board with tasks in the Plan, Build, Review, Taken over and Ready columns, one card open
 showing its rounds, cost and pull request link. */}
 
 <CardGroup cols={2}>
   <Card title="Try it in 10 minutes" icon="rocket" href="/quickstart">
-    One command on your machine. No accounts, no sign-in.
+    One command on your machine. No sign-in; you need a model provider's API key.
   </Card>
   <Card title="Set it up for your team" icon="users" href="/team/decide">
     What it costs, what it needs, and how to deploy it.

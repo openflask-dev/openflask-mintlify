@@ -12,6 +12,12 @@ and your GitHub organization connected. Not sure yet? Read [Is it right for your
   through the steps below with you and checks each one. You add every key and secret yourself.
 </Tip>
 
+## The plan
+
+You will do four things, in this order: prepare the server (`npm start`), connect GitHub, turn on sign-in, and add your
+repositories. Most of the time goes on creating the GitHub App and the sign-in client in their consoles; everything else
+is a few lines in one settings file. The whole `.env` you end up with is [below](#the-whole-env).
+
 ## Before you start
 
 | You need | Notes |
@@ -29,7 +35,7 @@ and your GitHub organization connected. Not sure yet? Read [Is it right for your
 | GitHub | A **GitHub App**: OpenFlask works on your repositories as it | Always |
 | Google Cloud | An **OAuth client** for sign-in | If people sign in with Google |
 | GitHub | An **OAuth app** for sign-in | If people sign in with GitHub |
-| GitHub | A second **OAuth app**, so people who sign in with Google can link their GitHub account | Optional, with Google sign-in |
+| GitHub | A second **OAuth app**, so people who sign in with Google can link their GitHub account | Optional. Without it, OpenFlask finds each person's GitHub account by their company email |
 | Linear | An **OAuth application** | If you use Linear for issues |
 
 ## Deploy
@@ -59,8 +65,9 @@ and your GitHub organization connected. Not sure yet? Read [Is it right for your
     Using Linear instead? See [Linear](/integrations/linear).
   </Step>
   <Step title="Turn on sign-in">
-    Choose [Google](/integrations/google-sign-in) or [GitHub](/integrations/github-sign-in), and add its settings, such
-    as for Google:
+    Until you do, OpenFlask has no sign-in at all: one user, and it only listens on its own machine. Choose
+    [Google](/integrations/google-sign-in) or [GitHub](/integrations/github-sign-in), and add its settings, such as for
+    Google:
 
     ```bash .env
     FACTORY_IDENTITY_PROVIDER=google
@@ -96,7 +103,8 @@ and your GitHub organization connected. Not sure yet? Read [Is it right for your
     ```
 
     Behind your TLS proxy, serve port 4141 (the dashboard) and port 4143 (the web chat) under the same host name, and
-    pass the `Host` header through unchanged.
+    pass the `Host` header through unchanged. If the chat is reached at a different address, set it with
+    `FACTORY_MANAGER_PROXY_URL`.
   </Step>
   <Step title="Run it as a service">
     One service runs everything, and `npm start` brings the database and the build up to date each time it starts.
@@ -141,6 +149,48 @@ and your GitHub organization connected. Not sure yet? Read [Is it right for your
     [Your coding agent](/install/your-agent).
   </Step>
 </Steps>
+
+## The whole .env
+
+What a GitHub and Google deployment ends up with. `npm start` writes the secret and the database line itself:
+
+```bash .env
+# written by npm start
+FACTORY_SECRET=...
+FACTORY_DB_HOST=127.0.0.1
+DEEPSEEK_API_KEY=...
+
+# GitHub
+GITHUB_APP_ID=123456
+GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem
+FACTORY_TRACKER=github
+
+# Sign-in with Google
+FACTORY_IDENTITY_PROVIDER=google
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+FACTORY_ADMISSION_DOMAINS=acme.com
+FACTORY_OWNER_EMAIL=you@acme.com
+
+# Your configuration folder, and opening it to your team
+FACTORY_NAMESPACE=acme
+FACTORY_API_HOST=0.0.0.0
+FACTORY_MANAGER_PROXY_HOST=0.0.0.0
+FACTORY_INTAKE=1
+```
+
+Every setting is in [Environment variables](/config/environment).
+
+## Roll it out to your developers
+
+Send each developer one sentence to give their coding agent, with your address:
+
+```text
+Set up OpenFlask from https://github.com/embleo/openflask-client for https://openflask.acme.com
+```
+
+Or the manual steps in [Your coding agent](/install/your-agent). The only thing they do themselves is sign in, in the
+browser it opens. Everything else they need, such as the repositories and your pipelines, comes from the server.
 
 <Accordion title="Run a test instance beside production">
   An instance is set apart by its settings file and its namespace. From the same folder:

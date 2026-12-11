@@ -27,9 +27,8 @@ so their role on each repository applies straight away.
     GITHUB_LOGIN_CLIENT_SECRET=...
     FACTORY_ADMISSION_GITHUB_ORGS=acme           # members of these organizations get in
     FACTORY_OWNER_EMAIL=you@acme.com
-    FACTORY_DB_HOST=127.0.0.1                    # sign-in needs the database
     ```
-    Run `npm run db:migrate`, then restart the server.
+    Restart OpenFlask. Sign-in needs the database, which `npm start` has already set up.
   </Step>
   <Step title="Sign in">
     Open the dashboard and sign in with the owner's account. GitHub asks to share the account's profile, email

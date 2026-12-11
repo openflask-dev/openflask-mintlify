@@ -3,8 +3,8 @@ title: "Repositories"
 description: "What OpenFlask works on, how to build and check it, and what its sandboxes may reach."
 ---
 
-One YAML file per entry, in `.flask/<namespace>/repositories/`. Nothing is discovered implicitly: the dashboard shows
-exactly what is declared.
+One YAML file per entry, in `.flask/<namespace>/repositories/`. Nothing is added by accident: the dashboard shows
+exactly what you declared, either one repository per file or a whole GitHub organization.
 
 ## A single repository
 
@@ -64,22 +64,19 @@ Tests that need services or credentials belong to the repository's own CI. Repos
   - `npm ci` deletes `node_modules` first, so it only saves the downloads; `npm install` keeps them.
 </Accordion>
 
-## Which branch tasks target
+<Accordion title="Which branch tasks target">
+  `defaultBranch` is what every task on the repository starts from and what its pull requests go to, however it was
+  asked for. A request can still name another with `--base`. The branch must exist.
 
-`defaultBranch` is what every task on the repository starts from and what its pull requests go to, however it was
-asked for. A request can still name another with `--base`. The branch must exist.
-
-The order is: the repository's own file; else `defaultBranch` in [`factory.yaml`](/config/factory); else, for a
-repository found on GitHub, the branch GitHub calls its default; else `main`.
+  The order is: the repository's own file; else `defaultBranch` in [`factory.yaml`](/config/factory); else, for a
+  repository found on GitHub, the branch GitHub calls its default; else `main`.
+</Accordion>
 
 ## What sandboxes may reach
 
-Each sandbox and code check runs on a sealed network of its own. Through a small gateway it reaches only the model
-provider, the package registries and the hosts a repository declares in `egress`. It has no route to OpenFlask's
-database, Temporal, the host or the rest of the internet, and it sees only its own repository.
-
-`FACTORY_EGRESS_ALLOW` adds hosts for every job; `FACTORY_SANDBOX_EGRESS=open` removes the restriction. See
-[Sandboxes and network access](/features/sandboxes).
+Each sandbox reaches only the model provider, the package registries and the hosts a repository lists in `egress`. See
+[Sandboxes and network access](/features/sandboxes), including `FACTORY_EGRESS_ALLOW` and
+`FACTORY_SANDBOX_EGRESS=open`.
 
 ## All settings
 

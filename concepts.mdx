@@ -17,8 +17,8 @@ These two words are all you need:
 | `tck-…` | A task. Its branch is `flask/<task id>-<what it does>` | `tck-3f9a01bc`, on `flask/tck-3f9a01bc-add-dark-mode` |
 | `run-…` | A job. Commands that take `<job>`, such as `flask status`, take this one | `run-77d2e410` |
 
-Any job id of a task stands for the task's latest job. Some setting names still say *ticket* for a task, such as
-`ticketBudgetUsd`, the most one job may spend.
+Any job id of a task stands for the task's latest job. You may meet other names for these in commands and settings; the
+[Glossary](/glossary) lists them.
 
 ## Work stream
 
@@ -32,7 +32,8 @@ stream branch, and opens one pull request at the end. Stream ids start with `wst
 Every task, job and work stream runs as a **workflow**: a durable record, kept by [Temporal](https://temporal.io), of
 each step as it finishes. If the server restarts, an agent times out or a machine fails, the workflow carries on from
 the last finished step instead of starting over. The same record is the history of what happened: every step, its
-result and its cost. See it in the dashboard's [Workflows](/dashboard#workflows) tab, and read more in
+result and its cost. A workflow is not a pipeline: the pipeline is the plan, the workflow is the record of one
+execution of it. See it in the dashboard's [Workflows](/dashboard#workflows) tab, and read more in
 [Execution history](/features/history).
 
 ## Pipeline

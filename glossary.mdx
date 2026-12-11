@@ -1,0 +1,28 @@
+---
+title: "Glossary"
+description: "The words OpenFlask uses, and the other names you may meet in commands, settings and the dashboard."
+---
+
+| Word | Means | Other names you may meet |
+|---|---|---|
+| **Task** | A request to change one repository. It has one branch and one pull request. | `ticket`: ids `tck-…`, `ticketId`, and settings such as `ticketBudgetUsd` |
+| **Job** | One go at a task. The first job builds it; follow-ups, merges and CI fixes are more jobs. | `run`: ids `run-…`. Commands that take `<job>` take this id. |
+| **Pipeline** | The plan for how a task is done: steps, checks, reviews and what happens on each outcome. A YAML file. | |
+| **Workflow** | The durable record of one execution, kept by Temporal. A pipeline is the plan; a workflow is one run of it. | Shown in the dashboard's **Workflows** tab |
+| **Work stream** | A parent issue and its sub-issues, built one after another into one pull request. | Ids `wst-…`. The dashboard's **Streams** tab lists *all* work, not only work streams. |
+| **Step** | One stage of a pipeline: a build, a code check, a review. | An agent's turn at a step is an *agent step* |
+| **Agent** | A role with a model, a budget and instructions: builder, reviewer, planner, triage, handoff. | |
+| **Skill** | Instructions an agent follows, pinned to a version. | |
+| **Code check** | The script that runs after every build: tests, protected paths, secret scan. Not an agent. | `check-code`, formerly *gate* |
+| **Trigger** | What starts work and which pipeline it runs. | An **automation** is a trigger you write that reacts to a task's events |
+| **Schedule** | The same task on a timetable. A task for one time only is a **future task**. | |
+| **Outcome** | How a job ended: Ready, Done, Unchanged, Taken over, Blocked, Rejected. | See [Outcomes](/outcomes) |
+| **Taken over** | The work is with a person now. The written summary that comes with it is the **handoff**. | *Hand over*, *takeover* |
+| **Delegate** | Hand a task to OpenFlask. `flask finish`, or *"complete it with OpenFlask"*, hands over what you started. | MCP tool `delegate` |
+| **Web chat** | The **Chat** tab of the dashboard. | `manager`: the name in settings such as `manager.model` and `FACTORY_MANAGER_*` |
+| **Server** | The dashboard, web chat, REST API and MCP server. | `control` in commands such as `npm run control` |
+| **Worker** | Runs the pipelines, each agent in its own container. | |
+| **Client** | The `flask` command and MCP server developers install. | |
+| **Configuration folder** | Your settings, in `.flask/<name>/`, over the shipped defaults. | **Namespace**: the same folder, as `FACTORY_NAMESPACE` names it |
+| **Organization entry** | A repository file that makes every repository of a GitHub organization available. | Written `type: namespace` in the file, and `--namespace` in `setup`; it is not a configuration folder |
+| **Factory** | The whole system that builds, checks and reviews. | Why settings start `FACTORY_` and the administrator's command is `npm run factory` |

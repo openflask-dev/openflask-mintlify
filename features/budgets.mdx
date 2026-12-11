@@ -1,6 +1,6 @@
 ---
 title: "Budgets and limits"
-description: "Cap what each task, agent run and schedule may spend, and how many agents work at once."
+description: "Cap what each task, agent step and schedule may spend, and how many agents work at once."
 ---
 
 Agents spend money on model calls. OpenFlask limits it at every level, and every task shows what it cost. For scale:
@@ -13,9 +13,9 @@ The job budget is set as `ticketBudgetUsd`: some settings still say *ticket* for
 
 | Limit | Applies to | Default | Set in |
 |---|---|---|---|
-| Task budget | All agent runs of one job | $10 | `limits.ticketBudgetUsd` in [`factory.yaml`](/config/factory) |
-| Agent budget | One run of one agent | $3 for the builder | `budgetUsd` in the [agent](/config/agents) |
-| Agent time | One run of one agent | 2 hours for the builder | `timeout` in the agent |
+| Task budget | All agent steps of one job | $10 | `limits.ticketBudgetUsd` in [`factory.yaml`](/config/factory) |
+| Agent budget | One step of one agent | $3 for the builder | `budgetUsd` in the [agent](/config/agents) |
+| Agent time | One step of one agent | 2 hours for the builder | `timeout` in the agent |
 | Agents at once | Each role | 10 builders | `maxConcurrent` in the agent |
 | Schedule budget | Each run, and each month | Set per schedule | [Schedules](/config/schedules) |
 

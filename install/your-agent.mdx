@@ -20,7 +20,7 @@ browser it opens.
 
 ## Set it up by hand
 
-You need Node.js 22 or newer and git, on Linux or macOS. (The server needs 20 or newer; 22 works for both.)
+You need Node.js 22 or newer and git, on Linux or macOS.
 
 <Steps>
   <Step title="Install the client">
@@ -42,7 +42,7 @@ You need Node.js 22 or newer and git, on Linux or macOS. (The server needs 20 or
     ```bash
     flask login https://openflask.acme.com     # or http://127.0.0.1:4141 for the one on your machine
     ```
-    Your browser opens and you sign in as you do to the dashboard. A server on your own machine needs no sign-in.
+    Your browser opens and you sign in as you do to the dashboard. A server without sign-in, such as the one on your own machine, just saves its address.
 
     {/* Screenshot: the browser page after signing in, saying the terminal is now signed in and the tab can be
     closed. */}
@@ -51,15 +51,14 @@ You need Node.js 22 or newer and git, on Linux or macOS. (The server needs 20 or
     ```bash
     flask standards refresh
     ```
-    Downloads the pipelines, agent instructions, skills and check rules, so the next step can create a subagent for each
-    review role.
+    Downloads the pipelines, agent instructions, skills and check rules, which the next step uses to set up your agent.
   </Step>
   <Step title="Connect your coding agents">
     ```bash
     flask setup                 # every agent it finds, or name some: flask setup claude codex
     ```
-    Adds an MCP server named `flask` to each agent, installs the OpenFlask skill, and a subagent for each review
-    role. See your agent's page under [Coding agents](/integrations/claude-code).
+    Adds an MCP server named `flask` to each agent, installs the OpenFlask skill, and sets up the review steps of
+    [local runs](/features/local-runs). See your agent's page under [Coding agents](/integrations/claude-code).
   </Step>
   <Step title="Check">
     ```bash

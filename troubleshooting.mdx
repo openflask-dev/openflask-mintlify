@@ -23,12 +23,9 @@ flask doctor                  # on a developer's machine
 
 ## Signing in
 
-| Problem | Cause | Fix |
-|---|---|---|
-| No sign-in page | `FACTORY_DB_HOST` is not set | Set it and run `npm run db:migrate` |
-| `redirect_uri is not associated` | The callback address does not match the OAuth app | Register the exact address you opened, ending in `/auth/google/callback` or `/auth/github/callback` |
-| `email domain is not allowed` | A Google account outside your Workspace domains | Add the domain, or the address to `FACTORY_ADMISSION_EMAILS` |
-| `flask` says the sign-in lapsed | 3 days unused, or 30 days old | `flask login` again |
+Problems with Google or GitHub sign-in, such as `redirect_uri is not associated`, a missing sign-in page or `email domain is not allowed`, are covered on [Google sign-in](/integrations/google-sign-in#if-something-goes-wrong) and [GitHub sign-in](/integrations/github-sign-in#if-something-goes-wrong).
+
+If `flask` says your sign-in lapsed, it was unused for 3 days or is 30 days old: run `flask login` again.
 
 ## Work
 

@@ -18,17 +18,21 @@ OpenFlask is free and open source (MIT). You pay your model provider, with your 
 |---|---|
 | A small task, such as a function with tests | About $0.02 on DeepSeek, the default |
 | The most one job may spend | $10, unless you change it |
-| The most one agent run may spend | $3 for the builder |
+| The most one agent step may spend | $3 for the builder |
 | Schedules | Their own limit per run and per month |
 
-What a month costs depends on how many tasks you run, how large they are, and the model you choose. Every task shows its
+What a month costs depends on how many tasks you run, how large they are, and the model you choose. For scale, from one
+small task: if 20 people each ran 5 such tasks a day, that is 100 tasks, about $2 a day on DeepSeek. Real tasks are
+larger and cost more, and a stronger model costs more again, so start small and watch the numbers. Every task shows its
 cost, and the limits stop runaway spending. See [Budgets and limits](/features/budgets).
 
 ## What it needs
 
 - **One server** with Docker. Each agent works in its own container, limited by default to 4 GB of memory and 2 CPUs.
-  Plan for that per agent working at once, plus room for MySQL, Temporal and the services. Ten builders and three
-  reviewers may work at once by default; [lower or raise it](/config/scaling).
+  Plan for that per agent working at once, plus room for MySQL, Temporal and the services. By default ten builders and
+  three reviewers may work at once: at full load that is 13 agent containers (plus the code checks), up to 52 GB and 26 CPUs. You rarely reach that,
+  and you can [lower it](/config/scaling): with at most 4 builders and 2 reviewers the same arithmetic is 24 GB and
+  12 CPUs.
 - **Disk** for the agents' image (about 0.6 GB), the database, and a copy of each repository agents work on.
 - **GitHub** for your repositories, **Google Workspace or GitHub** for sign-in, and optionally **Linear**.
 - **No inbound webhooks**: OpenFlask checks GitHub and Linear every 30 seconds, so it works behind a firewall.
@@ -44,6 +48,18 @@ cost, and the limits stop runaway spending. See [Budgets and limits](/features/b
 
 Agents' containers reach only the model provider, package registries and hosts you allow. See
 [Sandboxes and network access](/features/sandboxes).
+
+## Where your code goes
+
+OpenFlask has no hosted service of its own. Your code goes to the model provider you choose, to GitHub, and to the
+package registries and other hosts you allow; agents' containers can reach nothing else, and the database and task
+files stay on your server. See [Sandboxes and network access](/features/sandboxes).
+
+## Availability
+
+One deployment is one server, so there is no failover. A restart or a crash costs little: every task is a durable
+workflow and carries on from its last finished step when the server is back, and new requests wait meanwhile. Run
+one server at a time.
 
 ## Who can do what
 

@@ -9,7 +9,7 @@ work differently.
 ## Where it lives
 
 All configuration lives in the `.flask/` folder of the OpenFlask folder on the server. Your company's settings go in
-a folder of their own, your **namespace**, named by `FACTORY_NAMESPACE`:
+a folder of their own, your **configuration folder** (its *namespace*), named by `FACTORY_NAMESPACE`:
 
 ```text
 openflask/
@@ -17,7 +17,7 @@ openflask/
     default/                shipped with OpenFlask: read it, don't edit it
       factory.yaml          models, budgets, the board, repository defaults
       agents/  skills/  pipelines/  triggers/  schedules/  repositories/
-    acme/                   your namespace: only what differs from default/
+    acme/                   your configuration folder: only what differs from default/
       factory.yaml
       access.yaml           people without a GitHub account
       agents/  …  repositories/
@@ -30,23 +30,34 @@ other code:
 git clone git@github.com:acme/openflask-config.git .flask/acme
 ```
 
-OpenFlask's own repository ignores every namespace's `factory.yaml` and `access.yaml`, so they are never pushed to it
-by mistake. In your repository, commit them or not as you choose: `access.yaml` holds people's email addresses.
 After changing agents or skills, restart with `npm start`, which rebuilds what they need.
 
-## One namespace per instance
+<Accordion title="About factory.yaml and access.yaml in git">
+  OpenFlask's own repository ignores every namespace's `factory.yaml` and `access.yaml`, so they are never pushed to it
+  by mistake. In your repository, commit them or not as you choose: `access.yaml` holds people's email addresses.
+</Accordion>
 
-`FACTORY_NAMESPACE` names the namespace an instance runs over `default/`. With no namespace folder at all, OpenFlask
-runs the shipped defaults. With some and none named, it does not start; `FACTORY_NAMESPACE=default` runs the shipped
-files alone.
+<Accordion title="How overriding works, and one folder per instance">
+  **One configuration folder per instance.**
 
-## How your namespace overrides the defaults
+  `FACTORY_NAMESPACE` names the namespace an instance runs over `default/`. With no namespace folder at all, OpenFlask
+  runs the shipped defaults. With some and none named, it does not start; `FACTORY_NAMESPACE=default` runs the shipped
+  files alone.
 
-- **`factory.yaml`** is merged setting by setting, and yours wins. One exception: if you list any `models`, your list
-  replaces the shipped one, so agents never use a provider you did not name.
-- **`access.yaml`** is read from your namespace only. Nothing shipped grants anyone anything.
-- **Every other file** replaces the shipped file of the same name, whole.
-- A file holding just `enabled: false` removes that name.
+  **How yours overrides the defaults.**
+
+  - **`factory.yaml`** is merged setting by setting, and yours wins. One exception: if you list any `models`, your list
+    replaces the shipped one, so agents never use a provider you did not name.
+  - **`access.yaml`** is read from your namespace only. Nothing shipped grants anyone anything.
+  - **Every other file** replaces the shipped file of the same name, whole.
+  - A file holding just `enabled: false` removes that name.
+
+  <Warning>
+    A file that replaces a shipped one replaces it whole. If you copy a shipped agent or pipeline and change one line, you
+    stop receiving changes to that file when you upgrade OpenFlask: compare your copy with the shipped one after each
+    upgrade.
+  </Warning>
+</Accordion>
 
 Every file refuses a setting it does not know, and says which.
 

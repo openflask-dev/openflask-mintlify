@@ -33,9 +33,8 @@ companies where people outside engineering ask for work too. See
     GOOGLE_CLIENT_SECRET=...
     FACTORY_ADMISSION_DOMAINS=acme.com          # your Workspace domains, comma-separated
     FACTORY_OWNER_EMAIL=you@acme.com
-    FACTORY_DB_HOST=127.0.0.1                    # sign-in needs the database
     ```
-    Run `npm run db:migrate`, then restart the server.
+    Restart OpenFlask. Sign-in needs the database, which `npm start` has already set up.
   </Step>
   <Step title="Sign in">
     Open the dashboard and sign in with the owner's account.
