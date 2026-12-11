@@ -171,10 +171,12 @@
         "tab": "Configuration",
         "groups": [
           {
-            "group": "Basics",
+            "group": "General",
             "pages": [
               "config/overview",
-              "config/factory"
+              "config/factory",
+              "config/environment",
+              "config/scaling"
             ]
           },
           {
@@ -197,13 +199,6 @@
             "pages": [
               "config/repositories",
               "config/access"
-            ]
-          },
-          {
-            "group": "Running it",
-            "pages": [
-              "config/environment",
-              "config/scaling"
             ]
           }
         ]
