@@ -50,7 +50,6 @@
             "pages": [
               "introduction",
               "quickstart",
-              "install/own-repository",
               "concepts"
             ]
           },
@@ -540,6 +539,10 @@
     {
       "source": "/features/hand-over",
       "destination": "/features/delegate"
+    },
+    {
+      "source": "/install/own-repository",
+      "destination": "/install/docker#add-your-repositories"
     }
   ]
 }
