@@ -212,7 +212,7 @@
         "tab": "CLI",
         "groups": [
           {
-            "group": "Client: the flask command",
+            "group": "Flask client",
             "pages": [
               "cli/overview",
               {
@@ -277,7 +277,7 @@
             ]
           },
           {
-            "group": "Server: npm run factory",
+            "group": "OpenFlask server",
             "pages": [
               "cli/server/overview",
               {
