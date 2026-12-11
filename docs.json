@@ -50,8 +50,8 @@
             "pages": [
               "introduction",
               "quickstart",
-              "concepts",
-              "install/team"
+              "install/team",
+              "concepts"
             ]
           },
           {
