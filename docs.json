@@ -29,7 +29,7 @@
         "groups": [
           {
             "group": "Get started",
-            "pages": ["introduction", "quickstart", "concepts"]
+            "pages": ["introduction", "quickstart", "concepts", "outcomes"]
           },
           {
             "group": "Install",
@@ -90,6 +90,10 @@
               "dashboard/queue",
               "dashboard/configuration"
             ]
+          },
+          {
+            "group": "Help",
+            "pages": ["troubleshooting", "faq"]
           },
           {
             "group": "Appendix: use cases",
@@ -161,21 +165,19 @@
         ]
       },
       {
-        "tab": "Reference",
+        "tab": "CLI",
         "groups": [
-          {
-            "group": "Reference",
-            "pages": [
-              "reference/cli",
-              "reference/server-cli",
-              "reference/mcp",
-              "reference/rest-api",
-              "reference/outcomes",
-              "reference/troubleshooting",
-              "faq"
-            ]
-          }
+          { "group": "For everyone", "pages": ["cli/flask"] },
+          { "group": "For administrators", "pages": ["cli/server"] }
         ]
+      },
+      {
+        "tab": "MCP",
+        "groups": [{ "group": "MCP", "pages": ["mcp/tools"] }]
+      },
+      {
+        "tab": "API",
+        "groups": [{ "group": "REST API", "pages": ["api/rest"] }]
       }
     ]
   },

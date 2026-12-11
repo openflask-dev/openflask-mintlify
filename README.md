@@ -13,14 +13,17 @@ npx mint broken-links   # check links before pushing
 ## Layout
 
 - `docs.json`: site settings and navigation
-- `introduction.mdx`, `quickstart.mdx`, `concepts.mdx`: getting started
+- `introduction.mdx`, `quickstart.mdx`, `concepts.mdx`, `outcomes.mdx`: getting started
+- `troubleshooting.mdx`, `faq.mdx`: help
 - `install/`: on your machine, with your coding agent, for a team (Docker; Kubernetes, AWS and Google Cloud planned), upgrades
 - `features/`: one page per feature: what it is, when to use it, how to use it
 - `dashboard/`: one page per dashboard tab
 - `use-cases/`: the appendix, one page per use case on the website
 - `integrations/`: one page per connection; planned ones are empty and tagged "Planned"
 - `config/`: every configuration file and environment variable, and scaling
-- `reference/`: the `flask` command, server commands, MCP tools, REST API, outcomes, troubleshooting
+- `cli/`: the CLI tab: the `flask` command, and the server's commands
+- `mcp/`: the MCP tab: connecting and the tools
+- `api/`: the API tab: the REST API
 
 ## Screenshots
 
