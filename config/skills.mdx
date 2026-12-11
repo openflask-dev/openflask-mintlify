@@ -1,0 +1,33 @@
+---
+title: "Skills"
+description: "Instructions your agents follow, from git at a pinned commit, or written by your team."
+---
+
+## A skill package
+
+One YAML file per source: a repository, a pinned commit, and the folders under its `skills/` tree to install.
+
+```yaml .faber/default/skills/engineering.yaml
+repo: owner/repository
+ref: 5863806dd4e15c63174bee4e7515a4256792ecfa    # a full commit sha
+paths: [engineering, productivity]
+```
+
+`ref` must be a full commit sha, not a branch or a tag, so every agent works from the same version until you change
+it. Every folder under those paths that holds a `SKILL.md` is one skill.
+
+## A skill of your own
+
+A folder with a `SKILL.md` in your namespace, for example `.faber/acme/skills/house-style/SKILL.md`. The folder's name
+is the skill's id; `name` and `description` in its frontmatter are what the dashboard shows. It replaces a downloaded
+skill of the same id.
+
+## Give a skill to an agent
+
+Name it in the agent's wrapper: `skills: [house-style, tdd]`. OpenFlask does not start if an agent names a skill that
+is not installed.
+
+<Note>
+  Skills are fetched into the sandbox image when it is built. After changing a source or a skill, rebuild the image
+  and restart.
+</Note>

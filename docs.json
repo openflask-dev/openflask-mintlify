@@ -1,0 +1,88 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "OpenFlask",
+  "description": "An open-source platform that brings every coding agent your team uses under one way of working.",
+  "colors": {
+    "primary": "#7c8cff",
+    "light": "#a9b4ff",
+    "dark": "#5b6bff"
+  },
+  "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "appearance": {
+    "default": "dark"
+  },
+  "navbar": {
+    "links": [
+      { "label": "Code", "href": "https://github.com/embleo/faber" }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get started",
+      "href": "/quickstart"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": ["introduction", "quickstart", "how-it-works", "use-cases"]
+          },
+          {
+            "group": "Install",
+            "pages": ["install/local", "install/self-managed", "install/github", "install/sign-in", "install/upgrade"]
+          },
+          {
+            "group": "Use",
+            "pages": [
+              "usage/start-work",
+              "usage/client",
+              "usage/your-agent",
+              "usage/local-runs",
+              "usage/follow-ups",
+              "usage/merge",
+              "usage/work-streams",
+              "usage/schedules",
+              "usage/handoffs",
+              "usage/dashboard"
+            ]
+          },
+          {
+            "group": "Configure",
+            "pages": [
+              "config/overview",
+              "config/factory",
+              "config/agents",
+              "config/skills",
+              "config/pipelines",
+              "config/triggers",
+              "config/repositories",
+              "config/access"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Reference",
+            "pages": ["reference/cli", "reference/mcp", "reference/rest-api", "reference/environment", "reference/integrations", "faq"]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/embleo/faber"
+    }
+  }
+}

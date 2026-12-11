@@ -1,0 +1,63 @@
+---
+title: "Sign-in and access"
+description: "Who can use OpenFlask, and what each person may do. Permissions come from GitHub, not a separate admin screen."
+---
+
+## Choose a sign-in provider
+
+<Tabs>
+  <Tab title="Google">
+    For companies on Google Workspace. Create an OAuth client in Google Cloud, then:
+
+    ```bash .env
+    FACTORY_IDENTITY_PROVIDER=google
+    GOOGLE_CLIENT_ID=...
+    GOOGLE_CLIENT_SECRET=...
+    FACTORY_ADMISSION_DOMAINS=acme.com           # company email domains allowed in
+    ```
+  </Tab>
+  <Tab title="GitHub">
+    Everyone signs in with their GitHub account. Create a GitHub **OAuth app** (separate from the GitHub App) with the
+    callback `/auth/github/callback`, then:
+
+    ```bash .env
+    FACTORY_IDENTITY_PROVIDER=github
+    GITHUB_LOGIN_CLIENT_ID=...
+    GITHUB_LOGIN_CLIENT_SECRET=...
+    FACTORY_ADMISSION_GITHUB_ORGS=acme           # members of these organizations are admitted
+    FACTORY_ADMISSION_GITHUB_LOGINS=             # and these usernames, for example contractors
+    ```
+  </Tab>
+  <Tab title="None">
+    The default, `FACTORY_IDENTITY_PROVIDER=env`, has one user, the operator, and checks nothing. The server then only
+    listens on its own machine.
+  </Tab>
+</Tabs>
+
+Sign-in needs the database (`FACTORY_DB_*`; the local defaults match the Docker stack). `FACTORY_ADMISSION_EMAILS`
+admits single addresses with any provider. People are created as `member` when they first sign in (`FACTORY_DEFAULT_ROLE`),
+and `FACTORY_OWNER_EMAIL` becomes the owner.
+
+## Who may do what
+
+Every request is checked the same way, from the dashboard, the API, MCP, the chat, labels and `/faber` comments:
+
+1. **Owners and admins** may do everything.
+2. Someone with **an account on GitHub** gets what their role on the repository allows: triage or higher may start,
+   follow up, retry, stop and cancel; read may see. The account is the one linked on their profile, or found by their
+   company email.
+3. Someone with **no GitHub account** gets what your namespace's `access.yaml` grants their email. See
+   [Access](/config/access).
+4. Otherwise, nothing. Jobs you may not see do not appear.
+
+<Note>
+  If your organization's base permission on GitHub is **Write**, every member may run work on every repository,
+  because that is what GitHub says. GitHub's answer is cached for 5 minutes; when GitHub cannot be reached, it grants
+  nothing.
+</Note>
+
+## Tokens
+
+Developers sign in to the [client](/usage/client) through the browser. Where there is no browser, such as CI or SSH,
+create a **personal access token** in the dashboard (account button → Configure account). A token acts as you and
+can be read-only; tokens cannot create tokens.

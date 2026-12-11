@@ -1,0 +1,55 @@
+---
+title: "CLI"
+description: "Every command of the faber client, and the operator's commands on the server."
+---
+
+## The client
+
+Install it with [Install the client](/usage/client). What you may do follows your role on each repository.
+
+| Command | What it does |
+|---|---|
+| `faber login [url]` / `logout` / `whoami` | Sign in through the browser, sign out, show who you are |
+| `faber setup [agent...]` | Connect your coding agents and install the skill |
+| `faber doctor [--json]` | What is set up and what is missing |
+| `faber projects` | The repositories you can work on |
+| `faber start <project> "<task>"` | Give work to OpenFlask from your clone: finishes yours, or starts new |
+| `faber finish <project> "<what is left>"` | Continue from your commits; never starts anything new |
+| `faber run [--local] "<task>"` / `next` / `done <outcome> "<summary>"` / `run --stop` | Run a pipeline on your machine |
+| `faber pull <job>` | Carry a job from the server on here |
+| `faber standards [refresh]` | The pipelines kept on your machine |
+| `faber reporting [on\|off]` | Whether local runs are recorded on the server |
+| `faber watch <job>` / `say <job> "<message>"` | Follow the agent, tell it something |
+| `faber verify <project> <branch> "<what it does>"` | Have a branch you pushed checked |
+| `faber list` / `status <job>` / `result <job>` | Follow jobs |
+| `faber wait <job>` | Wait until it ends |
+| `faber artifacts <job> [path]` | Its diffs, reports and transcripts |
+| `faber checkout <job> [--print]` | Get its branch into the clone you are in |
+| `faber followup <job> "<message>"` | More work on the same branch and pull request |
+| `faber stop <job>` / `retry <job>` / `cancel <job>` | End and keep the work, run again, cancel |
+| `faber schedules` / `schedules pause <id>` | List scheduled work, or pause one |
+| `faber merge <job> [--how <name>]` | Merge the job's pull request |
+| `faber mcp` | The MCP server your agent runs |
+
+Your sign-in is saved in `~/.config/faber/config.json`; `FABER_URL` and `FABER_TOKEN` override it.
+
+## The server
+
+The operator's commands run in the server's checkout and talk to Temporal directly:
+
+| Command | What it does |
+|---|---|
+| `npm run worker` | The worker that runs pipelines |
+| `npm run control` | Dashboard, REST API and MCP on port 4141 |
+| `npm run manager` | The web chat's agent |
+| `npm run db:migrate` | Create or update the database tables |
+| `npm run factory -- doctor` | Check every part of the setup, live |
+| `npm run factory -- setup <id> --repo <url> --check "<cmd>" --tracker <github\|linear>` | Register a repository |
+| `npm run factory -- mirror <id> [path]` | Make a local mirror of a repository |
+| `npm run factory -- start <project> "<task>" [--pipeline <id>] [--issue <ref>]` | Start a job |
+| `npm run factory -- listen 30` | Start jobs for labelled issues, every 30 seconds |
+| `npm run factory -- schedules` / `schedules run\|pause\|resume <id>` | Scheduled work |
+| `npm run factory -- prebuild <id>` | Rebuild a repository's prebuilt image now |
+| `npm run factory -- linear-states` | Create the Linear workflow states |
+
+`--env <file>` or `FACTORY_ENV_FILE` picks the environment file.

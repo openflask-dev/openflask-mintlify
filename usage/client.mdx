@@ -1,0 +1,85 @@
+---
+title: "Install the client"
+description: "The faber command and MCP server: hand over work from your terminal or your coding agent."
+---
+
+The client needs only your company's OpenFlask address and your own sign-in.
+
+## Set up with your agent
+
+Give your coding agent (Claude Code, Codex, OpenCode or Cursor) this sentence, with your company's address:
+
+```text
+Set up Faber from https://github.com/embleo/faber-client for https://openflask.acme.com
+```
+
+The one thing you do yourself is sign in, in the browser it opens.
+
+## Set up by hand
+
+You need Node 22 or newer and git, on Linux or macOS.
+
+<Steps>
+  <Step title="Get and build the client">
+    ```bash
+    git clone https://github.com/embleo/faber-client.git
+    cd faber-client
+    npm install
+    npm link            # makes `faber` a command
+    ```
+    If `npm link` fails with a permissions error, keep your commands in your home folder:
+    `npm config set prefix ~/.local`, make sure `~/.local/bin` is on your `PATH`, and run it again.
+  </Step>
+  <Step title="Sign in">
+    ```bash
+    faber login https://openflask.acme.com
+    ```
+    Your browser opens and you sign in as you do to the dashboard. The client receives a token nobody sees or copies.
+  </Step>
+  <Step title="Take your team's pipelines">
+    ```bash
+    faber standards refresh
+    ```
+    Downloads the pipelines, agent roles, skills and check rules, so you can [run them on your machine](/usage/local-runs).
+  </Step>
+  <Step title="Connect your coding agents">
+    ```bash
+    faber setup                 # or only some: faber setup claude codex
+    ```
+    Adds an MCP server named `faber` to each agent, installs the skill, and a subagent for each review role.
+  </Step>
+  <Step title="Check">
+    ```bash
+    faber doctor
+    faber projects
+    ```
+    Restart your agent afterwards.
+  </Step>
+</Steps>
+
+## Everyday use
+
+```bash
+faber start web-app "Add a health endpoint"
+faber wait <job>
+cd ~/code/web-app && faber checkout <job>       # the job's branch, in your clone
+faber followup <job> "also handle empty input"
+```
+
+All commands are in the [CLI reference](/reference/cli).
+
+## Signing in
+
+A sign-in lapses after 3 days without use and after 30 days at most; run `faber login` again. Where there is no
+browser on the same computer (SSH, CI), create a token in the dashboard and use `faber login <url> --token`, or set
+`FABER_URL` and `FABER_TOKEN`.
+
+## Update or remove
+
+```bash
+git pull && npm install                      # update, in the faber-client folder
+faber logout && npm unlink -g faber-client   # remove
+```
+
+To remove it from your agents too, delete the `faber` MCP server from each (for example
+`claude mcp remove faber --scope user`) and the `faber` link in `~/.claude/skills` and `~/.agents/skills`.

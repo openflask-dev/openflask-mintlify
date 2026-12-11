@@ -1,0 +1,60 @@
+---
+title: "Agents"
+description: "The roles that do the work: a YAML wrapper for model, budget and skills, and a Markdown file of instructions."
+---
+
+An agent is two files:
+
+- **The wrapper**, `.faber/<namespace>/agents/<id>.yaml`: model, shell, skills, budget, concurrency and timeout.
+- **The prototype**, `.faber/<namespace>/agents/prototypes/<role>.md`: the role's instructions.
+
+Five roles ship: `builder` (the only one that writes code), `reviewer`, `planner`, `triage` and `handoff`.
+
+## The wrapper
+
+```yaml .faber/default/agents/builder.yaml
+prototype: builder                 # the role this fulfils, and the prototype file name
+model: deepseek/deepseek-v4-pro    # a model from factory.yaml
+shell: true                        # whether it may use a shell
+skills: [tdd, diagnosing-bugs]     # skills it follows
+timeout: 2 hours                   # for one run
+budgetUsd: 3                       # ceiling per run
+maxConcurrent: 10                  # how many may work at once
+maxIterations: 100
+maxRepairPrompts: 2                # repair prompts before a bad result fails
+env:                               # environment variables that override per deployment
+  maxConcurrent: FACTORY_MAX_BUILDERS
+  budgetUsd: FACTORY_BUDGET_BUILDER_USD
+  maxIterations: FACTORY_MAX_ITERATIONS_BUILDER
+label: Builder
+color: "#1a7f37"
+```
+
+`prototype`, `model`, `timeout`, `budgetUsd`, `maxConcurrent`, `maxIterations` and `env` are required.
+
+## The instructions
+
+```markdown .faber/default/agents/prototypes/reviewer.md
+---
+description: Reviews a diff for correctness and risk. Read-only.
+mode: primary
+permissions:
+  - { action: "*", resource: "*", effect: deny }
+  - { action: read, resource: "*", effect: allow }
+---
+
+You review the change on the branch against the request ...
+```
+
+`permissions` is a list of `action`, `resource` and `effect` (`allow`, `deny` or `ask`) rules. The body is the system
+prompt.
+
+## Replace or remove an agent
+
+One agent serves each role, so `acme/agents/my-builder.yaml` with `prototype: builder` takes over from the shipped
+builder; put its instructions in `acme/agents/prototypes/builder.md`. A file holding `enabled: false` removes an
+agent, and OpenFlask then starts only if no active pipeline uses its role.
+
+<Note>
+  Instructions are baked into the sandbox image: rebuild it after changing them.
+</Note>

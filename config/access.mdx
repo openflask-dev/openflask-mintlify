@@ -1,0 +1,22 @@
+---
+title: "Access"
+description: "Let people without a GitHub account ask for work, such as product managers and directors."
+---
+
+People with a GitHub account get what their role on each repository allows. For people who will never have one,
+write `.faber/<namespace>/access.yaml`:
+
+```yaml .faber/acme/access.yaml
+grants:
+  - person: maria@acme.com    # company email
+    repos: [web-app]          # repository ids, or "*"
+    role: run                 # run: start and follow work; view: see it
+```
+
+- One source decides for each person: if their email has a GitHub account, GitHub decides and the entry is ignored.
+- The file is read again whenever it changes. A file with a mistake grants nothing until it is fixed.
+- It is never committed: keep it out of version control.
+- Nothing shipped grants anyone anything.
+
+People with a grant sign in to the dashboard and use the web chat and the client like everyone else, and their
+changes pass the same checks and review.

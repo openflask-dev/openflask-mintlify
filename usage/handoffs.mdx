@@ -1,0 +1,36 @@
+---
+title: "When a person takes over"
+description: "What happens when a task cannot finish on its own, and how to carry it on."
+---
+
+A task that cannot finish ends as **taken over**: the builder was blocked, checks or review findings survived the
+allowed rounds, or the budget was spent.
+
+## What you get
+
+- The branch is pushed and the pull request opened or updated.
+- A **handoff** agent writes what was tried, what is blocking, what a person must decide and how to check it.
+- The review findings that are still open.
+- One status comment on the pull request and the issue. No second issue is created.
+
+On the dashboard, the task is in the **Taken over** column, marked **your call**.
+
+## Carry it on
+
+<CardGroup cols={2}>
+  <Card title="Ask for a follow-up" icon="reply" href="/usage/follow-ups">
+    Answer the handoff with a `/faber` comment or `faber followup`, and the task carries on with your decision.
+  </Card>
+  <Card title="Take it yourself" icon="code-branch">
+    `faber checkout <job>` puts the branch in your clone, with the summary and open findings.
+  </Card>
+</CardGroup>
+
+## Choose where a person decides
+
+Where a task goes to a person is part of the pipeline: a transition's `exhausted` target after its allowed rounds,
+`onBudgetExhausted`, or an outcome that ends at a person. Change those, and the task goes to a person sooner, later,
+or only at the end. See [Pipelines](/config/pipelines).
+
+Everything a task's agents were given and produced, the task, diffs, check reports, findings and transcripts, is kept
+with the job: `faber artifacts <job>`.

@@ -1,0 +1,81 @@
+---
+title: "Pipelines"
+description: "How a task is done, as a graph of steps and outcomes. The worker runs exactly the file, and the dashboard draws it."
+---
+
+One YAML file per pipeline, in `.faber/<namespace>/pipelines/`. The file name is its id.
+
+## Shipped pipelines
+
+| Pipeline | Use it for |
+|---|---|
+| `standard` | An ordinary task: build, check code and review in a loop, then a pull request. Never merges. |
+| `plan` | A large or vague task: posts a plan and waits; `/faber go ahead` has it built. |
+| `bugfix` | A reported bug: triage reproduces it first, then the standard loop. |
+| `verify` | Check a branch you wrote: `faber verify <project> <branch> "<what it does>"`. |
+| `merge` | Land a pull request, resolving conflicts. |
+| `stream-merge` | Merge a sub-task into a work stream's branch. |
+
+## A pipeline
+
+```yaml .faber/acme/pipelines/careful.yaml
+entry: build                     # the step a job starts at
+onBudgetExhausted: handoff       # where a job goes when its budget is spent
+display: { name: "Careful", description: "Two reviews before a pull request." }
+
+nodes:
+  build:
+    type: agent
+    role: builder
+    session: continue            # one conversation across visits
+    outcomes: [done, blocked]
+    commit: true
+    prompt: "Do the task in .faber-run/task.md."
+  check-code:
+    type: check-code
+  review:
+    type: agent
+    role: reviewer
+    session: fresh
+    outcomes: [approve, changes]
+    prompt: "Review .faber-run/review/{visit}/diff.patch against .faber-run/task.md."
+  handoff:
+    type: agent
+    role: handoff
+    outcomes: [done]
+    prompt: "Write the handoff for a person from .faber-run/."
+  ready: { type: terminal, outcome: ready }
+  rejected: { type: terminal, outcome: rejected }
+  taken-over: { type: terminal, outcome: taken-over }
+
+transitions:
+  - { from: build, on: done, to: check-code }
+  - { from: build, on: blocked, to: handoff }
+  - { from: check-code, on: pass, to: review }
+  - { from: check-code, on: fail, to: build, max: 3, exhausted: handoff }
+  - { from: check-code, on: violation, to: rejected }
+  - { from: review, on: approve, to: ready }
+  - { from: review, on: changes, to: build, max: 2, exhausted: handoff }
+  - { from: handoff, on: done, to: taken-over }
+```
+
+## Steps
+
+| Type | What it is | Settings |
+|---|---|---|
+| `agent` | An agent role does the step | `role`, `outcomes`, `prompt`; `session`, `commit`, `tracker`, and overrides of `budgetUsd`, `timeout`, `model` |
+| `check-code` | Scripted checks in a fresh container: the repository's check command, secret scan, protected paths | `display`, `tracker` |
+| `merge` | Lands the pull request | see [Merge](/usage/merge) |
+| `terminal` | How the job ends | `outcome` |
+
+Prompts may use `{task}`, `{node}`, `{visit}`, `{branch}`, `{baseBranch}`, `{checkCommand}` and `{protectedNote}`.
+
+## Transitions
+
+Each says: from this step, on this outcome, go there. `max` limits how many times a transition is taken, and
+`exhausted` says where to go after that. This is how the build and review rounds stay bounded, and where a task goes
+to a person.
+
+<Tip>
+  The dashboard's **Pipelines** tab draws every pipeline from these files, so check a change there before you run it.
+</Tip>

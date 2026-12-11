@@ -1,0 +1,83 @@
+---
+title: "Quickstart"
+description: "Run OpenFlask on your machine and take one task from request to pull request."
+---
+
+This runs the whole platform on one machine with Docker: Temporal, its database, the worker and the server. It needs
+no sign-in and only listens on your machine.
+
+<Steps>
+  <Step title="Check the prerequisites">
+    You need Docker, Node 20 or newer, git, and an API key for a model provider.
+
+    ```bash
+    docker --version
+    node --version
+    ```
+  </Step>
+  <Step title="Get the code and start the stack">
+    ```bash
+    git clone https://github.com/embleo/faber.git
+    cd faber
+    touch .env
+    docker compose up -d                 # MySQL 8, Temporal and its UI
+    bash scripts/setup-temporal.sh       # search attributes, once
+    npm install && npm run build
+    npm run db:migrate
+    ```
+  </Step>
+  <Step title="Add your keys">
+    Add two lines to `.env`:
+
+    ```bash .env
+    DEEPSEEK_API_KEY=sk-...
+    FACTORY_SECRET=any-long-random-string     # openssl rand -hex 24
+    ```
+
+    The shipped agents use DeepSeek. To use another provider, see [Models and budgets](/config/factory).
+  </Step>
+  <Step title="Build the sandbox image">
+    Every agent works in a container made from this image.
+
+    ```bash
+    docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev .
+    ```
+  </Step>
+  <Step title="Start the worker and the server">
+    In two terminals:
+
+    ```bash
+    npm run worker
+    ```
+
+    ```bash
+    npm run control        # dashboard, REST API and MCP on http://127.0.0.1:4141
+    ```
+  </Step>
+  <Step title="Run a task">
+    Make a local mirror of a repository, then start a task on it:
+
+    ```bash
+    npm run factory -- mirror scratch
+    npm run factory -- start scratch "Add a function that returns the greatest common divisor of two numbers, with tests"
+    ```
+
+    Open [http://127.0.0.1:4141](http://127.0.0.1:4141) and watch it move through Build, Check code and Review. When it
+    is ready, the work is on a `faber/…` branch of the mirror.
+  </Step>
+</Steps>
+
+<Tip>
+  Open `http://127.0.0.1:4141/?mock` to see the dashboard filled with sample tasks in every state, without running any.
+</Tip>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="How it works" icon="diagram-project" href="/how-it-works">
+    Tasks, pipelines, agents, checks and how a task ends.
+  </Card>
+  <Card title="Deploy for your team" icon="server" href="/install/self-managed">
+    GitHub, sign-in and running it on a server.
+  </Card>
+</CardGroup>

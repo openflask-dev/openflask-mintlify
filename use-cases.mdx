@@ -1,0 +1,40 @@
+---
+title: "Use cases"
+description: "What teams hand over to OpenFlask, and the parts of it each one relies on."
+---
+
+<CardGroup cols={2}>
+  <Card title="Ship a feature overnight" icon="moon">
+    Label a large issue with sub-issues. OpenFlask builds them one after another on one branch through the night,
+    carries on after any restart, and leaves one pull request for the morning.
+    See [Work streams](/usage/work-streams).
+  </Card>
+  <Card title="Clear the bug backlog" icon="bug">
+    Label bugs on Friday. Each one is reproduced first, fixed with a test, checked and reviewed. On Monday you merge
+    what passed. See [the bugfix pipeline](/config/pipelines).
+  </Card>
+  <Card title="Keep many repositories current" icon="arrows-rotate">
+    A weekly schedule updates dependencies everywhere, within a monthly budget, and skips any repository whose last
+    update is still in review. See [Schedules](/usage/schedules).
+  </Card>
+  <Card title="Onboard a developer in a day" icon="user-plus">
+    They pull the team's pipelines into their own coding agent and work the way the team works from the first task.
+    See [Run a pipeline on your machine](/usage/local-runs).
+  </Card>
+  <Card title="Let anyone ask for a change" icon="comments">
+    A product manager asks in the web chat, without a GitHub account. The change goes through the same checks and
+    review as an engineer's. See [Access](/config/access).
+  </Card>
+  <Card title="Fix the build before anyone is paged" icon="circle-exclamation">
+    When a check fails on a pull request OpenFlask opened, an agent reads the log and pushes a fix to the same
+    branch. See [Follow-ups and CI](/usage/follow-ups).
+  </Card>
+  <Card title="Start on your laptop, finish on the server" icon="right-left">
+    Begin a change in your terminal, hand it to the server when you leave, and pull it back tomorrow.
+    See [Run a pipeline on your machine](/usage/local-runs).
+  </Card>
+  <Card title="Answer “who changed this, and why?”" icon="magnifying-glass">
+    For any change an agent made: who asked, which agent wrote it, what the checks and review found, and what it
+    cost. See [the dashboard](/usage/dashboard).
+  </Card>
+</CardGroup>

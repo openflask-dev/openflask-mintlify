@@ -1,0 +1,48 @@
+---
+title: "Merge"
+description: "Land a finished pull request, with conflicts resolved and checked in the same run."
+---
+
+When a job is ready, ask OpenFlask to merge its pull request:
+
+- **Merge** in the job's panel on the dashboard,
+- `faber merge <job>`, or
+- the MCP `merge` tool in your own agent, or in the web chat where your company allows it.
+
+**Asking is the decision.** Nothing asks again: the request starts a job on the `merge` pipeline, which runs to the
+merge and shows on the board like any job.
+
+## What happens
+
+<Steps>
+  <Step title="Bring the branch up to date">
+    If the base has moved, the branch is put on it, and OpenFlask waits for that commit's checks.
+  </Step>
+  <Step title="Resolve conflicts">
+    An agent resolves them on OpenFlask's own branch; the code check and a review check the resolution.
+  </Step>
+  <Step title="Merge">
+    The pull request says who asked.
+  </Step>
+</Steps>
+
+It stops, merges nothing and says why on the pull request when a check fails, the pull request is a draft, checks
+never settle, someone else pushed to the branch, or a conflict could not be resolved.
+
+## Who may ask
+
+Your own GitHub account must be able to write to the repository. A token, from the command line or your own agent,
+may only where the `cli` trigger lists `merge` under `can`. An agent that can merge is a decision to make: leave
+`merge` out where you do not want that.
+
+## Settings
+
+`.faber/default/pipelines/merge.yaml` sets the method (`rebase`, `squash` or `merge`), how long to wait for checks
+(`waitFor`, 20 minutes), what happens when CI never starts, and whether to delete the branch afterwards. A trigger
+with `takes: job` whose pipeline has a `merge` step is a way to merge, so you can add your own beside the shipped
+one; each shows as its own button and as `faber merge <job> --how <name>`.
+
+<Tip>
+  To merge by itself, add a trigger `on: task.ready` with `pipeline: merge` for the repositories that trust their
+  checks. See [Triggers](/config/triggers).
+</Tip>

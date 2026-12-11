@@ -1,0 +1,85 @@
+---
+title: "Run it locally"
+description: "The whole platform on one machine, with Docker. No sign-in; it listens on your machine only."
+---
+
+Running locally is the quickest way to try OpenFlask, to work alone, or to develop pipelines before you share them.
+Everything binds to `localhost` and nothing asks you to sign in.
+
+## What runs
+
+| Service | Address | Started by |
+|---|---|---|
+| Temporal and its UI | gRPC `localhost:7233`, UI [localhost:8233](http://localhost:8233) | `docker compose up -d` |
+| MySQL 8 | `127.0.0.1:3307` (user `root`, password `factory-local`) | `docker compose up -d` |
+| Worker | runs pipelines, starts sandboxes | `npm run worker` |
+| Server | dashboard, REST API, MCP on [127.0.0.1:4141](http://127.0.0.1:4141) | `npm run control` |
+| Web chat | its own port, 4143 | `npm run manager` |
+
+## Install
+
+<Steps>
+  <Step title="Clone and start the stack">
+    ```bash
+    git clone https://github.com/embleo/faber.git && cd faber
+    touch .env
+    docker compose up -d
+    bash scripts/setup-temporal.sh
+    npm install && npm run build
+    npm run db:migrate
+    ```
+  </Step>
+  <Step title="Add your keys">
+    ```bash .env
+    DEEPSEEK_API_KEY=sk-...
+    FACTORY_SECRET=any-long-random-string
+    ```
+    Start with an empty `.env` and add variables as you need them. `.env.example` lists every one, see
+    [Environment variables](/reference/environment).
+  </Step>
+  <Step title="Build the sandbox image">
+    ```bash
+    docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev .
+    ```
+    Rebuild it after changing agent instructions or skills.
+  </Step>
+  <Step title="Start the services">
+    ```bash
+    npm run worker     # terminal 1
+    npm run control    # terminal 2
+    npm run manager    # terminal 3, optional: the web chat
+    ```
+  </Step>
+  <Step title="Check everything">
+    ```bash
+    npm run factory -- doctor
+    ```
+    `doctor` checks each part live and prints a pass or fail list. Fix every failure before going on.
+  </Step>
+</Steps>
+
+## Your first repository
+
+Agents push to bare git mirrors kept in `.factory/mirrors/`. Make one for a repository on your machine:
+
+```bash
+npm run factory -- mirror web-app ~/code/web-app
+npm run factory -- start web-app "Add a health endpoint"
+npm run factory -- status <job>
+```
+
+To work on GitHub repositories, with branches pushed and pull requests opened, connect a
+[GitHub App](/install/github).
+
+## Stop and clean up
+
+```bash
+docker compose down        # stop
+docker compose down -v     # stop and delete the data volume
+```
+
+<Note>
+  The data lives in the `factory_mysql-data` Docker volume. Docker gives each sandbox network its own subnet and has
+  room for about 30 by default; for more jobs at once, add address pools in Docker's `daemon.json`
+  (`default-address-pools`).
+</Note>

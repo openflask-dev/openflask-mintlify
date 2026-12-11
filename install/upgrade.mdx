@@ -1,0 +1,31 @@
+---
+title: "Upgrade"
+description: "Take a new version of OpenFlask on a running deployment."
+---
+
+<Steps>
+  <Step title="Get the new version">
+    ```bash
+    git pull
+    npm install && npm run build
+    ```
+  </Step>
+  <Step title="Migrate the database">
+    ```bash
+    npm run db:migrate
+    ```
+    Run it after every upgrade; it does nothing when there is nothing to change.
+  </Step>
+  <Step title="Rebuild the sandbox image">
+    ```bash
+    docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev .
+    ```
+    A namespace with its own agents or skills needs its own image:
+    `--build-arg NAMESPACE=acme -t factory-sandbox:dev-acme`.
+  </Step>
+  <Step title="Restart">
+    Restart the worker and the server. Jobs that were running carry on from their last finished step.
+  </Step>
+</Steps>
+
+Developers update the client with `git pull && npm install` in its folder.

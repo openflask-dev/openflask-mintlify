@@ -1,0 +1,71 @@
+---
+title: "How it works"
+description: "Tasks, pipelines, agents, checks and outcomes: the ideas the rest of the documentation builds on."
+---
+
+## A task
+
+Everything starts as a **task**: a request to change one repository. It comes from an issue labelled `faber`, a
+message in the web chat, the `faber` command, your own coding agent over MCP, or a schedule. Each run of a task is a
+**job**, with its own id, branch, budget and record.
+
+## A pipeline
+
+A **pipeline** decides how a task is done. It is a graph in a YAML file: which agent builds, which checks run, who
+reviews, where a person decides, and what happens on every outcome. The worker runs exactly that graph, and the
+dashboard draws the same file.
+
+The shipped `standard` pipeline:
+
+```mermaid
+flowchart LR
+  build[Build] -->|done| check[Check code]
+  check -->|pass| review[Review]
+  check -->|fail, up to 3| build
+  review -->|changes, up to 2| build
+  review -->|approve| ready([ready])
+  check -->|violation| rejected([rejected])
+  build -->|blocked| handoff[Handoff]
+  handoff --> taken([taken over])
+```
+
+- **Build**: the only agent that writes code. It works on a branch in a sandbox container.
+- **Check code**: a script, not an agent, in a fresh container: the repository's check command, a secret scan and
+  protected paths the agent may not change.
+- **Review**: a fresh agent reads the diff against the request and approves or asks for changes.
+- **Handoff**: when the task cannot finish, an agent writes a summary for the person who takes over.
+
+Other pipelines ship too: `plan` (plan first, wait for a go-ahead), `bugfix` (reproduce before fixing), `verify`
+(check a branch you wrote), `merge` (land a pull request, resolving conflicts) and `stream-merge`. See
+[Pipelines](/config/pipelines).
+
+## Agents and skills
+
+An **agent** is a role (builder, reviewer, planner, triage, handoff) with a model, a budget, a timeout, whether it
+may use a shell, and the **skills** it follows. Skills are instructions such as test-driven development or code
+review, pulled from git at a pinned commit so every agent works from the same version.
+
+## How a task ends
+
+| Outcome | Meaning |
+|---|---|
+| `ready` | The checks passed and the review approved. A pull request is open. |
+| `done` | Merged by the merge pipeline, or by anyone. |
+| `unchanged` | The repository already was as asked. No pull request. |
+| `taken-over` | The task could not finish. The branch and a handoff are with a person. |
+| `rejected` | The change touched a protected path or contained a secret. |
+| `blocked`, `failed`, `cancelled`, `stopped` | It stopped, and says why. |
+
+Nothing is merged unless someone asks for it, or a trigger you configured does.
+
+## Durable by design
+
+Every job is a [Temporal](https://temporal.io) workflow. Each step is recorded as it finishes, so a crash, a model
+timeout or a server restart costs only the step it happened in: the job carries on from there. A job that reaches
+its budget stops and says so.
+
+## Where the work happens
+
+Agents run in sandbox containers on a sealed network. Through a small gateway they reach only the model provider,
+package registries and the hosts a repository declares. The work lands on a `faber/<task>-<what-it-does>` branch and
+a pull request on GitHub.

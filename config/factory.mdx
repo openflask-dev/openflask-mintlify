@@ -1,0 +1,59 @@
+---
+title: "factory.yaml"
+description: "Models, the task budget, the board's columns, work streams and repository defaults."
+---
+
+Write only what differs from the shipped file into `.faber/<namespace>/factory.yaml`; it is merged over it.
+
+```yaml .faber/acme/factory.yaml
+models:
+  anthropic/claude-sonnet-5-5:
+    keyEnv: ANTHROPIC_API_KEY
+
+manager:
+  model: anthropic/claude-sonnet-5-5     # the web chat's model
+
+limits:
+  ticketBudgetUsd: 10                    # total across every agent run of one job
+
+defaultBranch: dev                       # where jobs start and pull requests go, unless a repository says otherwise
+
+repoDefaults:
+  typescript:
+    checkCommand: npm test
+  rust:
+    checkCommand: cargo test
+    sandboxImage: factory-sandbox-rust:dev
+```
+
+## Models
+
+Any provider OpenCode supports, with your own keys. Agents may only use the models listed here, and listing any
+replaces the shipped list. For a provider other than DeepSeek, Anthropic, OpenAI or Moonshot, add
+`hosts: [api.example.com]` to its model so the sandbox network lets it through.
+
+## Budgets
+
+| Setting | Where | Meaning |
+|---|---|---|
+| `limits.ticketBudgetUsd` | `factory.yaml` | The most one job may spend across all its agent runs |
+| `budgetUsd` | each agent | A ceiling for one run of that agent |
+| `budgetUsd`, `monthlyBudgetUsd` | each schedule | Per run, and for all its runs in a month |
+
+A job that reaches its budget goes where the pipeline's `onBudgetExhausted` says, usually the handoff.
+
+## The board
+
+`board.columns` sets the dashboard's columns, in order. A column lists `stages` (steps of any pipeline) for tasks
+still working, or `outcomes` for tasks that ended. `pr: [merged, closed]` takes tasks by their pull request, and
+`show: false` keeps a column off the board.
+
+## Work streams
+
+```yaml
+streams:
+  merge: stream-merge
+  maxSubIssues: 20
+```
+
+Remove the block to switch [work streams](/usage/work-streams) off.

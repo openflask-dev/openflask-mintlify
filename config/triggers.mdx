@@ -1,0 +1,73 @@
+---
+title: "Triggers"
+description: "What starts work, which pipeline it runs, and what each way of asking is allowed to do."
+---
+
+One YAML file per way work is asked for, in `.faber/<namespace>/triggers/`. A trigger says: *when this happens, start
+this pipeline, with these variables.*
+
+## Shipped triggers
+
+| Trigger | Fires on | Runs |
+|---|---|---|
+| `issue-tracker` | An issue labelled `faber` | `standard` (a `faber:<pipeline>` label picks another) |
+| `bug-confirmed` | A confirmed bug | `bugfix` |
+| `cli` | The command line and your own agent over MCP | `standard` |
+| `manager` | The web chat | `standard` |
+| `followup` | A `/faber` comment, or **Send follow-up** | `followup` |
+| `ci` | A required check failing on a pull request OpenFlask opened | a follow-up |
+| `finish` | "Complete it with Faber" | continues from your commits |
+| `maintenance` | A schedule | `standard`, allowed to end with nothing to change |
+| `merge` | **Merge**, `faber merge`, the MCP `merge` tool | `merge` |
+
+## What fires a trigger (`on`)
+
+| `on` | Fires when |
+|---|---|
+| `asked` | Someone calls it by name, from `cli`, `chat`, `dashboard` or `comment` |
+| `schedule` | A schedule names it |
+| `issue.labeled` | The `faber` label is added; `byLabel: { bug: bugfix }` lets other labels pick the pipeline |
+| `issue.commented` | A `/faber` comment |
+| `ci.failed` | A required check fails on a pull request OpenFlask opened |
+| `task.ready`, `task.done`, `task.closed` | A task became ready, was merged, or was closed without merging |
+| `task.plan-proposed` | A plan waits for a go-ahead |
+| `task.needs-person` | A task ended taken over or blocked |
+| `pr.merged`, `pr.closed`, `pr.review-commented` | Something happened on the task's pull request |
+
+## Chain work together
+
+Triggers that fire on a task's events let you build longer flows without a person in between. For example, build a
+plan as soon as it is proposed:
+
+```yaml .faber/acme/triggers/build-approved-plan.yaml
+on: task.plan-proposed
+repositories: [web-app]
+takes: job                        # it acts on the task's last run
+pipeline: standard
+instructions: The plan is approved as written: build it.
+```
+
+Or merge by itself, for a repository that trusts its checks:
+
+```yaml .faber/acme/triggers/auto-merge.yaml
+on: task.ready
+repositories: [web-app]
+takes: job
+pipeline: merge
+```
+
+## What a way of asking may do (`can`)
+
+Starting the pipeline and reading are always allowed. Anything more is listed under `can`:
+
+| `can` | Allows |
+|---|---|
+| `followup` | Ask for more work on a job, or retry it |
+| `stop` | Stop or cancel a job |
+| `merge` | Merge a pull request. A token may only where this is listed. |
+| `issues` | Create and label Linear issues (web chat) |
+
+`cli` covers the command line and your own agent over MCP; `manager` is the web chat. The dashboard is not held to
+either list: it acts as the signed-in person, with their repository access.
+
+A file holding `enabled: false` removes a trigger and switches that way of asking off.

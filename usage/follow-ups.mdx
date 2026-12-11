@@ -1,0 +1,44 @@
+---
+title: "Follow-ups and failed CI"
+description: "Ask for more work on the same branch and pull request, and let OpenFlask fix checks that fail."
+---
+
+## Ask for a change
+
+A follow-up runs as its own job on the same branch and pull request, with the earlier run's files as context. Ask in
+any of these ways:
+
+- **Send follow-up** in the job's panel on the dashboard,
+- `faber followup <job> "also handle empty input"`, or the MCP `followup` tool,
+- a comment starting with `/faber` on the job's pull request or issue.
+
+Jobs of one task run one at a time, and each has its own budget: asking for a follow-up is agreeing to spend that
+much again. Once the pull request is merged, a follow-up starts a new branch (the same name ending `--2`) and a new
+pull request.
+
+OpenFlask never force-pushes. Commits people added to the branch are fetched before a follow-up; if both sides moved,
+the follow-up fails and says so.
+
+## Stop, retry, cancel
+
+| Command | What it does |
+|---|---|
+| `faber stop <job>` | Ends the current run and keeps its work |
+| `faber retry <job>` | Runs it again |
+| `faber cancel <job>` | Ends it and drops what is queued |
+
+## When CI fails
+
+OpenFlask's code check builds the code and runs its quick tests; everything else is your repository's own CI. When a
+check fails on a pull request OpenFlask opened, the server starts a follow-up with the check's name and the end of
+its log, and says so on the pull request.
+
+- The checks your branch rules **require** decide; where none are required, any failed check does.
+- It waits until those checks have finished.
+- After two tries per task (`attempts` in `.faber/default/triggers/ci.yaml`) it comments "over to you".
+- It stays out once someone else has pushed to the branch.
+
+<Note>
+  The GitHub App needs read access to **Checks** and **Actions**. Logs are read for GitHub Actions; other checks give
+  their summary.
+</Note>

@@ -1,0 +1,38 @@
+---
+title: "FAQ"
+description: "Common questions about OpenFlask."
+---
+
+<AccordionGroup>
+  <Accordion title="Is OpenFlask another coding agent?">
+    No. It is the environment around the agents your team already uses: it orchestrates them into pipelines with
+    your skills, checks and reviews, and keeps a record of everything they do.
+  </Accordion>
+  <Accordion title="Does it merge code by itself?">
+    Not unless someone asks, or you configure a trigger that does. A task normally ends as a pull request that has
+    passed the checks and a review.
+  </Accordion>
+  <Accordion title="Can it work on code that is only on my laptop?">
+    Remote tasks work on the repository as it is on GitHub, so push what you want them to see. To work on your own
+    files, [run the pipeline on your machine](/usage/local-runs).
+  </Accordion>
+  <Accordion title="What does it cost?">
+    OpenFlask is free and open source under the MIT licence. You pay your model provider, within the budgets you set
+    per job, per agent run and per schedule.
+  </Accordion>
+  <Accordion title="Is there a hosted version?">
+    No. OpenFlask runs on your machine or your own servers; one deployment serves one company.
+  </Accordion>
+  <Accordion title="What happens if the server restarts during a task?">
+    Every job is a durable workflow. Each step is recorded as it finishes, so the job carries on from the step it was
+    on.
+  </Accordion>
+  <Accordion title="Can agents reach our other systems?">
+    No. Each sandbox runs on a sealed network and reaches only the model provider, package registries and hosts a
+    repository declares.
+  </Accordion>
+  <Accordion title="Who can start work?">
+    Whoever GitHub says may: triage or higher on a repository may start work there. People without a GitHub account
+    get what your `access.yaml` grants them. See [Sign-in and access](/install/sign-in).
+  </Accordion>
+</AccordionGroup>

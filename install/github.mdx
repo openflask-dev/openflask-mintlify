@@ -1,0 +1,54 @@
+---
+title: "Connect GitHub"
+description: "The GitHub App OpenFlask works as: pushing branches, opening pull requests and following checks."
+---
+
+OpenFlask does all repository work as a GitHub App, never as a person's account. One App serves one deployment.
+
+## Create the App
+
+<Steps>
+  <Step title="New GitHub App">
+    In GitHub: **Settings → Developer settings → GitHub Apps → New GitHub App**. Name it, for example
+    `openflask-acme` (names are global), and set the homepage to your dashboard's address.
+  </Step>
+  <Step title="Leave webhooks off">
+    OpenFlask polls GitHub, so the webhook can stay inactive.
+  </Step>
+  <Step title="Set the permissions">
+    | Permission | Access | Why |
+    |---|---|---|
+    | Contents | Read and write | Push the work branch |
+    | Pull requests | Read and write | Open and update pull requests, merge when asked |
+    | Issues | Read and write | Start from labels, post progress |
+    | Metadata | Read | Required |
+    | Checks | Read | Fix failed CI |
+    | Actions | Read | Read GitHub Actions logs when a check fails |
+    | Organization members | Read | End access within minutes when someone leaves |
+  </Step>
+  <Step title="Generate a key and install">
+    Generate a private key (a `.pem` file), then install the App on the repositories OpenFlask should work on.
+  </Step>
+  <Step title="Add it to .env">
+    ```bash .env
+    GITHUB_APP_ID=123456
+    GITHUB_APP_PRIVATE_KEY_PATH=/path/to/openflask-acme.pem   # or GITHUB_APP_PRIVATE_KEY with the PEM inline
+    GITHUB_APP_INSTALLATION_ID=7890123                         # optional; found by itself when left out
+    ```
+  </Step>
+</Steps>
+
+Run `npm run factory -- doctor`: it checks that the App can list your repositories.
+
+## What OpenFlask does on GitHub
+
+- Pushes the job's `faber/…` branch when a job ends ready, handed over, blocked, stopped or failed, after a scan for
+  secrets. Rejected and cancelled work is not pushed.
+- Opens a pull request and keeps one status comment on it and on the issue.
+- Never force-pushes. Commits people add to the branch are fetched before a follow-up.
+- Never merges unless someone asks, or a trigger you configured does. See [Merge](/usage/merge).
+
+<Note>
+  A pull request from OpenFlask says `Closes owner/repo#n`, so GitHub closes the issue when it is merged into the
+  default branch. OpenFlask also marks it done after any merge it sees.
+</Note>

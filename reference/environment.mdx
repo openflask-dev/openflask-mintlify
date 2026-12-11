@@ -1,0 +1,74 @@
+---
+title: "Environment variables"
+description: "Every setting a deployment reads from its .env file."
+---
+
+Start with an empty `.env` and add what you need. `--env <file>` or `FACTORY_ENV_FILE`, set in the shell, picks
+another file, for example for a test instance.
+
+## Required
+
+| Variable | Meaning |
+|---|---|
+| `FACTORY_SECRET` | Any long random string; sandbox passwords are derived from it |
+| a model key, for example `DEEPSEEK_API_KEY` | The `keyEnv` of each model in `factory.yaml` |
+| `FACTORY_NAMESPACE` | Your namespace in `.faber/`; required once you have one |
+
+## GitHub
+
+| Variable | Meaning |
+|---|---|
+| `GITHUB_APP_ID` | The GitHub App |
+| `GITHUB_APP_PRIVATE_KEY` or `GITHUB_APP_PRIVATE_KEY_PATH` | Its key, inline or as a file |
+| `GITHUB_APP_INSTALLATION_ID` | Optional; found by itself |
+| `GITHUB_TOKEN` | Optional fallback for scanning organizations |
+
+## Linear
+
+| Variable | Meaning |
+|---|---|
+| `LINEAR_CLIENT_ID`, `LINEAR_CLIENT_SECRET` | The Linear OAuth app OpenFlask works as |
+| `LINEAR_API_KEY` | Only for creating labels and states, once |
+
+## Sign-in and admission
+
+| Variable | Meaning |
+|---|---|
+| `FACTORY_IDENTITY_PROVIDER` | `env` (no sign-in, default), `google` or `github` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in |
+| `GITHUB_LOGIN_CLIENT_ID`, `GITHUB_LOGIN_CLIENT_SECRET` | GitHub sign-in (an OAuth app, not the GitHub App) |
+| `FACTORY_ADMISSION_DOMAINS` | Google email domains allowed in |
+| `FACTORY_ADMISSION_GITHUB_ORGS`, `FACTORY_ADMISSION_GITHUB_LOGINS` | GitHub organizations and users allowed in |
+| `FACTORY_ADMISSION_EMAILS` | Single addresses allowed in |
+| `FACTORY_DEFAULT_ROLE` | The role new people get (`member`) |
+| `FACTORY_OWNER_EMAIL` | The deployment's owner |
+
+## Database and Temporal
+
+| Variable | Default |
+|---|---|
+| `FACTORY_DB_HOST`, `FACTORY_DB_PORT`, `FACTORY_DB_USER`, `FACTORY_DB_PASSWORD`, `FACTORY_DB_NAME` | the local Docker MySQL |
+| `TEMPORAL_ADDRESS` | `localhost:7233` |
+| `TEMPORAL_NAMESPACE` | `default` |
+
+## Server
+
+| Variable | Meaning |
+|---|---|
+| `FACTORY_API_HOST`, `FACTORY_API_PORT` | Where the server listens (`127.0.0.1:4141`) |
+| `FACTORY_API_TOKEN` | Without sign-in: the token writes require |
+| `FACTORY_MANAGER_PROXY_HOST`, `FACTORY_MANAGER_PROXY_PORT` | Where the web chat is served (port 4143) |
+| `FACTORY_INTAKE` | `1` starts jobs for issues labelled `faber` |
+| `FACTORY_FOLLOWUP_SECONDS` | How often comments and checks are read (30; 0 never) |
+
+## Sandboxes and scale
+
+| Variable | Meaning |
+|---|---|
+| `FACTORY_SANDBOX_IMAGE`, `FACTORY_SANDBOX_MEMORY`, `FACTORY_SANDBOX_CPUS` | The sandbox image and its size |
+| `FACTORY_SANDBOX_EGRESS` | `allowlist` (default) or `open` |
+| `FACTORY_EGRESS_ALLOW` | More hosts every job may reach |
+| `FACTORY_PREBUILDS`, `FACTORY_PREBUILD_MINUTES` | Prebuilt repository images |
+| `FACTORY_STORAGE` | Shared storage for several copies of the services, for example `s3://bucket/prefix` |
+| `FACTORY_SCALER`, `FACTORY_WORKER_JOBS`, `FACTORY_WORKERS_MIN`, `FACTORY_WORKERS_MAX` | More workers as runs queue |
+| `FACTORY_MAX_BUILDERS`, `FACTORY_MAX_REVIEWERS`, `FACTORY_BUDGET_*_USD` | Overrides of agent limits |

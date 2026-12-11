@@ -1,0 +1,58 @@
+---
+title: "Start work"
+description: "Every way to hand a task to OpenFlask, and which pipeline each one runs."
+---
+
+Every way of asking checks the same permissions and starts the same kind of job. Pick whichever is closest to where
+you already are.
+
+<CardGroup cols={2}>
+  <Card title="Label an issue" icon="tag">
+    Add the `faber` label to a GitHub or Linear issue. A label such as `faber:plan` picks the pipeline.
+  </Card>
+  <Card title="Ask in the web chat" icon="comments">
+    Describe the change in plain words. The chat picks the repository and pipeline and starts the task.
+  </Card>
+  <Card title="Use the command line" icon="terminal" href="/usage/client">
+    `faber start web-app "Add a health endpoint"`
+  </Card>
+  <Card title="Ask your own agent" icon="robot" href="/usage/your-agent">
+    "Delegate to OpenFlask on web-app: add a health endpoint", through the MCP server.
+  </Card>
+</CardGroup>
+
+## From an issue
+
+With intake on (`FACTORY_INTAKE=1` on the server), every issue labelled `faber` starts a job. The issue's text is the
+task, and the issue follows the job: it moves to **In Progress**, gets one status comment that is kept up to date, and
+is marked done when the pull request is merged.
+
+| Label | Starts |
+|---|---|
+| `faber` | The standard pipeline |
+| `faber:plan` | A plan first, which waits for your go-ahead |
+| `faber:<pipeline>` | That pipeline |
+| `faber` on an issue with sub-issues | A [work stream](/usage/work-streams) |
+
+OpenFlask creates the labels it accepts in the repositories it watches.
+
+## Write a good task
+
+Write each task so it makes sense on its own: what should change, how you will know it is right, and anything the
+agent must not touch. OpenFlask works on the repository as it is on GitHub, not on your files, so push what you want
+it to see.
+
+## Large or vague tasks
+
+Use the `plan` pipeline. A planner posts a plan and waits. Reply `/faber go ahead` and the plan is built as a
+follow-up, on the same branch and pull request.
+
+## Finish what you started
+
+Work as you always do, commit, and tell your agent *"complete it with Faber"*, or run:
+
+```bash
+faber finish web-app "what is left"
+```
+
+Your commits are pushed and OpenFlask continues from them on a branch of its own: your branch is never written.

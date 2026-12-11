@@ -1,0 +1,69 @@
+---
+title: "Introduction"
+description: "What OpenFlask is, how it fits around the coding agents your team already uses, and where to start."
+---
+
+OpenFlask is an open-source platform that brings every coding agent your team uses, local or remote, under one way
+of working: your pipelines, your checks, your skills.
+
+Agents like Claude Code, Codex and OpenCode are capable on their own. OpenFlask is the environment around them: it
+orchestrates your organization's agents, with the skills and prompts you choose, into pipelines of your own design.
+A task comes in from an issue, a chat message or the command line; agents build it, a fresh container checks it,
+another agent reviews it, and a person gets a pull request that has already passed.
+
+<Note>
+  OpenFlask is being renamed from Faber. Commands, folders and labels still use the old name: the command is `faber`,
+  configuration lives in `.faber/`, and work happens on `faber/…` branches.
+</Note>
+
+## Choose where to start
+
+<CardGroup cols={2}>
+  <Card title="Try it on your machine" icon="laptop" href="/install/local">
+    Run the whole platform locally with Docker. The quickest way to see a task go from request to pull request.
+  </Card>
+  <Card title="Deploy it for your team" icon="server" href="/install/self-managed">
+    Run OpenFlask on your own servers, with sign-in, your GitHub organization and agents that work while laptops are
+    off.
+  </Card>
+  <Card title="Use your company's OpenFlask" icon="terminal" href="/usage/client">
+    Install the client, sign in, and hand work over from your terminal or your own coding agent.
+  </Card>
+  <Card title="Configure how agents work" icon="sliders" href="/config/overview">
+    Agents, skills, pipelines, triggers and repositories, as plain YAML and Markdown files.
+  </Card>
+</CardGroup>
+
+## What you get
+
+<CardGroup cols={3}>
+  <Card title="A managed service, when you want one" icon="cloud">
+    Delegate a task to a remote environment, now or for later, and come back to the result.
+  </Card>
+  <Card title="Define once, reuse everywhere" icon="layer-group">
+    Skills, agents and pipelines are set up once for the organization and work in every project.
+  </Card>
+  <Card title="Ready, and yours" icon="sliders">
+    A working setup on day one; every agent, pipeline and skill is configuration, not code.
+  </Card>
+  <Card title="Human-assisted or autonomous" icon="user-check">
+    Configure exactly which steps need a person, or none at all.
+  </Card>
+  <Card title="Start work from anywhere" icon="arrow-right-arrow-left">
+    An issue, a chat message, your phone, or your own terminal and coding agent.
+  </Card>
+  <Card title="Nothing lost, everything on record" icon="clock-rotate-left">
+    Tasks run as durable workflows: they survive restarts, and every step, prompt and cost is kept.
+  </Card>
+</CardGroup>
+
+## How the pieces fit
+
+| Part | What it is |
+|---|---|
+| **Server** | The control plane: dashboard, REST API, MCP server and the web chat. One per company. |
+| **Worker** | Runs pipelines as [Temporal](https://temporal.io) workflows, each agent in its own sandbox container. |
+| **Client** | The `faber` command and MCP server developers install, to hand over work or run pipelines on their machine. |
+| **Configuration** | The `.faber/` folder: agents, skills, pipelines, triggers, schedules and repositories. |
+
+OpenFlask is self-hosted: one deployment serves one company. It is free and open source under the MIT licence.

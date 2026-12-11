@@ -1,0 +1,58 @@
+---
+title: "Repositories"
+description: "What OpenFlask works on, how to build and check it, and what its sandboxes may reach."
+---
+
+One YAML file per entry, in `.faber/<namespace>/repositories/`. Nothing is discovered implicitly: the dashboard shows
+exactly what is declared.
+
+## A single repository
+
+```yaml .faber/acme/repositories/web-app.yaml
+id: web-app
+type: repo
+name: Web app
+repoUrl: git@github.com:acme/web-app.git
+defaultBranch: main               # where jobs start and pull requests go
+checkCommand: npm test            # what the code check runs; empty skips it
+sandboxImage: factory-sandbox:dev
+protectedTestPaths:               # paths the builder may not change
+  - tests/acceptance/**
+```
+
+Or register one with the setup wizard, which writes this file:
+
+```bash
+npm run factory -- setup web-app --repo git@github.com:acme/web-app.git --check "npm test" --tracker github
+```
+
+## A whole GitHub organization
+
+```yaml .faber/acme/repositories/acme.yaml
+type: namespace
+id: acme
+url: https://github.com/acme
+```
+
+Every repository in it appears with defaults from `repoDefaults` in `factory.yaml`, matched on its language. A
+`type: repo` file with the same `id` overrides them.
+
+## What building the code needs
+
+```yaml
+environment:
+  setup: npm ci                    # once per sandbox, and before the code check
+  env: { NODE_ENV: test }
+  egress: [api.stripe.com]         # hosts reachable besides package registries
+```
+
+A repository with a `setup` command gets a prebuilt image, refreshed every 15 minutes when the base branch, the
+command or the sandbox image changed, so jobs start quickly.
+
+## What sandboxes may reach
+
+Each sandbox and code check runs on a sealed network of its own. Through a small gateway it reaches only the model
+provider, the package registries and the hosts a repository declares in `egress`. It has no route to OpenFlask's
+database, Temporal, the host or the rest of the internet, and it sees only its own repository.
+
+`FACTORY_EGRESS_ALLOW` adds hosts for every job; `FACTORY_SANDBOX_EGRESS=open` removes the restriction.

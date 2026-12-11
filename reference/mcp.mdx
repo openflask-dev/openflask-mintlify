@@ -1,0 +1,26 @@
+---
+title: "MCP tools"
+description: "The tools OpenFlask gives a coding agent, over a local command or remote HTTP."
+---
+
+| Route | Setting |
+|---|---|
+| Local command | `faber mcp`, added to your agents by `faber setup` |
+| Remote | URL `<server>/v1/mcp`, header `Authorization: Bearer <token>` |
+
+| Tool | What it does |
+|---|---|
+| `projects` | The repositories you can work on |
+| `delegate` | Start a job: a project, a task, optionally an issue and a pipeline |
+| `status` | A job's step, round, cost and branch |
+| `wait` | Wait until a job ends |
+| `checkout` | The git commands to get a job's branch, with its summary and open findings |
+| `list` | The jobs you may see |
+| `result` | A finished job's outcome, branch, commit and cost |
+| `followup` | More work on a job's branch and pull request |
+| `stop` / `cancel` / `retry` | End and keep the work, cancel, run again |
+| `artifacts` | A job's diffs, reports and transcripts |
+| `merge` | Merge a job's pull request, where the `cli` trigger allows it |
+
+A token can be read-only. What the tools may do beyond starting and reading is set by the `cli` trigger's `can` list;
+see [Triggers](/config/triggers).

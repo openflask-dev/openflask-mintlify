@@ -1,0 +1,58 @@
+---
+title: "Configuration"
+description: "Everything OpenFlask does is configured in plain files: agents, skills, pipelines, triggers, schedules and repositories."
+---
+
+All configuration lives in `.faber/`, by **namespace** first and **kind** second. Keep it in version control and
+change it with pull requests, like any other code.
+
+```text
+.faber/
+  default/                  shipped with OpenFlask: read it, don't edit it
+    factory.yaml            models, budgets, the board, repository defaults
+    access.yaml             an example; never read
+    agents/  skills/  pipelines/  triggers/  schedules/  repositories/
+  acme/                     your namespace: only what differs from default/
+    factory.yaml
+    access.yaml             people without a GitHub account
+    agents/  …  repositories/
+```
+
+## One namespace per instance
+
+`FACTORY_NAMESPACE` names the namespace an instance runs over `default/`. With no namespace folder at all, OpenFlask
+runs the shipped defaults. With some and none named, it does not start; `FACTORY_NAMESPACE=default` runs the shipped
+files alone.
+
+## How your namespace overrides the defaults
+
+- **`factory.yaml`** is merged setting by setting, and yours wins. One exception: if you list any `models`, your list
+  replaces the shipped one, so agents never use a provider you did not name.
+- **`access.yaml`** is read from your namespace only. Nothing shipped grants anyone anything.
+- **Every other file** replaces the shipped file of the same name, whole.
+- A file holding just `enabled: false` removes that name.
+
+Every file refuses a setting it does not know, and says which.
+
+## The kinds
+
+<CardGroup cols={2}>
+  <Card title="factory.yaml" icon="gear" href="/config/factory">Models, budgets, the board, defaults.</Card>
+  <Card title="Agents" icon="robot" href="/config/agents">Roles, models, budgets and instructions.</Card>
+  <Card title="Skills" icon="book" href="/config/skills">Skill packages pinned to a commit, and your own.</Card>
+  <Card title="Pipelines" icon="diagram-project" href="/config/pipelines">How a task is done, as a graph.</Card>
+  <Card title="Triggers" icon="bolt" href="/config/triggers">What starts work, and what each way may do.</Card>
+  <Card title="Repositories" icon="code-branch" href="/config/repositories">What OpenFlask works on, and how to build it.</Card>
+  <Card title="Access" icon="key" href="/config/access">People without a GitHub account.</Card>
+  <Card title="Schedules" icon="calendar" href="/usage/schedules">Work on a timetable.</Card>
+</CardGroup>
+
+## Sandbox images
+
+A namespace with agents or skills of its own needs its own image:
+
+```bash
+docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev-acme --build-arg NAMESPACE=acme .
+```
+
+Rebuild it after changing agent instructions or skills.
