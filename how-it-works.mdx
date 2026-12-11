@@ -5,8 +5,8 @@ description: "Tasks, pipelines, agents, checks and outcomes: the ideas the rest 
 
 ## A task
 
-Everything starts as a **task**: a request to change one repository. It comes from an issue labelled `faber`, a
-message in the web chat, the `faber` command, your own coding agent over MCP, or a schedule. Each run of a task is a
+Everything starts as a **task**: a request to change one repository. It comes from an issue labelled `flask`, a
+message in the web chat, the `flask` command, your own coding agent over MCP, or a schedule. Each run of a task is a
 **job**, with its own id, branch, budget and record.
 
 ## A pipeline
@@ -67,5 +67,5 @@ its budget stops and says so.
 ## Where the work happens
 
 Agents run in sandbox containers on a sealed network. Through a small gateway they reach only the model provider,
-package registries and the hosts a repository declares. The work lands on a `faber/<task>-<what-it-does>` branch and
+package registries and the hosts a repository declares. The work lands on a `flask/<task>-<what-it-does>` branch and
 a pull request on GitHub.

@@ -6,7 +6,7 @@ description: "Land a finished pull request, with conflicts resolved and checked 
 When a job is ready, ask OpenFlask to merge its pull request:
 
 - **Merge** in the job's panel on the dashboard,
-- `faber merge <job>`, or
+- `flask merge <job>`, or
 - the MCP `merge` tool in your own agent, or in the web chat where your company allows it.
 
 **Asking is the decision.** Nothing asks again: the request starts a job on the `merge` pipeline, which runs to the
@@ -37,10 +37,10 @@ may only where the `cli` trigger lists `merge` under `can`. An agent that can me
 
 ## Settings
 
-`.faber/default/pipelines/merge.yaml` sets the method (`rebase`, `squash` or `merge`), how long to wait for checks
+`.flask/default/pipelines/merge.yaml` sets the method (`rebase`, `squash` or `merge`), how long to wait for checks
 (`waitFor`, 20 minutes), what happens when CI never starts, and whether to delete the branch afterwards. A trigger
 with `takes: job` whose pipeline has a `merge` step is a way to merge, so you can add your own beside the shipped
-one; each shows as its own button and as `faber merge <job> --how <name>`.
+one; each shows as its own button and as `flask merge <job> --how <name>`.
 
 <Tip>
   To merge by itself, add a trigger `on: task.ready` with `pipeline: merge` for the repositories that trust their

@@ -11,11 +11,6 @@ orchestrates your organization's agents, with the skills and prompts you choose,
 A task comes in from an issue, a chat message or the command line; agents build it, a fresh container checks it,
 another agent reviews it, and a person gets a pull request that has already passed.
 
-<Note>
-  OpenFlask is being renamed from Faber. Commands, folders and labels still use the old name: the command is `faber`,
-  configuration lives in `.faber/`, and work happens on `faber/…` branches.
-</Note>
-
 ## Choose where to start
 
 <CardGroup cols={2}>
@@ -63,7 +58,7 @@ another agent reviews it, and a person gets a pull request that has already pass
 |---|---|
 | **Server** | The control plane: dashboard, REST API, MCP server and the web chat. One per company. |
 | **Worker** | Runs pipelines as [Temporal](https://temporal.io) workflows, each agent in its own sandbox container. |
-| **Client** | The `faber` command and MCP server developers install, to hand over work or run pipelines on their machine. |
-| **Configuration** | The `.faber/` folder: agents, skills, pipelines, triggers, schedules and repositories. |
+| **Client** | The `flask` command and MCP server developers install, to hand over work or run pipelines on their machine. |
+| **Configuration** | The `.flask/` folder: agents, skills, pipelines, triggers, schedules and repositories. |
 
 OpenFlask is self-hosted: one deployment serves one company. It is free and open source under the MIT licence.

@@ -4,9 +4,9 @@ description: "Work OpenFlask starts on a timetable, with an owner and a budget p
 ---
 
 Dependency updates, documentation checks, flaky-test sweeps: work that should happen regularly, on your server. One
-file each, in `.faber/<namespace>/schedules/<id>.yaml`. None ship.
+file each, in `.flask/<namespace>/schedules/<id>.yaml`. None ship.
 
-```yaml .faber/acme/schedules/dependency-update.yaml
+```yaml .flask/acme/schedules/dependency-update.yaml
 name: Weekday dependency update
 schedule: "0 3 * * 1-5"          # five-field cron
 timezone: Europe/Warsaw          # UTC when left out
@@ -37,5 +37,5 @@ Use the shipped `maintenance` request, so that a run that finds nothing to chang
 ## Run and pause
 
 The dashboard's **Schedules** tab shows each schedule, its next run, the month's spending and its history, with
-**Run now**, **Pause** and **Resume**. From the terminal, `faber schedules` lists them and `faber schedules pause <id>`
+**Run now**, **Pause** and **Resume**. From the terminal, `flask schedules` lists them and `flask schedules pause <id>`
 stops one. Running and resuming spend money, so they are done in the signed-in browser only.

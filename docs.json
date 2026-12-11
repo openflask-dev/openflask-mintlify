@@ -18,7 +18,7 @@
   },
   "navbar": {
     "links": [
-      { "label": "Code", "href": "https://github.com/embleo/faber" }
+      { "label": "Code", "href": "https://github.com/embleo/openflask" }
     ],
     "primary": {
       "type": "button",
@@ -82,7 +82,7 @@
   },
   "footer": {
     "socials": {
-      "github": "https://github.com/embleo/faber"
+      "github": "https://github.com/embleo/openflask"
     }
   }
 }

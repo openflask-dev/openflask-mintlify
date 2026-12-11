@@ -4,9 +4,9 @@ description: "Let people without a GitHub account ask for work, such as product 
 ---
 
 People with a GitHub account get what their role on each repository allows. For people who will never have one,
-write `.faber/<namespace>/access.yaml`:
+write `.flask/<namespace>/access.yaml`:
 
-```yaml .faber/acme/access.yaml
+```yaml .flask/acme/access.yaml
 grants:
   - person: maria@acme.com    # company email
     repos: [web-app]          # repository ids, or "*"

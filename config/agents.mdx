@@ -5,14 +5,14 @@ description: "The roles that do the work: a YAML wrapper for model, budget and s
 
 An agent is two files:
 
-- **The wrapper**, `.faber/<namespace>/agents/<id>.yaml`: model, shell, skills, budget, concurrency and timeout.
-- **The prototype**, `.faber/<namespace>/agents/prototypes/<role>.md`: the role's instructions.
+- **The wrapper**, `.flask/<namespace>/agents/<id>.yaml`: model, shell, skills, budget, concurrency and timeout.
+- **The prototype**, `.flask/<namespace>/agents/prototypes/<role>.md`: the role's instructions.
 
 Five roles ship: `builder` (the only one that writes code), `reviewer`, `planner`, `triage` and `handoff`.
 
 ## The wrapper
 
-```yaml .faber/default/agents/builder.yaml
+```yaml .flask/default/agents/builder.yaml
 prototype: builder                 # the role this fulfils, and the prototype file name
 model: deepseek/deepseek-v4-pro    # a model from factory.yaml
 shell: true                        # whether it may use a shell
@@ -34,7 +34,7 @@ color: "#1a7f37"
 
 ## The instructions
 
-```markdown .faber/default/agents/prototypes/reviewer.md
+```markdown .flask/default/agents/prototypes/reviewer.md
 ---
 description: Reviews a diff for correctness and risk. Read-only.
 mode: primary

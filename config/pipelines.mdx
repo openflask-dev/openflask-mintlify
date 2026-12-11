@@ -3,22 +3,22 @@ title: "Pipelines"
 description: "How a task is done, as a graph of steps and outcomes. The worker runs exactly the file, and the dashboard draws it."
 ---
 
-One YAML file per pipeline, in `.faber/<namespace>/pipelines/`. The file name is its id.
+One YAML file per pipeline, in `.flask/<namespace>/pipelines/`. The file name is its id.
 
 ## Shipped pipelines
 
 | Pipeline | Use it for |
 |---|---|
 | `standard` | An ordinary task: build, check code and review in a loop, then a pull request. Never merges. |
-| `plan` | A large or vague task: posts a plan and waits; `/faber go ahead` has it built. |
+| `plan` | A large or vague task: posts a plan and waits; `/flask go ahead` has it built. |
 | `bugfix` | A reported bug: triage reproduces it first, then the standard loop. |
-| `verify` | Check a branch you wrote: `faber verify <project> <branch> "<what it does>"`. |
+| `verify` | Check a branch you wrote: `flask verify <project> <branch> "<what it does>"`. |
 | `merge` | Land a pull request, resolving conflicts. |
 | `stream-merge` | Merge a sub-task into a work stream's branch. |
 
 ## A pipeline
 
-```yaml .faber/acme/pipelines/careful.yaml
+```yaml .flask/acme/pipelines/careful.yaml
 entry: build                     # the step a job starts at
 onBudgetExhausted: handoff       # where a job goes when its budget is spent
 display: { name: "Careful", description: "Two reviews before a pull request." }
@@ -30,7 +30,7 @@ nodes:
     session: continue            # one conversation across visits
     outcomes: [done, blocked]
     commit: true
-    prompt: "Do the task in .faber-run/task.md."
+    prompt: "Do the task in .flask-run/task.md."
   check-code:
     type: check-code
   review:
@@ -38,12 +38,12 @@ nodes:
     role: reviewer
     session: fresh
     outcomes: [approve, changes]
-    prompt: "Review .faber-run/review/{visit}/diff.patch against .faber-run/task.md."
+    prompt: "Review .flask-run/review/{visit}/diff.patch against .flask-run/task.md."
   handoff:
     type: agent
     role: handoff
     outcomes: [done]
-    prompt: "Write the handoff for a person from .faber-run/."
+    prompt: "Write the handoff for a person from .flask-run/."
   ready: { type: terminal, outcome: ready }
   rejected: { type: terminal, outcome: rejected }
   taken-over: { type: terminal, outcome: taken-over }

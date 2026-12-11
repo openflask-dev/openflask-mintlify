@@ -9,8 +9,8 @@ A follow-up runs as its own job on the same branch and pull request, with the ea
 any of these ways:
 
 - **Send follow-up** in the job's panel on the dashboard,
-- `faber followup <job> "also handle empty input"`, or the MCP `followup` tool,
-- a comment starting with `/faber` on the job's pull request or issue.
+- `flask followup <job> "also handle empty input"`, or the MCP `followup` tool,
+- a comment starting with `/flask` on the job's pull request or issue.
 
 Jobs of one task run one at a time, and each has its own budget: asking for a follow-up is agreeing to spend that
 much again. Once the pull request is merged, a follow-up starts a new branch (the same name ending `--2`) and a new
@@ -23,9 +23,9 @@ the follow-up fails and says so.
 
 | Command | What it does |
 |---|---|
-| `faber stop <job>` | Ends the current run and keeps its work |
-| `faber retry <job>` | Runs it again |
-| `faber cancel <job>` | Ends it and drops what is queued |
+| `flask stop <job>` | Ends the current run and keeps its work |
+| `flask retry <job>` | Runs it again |
+| `flask cancel <job>` | Ends it and drops what is queued |
 
 ## When CI fails
 
@@ -35,7 +35,7 @@ its log, and says so on the pull request.
 
 - The checks your branch rules **require** decide; where none are required, any failed check does.
 - It waits until those checks have finished.
-- After two tries per task (`attempts` in `.faber/default/triggers/ci.yaml`) it comments "over to you".
+- After two tries per task (`attempts` in `.flask/default/triggers/ci.yaml`) it comments "over to you".
 - It stays out once someone else has pushed to the branch.
 
 <Note>

@@ -3,12 +3,12 @@ title: "Repositories"
 description: "What OpenFlask works on, how to build and check it, and what its sandboxes may reach."
 ---
 
-One YAML file per entry, in `.faber/<namespace>/repositories/`. Nothing is discovered implicitly: the dashboard shows
+One YAML file per entry, in `.flask/<namespace>/repositories/`. Nothing is discovered implicitly: the dashboard shows
 exactly what is declared.
 
 ## A single repository
 
-```yaml .faber/acme/repositories/web-app.yaml
+```yaml .flask/acme/repositories/web-app.yaml
 id: web-app
 type: repo
 name: Web app
@@ -28,7 +28,7 @@ npm run factory -- setup web-app --repo git@github.com:acme/web-app.git --check 
 
 ## A whole GitHub organization
 
-```yaml .faber/acme/repositories/acme.yaml
+```yaml .flask/acme/repositories/acme.yaml
 type: namespace
 id: acme
 url: https://github.com/acme

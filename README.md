@@ -16,7 +16,7 @@ npx mint broken-links   # check links before pushing
 - `introduction.mdx`, `quickstart.mdx`, `how-it-works.mdx`, `use-cases.mdx`: getting started
 - `install/`: running locally, deploying for a team, GitHub, sign-in, upgrades
 - `usage/`: starting work, the client, your own agent, local runs, follow-ups, merge, streams, schedules, the dashboard
-- `config/`: the `.faber/` configuration, one page per kind
+- `config/`: the `.flask/` configuration, one page per kind
 - `reference/`: CLI, MCP tools, REST API, environment variables, integrations
 
 Pushing to `main` publishes the site.

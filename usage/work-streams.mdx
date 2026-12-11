@@ -8,18 +8,18 @@ request at the end. It is how large features get done without anyone watching.
 
 ## Start one
 
-Add the `faber` label to the parent issue (with intake on), or:
+Add the `flask` label to the parent issue (with intake on), or:
 
 ```bash
-faber stream web-app 412          # the parent issue's number
-faber streams                     # how each one is going
+flask stream web-app 412          # the parent issue's number
+flask streams                     # how each one is going
 ```
 
 ## How it runs
 
 <Steps>
   <Step title="A stream branch">
-    `faber/wst-<id>-<title>` is made from the repository's default branch.
+    `flask/wst-<id>-<title>` is made from the repository's default branch.
   </Step>
   <Step title="One sub-issue at a time">
     The first open sub-issue that nothing open blocks starts as an ordinary task on the stream branch. Its agent sees

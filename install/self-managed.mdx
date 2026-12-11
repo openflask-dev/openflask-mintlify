@@ -43,7 +43,7 @@ and access follows your GitHub organization. Deploy on any server with Docker, o
     Choose Google or GitHub and who is admitted. See [Sign-in and access](/install/sign-in).
   </Step>
   <Step title="Name your namespace">
-    Your configuration lives in `.faber/<namespace>/`, over the shipped defaults. Set it in `.env`:
+    Your configuration lives in `.flask/<namespace>/`, over the shipped defaults. Set it in `.env`:
 
     ```bash .env
     FACTORY_NAMESPACE=acme
@@ -56,7 +56,7 @@ and access follows your GitHub organization. Deploy on any server with Docker, o
     npm run factory -- setup web-app --repo git@github.com:acme/web-app.git --check "npm test" --tracker github
     npm run factory -- start web-app "Add a health endpoint" --issue acme/web-app#123
     ```
-    This proves the whole loop: an agent runs in a sandbox, pushes a `faber/…` branch, opens a pull request and
+    This proves the whole loop: an agent runs in a sandbox, pushes a `flask/…` branch, opens a pull request and
     updates the issue.
   </Step>
   <Step title="Serve it to your team">
@@ -84,7 +84,7 @@ Starting new jobs for labelled issues spends money, so it is off until you turn 
 FACTORY_INTAKE=1
 ```
 
-The server then starts a job for every issue labelled `faber`, and reads `/faber` comments and failed checks every
+The server then starts a job for every issue labelled `flask`, and reads `/flask` comments and failed checks every
 30 seconds. OpenFlask polls; it needs no webhooks.
 
 ## Test and production

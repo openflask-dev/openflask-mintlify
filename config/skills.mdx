@@ -7,7 +7,7 @@ description: "Instructions your agents follow, from git at a pinned commit, or w
 
 One YAML file per source: a repository, a pinned commit, and the folders under its `skills/` tree to install.
 
-```yaml .faber/default/skills/engineering.yaml
+```yaml .flask/default/skills/engineering.yaml
 repo: owner/repository
 ref: 5863806dd4e15c63174bee4e7515a4256792ecfa    # a full commit sha
 paths: [engineering, productivity]
@@ -18,7 +18,7 @@ it. Every folder under those paths that holds a `SKILL.md` is one skill.
 
 ## A skill of your own
 
-A folder with a `SKILL.md` in your namespace, for example `.faber/acme/skills/house-style/SKILL.md`. The folder's name
+A folder with a `SKILL.md` in your namespace, for example `.flask/acme/skills/house-style/SKILL.md`. The folder's name
 is the skill's id; `name` and `description` in its frontmatter are what the dashboard shows. It replaces a downloaded
 skill of the same id.
 

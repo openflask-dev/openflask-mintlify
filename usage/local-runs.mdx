@@ -9,23 +9,23 @@ runs on OpenFlask.
 
 ```text
 You:    "Do this here, the company's way."
-Agent:  faber run "Add a pricing page"            # a branch of its own, and the first step
+Agent:  flask run "Add a pricing page"            # a branch of its own, and the first step
         ... builds with you in the conversation; a review runs in a fresh subagent ...
-        faber done done "Added the pricing page"   # commits, runs the checks, says what is next
+        flask done done "Added the pricing page"   # commits, runs the checks, says what is next
 ```
 
 ## How a local run works
 
 - **Build steps** continue the conversation, so they run with you in your agent's main conversation.
-- **Review steps** start fresh, so they run in a subagent for that role, which `faber setup` installs.
+- **Review steps** start fresh, so they run in a subagent for that role, which `flask setup` installs.
 - **Checks** run in your clone: protected paths, the secret scan and the repository's check command. You see their
   output.
 
 ## Reported, or private
 
 ```bash
-faber reporting on      # the default
-faber reporting off
+flask reporting on      # the default
+flask reporting off
 ```
 
 With reporting on, each run is recorded on the server and shows on the board, marked local. What happens while the
@@ -35,10 +35,10 @@ server cannot be reached is kept and sent later. With it off, nothing is sent.
 
 | You want to | Run |
 |---|---|
-| Hand a local run to the server, carried on at its step | `faber finish <project> "what is left"` |
-| Stop a job on the server and carry it on here | `faber pull <job>` |
-| Take the latest pipelines | `faber standards refresh` |
-| End a local run and keep its branch | `faber run --stop` |
+| Hand a local run to the server, carried on at its step | `flask finish <project> "what is left"` |
+| Stop a job on the server and carry it on here | `flask pull <job>` |
+| Take the latest pipelines | `flask standards refresh` |
+| End a local run and keep its branch | `flask run --stop` |
 
-While the server works on a job, `faber watch <job>` follows its agent in your terminal and
-`faber say <job> "<message>"` sends it a message.
+While the server works on a job, `flask watch <job>` follows its agent in your terminal and
+`flask say <job> "<message>"` sends it a message.
