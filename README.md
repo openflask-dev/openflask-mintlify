@@ -14,10 +14,9 @@ npx mint broken-links   # check links before pushing
 
 - `docs.json`: site settings and navigation
 - `introduction.mdx`, `quickstart.mdx`, `concepts.mdx`: getting started (the Quickstart is the one local install page)
-- `team/decide.mdx`: what a team lead needs to decide
 - `dashboard.mdx`: the dashboard, on one page
 - `outcomes.mdx`, `troubleshooting.mdx`, `faq.mdx`: help
-- `install/`: with your coding agent, for a team (Docker; Kubernetes, AWS and Google Cloud planned), upgrades
+- `install/`: `team.mdx` (set up for your team: requirements, ways to run it, GitHub, sign-in, repositories, upgrade) and `your-agent.mdx`
 - `features/`: one page per feature: what it is, when to use it, how to use it
 - `use-cases/`: the Use cases tab, one page per use case on the website; `see-use-cases.mdx` links to it from Documentation
 - `integrations/`: one page per connection; planned ones are empty and tagged "Planned"

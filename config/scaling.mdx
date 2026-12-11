@@ -37,7 +37,7 @@ FACTORY_WORKERS_MAX=3
 
 The server keeps enough workers for the runs held and waiting, within the limits, and drains workers it no longer
 needs. On one machine the workers share its memory and processors, so this adds little capacity there. Adding workers
-as Kubernetes pods is [planned](/install/kubernetes).
+as Kubernetes pods is planned.
 
 With `FACTORY_WORKER_JOBS` set, a worker holds at most that many runs, and the rest wait in the
 [Queue](/dashboard#queue), longest-waiting first.

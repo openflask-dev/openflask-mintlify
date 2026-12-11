@@ -50,7 +50,8 @@
             "pages": [
               "introduction",
               "quickstart",
-              "concepts"
+              "concepts",
+              "install/team"
             ]
           },
           {
@@ -82,17 +83,6 @@
               "features/future",
               "features/schedules",
               "features/automations"
-            ]
-          },
-          {
-            "group": "Set up for your team",
-            "pages": [
-              "team/decide",
-              "install/docker",
-              "install/upgrade",
-              "install/kubernetes",
-              "install/aws",
-              "install/gcp"
             ]
           },
           {
@@ -543,6 +533,30 @@
     {
       "source": "/install/own-repository",
       "destination": "/install/docker#add-your-repositories"
+    },
+    {
+      "source": "/team/decide",
+      "destination": "/install/team"
+    },
+    {
+      "source": "/install/docker",
+      "destination": "/install/team"
+    },
+    {
+      "source": "/install/upgrade",
+      "destination": "/install/team#upgrade"
+    },
+    {
+      "source": "/install/kubernetes",
+      "destination": "/install/team#run-it"
+    },
+    {
+      "source": "/install/aws",
+      "destination": "/install/team#run-it"
+    },
+    {
+      "source": "/install/gcp",
+      "destination": "/install/team#run-it"
     }
   ]
 }
