@@ -76,15 +76,16 @@ Ask your agent in plain words. It calls OpenFlask's [tools](/mcp/overview) for y
 
 | You say | What happens |
 |---|---|
-| *"Delegate to OpenFlask on scratch: add a function that reverses a string, with tests."* | A task starts on the server |
+| *"Send this to OpenFlask: add a function that reverses a string, with tests."* | A task starts on the server |
 | *"Wait for that job, then check its branch out here."* | Your agent waits, then brings the work into your clone |
 | *"Follow up on it: also handle empty strings."* | More work on the same branch and pull request |
 | *"Complete it with OpenFlask."* | Your commits are handed over to be finished |
-| *"Do this here, the company's way: add a pricing page."* | The team's pipeline runs in your agent, on your machine. See [On your own machine](/features/local-runs) |
+| *"Use OpenFlask here to add a pricing page."* | The team's pipeline runs in your agent, on your machine. See [On your own machine](/features/local-runs) |
 | *"Merge it."* | The pull request is merged |
 
-`scratch` is the practice repository of a server on your machine; on your company's server, name one of your
-repositories. Run your agent in your clone of the repository, so it can hand over commits of yours.
+Just say what you want, as you would to a colleague. Run your agent in your clone of the repository, so it knows which
+one you mean; elsewhere, name it, such as *"in scratch"* for the practice repository on your machine. *"Here"* or
+*"locally"* means on your machine, *"send"* means to the server, and if it is not clear, your agent asks once.
 
 {/* Screenshot: Claude Code calling the flask delegate tool and replying with the job id, the pipeline and the
 repository. */}
