@@ -1,24 +1,10 @@
 ---
-title: "Server commands"
+title: "npm run factory"
 sidebarTitle: "Overview"
-description: "The commands administrators run in the server's checkout."
+description: "The administrator's tool: set up, jobs, issues and upkeep, run in the server's checkout."
 ---
 
-These run on the server, in the OpenFlask checkout.
-
-## Services
-
-| Command | Runs |
-|---|---|
-| [`npm start`](/cli/server/npm-start) | Everything, on one machine |
-| [`npm run worker`](/cli/server/worker) | The worker |
-| [`npm run control`](/cli/server/control) | The dashboard, API and MCP server |
-| [`npm run manager`](/cli/server/chat) | The web chat's agent |
-| [`npm run db:migrate`](/cli/server/db-migrate) | Create or update the database |
-
-## npm run factory
-
-The operator's tool. It talks to Temporal directly and is not checked against anyone's permissions.
+Administrators run these on the server, in the OpenFlask checkout, as `npm run factory -- <command>`. The tool talks to Temporal directly and is not checked against anyone's permissions.
 
 | Group | Commands |
 |---|---|
@@ -32,7 +18,7 @@ The operator's tool. It talks to Temporal directly and is not checked against an
 Every command reads `.env`. To use another, such as for a test instance:
 
 ```bash
-FACTORY_ENV_FILE=.env.test npm run worker
+FACTORY_ENV_FILE=.env.test npm run factory -- doctor
 npm run factory -- --env .env.test doctor
 ```
 

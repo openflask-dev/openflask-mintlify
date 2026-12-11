@@ -283,42 +283,27 @@
             ]
           },
           {
-            "group": "Server: administrator commands",
+            "group": "Server: npm run factory",
             "pages": [
               "cli/server/overview",
-              {
-                "group": "Services",
-                "pages": [
-                  "cli/server/npm-start",
-                  "cli/server/worker",
-                  "cli/server/control",
-                  "cli/server/chat",
-                  "cli/server/db-migrate"
-                ]
-              },
-              {
-                "group": "npm run factory",
-                "pages": [
-                  "cli/server/doctor",
-                  "cli/server/setup",
-                  "cli/server/mirror",
-                  "cli/server/linear-labels",
-                  "cli/server/linear-states",
-                  "cli/server/start",
-                  "cli/server/list",
-                  "cli/server/status",
-                  "cli/server/result",
-                  "cli/server/retry",
-                  "cli/server/cancel",
-                  "cli/server/listen",
-                  "cli/server/label-sync",
-                  "cli/server/schedules",
-                  "cli/server/prebuild",
-                  "cli/server/storage-migrate",
-                  "cli/server/backfill",
-                  "cli/server/ask-chat"
-                ]
-              }
+              "cli/server/doctor",
+              "cli/server/setup",
+              "cli/server/mirror",
+              "cli/server/linear-labels",
+              "cli/server/linear-states",
+              "cli/server/start",
+              "cli/server/list",
+              "cli/server/status",
+              "cli/server/result",
+              "cli/server/retry",
+              "cli/server/cancel",
+              "cli/server/listen",
+              "cli/server/label-sync",
+              "cli/server/schedules",
+              "cli/server/prebuild",
+              "cli/server/storage-migrate",
+              "cli/server/backfill",
+              "cli/server/ask-chat"
             ]
           }
         ]
@@ -588,6 +573,26 @@
     {
       "source": "/integrations/teams",
       "destination": "/integrations/overview"
+    },
+    {
+      "source": "/cli/server/npm-start",
+      "destination": "/cli/server/overview"
+    },
+    {
+      "source": "/cli/server/worker",
+      "destination": "/cli/server/overview"
+    },
+    {
+      "source": "/cli/server/control",
+      "destination": "/cli/server/overview"
+    },
+    {
+      "source": "/cli/server/chat",
+      "destination": "/cli/server/overview"
+    },
+    {
+      "source": "/cli/server/db-migrate",
+      "destination": "/cli/server/overview"
     }
   ]
 }

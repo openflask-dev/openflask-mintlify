@@ -21,7 +21,7 @@ npx mint broken-links   # check links before pushing
 - `use-cases/`: the Use cases tab, one page per use case on the website
 - `integrations/`: one page per connection that works today; what is planned is listed in the overview table
 - `config/`: every configuration file and environment variable, and scaling
-- `cli/`: the CLI tab: one page per `flask` command; `cli/server/`, one per server command
+- `cli/`: the CLI tab: one page per `flask` command; `cli/server/`, one per `npm run factory` command
 - `mcp/`: the MCP tab: one page per tool
 - `api/`: the API tab: one page per request, with `api:` in its frontmatter; the base URL is in `docs.json`
 
