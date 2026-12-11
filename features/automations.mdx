@@ -1,19 +1,14 @@
 ---
-title: "Automations"
-description: "Chain work together: start a pipeline when a task becomes ready, a plan is proposed, or a pull request is merged."
+title: "Chain work automatically"
+description: "Start the next step by itself when a task becomes ready, a plan is proposed, or a pull request is merged."
 ---
 
 Every task moves through events: a plan is proposed, a task becomes ready, a pull request is merged. A **trigger** can
-start a pipeline on any of them, so longer flows run without a person in between. Nothing like this is on until you
-write it.
+start a pipeline on any of them, so longer flows run without a person in between. For example: merge automatically in
+repositories that trust their checks, build plans as soon as they are proposed, or start a follow-up whenever someone
+comments on a pull request. Nothing like this is on until you write it.
 
-## When to use it
-
-- Merge automatically in repositories that trust their checks.
-- Build plans as soon as they are proposed, for a team that only wants plans as a record.
-- Start a follow-up task whenever a person comments on a pull request.
-
-## How to use it
+## Set it up
 
 An administrator adds one file per automation to your company's triggers.
 
@@ -59,13 +54,12 @@ An administrator adds one file per automation to your company's triggers.
 | `pr.merged`, `pr.closed` | The task's pull request was merged or closed, by anyone |
 | `pr.review-commented` | A person commented on the task's pull request |
 
-## Safe by design
-
-- **Off unless written.** Only issue intake, comments and CI fixes ship turned on.
-- **Only new changes.** Turning a trigger on does not act on every task that is already ready, and a restart repeats
-  nothing.
-- **Once per event.** Each event fires a trigger once per run.
-- **Merging names its repositories.** A trigger that merges must list `repositories`.
-- **It signs its work.** The run names the trigger as who asked: `automatic: Merge when ready`.
+<Accordion title="Why it is safe">
+  - **Off unless written.** Only issue intake, comments and CI fixes ship turned on.
+  - **Only new changes.** Turning a trigger on does not act on every task that is already ready, and a restart repeats
+    nothing.
+  - **Once per event**, and a trigger that merges must name its repositories.
+  - **It signs its work.** The run names the trigger as who asked: `automatic: Merge when ready`.
+</Accordion>
 
 Every trigger option is in [Triggers](/config/triggers).

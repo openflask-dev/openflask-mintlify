@@ -1,20 +1,16 @@
 ---
-title: "Schedules"
-description: "Recurring work on a timetable, with an owner and a budget per run and per month."
+title: "Set up recurring tasks"
+description: "Run the same task on a timetable, on one or many repositories, within a budget."
 ---
 
-A schedule starts the same task on a timetable, on one or many repositories: every weekday at 3am, every Monday, the
-first of the month. Each schedule has an owner who is accountable for it, and limits on what it may spend.
+A schedule starts a task on a timetable: every weekday at 3am, every Monday, the first of the month. Use it for
+dependency updates across many repositories, routine checks such as documentation that drifted from the code, and
+anything you would otherwise put on a calendar reminder. Each schedule has an owner who is accountable for it, and
+limits on what it may spend, per run and per month.
 
-## When to use it
+For a single task at a later time, [start it later](/features/task#start-it-later) instead.
 
-- Dependency updates across many repositories.
-- Routine checks: documentation that drifted from the code, flaky tests, unused feature flags.
-- Anything you would otherwise put on a calendar reminder.
-
-For a single task at a later time, use [Start later](/features/task#start-it-later).
-
-## How to use it
+## Set it up
 
 <Steps>
   <Step title="Write the schedule">
@@ -32,39 +28,28 @@ For a single task at a later time, use [Start later](/features/task#start-it-lat
     monthlyBudgetUsd: 40             # all its runs this month
     ```
 
-    Every option is in [Schedules configuration](/config/schedules).
+    The `maintenance` pipeline lets a run that finds nothing to change end **Unchanged**, with no pull request. Every
+    option is in [Schedules configuration](/config/schedules).
   </Step>
-  <Step title="Restart the worker">
+  <Step title="Restart OpenFlask">
     The timetable is set when the worker starts.
   </Step>
   <Step title="Follow and steer it">
     The dashboard's [Schedules](/dashboard#schedules) tab shows each schedule, its next run, what it spent this month
-    and its history, with **Run now**, **Pause** and **Resume**. Tasks it starts are marked **scheduled** on the
-    board.
+    and its history, with **Run now**, **Pause** and **Resume**. Tasks it starts are marked **scheduled** on the board.
+    From a terminal, `flask schedules` lists them and `flask schedules pause <id>` stops one; running and resuming
+    spend money, so they are done in the signed-in dashboard only.
 
     {/* Screenshot: the Schedules tab with the dependency update schedule open: next run, the month's spending against
     its limit, and the last five runs per repository. */}
   </Step>
 </Steps>
 
-## When a run is skipped
+<Accordion title="When a run is skipped">
+  - The previous run on that repository is still working, or its pull request is still open.
+  - The owner has never signed in, is no longer admitted, or may not run work on the repository.
+  - The month's budget is spent.
+  - Three failed runs in a row on a repository pause it until someone resumes it.
 
-- The previous run on that repository is still working, or its pull request is still open.
-- The owner has never signed in, is no longer admitted, or may not run work on the repository.
-- The month's budget is spent.
-- Three failed runs in a row on a repository pause it until someone resumes it.
-
-If the server was off at the time, the run happens once it is back, within a day.
-
-## Nothing to do is fine
-
-Use the `maintenance` request, as above. A run that finds nothing to change ends **Unchanged**, with no pull request.
-
-## From the terminal
-
-```bash
-flask schedules               # the schedules you can see
-flask schedules pause <id>    # stop one
-```
-
-Running and resuming spend money, so they are done in the signed-in dashboard only.
+  If the server was off at the time, the run happens once it is back, within a day.
+</Accordion>
