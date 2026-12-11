@@ -17,7 +17,7 @@ consoles; everything else is a few lines in one settings file.
 
 | You need | Notes |
 |---|---|
-| **A server** | Linux, with Docker, Node.js 22 and git. Each agent works in a container of up to 4 GB and 2 CPUs. By default 10 builders and 3 reviewers may work at once: at full load up to 52 GB and 26 CPUs, or 24 GB and 12 CPUs if you [limit it](/config/scaling) to 4 and 2. Disk for the agents' image (about 0.6 GB), the database and a copy of each repository. |
+| **A server** | Linux (macOS is fine for trying it), with Docker, Node.js 22 and git. Each agent works in a container of up to 4 GB and 2 CPUs. By default 10 builders and 3 reviewers may work at once: at full load up to 52 GB and 26 CPUs, or 24 GB and 12 CPUs if you [limit it](/config/scaling) to 4 and 2. Disk for the agents' image (about 0.6 GB), the database and a copy of each repository. |
 | **A host name and a TLS certificate** | Such as `openflask.acme.com`. OpenFlask only needs outbound access: it checks GitHub and Linear every 30 seconds, so there are no inbound webhooks and it works behind a firewall. |
 | **Admin rights on your GitHub organization** | To create a GitHub App. |
 | **Google Workspace or GitHub accounts** | For sign-in. |
@@ -39,18 +39,19 @@ git --version
 DeepSeek: 20 people each running 5 such tasks a day is about $2 a day. Real tasks are larger and a stronger model costs
 more, so start small and watch the numbers; every task shows its cost, and [budgets](/features/budgets) cap it.
 
-<Accordion title="Where your code goes, availability and what is supported">
-  - **Where your code goes.** OpenFlask has no hosted service of its own. Code goes to the model provider you choose, to
-    GitHub, and to the package registries and hosts you allow; agents' containers can reach nothing else, and the
-    database and task files stay on your server. See [Sandboxes and network access](/features/sandboxes).
-  - **Availability.** One deployment is one server, so there is no failover. A restart costs little: every task is a
-    durable workflow and carries on from its last finished step when the server is back, and new requests wait
-    meanwhile. Run one server at a time.
-  - **Supported today.** GitHub; GitHub Issues and Linear; Google and GitHub sign-in; one server with Docker; the
-    built-in web chat; Claude Code, Codex, OpenCode and Cursor on developers' machines. Planned: GitLab and Bitbucket,
-    Jira and Notion, SAML and SCIM, Kubernetes, AWS and Google Cloud, Slack and Teams.
-  - **Permissions** come from GitHub. See [Who can do what](/features/access).
-</Accordion>
+**What a lead usually asks**
+
+- **Where your code goes.** OpenFlask has no hosted service of its own. Code goes to the model provider you choose, to
+  GitHub, and to the package registries and hosts you allow; agents' containers can reach nothing else, and the
+  database and task files stay on your server. See [Sandboxes and network access](/features/sandboxes).
+- **Availability.** One deployment is one server, so there is no failover. A restart costs little: every task is a
+  durable workflow and carries on from its last finished step when the server is back, and new requests wait
+  meanwhile. Run one server at a time.
+- **Supported today.** GitHub; GitHub Issues and Linear; Google and GitHub sign-in; one server with Docker; the
+  built-in web chat; Claude Code, Codex, OpenCode and Cursor on developers' machines. Planned: GitLab and Bitbucket,
+  Jira and Notion, SAML and SCIM, Kubernetes, AWS and Google Cloud, Slack and Teams.
+- **Permissions** come from GitHub. See [Who can do what](/features/access).
+
 
 ### What you will create
 
@@ -198,10 +199,10 @@ the `Host` header through unchanged. If the chat is reached at a different addre
 
 ```bash
 npm run factory -- doctor
-npm run factory -- start web-app "Add a health endpoint" --issue acme/web-app#123
+npm run factory -- start web-app "Add a health endpoint"
 ```
 
-`doctor` checks every part live. The task should push a `flask/…` branch, open a pull request and comment on the issue.
+`doctor` checks every part live. The task should push a `flask/…` branch and open a pull request. To check work from issues too, label one `flask`.
 
 {/* Screenshot: the sign-in page at the company's address, with the "Sign in with Google" button. */}
 
@@ -214,7 +215,9 @@ their coding agent, with your address:
 Set up OpenFlask from https://github.com/embleo/openflask-client for https://openflask.acme.com
 ```
 
-Or the manual steps in [Your coding agent](/install/your-agent). The only thing they do themselves is sign in, in the
+Or the manual steps in [Your coding agent](/install/your-agent). Developers don't need a model key for tasks that run on
+the server: those use the server's. Jobs they run on their own machine use their own agent's model. The only thing they
+do themselves is sign in, in the
 browser it opens. Everything else they need, such as the repositories and your pipelines, comes from the server.
 
 ## The whole .env

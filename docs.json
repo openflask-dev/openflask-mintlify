@@ -528,7 +528,7 @@
     },
     {
       "source": "/install/own-repository",
-      "destination": "/install/docker#add-your-repositories"
+      "destination": "/install/team#add-your-repositories"
     },
     {
       "source": "/team/decide",
