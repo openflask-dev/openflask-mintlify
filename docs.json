@@ -51,7 +51,8 @@
               "introduction",
               "quickstart",
               "install/team",
-              "concepts"
+              "concepts",
+              "troubleshooting"
             ]
           },
           {
@@ -93,12 +94,6 @@
               "features/sandboxes",
               "features/history"
             ]
-          },
-          {
-            "group": "Help",
-            "pages": [
-              "troubleshooting"
-            ]
           }
         ]
       },
@@ -138,27 +133,21 @@
           {
             "group": "Code hosts",
             "pages": [
-              "integrations/github",
-              "integrations/gitlab",
-              "integrations/bitbucket"
+              "integrations/github"
             ]
           },
           {
             "group": "Issue trackers",
             "pages": [
               "integrations/github-issues",
-              "integrations/linear",
-              "integrations/jira",
-              "integrations/notion"
+              "integrations/linear"
             ]
           },
           {
             "group": "Sign-in",
             "pages": [
               "integrations/google-sign-in",
-              "integrations/github-sign-in",
-              "integrations/saml",
-              "integrations/scim"
+              "integrations/github-sign-in"
             ]
           },
           {
@@ -174,13 +163,6 @@
             "group": "Models",
             "pages": [
               "integrations/models"
-            ]
-          },
-          {
-            "group": "Chat apps",
-            "pages": [
-              "integrations/slack",
-              "integrations/teams"
             ]
           }
         ]
@@ -301,7 +283,7 @@
             ]
           },
           {
-            "group": "Server commands",
+            "group": "Server commands (administrators)",
             "pages": [
               "cli/server/overview",
               {
@@ -574,6 +556,38 @@
     {
       "source": "/outcomes",
       "destination": "/concepts#outcomes"
+    },
+    {
+      "source": "/integrations/gitlab",
+      "destination": "/integrations/overview"
+    },
+    {
+      "source": "/integrations/bitbucket",
+      "destination": "/integrations/overview"
+    },
+    {
+      "source": "/integrations/jira",
+      "destination": "/integrations/overview"
+    },
+    {
+      "source": "/integrations/notion",
+      "destination": "/integrations/overview"
+    },
+    {
+      "source": "/integrations/saml",
+      "destination": "/integrations/overview"
+    },
+    {
+      "source": "/integrations/scim",
+      "destination": "/integrations/overview"
+    },
+    {
+      "source": "/integrations/slack",
+      "destination": "/integrations/overview"
+    },
+    {
+      "source": "/integrations/teams",
+      "destination": "/integrations/overview"
     }
   ]
 }

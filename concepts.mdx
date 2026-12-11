@@ -7,7 +7,7 @@ description: "The few ideas the rest of the documentation builds on, and the oth
 
 - A **task** is a request to change one repository: *add a health endpoint*, *fix issue #412*. It has one branch and one
   pull request.
-- A **job** is one go at a task. The first job builds it; [follow-ups](/features/review), merges and CI fixes are more
+- A **job** is one execution of a pipeline to accomplish a task. The first job builds it; [follow-ups](/features/review), merges and CI fixes are more
   jobs on the same branch and pull request. Each job has its own budget and record.
 
 | Id | Names | Example |
@@ -44,7 +44,9 @@ flowchart LR
 | `merge` | Land a finished pull request, [resolving conflicts](/features/codebase). |
 
 An **agent** is a role with a model, a budget, a time limit and instructions: **builder** (the only one that writes
-code), **reviewer**, **planner**, **triage** and **handoff**. **Skills** are instructions agents follow, pinned to a
+code), **reviewer**, **planner**, **triage** and **handoff**. The **manager** is a separate role: the agent behind the
+[web chat](/features/web-chat). You talk to it in the dashboard's Chat tab, and it only starts and steers tasks: it has no
+shell and cannot change files. **Skills** are instructions agents follow, pinned to a
 version so every agent uses the same one. The **code check** is a script, not an agent: after every build, in a fresh
 container, it confirms something changed, no protected path was touched and no secret was added, and runs the
 repository's check command, such as `npm test`.
@@ -120,8 +122,6 @@ Commands, settings and the dashboard sometimes use other words for the same thin
 | **Streams** tab | All work: every task, not only workstreams |
 | **Namespace**, `FACTORY_NAMESPACE` | Your configuration folder |
 | `type: namespace`, `setup --namespace` | A repository file that makes every repository of a GitHub organization available. Not a configuration folder |
-| **manager**, `manager.model`, `FACTORY_MANAGER_*` | The web chat |
-| `control`, as in `npm run control` | The server |
+| `control`, as in `npm run control` | The server (its control plane) |
 | **Delegate**, `flask finish`, *"complete it with OpenFlask"* | Hand a task, or what you started, to OpenFlask. See [Delegate your work](/features/delegate) |
 | **gate**, `check-code` | The code check |
-| **factory**, `FACTORY_*`, `npm run factory` | The whole system that builds, checks and reviews |
