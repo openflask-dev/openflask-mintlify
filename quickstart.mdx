@@ -12,8 +12,9 @@ About 10 minutes, most of it waiting for the first build. Everything runs on you
 - Linux or macOS
 - OpenCode, which runs the web chat. If you don't have it, `npm start` downloads it into the `openflask` folder: nothing
   is installed elsewhere.
-- A [DeepSeek API key](https://platform.deepseek.com/api_keys). Agents use DeepSeek until you
-  [choose another model](/integrations/models). A small task like the one below costs about $0.02.
+- An API key for a model provider. The first run asks for the key your agents' configuration names: the configuration
+  that comes with OpenFlask names [DeepSeek's](https://platform.deepseek.com/api_keys), and you can name another provider
+  (see [Model providers](/integrations/models)). A small task like the one below costs about $0.02.
 
 ## 1. Start it
 
@@ -25,7 +26,7 @@ This installs a complete OpenFlask server on your machine, in Docker containers:
 git clone https://github.com/embleo/openflask.git && cd openflask && npm start
 ```
 
-It asks for your DeepSeek key, then prepares everything it needs. The first time this takes a few minutes, mostly
+It asks for that model key, then prepares everything it needs. The first time this takes a few minutes, mostly
 building the container agents work in. When it prints `Ready.`, it opens the dashboard at
 [http://127.0.0.1:4141](http://127.0.0.1:4141).
 
@@ -60,16 +61,16 @@ check and the review in progress. */}
 
 ## 4. Read the code it wrote
 
-The task's panel shows its branch, such as `flask/task-3f9a01bc-add-gcd-function`. The practice repository lives inside
+The task's panel shows its branch. The practice repository lives inside
 the `openflask` folder, so get your own copy of it to read, or open in your editor:
 
 ```bash
 git clone .factory/mirrors/scratch.git ~/scratch
 cd ~/scratch
-git log -p origin/flask/task-3f9a01bc-add-gcd-function
+git log -p --remotes --not origin/main
 ```
 
-Use the branch name from the panel. That's the whole loop: a request in, a checked and reviewed change out. On
+That shows the commits on the task's branch, such as `flask/task-3f9a01bc-add-gcd-function` in the panel. That's the whole loop: a request in, a checked and reviewed change out. On
 GitHub the same change arrives as a **pull request**; the practice repository has no GitHub, so you read the branch
 instead. Step 5 points OpenFlask at your own code.
 
@@ -93,13 +94,14 @@ npm run flask -- mirror web-app ~/code/web-app
 - The third tells OpenFlask to use that folder.
 - `mirror` copies your repository into the `openflask` folder. Agents work on that copy and never touch yours.
 
-Restart with Ctrl+C and `npm start`, then ask in the chat: *"In web-app, …"*. When the task is ready, bring its branch
-into your repository (`~/openflask` stands for where you cloned OpenFlask):
+Restart with Ctrl+C and `npm start` (if it doesn't come up, see [Troubleshooting](/troubleshooting)), then ask in the chat:
+*"In web-app, …"*. When the task is ready, bring its branch into your repository (`~/openflask` stands for where you
+cloned OpenFlask):
 
 ```bash
 cd ~/code/web-app
 git fetch ~/openflask/.factory/mirrors/web-app.git 'refs/heads/flask/*:refs/remotes/openflask/*'
-git log -p main..openflask/<the branch name without flask/>
+git log -p --remotes=openflask --not main
 ```
 
 The copy does not follow your repository. To give agents your latest commits, update it from the `openflask` folder:
@@ -122,16 +124,16 @@ Docker until you run `docker compose down`.
 ## Next
 
 <CardGroup cols={2}>
-  <Card title="Do more with tasks" icon="list-check" href="/features/task">
+  <Card title="Perform a coding task" icon="list-check" href="/features/task">
     Plan first, fix bugs, ask for changes and merge: everything you can do with a task.
   </Card>
   <Card title="Install the client" icon="terminal" href="/install/your-agent">
     The `flask` command and your coding agent, to hand over work from your own tools.
   </Card>
-  <Card title="Shape it to your needs" icon="sliders" href="/config/overview">
+  <Card title="Configuration" icon="sliders" href="/config/overview">
     What ships by default works out of the box; change any of it.
   </Card>
-  <Card title="Bring your team" icon="users" href="/install/team">
+  <Card title="Team setup" icon="users" href="/install/team">
     Run it on a server with GitHub and sign-in.
   </Card>
 </CardGroup>
@@ -147,23 +149,5 @@ Docker until you run `docker compose down`.
   - Logs are in `.factory/logs/`.
   - `BROWSER=none npm start` does not open the dashboard; `npm start -- --env .env.test` uses another settings file.
   - If a port is taken, it says which and stops before changing anything.
-  - The web chat needs OpenCode. If it is not installed, `npm start` downloads it into `.factory/tools/`, inside the
-    `openflask` folder; nothing is installed elsewhere on your machine.
   - `docker compose down -v` deletes all data.
-</Accordion>
-
-<Accordion title="Starting each part by hand, instead of npm start">
-  ```bash
-  touch .env              # then add DEEPSEEK_API_KEY, FACTORY_SECRET and FACTORY_DB_HOST=127.0.0.1
-  docker compose up -d                         # MySQL and Temporal
-  bash scripts/setup-temporal.sh               # needs the temporal command; once per database
-  npm install && npm run build
-  npm run db:migrate
-  docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev .
-  npm run worker                               # in its own terminal
-  npm run control                              # in its own terminal
-  npm run manager                              # in its own terminal: the web chat; needs opencode
-  ```
-
-  `npm run flask -- doctor` checks every part and prints what is missing.
 </Accordion>

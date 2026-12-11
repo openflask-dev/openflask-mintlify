@@ -9,7 +9,7 @@ work differently.
 ## Where it lives
 
 All configuration lives in the `.flask/` folder of the OpenFlask folder on the server. Your company's settings go in
-a folder of their own, your **configuration folder** (its *namespace*), named by `FACTORY_NAMESPACE`:
+a folder of their own, your **configuration folder**, named by `FACTORY_NAMESPACE`:
 
 ```text
 openflask/
@@ -23,7 +23,7 @@ openflask/
       agents/  …  repositories/
 ```
 
-**Keep your namespace in a repository of your own**, cloned into place, and change it with pull requests like any
+**Keep your configuration folder in a repository of your own**, cloned into place, and change it with pull requests like any
 other code:
 
 ```bash
@@ -35,7 +35,7 @@ After changing agents or skills, restart with `npm start`, which rebuilds what t
 <Accordion title="How overriding works, and one folder per instance">
   **One configuration folder per instance.**
 
-  `FACTORY_NAMESPACE` names the namespace an instance runs over `default/`. With no namespace folder at all, OpenFlask
+  `FACTORY_NAMESPACE` names the configuration folder an instance runs over `default/`. With no folder of your own, OpenFlask
   runs the shipped defaults. With some and none named, it does not start; `FACTORY_NAMESPACE=default` runs the shipped
   files alone.
 
@@ -43,7 +43,7 @@ After changing agents or skills, restart with `npm start`, which rebuilds what t
 
   - **`factory.yaml`** is merged setting by setting, and yours wins. One exception: if you list any `models`, your list
     replaces the shipped one, so agents never use a provider you did not name.
-  - **`access.yaml`** is read from your namespace only. Nothing shipped grants anyone anything.
+  - **`access.yaml`** is read from your configuration folder only. Nothing shipped grants anyone anything.
   - **Every other file** replaces the shipped file of the same name, whole.
   - A file holding just `enabled: false` removes that name.
 

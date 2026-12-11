@@ -11,15 +11,16 @@ You give OpenFlask a coding task, from an issue, a chat message, your terminal o
 **pipeline**: an agent builds the change in an isolated container, a fresh container runs your checks, another agent
 reviews the result, and you get a pull request that has already passed.
 
-**Same pipeline, two places.** On the OpenFlask server, agents run in [OpenCode](https://opencode.ai), with the model
+**Same pipeline, two places.** On the OpenFlask server, agents run in [OpenCode](https://opencode.ai), an open-source coding agent, with the model
 you choose. On your own machine, the same pipelines run in your own Claude Code, Codex, OpenCode or Cursor.
 
-{/* Screenshot: the Live board with tasks in the Plan, Build, Review, Taken over and Ready columns, one card open
+{/* Screenshot: the Live board with tasks in its columns, from Plan to Ready, one card open
 showing its rounds, cost and pull request link. */}
 
 <CardGroup cols={2}>
   <Card title="Try it in 10 minutes" icon="rocket" href="/quickstart">
-    One command installs a local server on your machine. No sign-in; you need a DeepSeek API key.
+    One command installs a local server on your machine. No sign-in; you need a model provider's API key. The practice
+    task ends as a branch you read; pull requests need GitHub.
   </Card>
   <Card title="Your coding agent" icon="terminal" href="/install/your-agent">
     Install the client and hand over work from Claude Code, Codex, OpenCode or Cursor.
@@ -46,7 +47,7 @@ Then see [what you can do](/features/task) with it.
 
 ## Works out of the box, yours to change
 
-OpenFlask ships with a working, autonomous software factory: agents that build, check and review, skills they follow,
+OpenFlask ships with a working, autonomous software factory: agents that build, check and review, skills (the instructions they follow),
 pipelines that tie them together, and ways to start work from an issue, a chat or a schedule. You can use it as it is.
 
 When you want it to work differently, change it. Everything shipped by default is a plain file, and you can:
@@ -57,7 +58,7 @@ When you want it to work differently, change it. Everything shipped by default i
 
 Your changes live in a folder of your own, beside the defaults, so you never edit what ships.
 
-<Card title="Shape it to your needs" icon="sliders" href="/config/overview">
+<Card title="Configuration" icon="sliders" href="/config/overview">
   How configuration works, and where to change what.
 </Card>
 

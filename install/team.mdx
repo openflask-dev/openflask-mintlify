@@ -15,24 +15,29 @@ consoles; everything else is a few lines in one settings file.
 
 ## Is it right for your team?
 
-- **Cost:** free (MIT). You pay only your model provider, and every task shows its cost and has a budget.
-- **Where it runs:** on one server you own, one deployment per company. Your code goes only to the model provider you
-  choose, to GitHub and to the hosts you allow.
-- **Who may do what:** it follows your GitHub roles, so there is no separate user list to maintain.
-- **What it needs today:** GitHub, and Google or GitHub accounts for sign-in. GitLab and SAML single sign-on are not
-  supported yet.
-
-Requirements, sizing and the details a lead usually asks about follow.
+- **Cost.** Free (MIT); you pay only your model provider. From one small task at about $0.02 (see
+  [Budgets and limits](/features/budgets)): 20 people each running 5 such tasks a day is about $2 a day. Real tasks are
+  larger and a stronger model costs more, so start small and watch the numbers. Every task shows its cost and has a budget.
+- **Where your code goes.** OpenFlask has no hosted service of its own. Code goes to the model provider you choose, to
+  GitHub, and to the package registries and hosts you allow; agents' containers can reach nothing else, and the
+  database and task files stay on your server. See [Sandboxes and network access](/features/sandboxes).
+- **Availability.** One deployment is one server, so there is no failover. A restart costs little: every task is a
+  durable workflow and carries on from its last finished step when the server is back, and new requests wait
+  meanwhile. Run one server at a time.
+- **Who may do what.** It follows your GitHub roles, so there is no separate user list to maintain. See
+  [Who can do what](/features/access).
+- **What it needs today.** GitHub, and Google or GitHub accounts for sign-in. GitLab and SAML single sign-on are not
+  supported yet: see [Integrations](/integrations/overview) for what works and what is planned.
 
 ## Requirements
 
 | You need | Notes |
 |---|---|
-| **A server** | Linux (macOS is fine for trying it), with Docker, Node.js 22 and git. Each agent works in a container of up to 4 GB and 2 CPUs. By default 10 builders and 3 reviewers may work at once: at full load up to 52 GB and 26 CPUs, or 24 GB and 12 CPUs if you [limit it](/config/scaling) to 4 and 2. Disk for the agents' image (about 0.6 GB), the database and a copy of each repository. |
-| **A host name and a TLS certificate** | Such as `openflask.acme.com`. OpenFlask only needs outbound access: it checks GitHub and Linear every 30 seconds, so there are no inbound webhooks and it works behind a firewall. |
+| **A server** | Linux (macOS is fine for trying it), with Docker, Node.js 22 and git. Each agent works in a container of up to 4 GB and 2 CPUs. By default 10 builders and 3 reviewers may work at once: at full load up to 52 GB and 26 CPUs, or 24 GB and 12 CPUs if you [limit it](/config/scaling) to 4 and 2. Disk for the agents' image (about 0.6 GB, as built here), the database and a copy of each repository. |
+| **A host name and a TLS certificate** | Such as `openflask.acme.com`. OpenFlask only needs outbound access: it polls GitHub, so it needs no inbound webhooks. |
 | **Admin rights on your GitHub organization** | To create a GitHub App. If you aren't an owner, ask one to create it for you and send you its App ID and private key. |
-| **Google Workspace or GitHub accounts** | For sign-in. |
-| **A model provider key** | DeepSeek by default. See [Model providers](/integrations/models). |
+| **Google Workspace or GitHub accounts** | For sign-in. For Google you also need a Google Cloud project, and an admin who can create the OAuth client. |
+| **A model provider key** | The key for the model your agents use. See [Model providers](/integrations/models). |
 
 **A starting point for a team of 20.** Limit it to 4 builders and 2 reviewers (24 GB and 12 CPUs, from the arithmetic
 above) and raise it if tasks wait: they show as **no agent** in the dashboard's Queue. This is a starting point, not a
@@ -46,29 +51,11 @@ node --version       # 22 or newer: https://nodejs.org
 git --version
 ```
 
-**Cost.** OpenFlask is free (MIT). You pay your model provider. For scale, from one small task at about $0.02 on
-DeepSeek: 20 people each running 5 such tasks a day is about $2 a day. Real tasks are larger and a stronger model costs
-more, so start small and watch the numbers; every task shows its cost, and [budgets](/features/budgets) cap it.
-
-**What a lead usually asks**
-
-- **Where your code goes.** OpenFlask has no hosted service of its own. Code goes to the model provider you choose, to
-  GitHub, and to the package registries and hosts you allow; agents' containers can reach nothing else, and the
-  database and task files stay on your server. See [Sandboxes and network access](/features/sandboxes).
-- **Availability.** One deployment is one server, so there is no failover. A restart costs little: every task is a
-  durable workflow and carries on from its last finished step when the server is back, and new requests wait
-  meanwhile. Run one server at a time.
-- **Supported today.** GitHub; GitHub Issues and Linear; Google and GitHub sign-in; one server with Docker; the
-  built-in web chat; Claude Code, Codex, OpenCode and Cursor on developers' machines. Planned: GitLab and Bitbucket,
-  Jira and Notion, SAML and SCIM, Kubernetes, AWS and Google Cloud, Slack and Teams.
-- **Permissions** come from GitHub. See [Who can do what](/features/access).
-
-
 ### What you will create
 
 | Where | What | When |
 |---|---|---|
-| GitHub | A **GitHub App**: OpenFlask works on your repositories as it | Always |
+| GitHub | A **GitHub App**: OpenFlask works on your repositories as it. Keep its private key (a `.pem` file) on the server, outside any git repository | Always |
 | Google Cloud | An **OAuth client** for sign-in | If people sign in with Google |
 | GitHub | An **OAuth app** for sign-in | If people sign in with GitHub |
 | GitHub | A second **OAuth app**, so people who sign in with Google can link their GitHub account | Optional. Without it, OpenFlask finds each person's GitHub account by their company email |
@@ -116,37 +103,6 @@ To start work from issues labelled `flask`, turn on issue intake. It spends mone
 FACTORY_INTAKE=1
 ```
 
-## Turn on sign-in
-
-Until you do, OpenFlask has no sign-in at all: one user, and it only listens on its own machine. Choose how your people
-sign in, and create the client it needs in Google or GitHub (the linked page walks through it):
-
-<Tabs>
-  <Tab title="Google">
-    For companies on Google Workspace. Create the client as in [Google sign-in](/integrations/google-sign-in), then:
-
-    ```bash .env
-    FACTORY_IDENTITY_PROVIDER=google
-    GOOGLE_CLIENT_ID=...
-    GOOGLE_CLIENT_SECRET=...
-    FACTORY_ADMISSION_DOMAINS=acme.com
-    FACTORY_OWNER_EMAIL=you@acme.com        # gets every permission on first sign-in
-    ```
-  </Tab>
-  <Tab title="GitHub">
-    Everyone signs in with their GitHub account. Create the OAuth app as in
-    [GitHub sign-in](/integrations/github-sign-in), then:
-
-    ```bash .env
-    FACTORY_IDENTITY_PROVIDER=github
-    GITHUB_LOGIN_CLIENT_ID=...
-    GITHUB_LOGIN_CLIENT_SECRET=...
-    FACTORY_ADMISSION_GITHUB_ORGS=acme      # members of these organizations get in
-    FACTORY_OWNER_EMAIL=you@acme.com        # gets every permission on first sign-in
-    ```
-  </Tab>
-</Tabs>
-
 ## Add your repositories
 
 OpenFlask works only on repositories you have declared, one file each in your configuration folder. To try it on a
@@ -188,7 +144,41 @@ how a team does it:
   </Tab>
 </Tabs>
 
+## Turn on sign-in
+
+Until you do, OpenFlask has no sign-in at all: one user, and it only listens on its own machine. Choose how your people
+sign in, and create the client it needs in Google or GitHub (the linked page walks through it):
+
+<Tabs>
+  <Tab title="Google">
+    For companies on Google Workspace. Create the client as in [Google sign-in](/integrations/google-sign-in), then:
+
+    ```bash .env
+    FACTORY_IDENTITY_PROVIDER=google
+    GOOGLE_CLIENT_ID=...
+    GOOGLE_CLIENT_SECRET=...
+    FACTORY_ADMISSION_DOMAINS=acme.com
+    FACTORY_OWNER_EMAIL=you@acme.com        # gets every permission on first sign-in
+    ```
+  </Tab>
+  <Tab title="GitHub">
+    Everyone signs in with their GitHub account. Create the OAuth app as in
+    [GitHub sign-in](/integrations/github-sign-in), then:
+
+    ```bash .env
+    FACTORY_IDENTITY_PROVIDER=github
+    GITHUB_LOGIN_CLIENT_ID=...
+    GITHUB_LOGIN_CLIENT_SECRET=...
+    FACTORY_ADMISSION_GITHUB_ORGS=acme      # members of these organizations get in
+    FACTORY_OWNER_EMAIL=you@acme.com        # gets every permission on first sign-in
+    ```
+  </Tab>
+</Tabs>
+
 ## Open it to your team
+
+Sign-in is set; now make the server reachable. You can only sign in once it is, so the sign-in test is at the end of this
+section.
 
 ```bash .env
 FACTORY_API_HOST=0.0.0.0
@@ -230,7 +220,7 @@ What a GitHub and Google deployment ends up with. `npm start` writes the secret 
 # written by npm start
 FACTORY_SECRET=...
 FACTORY_DB_HOST=127.0.0.1
-DEEPSEEK_API_KEY=...
+DEEPSEEK_API_KEY=...                  # the key your agents' model needs
 
 # GitHub
 GITHUB_APP_ID=123456
@@ -263,7 +253,8 @@ Every setting is in [Environment](/config/environment).
 Pick a quiet moment: let running tasks finish first. A task started on the old version cannot continue on the new one,
 and new tasks wait while OpenFlask restarts.
 
-Stop OpenFlask, run `git pull`, and start it again with `npm start`.
+Stop OpenFlask, run `git pull`, and start it again with `npm start`. Check it: open the dashboard and run
+`npm run flask -- doctor`.
 
 `npm start` installs, builds, updates the database, and rebuilds the agents' images when what they are made from has
 changed. One image it does not build: if a repository uses the Rust image, rebuild it yourself:
@@ -283,7 +274,7 @@ change it, set `MYSQL_ROOT_PASSWORD` for Docker and `FACTORY_DB_PASSWORD` for Op
 
 Everything lives on the server. Back up the Docker volume `factory_mysql-data` (the database and Temporal's history), the
 `.factory/` folder in the OpenFlask folder (task files and repository copies), your configuration folder
-`.flask/<namespace>/`, and the `.env` file.
+`.flask/<namespace>/`, and the `.env` file. Test a restore on another machine before you need it.
 
 <Accordion title="Run a test instance beside production">
   An instance is set apart by its settings file and its namespace. From the same folder:

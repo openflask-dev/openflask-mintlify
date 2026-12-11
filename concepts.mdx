@@ -43,7 +43,8 @@ flowchart LR
 | `verify` | A branch you wrote: [have it checked and reviewed](/features/verify). |
 | `merge` | Land a finished pull request, [resolving conflicts](/features/codebase). |
 
-An **agent** is a role with a model, a budget, a time limit and instructions: **builder** (the only one that writes
+An **agent** is a role OpenFlask gives to a model, with a budget, a time limit and instructions (not to be confused with
+your own coding agent, such as Claude Code): **builder** (the only one that writes
 code), **reviewer**, **planner**, **triage** and **handoff**. The **manager** is a separate role: the agent behind the
 [web chat](/features/web-chat). You talk to it in the dashboard's Chat tab, and it only starts and steers tasks: it has no
 shell and cannot change files. **Skills** are instructions agents follow, pinned to a

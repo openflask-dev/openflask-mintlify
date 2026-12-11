@@ -1,15 +1,15 @@
 ---
 title: "Model providers"
-description: "Agents use DeepSeek until you choose another. Any provider OpenCode supports works, with your own keys."
+description: "Any provider OpenCode supports works, with your own keys. Agents use the models named in your settings."
 ---
 
 Server agents run in [OpenCode](https://opencode.ai), so OpenFlask can use any provider OpenCode supports. You bring
 your own keys; nothing goes through a third party. [Local jobs](/features/local-runs) use your own agent's model instead.
 
-## The default
+## What comes with OpenFlask
 
-Every shipped agent uses `deepseek/deepseek-v4-pro`, with the key `DEEPSEEK_API_KEY`. That is the key
-[`npm start`](/quickstart) asks for. A small task costs about $0.02.
+The agents that come with OpenFlask name `deepseek/deepseek-v4-pro`, so the first run of [`npm start`](/quickstart) asks for
+`DEEPSEEK_API_KEY`. Name other models, and point the agents at them, to use another provider.
 
 ## Use another provider
 
