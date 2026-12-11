@@ -37,7 +37,7 @@ For something you have not written down yet, [the web chat](/features/web-chat) 
     request link. */}
   </Step>
   <Step title="Merge the pull request">
-    Review it as you would any other, then merge it yourself or [ask OpenFlask to](/features/merge). The issue is
+    Review it as you would any other, then merge it yourself or [ask OpenFlask to](/features/codebase). The issue is
     marked done.
   </Step>
 </Steps>
@@ -47,8 +47,8 @@ For something you have not written down yet, [the web chat](/features/web-chat) 
 | Labels on the issue | What runs |
 |---|---|
 | `flask` | The [standard](/concepts#pipeline) pipeline: build, check, review |
-| `flask` and `bug` | [Fix a reported bug](/features/bugfix): reproduce it first |
-| `flask:plan` | [Plan first](/features/plan-first), then wait for your go-ahead |
+| `flask` and `bug` | [Fix a reported bug](/features/task#fix-a-reported-bug): reproduce it first |
+| `flask:plan` | [Ask for a plan](/features/plan-first), then wait for your go-ahead |
 | `flask:bugfix` | Fix a reported bug |
 | `flask` on an issue with sub-issues | A [work stream](/features/work-streams): every sub-issue, into one pull request |
 
@@ -69,7 +69,7 @@ ways.
 
 ## Talk to it from the issue
 
-A comment that starts with `/flask` asks for a [follow-up](/features/follow-ups) on the same branch and pull request:
+A comment that starts with `/flask` asks for a [follow-up](/features/review) on the same branch and pull request:
 
 ```text
 /flask also return 503 while the database is starting

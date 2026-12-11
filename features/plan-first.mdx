@@ -1,20 +1,14 @@
 ---
-title: "Plan first"
-description: "For large or vague tasks: an agent writes a plan and waits for your go-ahead before anything is built."
+title: "Ask for a plan"
+description: "For large or vague work, get a plan first and approve it before anything is built."
 ---
 
-The `plan` pipeline runs a planner instead of a builder. It reads the repository and the task, writes a short plan,
-and stops. Nothing is built until you answer: approve it as written, or correct it.
+An agent reads the repository and your request, writes a short plan, and stops. Nothing is built until you answer:
+approve it as written, or correct it. Use it when the task is large (several files, a new module, a migration), vague,
+or has several possible approaches and you want to choose. For a clear, contained change, just
+[perform the task](/features/task).
 
-## When to use it
-
-- The task is large: several files, a new module, a migration.
-- The task is vague, and you want to see what the agent understood before it spends money building it.
-- Several approaches are possible and you want to choose.
-
-For a clear, contained task, the standard pipeline is faster.
-
-## How to use it
+## How it works
 
 <Steps>
   <Step title="Ask for a plan">
@@ -32,7 +26,7 @@ For a clear, contained task, the standard pipeline is faster.
     and open questions. */}
   </Step>
   <Step title="Answer it">
-    Reply with a follow-up. To build it as written:
+    To build it as written:
 
     ```text
     /flask go ahead
@@ -42,8 +36,6 @@ For a clear, contained task, the standard pipeline is faster.
     on the same branch and pull request, through the usual checks and review.
   </Step>
 </Steps>
-
-## Build approved plans automatically
 
 To skip the wait for a repository, write a trigger that builds a plan as soon as it is proposed. See
 [Automations](/features/automations).

@@ -9,7 +9,7 @@ These two words are all you need:
 
 - A **task** is a request to change one repository: *add a health endpoint*, *fix issue #412*. It has one branch and
   one pull request.
-- A **job** is one go at a task. The first job builds it; [follow-ups](/features/follow-ups), merges and CI fixes are
+- A **job** is one go at a task. The first job builds it; [follow-ups](/features/review), merges and CI fixes are
   more jobs on the same branch and pull request. Each job has its own budget and record.
 
 | Id | Names | Example |
@@ -58,9 +58,9 @@ flowchart LR
 |---|---|
 | `standard` | A clear task: build, check, review, pull request. |
 | `plan` | A large or vague task: [plan first](/features/plan-first) and wait for a go-ahead. |
-| `bugfix` | A reported bug: [reproduce it first](/features/bugfix), then fix it. |
+| `bugfix` | A reported bug: [reproduce it first](/features/task#fix-a-reported-bug), then fix it. |
 | `verify` | A branch you wrote: [have it checked and reviewed](/features/verify). |
-| `merge` | Land a finished pull request, [resolving conflicts](/features/merge). |
+| `merge` | Land a finished pull request, [resolving conflicts](/features/codebase). |
 
 ## Agents and skills
 

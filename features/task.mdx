@@ -3,17 +3,9 @@ title: "Perform a coding task"
 description: "Describe a coding change and get back a pull request that has passed your checks and a review."
 ---
 
-The everyday use of OpenFlask, and where to start. You say what should change in a repository. An agent builds it in its own container, a
-fresh container runs your checks, another agent reviews it, and a pull request is opened. If the checks or the review
-find problems, the work goes back to the builder, a few times at most, before anyone is asked.
-
-## When to use it
-
-- The change is clear enough to describe in a few sentences: a feature, a fix, tests, a refactor.
-- You want it done to the team's standard without supervising it.
-- You want to keep working on something else meanwhile.
-
-For something large or vague, [plan first](/features/plan-first). For a reported bug, [fix a reported bug](/features/bugfix).
+The everyday use of OpenFlask, and where to start. You say what should change in a repository. An agent builds it in
+its own container, a fresh container runs your checks, another agent reviews it, and a pull request is opened. If the
+checks or the review find problems, the work goes back to the builder, a few times at most, before anyone is asked.
 
 ## Start it
 
@@ -52,15 +44,54 @@ For something large or vague, [plan first](/features/plan-first). For a reported
 
 {/* Screenshot: the Live board with the new task in Build, its card showing the repository and the first round. */}
 
-## Write a good task
-
 Say what should change, how you will know it is right, and anything the agent must not touch. The agent reads only
 what you wrote and the repository as it is pushed.
 
 ## What you get
 
-When it ends **Ready**, the pull request is open, with a summary, the review's findings and their answers. It is never
-merged unless someone asks. If it could not finish, a person gets the branch and a written
-[handoff](/features/handoffs). Every step and its cost is on the task's panel in the [dashboard](/dashboard).
+When the task ends **Ready**, a pull request is open, with a summary, the review's findings and their answers. It is
+never merged unless someone asks. Every step and its cost is on the task's panel in the [dashboard](/dashboard).
 
-Next: [ask for changes](/features/follow-ups), or [merge](/features/merge).
+Next: [review it and ask for changes](/features/review), or [merge it](/features/codebase).
+
+## Fix a reported bug
+
+For a bug report, reproduce it before fixing it. A **triage** agent tries to reproduce the report and decides whether
+it is a real bug; it changes nothing.
+
+| Triage finds | What happens |
+|---|---|
+| A bug | It writes down how to reproduce it and where the cause is, and the builder fixes it with a test |
+| Intended behaviour | The task ends **Unchanged**, with the explanation |
+| Not sure | The task goes to a person |
+
+Ask for it the same ways as any task:
+
+<Tabs>
+  <Tab title="Issue">Add the labels `flask` and `bug`, or `flask:bugfix`.</Tab>
+  <Tab title="Terminal">`flask start web-app "Login fails when the email contains a +" --pipeline bugfix`</Tab>
+  <Tab title="Chat or agent">*"This is a bug on web-app: login fails when the email contains a +."*</Tab>
+</Tabs>
+
+Include what you did, what you expected, what happened, and any error message: the more exact, the likelier triage
+reproduces it. When you already know it is a bug, say so: triage still reproduces it and writes down how, but does not
+question it.
+
+## Start it later
+
+Ask for a task now and have it start at a time: after working hours, or once something else lands. It waits in the
+Queue and costs nothing until it starts.
+
+```bash
+flask start web-app "Update the changelog" --in 15m
+flask start web-app "Update the changelog" --at 16:00
+```
+
+Or tell your agent or the chat: *"Send this to OpenFlask at 4pm: update the changelog."* Move or take back a waiting
+start with [`flask reschedule`](/cli/reschedule) and [`flask unschedule`](/cli/unschedule), or in the dashboard's
+[Queue](/dashboard#queue). Up to 30 days ahead, 20 waiting starts per person; the time needs its zone, which the
+`flask` command adds. For work that repeats, use [Schedules](/features/schedules).
+
+## Plan first
+
+For a large or vague task, [ask for a plan](/features/plan-first) before anything is built.

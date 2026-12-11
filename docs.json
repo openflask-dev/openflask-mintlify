@@ -68,17 +68,11 @@
             "group": "What you can do",
             "pages": [
               "features/task",
+              "features/review",
               "features/plan-first",
-              "features/bugfix",
-              "features/finish",
-              "features/start-later",
-              "features/follow-ups",
-              "features/watch",
+              "features/codebase",
               "features/verify",
-              "features/merge",
-              "features/ci-fixes",
-              "features/handoffs",
-              "features/hand-over"
+              "features/delegate"
             ]
           },
           {
@@ -491,5 +485,43 @@
     "socials": {
       "github": "https://github.com/embleo/openflask"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/features/bugfix",
+      "destination": "/features/task#fix-a-reported-bug"
+    },
+    {
+      "source": "/features/start-later",
+      "destination": "/features/task#start-it-later"
+    },
+    {
+      "source": "/features/follow-ups",
+      "destination": "/features/review"
+    },
+    {
+      "source": "/features/watch",
+      "destination": "/features/review#follow-along-and-send-a-message"
+    },
+    {
+      "source": "/features/handoffs",
+      "destination": "/features/review#when-a-task-comes-back-to-you"
+    },
+    {
+      "source": "/features/ci-fixes",
+      "destination": "/features/codebase#failing-checks-are-fixed-for-you"
+    },
+    {
+      "source": "/features/merge",
+      "destination": "/features/codebase"
+    },
+    {
+      "source": "/features/finish",
+      "destination": "/features/delegate"
+    },
+    {
+      "source": "/features/hand-over",
+      "destination": "/features/delegate"
+    }
+  ]
 }
