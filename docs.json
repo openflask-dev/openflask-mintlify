@@ -382,7 +382,7 @@
             ]
           },
           {
-            "group": "Work streams",
+            "group": "Workstreams",
             "pages": [
               "api/list-streams",
               "api/start-stream"

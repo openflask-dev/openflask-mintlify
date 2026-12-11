@@ -64,16 +64,16 @@ Every job ends in one of a few outcomes:
 
 Nothing is merged unless someone asks, or a trigger you wrote does. All outcomes are in [Outcomes](/outcomes).
 
-## Work stream
+## Workstream
 
-A **work stream** is a larger piece of work made of several tasks: a parent issue and its sub-issues. OpenFlask builds the
+A **workstream** is a larger piece of work made of several tasks: a parent issue and its sub-issues. OpenFlask builds the
 sub-issues one after another, each as an ordinary task with its own checks and review, merges each into a stream
 branch, and opens one pull request at the end. Stream ids start with `wst-`. See
 [Autonomous work](/features/work-streams).
 
 ## Workflow
 
-Every task, job and work stream runs as a **workflow**: a durable record, kept by [Temporal](https://temporal.io), of
+Every task, job and workstream runs as a **workflow**: a durable record, kept by [Temporal](https://temporal.io), of
 each step as it finishes. If the server restarts, an agent times out or a machine fails, the workflow carries on from
 the last finished step instead of starting over. The same record is the history of what happened: every step, its
 result and its cost. A workflow is not a pipeline: the pipeline is the plan, the workflow is the record of one execution
@@ -110,7 +110,7 @@ Commands, settings and the dashboard sometimes use other words for the same thin
 
 | You see | It means |
 |---|---|
-| **Streams** tab | All work: every task, not only work streams |
+| **Streams** tab | All work: every task, not only workstreams |
 | **Namespace**, `FACTORY_NAMESPACE` | Your configuration folder |
 | `type: namespace`, `setup --namespace` | A repository file that makes every repository of a GitHub organization available. Not a configuration folder |
 | **manager**, `manager.model`, `FACTORY_MANAGER_*` | The web chat |

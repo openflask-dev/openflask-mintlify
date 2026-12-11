@@ -1,6 +1,6 @@
 ---
 title: "Factory YAML"
-description: "Models, the web chat's model, the task budget, the default branch, the board, work streams and repository defaults."
+description: "Models, the web chat's model, the task budget, the default branch, the board, workstreams and repository defaults."
 ---
 
 Write only what differs from the shipped file into `.flask/<namespace>/factory.yaml`; it is merged over it, setting by
@@ -33,7 +33,7 @@ repoDefaults:
 | `limits.jobBudgetUsd` | The most one job may spend across all its agent steps | `10` |
 | `defaultBranch` | The branch tasks start from and pull requests go to, unless a repository says otherwise | GitHub's default, or `main` |
 | `board.columns` | The Live board's columns | See below |
-| `streams` | Work streams | See below |
+| `streams` | Workstreams | See below |
 | `repoDefaults` | Settings for repositories found by scanning, by language | See below |
 
 See [Model providers](/integrations/models) and [Budgets and limits](/features/budgets).
@@ -57,7 +57,7 @@ board:
 - `show: false` keeps a column off the board; finished work is in [Streams](/dashboard#streams).
 - A step or outcome in no column gets a column of its own, so nothing is ever hidden by mistake.
 
-## Work streams
+## Workstreams
 
 ```yaml
 streams:
@@ -65,7 +65,7 @@ streams:
   maxSubIssues: 20
 ```
 
-Remove the block to switch [work streams](/features/work-streams) off: a parent issue then starts as an ordinary task.
+Remove the block to switch [workstreams](/features/work-streams) off: a parent issue then starts as an ordinary task.
 
 ## Repository defaults
 
