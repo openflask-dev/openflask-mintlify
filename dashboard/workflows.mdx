@@ -1,0 +1,29 @@
+---
+title: "Workflows"
+description: "Look inside every workflow that ran: its timeline, retries, timings, input and result."
+icon: timeline
+---
+
+Every task, job and workstream runs as a durable [workflow](/concepts#workflow). The `Workflows` panel lists every
+workflow that ran, and opens each one as a timeline.
+
+{/* Screenshot: a workflow open: the timeline of its steps, timers and signals, with its facts and its input and
+result below. */}
+
+## Use It To
+
+- Understand a task that behaved unexpectedly: which step ran, how long it took, and what it was retried for.
+- See exactly what a workflow was given and what it returned.
+
+## Find a Workflow
+
+Search by workflow ID, title or project, and narrow the list by workflow type. Open a task's workflow straight from its
+[Task Details](/dashboard/task-details).
+
+## What You See
+
+- **The timeline**: each step, retry and timer, and the signals the workflow received, such as a follow-up.
+- **Its facts**: the workflow ID, run ID, task queue, status and the number of history events.
+- **Its input and result**, and the full list of events.
+
+Finished workflows are kept for 30 days. See [Execution History](/features/history).

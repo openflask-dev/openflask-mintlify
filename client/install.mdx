@@ -1,0 +1,96 @@
+---
+title: "Install CLI Client"
+description: "Install the CLI Client, sign in, and connect your coding agents, with your agent's help or by hand."
+icon: rocket
+---
+
+## Quick Start
+
+Give your coding agent this sentence, with your backend's address:
+
+```text
+Set up OpenFlask from https://github.com/embleo/openflask-client for https://openflask.acme.com
+```
+
+It installs the CLI Client, connects itself and checks the result. The one thing you do yourself is sign in, in the
+browser it opens. For the backend on your machine, use `http://127.0.0.1:4141` as the address.
+
+## Set It Up by Hand
+
+Install [Node.js](https://nodejs.org) 22 or later and git, on Linux or macOS.
+
+<Steps>
+  <Step title="Install the CLI Client">
+    ```bash
+    git clone https://github.com/embleo/openflask-client.git
+    cd openflask-client
+    npm install
+    npm link            # makes flask a command
+    ```
+    If `npm link` fails with a permissions error, keep your commands in your home folder:
+    `npm config set prefix ~/.local`, make sure `~/.local/bin` is on your `PATH`, and run it again.
+
+    <Warning>
+      Python's Flask framework also installs a command called `flask`. If you have it, whichever comes first on your
+      `PATH` wins. `flask doctor` tells you when the `flask` it finds is not the CLI Client.
+    </Warning>
+  </Step>
+  <Step title="Sign In">
+    ```bash
+    flask login https://openflask.acme.com
+    ```
+    Your browser opens and you sign in as you do to the Dashboard. A backend without sign-in, such as the one on your
+    machine at `http://127.0.0.1:4141`, just saves its address. See [Login to Backend](/client/login).
+  </Step>
+  <Step title="Take Your Team's Pipelines">
+    ```bash
+    flask standards refresh
+    ```
+    Downloads the pipelines, agent instructions, skills and check rules, which the next step uses to set up your agent.
+  </Step>
+  <Step title="Connect Your Coding Agents">
+    ```bash
+    flask setup                 # every agent it finds, or name some: flask setup claude codex
+    ```
+    Adds an MCP server named `flask` to each agent, links the OpenFlask skill, and sets up the review steps of
+    [local jobs](/client/local-jobs). See your agent's page under [Integrations](/integrations/claude-code).
+  </Step>
+  <Step title="Check">
+    ```bash
+    flask doctor
+    flask projects
+    ```
+    You should see the repositories you can work on. Restart your coding agent so it loads the new server and skill.
+  </Step>
+</Steps>
+
+{/* Screenshot: Claude Code calling the flask delegate tool and replying with the job id, the pipeline and the
+repository. */}
+
+## Update the CLI Client
+
+In the `openflask-client` folder:
+
+```bash
+git pull && npm install
+```
+
+## Uninstall the CLI Client
+
+```bash
+flask logout && npm unlink -g openflask-client
+```
+
+To remove it from your agents too, delete the `flask` MCP server from each and the `flask` skill link from
+`~/.claude/skills` and `~/.agents/skills`. Then revoke any token you made in your [account](/dashboard/account).
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Delegate to the Backend" icon="paper-plane" href="/client/delegate">
+    Send your first task from your coding agent.
+  </Card>
+  <Card title="Configure Your Account" icon="user-gear" href="/client/account">
+    Check who you are, what you can work on, and what is reported.
+  </Card>
+</CardGroup>

@@ -1,0 +1,72 @@
+---
+title: "Login to Backend"
+description: "Sign the CLI Client in to a Cloud Backend, with a browser or a token, and know how long a sign-in lasts."
+icon: right-to-bracket
+---
+
+The CLI Client acts as you on one Cloud Backend. Sign in once, and every command and your coding agent use that
+sign-in.
+
+## Sign In With Your Browser
+
+We recommend signing in with your browser:
+
+```bash
+flask login https://openflask.acme.com
+```
+
+Your browser opens, and you sign in as you do to the Dashboard. The CLI Client receives a token that nobody sees or
+copies, and saves it with the address in `~/.config/openflask/config.json`. The browser must be on the same computer
+as the command.
+
+A backend without sign-in, such as the one on your machine, needs none:
+
+```bash
+flask login http://127.0.0.1:4141
+```
+
+{/* Screenshot: the browser page after signing in, saying the terminal is now signed in and the tab can be closed. */}
+
+## Sign In Without a Browser
+
+Over SSH, in CI, or anywhere without a browser on the same computer, use a personal access token. Create one in your
+[Account](/dashboard/account), then choose one way:
+
+<Tabs>
+  <Tab title="Saved Sign-In">
+    ```bash
+    flask login https://openflask.acme.com --token
+    ```
+    Paste the token when asked.
+  </Tab>
+  <Tab title="Environment Variables">
+    ```bash
+    export OPENFLASK_URL=https://openflask.acme.com
+    export OPENFLASK_TOKEN=...
+    ```
+    They take the place of the saved sign-in, which suits CI.
+  </Tab>
+</Tabs>
+
+## How Long a Sign-In Lasts
+
+A browser sign-in lapses after 3 days without use, and after 30 days at most. Run `flask login` again; a running agent
+picks it up. A token lasts until it expires or you revoke it.
+
+## Check Who You Are
+
+```bash
+flask whoami
+```
+
+Prints the backend's address and your account: your name, email, role, and what your sign-in may do. See
+[`flask whoami`](/cli/whoami).
+
+## Sign Out
+
+```bash
+flask logout
+```
+
+Ends a browser sign-in on the backend too, and removes the saved sign-in from this machine. It does not revoke a
+personal access token: revoke that in your [account](/dashboard/account). See [`flask logout`](/cli/logout).

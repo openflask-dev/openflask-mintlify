@@ -1,0 +1,63 @@
+---
+title: "Chat"
+description: "Ask for a change in plain words. Anyone your company lets in can use it, with or without a GitHub account."
+icon: comments
+---
+
+The `Chat` panel is the web chat. You talk to the **manager**, the agent that starts and steers tasks. Describe what
+you want; the manager picks the repository and pipeline, starts the task and tells you how it is going. It can only
+start and steer work: it has no shell and cannot change files itself.
+
+{/* Screenshot: the Chat panel with a conversation open: the request, the reply naming the task and its pipeline, and
+a list of earlier conversations on the left. */}
+
+## Use It To
+
+- Ask for a change when you have no issue for it and no terminal open.
+- Ask for work when you are not a developer: a product manager, a designer, a director. The change still goes through
+  the same checks and review as an engineer's.
+- Ask how things are going: *"what is running on web-app?"*, *"why did the health endpoint task stop?"*
+
+## Ask for a Change
+
+<Steps>
+  <Step title="Open the Chat Panel">
+    Each conversation is yours alone.
+  </Step>
+  <Step title="Describe the Change">
+    ```text
+    On web-app, add a health endpoint that returns 200 when the database is reachable.
+    ```
+    Name the repository, or let the manager ask which one you mean.
+  </Step>
+  <Step title="Follow It">
+    The manager replies with the task's id. Ask it for an update at any time, or open [Live](/dashboard/live).
+  </Step>
+</Steps>
+
+## What You Can Ask For
+
+| Ask | What Happens |
+|---|---|
+| A change | A task on the standard pipeline |
+| *"Plan it first"* | A [plan](/use-cases/plan-first) that waits for your go-ahead |
+| *"This is a bug"* | [Fix a Reported Bug](/use-cases/task#fix-a-reported-bug) |
+| *"Also handle empty input"* about a task | A [follow-up](/use-cases/review) |
+| *"Stop the health endpoint task"* | The task stops, keeping its work |
+| *"Build this at 4pm"* | A [one-time automation](/automations/one-time) |
+| *"Create an issue for this"* | A Linear issue, where your company uses Linear |
+
+Merging from the chat is off unless your administrator allows it. See
+[Triggers](/config/triggers#what-a-way-of-asking-may-do-can).
+
+## Who Can Use It
+
+Everyone who can sign in to the Dashboard, with the same permissions as anywhere else. People without a GitHub
+account need a grant in your company's access file. See [Roles and Permissions](/features/access).
+
+## Settings
+
+- The manager's model is `manager.model` in your [settings](/config/factory); the first listed model if left out.
+- What the chat may do beyond starting tasks is the `manager` trigger's `can` list. See
+  [Triggers](/config/triggers).
+- To serve the chat to your team, see [Open It to Your Team](/backend/docker#open-it-to-your-team).

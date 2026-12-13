@@ -1,6 +1,7 @@
 ---
-title: "Roles"
+title: "Agents"
 description: "The roles that do the work: a YAML wrapper for model, budget and skills, and a Markdown file of instructions."
+icon: robot
 ---
 
 An agent is two files:
@@ -10,7 +11,7 @@ An agent is two files:
 
 Five roles ship: `builder` (the only one that writes code), `reviewer`, `planner`, `triage` and `handoff`.
 
-## The wrapper
+## The Wrapper
 
 ```yaml .flask/default/agents/builder.yaml
 prototype: builder                 # the role this fulfils, and the prototype file name
@@ -32,7 +33,7 @@ color: "#1a7f37"
 
 `prototype`, `model`, `timeout`, `budgetUsd`, `maxConcurrent`, `maxIterations` and `env` are required.
 
-## The instructions
+## The Instructions
 
 ```markdown .flask/default/agents/prototypes/reviewer.md
 ---
@@ -49,7 +50,7 @@ You review the change on the branch against the request ...
 `permissions` is a list of `action`, `resource` and `effect` (`allow`, `deny` or `ask`) rules. The body is the system
 prompt.
 
-## Replace or remove an agent
+## Replace or Remove an Agent
 
 One agent serves each role, so `acme/agents/my-builder.yaml` with `prototype: builder` takes over from the shipped
 builder; put its instructions in `acme/agents/prototypes/builder.md`. A file holding `enabled: false` removes an

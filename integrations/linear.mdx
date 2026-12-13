@@ -4,27 +4,27 @@ description: "Start work from Linear issues, move them through your workflow sta
 ---
 
 With Linear as your tracker, a `flask` label on a Linear issue starts a task on a GitHub repository. The issue moves
-through your workflow states as the work does. See [Issues](/features/issues) for how people use it.
+through your workflow states as the work does. See [Issue Intake](/features/issues) for how people use it.
 
-## Connect it
+## Connect It
 
 OpenFlask works in Linear as an **OAuth application**, never as a person.
 
 <Steps>
-  <Step title="Create the application">
+  <Step title="Create the Application">
     In Linear: **Settings → API → OAuth applications → Create new application**, with the scopes `read` and `write`.
     Note the **Client ID** and **Client secret**.
 
     {/* Screenshot: Linear's new OAuth application form with the name and the read and write scopes selected. */}
   </Step>
-  <Step title="Add it to the server">
+  <Step title="Add It to the Server">
     ```bash .env
     FACTORY_TRACKER=linear
     LINEAR_CLIENT_ID=...
     LINEAR_CLIENT_SECRET=...
     ```
   </Step>
-  <Step title="Create the labels and states, once">
+  <Step title="Create the Labels and States, Once">
     The application may not create labels or workflow states, so this one step uses a personal API key
     (**Settings → API → Personal API keys**):
 
@@ -39,7 +39,7 @@ OpenFlask works in Linear as an **OAuth application**, never as a person.
 
     The key is not used at any other time.
   </Step>
-  <Step title="Turn on work from issues">
+  <Step title="Turn On Work From Issues">
     ```bash .env
     FACTORY_INTAKE=1
     ```
@@ -47,12 +47,12 @@ OpenFlask works in Linear as an **OAuth application**, never as a person.
   </Step>
 </Steps>
 
-## How issues map to repositories
+## How Issues Map to Repositories
 
 Every team is watched. A Linear issue belongs to no repository, so when OpenFlask works on more than one, a
 `project-<id>` label on the issue names it, such as `project-web-app`.
 
-## Workflow states
+## Workflow States
 
 Issues are moved to these states, by name, as the work moves: **Todo**, **In Progress**, **In Review**, **Done**,
 **Canceled**, **Blocked**, **Failed** and **Taken over**. A state your team does not have is noted in a comment and
@@ -60,21 +60,21 @@ skipped.
 
 {/* Screenshot: a Linear issue in In Review, with OpenFlask's status comment and the linked pull request. */}
 
-## Pull requests
+## Pull Requests
 
 OpenFlask's pull requests say `Fixes ENG-12`, for Linear's own GitHub integration. Without that integration,
 OpenFlask moves the issue to **Done** when it sees the merge.
 
-## Sub-issues
+## Sub-Issues
 
-An issue with sub-issues is a [workstream](/features/work-streams). "Blocked by" relations set the order.
+An issue with sub-issues is a [workstream](/automations/workstreams). "Blocked by" relations set the order.
 
-## Create issues from the chat
+## Create Issues From the Chat
 
-Where Linear is the tracker, the [web chat](/features/web-chat) can create and label Linear issues for you. This is
+Where Linear is the tracker, the [web chat](/dashboard/chat) can create and label Linear issues for you. This is
 the `issues` permission of the `manager` trigger.
 
-## Who may read issues
+## Who May Read Issues
 
 Owners and administrators read any issue. Others need access to the repository, and a Linear account that can see the
 issue's team. The account is the one linked on their profile, otherwise the one with their sign-in email. To let

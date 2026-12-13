@@ -1,0 +1,51 @@
+---
+title: "Pull From the Backend"
+description: "Follow a task, bring its branch into your clone, ask for changes, or take a running job over on your machine."
+icon: download
+---
+
+When a task runs on the Cloud Backend, use the CLI Client to follow it and bring the work to your machine.
+
+## Follow a Task
+
+| To | Run |
+|---|---|
+| See your tasks | [`flask list`](/cli/list) |
+| See one task's state | [`flask status <job>`](/cli/status) |
+| Wait until it ends | [`flask wait <job>`](/cli/wait) |
+| Watch the agent's conversation as it happens | [`flask watch <job>`](/cli/watch), and [`flask say`](/cli/say) to tell it something |
+| Read its result | [`flask result <job>`](/cli/result): outcome, summary, branch, pull request, cost |
+
+From your coding agent, ask: *"Wait for that job, then tell me how it went."*
+
+## Bring the Work Into Your Clone
+
+```bash
+cd ~/code/web-app
+flask checkout job-77d2e410
+```
+
+`flask checkout` fetches the task's branch and switches to it, then prints its state, the pull request, the summary
+and the open review findings. From your agent: *"Check its branch out here."*
+
+To read the files the agents were given and produced, use [`flask artifacts <job>`](/cli/artifacts).
+
+## Ask for Changes
+
+```bash
+flask followup job-77d2e410 "Also return 503 while the database is starting"
+```
+
+The change runs on the same branch and pull request. To merge when you are happy, run `flask merge job-77d2e410`. See
+[Review and Iterate](/use-cases/review).
+
+## Take a Job Over Here
+
+When you would rather finish a task yourself, with your own agent beside you:
+
+```bash
+flask pull job-77d2e410
+```
+
+`flask pull` stops the job on the backend, brings its work into your clone, and carries the pipeline on as a
+[local job](/client/local-jobs), at the step it was on. The opposite is [`flask finish`](/client/delegate#hand-over-what-you-started).

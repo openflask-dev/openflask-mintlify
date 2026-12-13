@@ -1,0 +1,123 @@
+---
+title: "Troubleshooting"
+description: "Fix common problems with starting OpenFlask, signing in, the CLI Client, and tasks that do not start or finish."
+icon: life-ring
+---
+
+Use this page when the Dashboard does not start, you cannot sign in, the CLI Client cannot reach the backend, or a task
+does not start or finish.
+
+## Choose Your Situation
+
+<CardGroup cols={2}>
+  <Card title="OpenFlask Does Not Start" icon="circle-exclamation">
+    - [`npm start` Stops at the First Step](#npm-start-stops-at-the-first-step)
+    - [The Server Does Not Start](#the-server-does-not-start)
+    - [The Worker Does Not Start](#the-worker-does-not-start)
+  </Card>
+  <Card title="You Cannot Sign In" icon="right-to-bracket">
+    - [Sign-In Errors](/backend/authentication#if-something-goes-wrong)
+    - [The CLI Client's Sign-In Lapsed](#the-cli-clients-sign-in-lapsed)
+  </Card>
+  <Card title="Tasks Do Not Start" icon="hourglass-half">
+    - [Labelled Issues Do Nothing](#labelled-issues-do-nothing)
+    - [Tasks Wait With No Agent](#tasks-wait-with-no-agent)
+    - [Linear Labels or States Fail](#linear-labels-or-states-fail)
+  </Card>
+  <Card title="Tasks Fail or Stop" icon="triangle-exclamation">
+    - [Agents Fail on Every Call](#agents-fail-on-every-call)
+    - [A Task Was Rejected](#a-task-was-rejected)
+    - [The Code Check Cannot Reach a Host](#the-code-check-cannot-reach-a-host)
+    - [A Follow-Up Fails](#a-follow-up-fails)
+    - [A Merge Stops](#a-merge-stops)
+  </Card>
+</CardGroup>
+
+## Start With These Checks
+
+Run the doctor. It checks every part live and says what is wrong:
+
+```bash
+npm run flask -- doctor     # on the Cloud Backend
+flask doctor                # on a developer's machine
+```
+
+Logs are in `.factory/logs/` in the `openflask` folder.
+
+## OpenFlask Does Not Start
+
+### `npm start` Stops at the First Step
+
+Docker is not running, Node.js is older than 22, or a port is taken. Start Docker, install Node.js 22 or later, or
+free the port it names. `npm start` stops before changing anything when a port is taken.
+
+### The Server Does Not Start
+
+- **It names a file and a field**: a configuration file has a mistake or an unknown setting. Fix what it names.
+- **It says there is no namespace**: configuration folders exist and none is named. Set `FACTORY_NAMESPACE` in `.env`.
+
+### The Worker Does Not Start
+
+The agents' image is missing. Run `npm start` again, which builds it, or build it yourself:
+
+```bash
+docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev .
+```
+
+If an agent names a skill that is not installed, a skill source changed or the image is old. Rebuild the image.
+
+### New Containers Fail With an Address Error
+
+Docker has run out of network subnets. Add `default-address-pools` to Docker's `daemon.json`. See
+[Other Settings](/config/factory#scaling).
+
+## You Cannot Sign In
+
+For Google and GitHub sign-in errors, such as `redirect_uri is not associated`, `email domain is not allowed` or a
+missing sign-in page, see [Authentication](/backend/authentication#if-something-goes-wrong).
+
+### The CLI Client's Sign-In Lapsed
+
+A sign-in lapses after 3 days without use and after 30 days at most. Run `flask login` again; a running agent picks it
+up. See [Login to Backend](/client/login).
+
+## Tasks Do Not Start
+
+### Labelled Issues Do Nothing
+
+Issue intake is off. Set `FACTORY_INTAKE=1` on the backend. See [Issue Intake](/features/issues#turn-it-on).
+
+### Tasks Wait With No Agent
+
+Every agent of that role is busy, or no worker runs. Raise `maxConcurrent`, or start a worker. See
+[Other Settings](/config/factory#scaling).
+
+### Linear Labels or States Fail
+
+Linear answers 403 when the application may not create labels or states. Run `npm run flask -- linear-labels` and
+`npm run flask -- linear-states` with `LINEAR_API_KEY` set. See [Linear](/integrations/linear).
+
+## Tasks Fail or Stop
+
+### Agents Fail on Every Call
+
+The model key is missing or wrong. Check the key in `.env`, and that it belongs to the model your agents name. See
+[Models](/config/models).
+
+### A Task Was Rejected
+
+A protected path was changed, or a secret was found. Read the code check's report in the
+[Task Details](/dashboard/task-details). See [Code Checks](/features/code-checks).
+
+### The Code Check Cannot Reach a Host
+
+The host is not on the allow list. Add it to the repository's `egress`, and see the task's `egress-blocked.log` for
+what was refused. See [Sandboxes](/features/sandboxes).
+
+### A Follow-Up Fails
+
+People and OpenFlask both changed the branch. Bring the branch together by hand, then ask again.
+
+### A Merge Stops
+
+CI did not start within 3 minutes, for example because GitHub Actions was down. Ask again later.

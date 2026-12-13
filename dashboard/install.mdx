@@ -1,0 +1,78 @@
+---
+title: "Install Dashboard"
+description: "Install, run, update or remove the Dashboard and the Cloud Backend that serves it."
+icon: rocket
+---
+
+## Quick Start
+
+The Dashboard comes with the Cloud Backend. Install both and start them with one command:
+
+```bash
+git clone https://github.com/embleo/openflask.git && cd openflask && npm start
+```
+
+`npm start` asks for your model key, prepares everything it needs and opens the Dashboard at
+[http://127.0.0.1:4141](http://127.0.0.1:4141). The first start takes a few minutes, mostly building the agents'
+image. Then follow [First Time Setup](/dashboard/first-time-setup).
+
+For a step-by-step first task, see the [Quick Start](/quickstart).
+
+## Choose How to Install
+
+| Method | Use It When | Who Can Reach It |
+|---|---|---|
+| **On your machine** | You want to try OpenFlask or use it alone | Only you, at `http://127.0.0.1:4141` |
+| **[On a server, with Docker](/backend/docker)** | You run OpenFlask for your team | Everyone your sign-in admits, at your company's address |
+
+## Verify Prerequisites
+
+Install [Docker](https://docs.docker.com/get-docker/), [Node.js](https://nodejs.org) 22 or later and git, on Linux or
+macOS. On Windows, use WSL. Then check that each is available and Docker is running:
+
+```bash
+docker info
+node --version
+git --version
+```
+
+## Run the Dashboard Again
+
+Keep the terminal that runs `npm start` open while you use the Dashboard. Press Ctrl+C to stop it. To start again, run
+`npm start` in the `openflask` folder.
+
+To start without opening a browser, such as on a server, run `BROWSER=none npm start`.
+
+## Update the Dashboard
+
+Stop OpenFlask, then run:
+
+```bash
+git pull
+npm start
+```
+
+`npm start` installs, builds, updates the database, and rebuilds the agents' images when what they are made from has
+changed.
+
+## Uninstall the Dashboard
+
+From the `openflask` folder:
+
+```bash
+docker compose down -v      # stops the database and workflow engine and deletes their data
+```
+
+Then delete the `openflask` folder. To free the disk space of the agents' images, remove `factory-sandbox:dev` with
+`docker image rm`.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="First Time Setup" icon="wand-magic-sparkles" href="/dashboard/first-time-setup">
+    Sign in, connect your accounts and start a first task.
+  </Card>
+  <Card title="Troubleshooting" icon="life-ring" href="/dashboard/troubleshooting">
+    Fix problems with starting, ports and sign-in.
+  </Card>
+</CardGroup>

@@ -1,10 +1,11 @@
 ---
 title: "Schedules"
 description: "Every setting of a schedule file, and what to do after changing one."
+icon: calendar
 ---
 
 One file per schedule, in `.flask/<namespace>/schedules/<id>.yaml`. None ship. For how people use them, see
-[Set up recurring tasks](/features/schedules).
+[Recurring Automations](/automations/recurring).
 
 ```yaml .flask/acme/schedules/dependency-update.yaml
 name: Weekday dependency update
@@ -22,7 +23,7 @@ monthlyBudgetUsd: 40
 
 | Setting | Required | Meaning |
 |---|---|---|
-| `name` | yes | Shown in the dashboard |
+| `name` | yes | Shown in the Dashboard |
 | `schedule` | yes | When it runs, as five-field cron |
 | `timezone` | | The time zone `schedule` is read in. UTC if left out |
 | `projects` | yes | The repositories. Each gets a job of its own |
@@ -33,15 +34,15 @@ monthlyBudgetUsd: 40
 | `monthlyBudgetUsd` | yes | The most all its runs may spend in a calendar month, in UTC. A running job counts for all it may spend |
 | `enabled` | | `false` switches it off |
 
-## After a change
+## After a Change
 
-- A new prompt, owner or limit needs nothing: runs and the dashboard read the files as they are.
+- A new prompt, owner or limit needs nothing: runs and the Dashboard read the files as they are.
 - **Restart the worker** after adding or removing a schedule, or changing its `schedule` or `timezone`. The timetable
   is set when the worker starts.
 
 Schedules need the database.
 
-## Follow-ups
+## Follow-Ups
 
 Follow-ups on a scheduled job's pull request, such as a `/flask` comment or a CI fix, are separate jobs with the usual job
 budget. What they spend counts towards the month, but they are not stopped by it.

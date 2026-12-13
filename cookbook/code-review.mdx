@@ -1,0 +1,72 @@
+---
+title: "Code Review"
+description: "Get an independent review, with your team's checks, on every change: agents' work and your own branches."
+---
+
+Every change OpenFlask builds is reviewed by a second agent before you see it. Use the same review for branches you
+write yourself, and answer the review on a pull request with a comment.
+
+## The Challenge
+
+Reviews are where quality is decided, and where work waits longest. A reviewer has to check out the branch, run the
+tests, read the diff and write findings, often for a change that does not even pass its tests yet.
+
+## What You Get
+
+- **Every agent change reviewed**: the reviewer agent reads the diff after the code check passed, and sends findings
+  back to the builder, up to 2 times, before the task is ready.
+- **Your own branch checked**: the same checks and an independent review run on a branch you pushed. Passing opens a
+  pull request from it; otherwise the findings come back to you.
+- **Answers on the pull request**: comment `/flask` with what you want changed, and the change is made on the same
+  branch.
+
+## Set It Up
+
+<Steps>
+  <Step title="Ask for a Review of Your Branch">
+    Push your branch, then:
+
+    <Tabs>
+      <Tab title="Your Coding Agent">
+        ```text
+        Have OpenFlask verify this branch: it adds rate limiting to the public API.
+        ```
+      </Tab>
+      <Tab title="Terminal">
+        ```bash
+        flask verify web-app rate-limits "Adds rate limiting to the public API"
+        ```
+      </Tab>
+    </Tabs>
+
+    Say what the change is meant to do, so the review can tell whether it does.
+  </Step>
+  <Step title="Read the Findings">
+    Follow it on [Live](/dashboard/live) or with `flask wait`. Passing opens a pull request. With findings, fix them,
+    push, and run `flask retry` to check again.
+  </Step>
+  <Step title="Answer Reviews on Pull Requests">
+    On a pull request OpenFlask opened, comment:
+
+    ```text
+    /flask also return 503 while the database is starting
+    ```
+  </Step>
+</Steps>
+
+{/* Screenshot: a verify task's details: the code check passing, the review with two findings, and the outcome
+handing the branch back. */}
+
+## Automate It
+
+Start a follow-up whenever a person comments on a task's pull request, with an
+[event automation](/automations/events) on `pr.review-commented`.
+
+OpenFlask reviews the branches you ask it to and the work it builds. It does not review every pull request opened on
+GitHub.
+
+## Related
+
+- [Verify Your Work](/use-cases/verify)
+- [Review and Iterate](/use-cases/review)
+- [Code Checks](/features/code-checks)

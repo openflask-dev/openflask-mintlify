@@ -1,7 +1,8 @@
 ---
-title: "Server commands"
+title: "Server Commands"
 sidebarTitle: "Overview"
 description: "The administrator's tool: set up, jobs, issues and upkeep, run in the server's checkout."
+icon: server
 ---
 
 Administrators run these on the server, in the OpenFlask checkout, as `npm run flask -- <command>`. The tool talks to Temporal directly and is not checked against anyone's permissions.
@@ -13,7 +14,7 @@ Administrators run these on the server, in the OpenFlask checkout, as `npm run f
 | Issues | [listen](/cli/server/listen), [label-sync](/cli/server/label-sync) |
 | Running it | [schedules](/cli/server/schedules), [prebuild](/cli/server/prebuild), [storage-migrate](/cli/server/storage-migrate), [backfill](/cli/server/backfill), [manager](/cli/server/ask-chat) |
 
-## Choosing the settings file
+## Choosing the Settings File
 
 Every command reads `.env`. To use another, such as for a test instance:
 

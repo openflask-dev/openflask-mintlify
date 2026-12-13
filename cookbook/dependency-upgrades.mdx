@@ -1,0 +1,54 @@
+---
+title: "Dependency Upgrades"
+description: "A weekly schedule updates dependencies everywhere, within a monthly budget."
+---
+
+## The Challenge
+
+Dozens of repositories, each with dependencies that drift. Updating them is easy, tedious and
+always last on the list.
+
+## What You Get
+
+Every week, each repository gets a task that updates its dependencies and fixes what breaks, with a
+pull request where something changed. Repositories with nothing to update end quietly. A repository whose last update
+is still in review is skipped. The month's spending never goes over the limit you set.
+
+## Set It Up
+
+<Steps>
+  <Step title="Declare the Repositories">
+    Declare your GitHub organization once, and every repository in it is available with defaults for its language.
+    See [Repositories](/config/repositories#a-whole-github-organization).
+  </Step>
+  <Step title="Write the Schedule">
+    ```yaml .flask/acme/schedules/weekly-dependencies.yaml
+    name: Weekly dependency update
+    schedule: "0 2 * * 1"            # Mondays at 02:00
+    timezone: Europe/Warsaw
+    projects: [web-app, api, billing, admin, docs-site]
+    pipeline: maintenance
+    prompt: Update dependencies to the latest compatible versions. Fix what breaks. Change nothing else.
+    owner: platform-lead@acme.com
+    budgetUsd: 2
+    monthlyBudgetUsd: 150
+    ```
+  </Step>
+  <Step title="Restart the Worker, Then Watch the First Run">
+    See [Schedule](/dashboard/schedule).
+  </Step>
+</Steps>
+
+{/* Screenshot: the Schedule panel after a Monday run: forty repositories, most Unchanged, eight with pull requests,
+two skipped because last week's update is still open. */}
+
+## Tips
+
+- For repositories whose checks you trust, add an [automation](/automations/events) that merges ready tasks.
+- Three failed runs in a row pause a repository until someone resumes it, so a broken one does not keep spending.
+
+## Related
+
+- [Recurring Automations](/automations/recurring)
+- [Budgets](/config/budgets)
+- [Event Automations](/automations/events)

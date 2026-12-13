@@ -6,27 +6,27 @@ description: "Connect GitHub so OpenFlask can push branches, open pull requests,
 OpenFlask does all repository work as a **GitHub App**, never as a person's account. One App serves one deployment.
 Create it under your organization; for repositories on a personal account, create it under that account instead.
 
-## What it does on GitHub
+## What It Does on GitHub
 
 - Pushes each task's `flask/…` branch, after a scan for secrets. Rejected and cancelled work is not pushed.
 - Opens a pull request, and keeps one status comment on it and on the issue.
-- Reads checks, to [fix failed CI](/features/codebase#failing-checks-are-fixed-for-you) and to [merge](/features/codebase) safely.
-- Asks GitHub what each person may do on each repository. See [Who can do what](/features/access).
+- Reads checks, to [fix failed CI](/use-cases/codebase#failing-checks-are-fixed-for-you) and to [merge](/use-cases/codebase) safely.
+- Asks GitHub what each person may do on each repository. See [Roles and Permissions](/features/access).
 - Never force-pushes, and never merges unless someone asks or a trigger you wrote does.
 
 ## Create the App
 
 <Steps>
-  <Step title="Start a new GitHub App">
+  <Step title="Start a New GitHub App">
     In your organization's settings on GitHub: **Developer settings → GitHub Apps → New GitHub App**.
 
     - **Name**: for example `openflask-acme`. Names are unique across GitHub.
-    - **Homepage URL**: your dashboard's address.
+    - **Homepage URL**: your Dashboard's address.
     - **Webhook**: untick **Active**. OpenFlask polls GitHub, so it needs no webhooks.
 
     {/* Screenshot: GitHub's New GitHub App form with the name, homepage URL and the Webhook "Active" box unticked. */}
   </Step>
-  <Step title="Set the permissions">
+  <Step title="Set the Permissions">
     | Permission | Access | Why |
     |---|---|---|
     | Contents | Read and write | Push the task's branch |
@@ -37,13 +37,13 @@ Create it under your organization; for repositories on a personal account, creat
     | Actions | Read | Read GitHub Actions logs |
     | Organization members | Read | Optional: ends access within minutes when someone leaves |
   </Step>
-  <Step title="Create it and generate a private key">
+  <Step title="Create It and Generate a Private Key">
     After creating the App, note its **App ID** and use **Generate a private key**. GitHub downloads a `.pem` file.
   </Step>
-  <Step title="Install it">
+  <Step title="Install It">
     Use **Install App** and choose the repositories OpenFlask may work on.
   </Step>
-  <Step title="Add it to the server">
+  <Step title="Add It to the Server">
     ```bash .env
     GITHUB_APP_ID=123456
     GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem   # or GITHUB_APP_PRIVATE_KEY with the key itself
@@ -59,13 +59,13 @@ Create it under your organization; for repositories on a personal account, creat
   </Step>
 </Steps>
 
-## Make repositories available
+## Make Repositories Available
 
 Declare single repositories, or a whole organization, in your configuration. See
 [Repositories](/config/repositories). Scanning an organization uses `GITHUB_TOKEN` when set, otherwise the `gh`
 command's sign-in.
 
-## Let people link their GitHub account
+## Let People Link Their GitHub Account
 
 People who sign in with Google can link their GitHub account under **Configure account**, so OpenFlask knows their
 role on each repository and credits their work. This needs a GitHub **OAuth app**, separate from the GitHub App:
@@ -80,9 +80,9 @@ role on each repository and credits their work. This needs a GitHub **OAuth app*
    ```
 
 Without a linked account, OpenFlask looks for one by the person's company email. With
-[GitHub sign-in](/integrations/github-sign-in), the account is known already.
+[Authentication](/backend/authentication), the account is known already.
 
-## Good to know
+## Good to Know
 
 - GitHub closes an issue from a pull request's `Closes #n` only when the pull request reaches the repository's
   default branch. OpenFlask marks the issue done after the merge either way.

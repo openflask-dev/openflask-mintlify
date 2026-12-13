@@ -1,0 +1,63 @@
+---
+title: "Automations Overview"
+sidebarTitle: "Overview"
+description: "Start work without asking each time: as a series of issues, at a later time, on a timetable, or when something happens to a task."
+---
+
+An automation starts work for you. It can build a parent issue's sub-issues one after another, start a task at 4pm,
+update dependencies every Monday, or merge a pull request as soon as its checks and review pass. Every task an
+automation starts runs through the usual pipeline, with the same checks, review and budget as a task a person starts.
+
+## How Automations Work
+
+Every automation has a trigger and an action.
+
+- **Trigger**: what starts it. A **time** starts it once or on a timetable. An **issue with sub-issues** starts a
+  series of tasks. An **event** on a task, such as the task becoming ready, starts the next step.
+- **Action**: a task on a pipeline. The pipeline decides which agents build and review it and what happens on every
+  outcome. See [Concepts](/concepts#pipeline).
+
+## Kinds of Automations
+
+| Automation | Starts | Set Up By |
+|---|---|---|
+| [Workstream Automations](/automations/workstreams) | Each sub-issue of a parent issue, one after another, into one pull request | Anyone who may start work, with a label or `flask stream` |
+| [One-Time Automations](/automations/one-time) | One task at a time you choose: in 15 minutes, at 4pm, tomorrow | Anyone who may start work |
+| [Recurring Automations](/automations/recurring) | The same task on a timetable, on one or many repositories, within a budget | An administrator, with a file in your configuration |
+| [Event Automations](/automations/events) | The next step when a task becomes ready, a plan is proposed or a pull request is merged | An administrator, with a file in your configuration |
+
+## Where Automations Run
+
+Automations run on the [Cloud Backend](/backend/overview), so they keep running when your laptop is off. If the
+backend was down when one was due, it runs once the backend is back: a one-time automation straight away, and a
+recurring one within a day.
+
+[Local Jobs](/client/local-jobs) run in your own coding agent and are not automations.
+
+## Manage Automations
+
+| Automation | Dashboard | CLI Client |
+|---|---|---|
+| Workstream | [Streams](/dashboard/streams) | `flask streams` |
+| One-time | [Queue](/dashboard/queue) | `flask queue`, `flask reschedule`, `flask unschedule` |
+| Recurring | [Schedule](/dashboard/schedule) | `flask schedules` |
+| Event | [Pipelines](/dashboard/pipelines) draws each trigger | |
+
+## Keep Them Safe
+
+- Event automations are off until an administrator writes them. Only issue intake, comments and CI fixes ship
+  turned on.
+- Every recurring automation has an owner and a budget per run and per month.
+- A one-time automation checks your access when you ask for it.
+- Work an automation starts names it as who asked, such as `automatic: Merge when ready`.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Workstream Automations" icon="layer-group" href="/automations/workstreams">
+    Turn a parent issue into one pull request, built while you are away.
+  </Card>
+  <Card title="Recurring Automations" icon="calendar" href="/automations/recurring">
+    Run the same task every weekday, every Monday or every month.
+  </Card>
+</CardGroup>

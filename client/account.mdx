@@ -1,0 +1,61 @@
+---
+title: "Configure Your Account"
+description: "Connect your accounts, check what you can work on, keep the team's standards current, and choose what local jobs report."
+icon: user-gear
+---
+
+Your account decides what the CLI Client may do for you. Most of it comes from your company's sign-in and your GitHub
+role; a few settings are yours to choose.
+
+## Connect Your Accounts
+
+In the Dashboard, open the account menu, then `Configure account`:
+
+- **Connect GitHub**, so your role on each repository applies to you. Without it, OpenFlask looks for your GitHub
+  account by your company email.
+- **Connect Linear**, if your company uses Linear.
+- **Create access tokens** for SSH, CI or remote MCP.
+
+See [Account](/dashboard/account).
+
+## Check What You Can Work On
+
+```bash
+flask whoami        # your account, role and what your sign-in may do
+flask projects      # the repositories you can work on, by id
+```
+
+Commands take the repository's id, such as `web-app`, as `<project>`. If a repository is missing, you may not have
+access to it on GitHub, or it is not added to OpenFlask yet. See [Roles and Permissions](/features/access).
+
+## Keep Your Team's Standards Current
+
+The CLI Client keeps a copy of the team's pipelines, agent instructions, skills and check rules, so
+[local jobs](/client/local-jobs) work even when the backend cannot be reached. When your team changes them, refresh
+the copy and update your agents:
+
+```bash
+flask standards refresh
+flask setup
+```
+
+`flask standards` shows the copy you have and when it was fetched.
+
+## Choose What Local Jobs Report
+
+```bash
+flask reporting on      # the default: local jobs show on the team's board, marked local
+flask reporting off     # local jobs send nothing
+```
+
+With reporting on, what happens while the backend cannot be reached waits on your machine and is sent later.
+
+## Settings
+
+Your sign-in is saved in `~/.config/openflask/config.json`. These environment variables take its place:
+
+| Variable | Does |
+|---|---|
+| `OPENFLASK_URL` | The backend's address, instead of the saved one |
+| `OPENFLASK_TOKEN` | A token, instead of the saved sign-in |
+| `BROWSER` | The browser `flask login` opens |

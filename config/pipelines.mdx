@@ -1,12 +1,13 @@
 ---
 title: "Pipelines"
-description: "How a task is done, as a graph of steps and outcomes. The worker runs exactly the file, and the dashboard draws it."
+description: "How a task is done, as a graph of steps and outcomes. The worker runs exactly the file, and the Dashboard draws it."
+icon: diagram-project
 ---
 
 One YAML file per pipeline, in `.flask/<namespace>/pipelines/`. The file name is its id. Your file of the same name
 replaces a shipped one; a file holding `enabled: false` removes it.
 
-## Common changes
+## Common Changes
 
 Start from the shipped file: copy it into your namespace and change only what you need.
 
@@ -21,9 +22,9 @@ cp .flask/default/pipelines/standard.yaml .flask/acme/pipelines/standard.yaml
 | A second review | Add an agent step and wire it, as in [the example below](#a-pipeline) |
 | A different test command | Not here: it is the repository's `checkCommand`. See [Repositories](/config/repositories) |
 
-The dashboard's Pipelines tab draws your file, so check it there after a restart.
+The Dashboard's Pipelines panel draws your file, so check it there after a restart.
 
-## Shipped pipelines
+## Shipped Pipelines
 
 | Pipeline | Use it for |
 |---|---|
@@ -34,7 +35,7 @@ The dashboard's Pipelines tab draws your file, so check it there after a restart
 | `merge` | Land a pull request, resolving conflicts. |
 | `stream-merge` | Merge a sub-task into a workstream's branch. |
 
-## A pipeline
+## A Pipeline
 
 ```yaml .flask/acme/pipelines/careful.yaml
 entry: build                     # the step a job starts at
@@ -88,7 +89,7 @@ transitions:
 
 To offer it, add it to a trigger's `choices`. See [Triggers](/config/triggers#which-pipelines-can-be-asked-for).
 
-## Agent steps
+## Agent Steps
 
 | Setting | Required | Meaning |
 |---|---|---|
@@ -102,7 +103,7 @@ To offer it, add it to a trigger's `choices`. See [Triggers](/config/triggers#wh
 | `budgetUsd`, `timeout`, `model` | | Override the agent's own for this step |
 | `display` | | How the step is named and described |
 
-## Code check steps
+## Code Check Steps
 
 A code check runs in a fresh container, on committed work. You wire every output.
 
@@ -111,7 +112,7 @@ A code check runs in a fresh container, on committed work. You wire every output
 | `check-code` | Something changed, protected paths, secret scan, the repository's check command | `pass`; `fail` (nothing changed, or the tests failed); `violation` (a protected path or a secret) |
 | `check-branch` | The same, for a branch a person pushed, with protected paths last | As above, and `flagged` (only a protected path changed: a person approves it) |
 
-## Merge steps
+## Merge Steps
 
 A `merge` step lands the job's pull request, in one job that asks nobody.
 
@@ -134,7 +135,7 @@ Its outcomes are `merged`, `conflicts` (wire it to an agent that resolves them) 
 | `squash` | One commit by the GitHub App, with the people as co-authors |
 | `merge` | The commits as written, plus a merge commit |
 
-## Terminal steps
+## Terminal Steps
 
 `outcome` is one of: `ready`, `done`, `taken-over`, `blocked`, `unchanged` or `rejected`. What each does, such as
 pushing, opening a pull request or moving the issue, is fixed. See [Outcomes](/concepts#outcomes).
@@ -170,14 +171,14 @@ transitions:
 - A request sets them with `with:`. See [Triggers](/config/triggers#requests).
 - A file is checked under every combination of its variables when it loads.
 
-## What agents are given
+## What Agents Are Given
 
 Earlier results are not pasted into prompts. Each agent gets a `.flask-job/` folder in its checkout, never committed:
 `task.md`, and for each step `<step>/<visit>/` with `output.md`, `result.json`, `diff.patch`, and where they exist
 `findings.json`, `responses.md`, `report.json` and `log.txt`.
 
-## Checking a pipeline
+## Checking a Pipeline
 
 Loading fails, naming the file and field, when an outcome is not wired, a step is unreachable, a loop has no `max`, or
-a field is unknown. The dashboard's [Pipelines](/dashboard#configuration-tabs) tab draws every pipeline from these
+a field is unknown. The Dashboard's [Pipelines](/dashboard/pipelines) panel draws every pipeline from these
 files.

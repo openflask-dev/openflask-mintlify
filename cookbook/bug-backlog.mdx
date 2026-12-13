@@ -1,0 +1,44 @@
+---
+title: "Clear the Bug Backlog"
+description: "Label the bugs on Friday. On Monday, merge what passed."
+---
+
+## The Challenge
+
+Dozens of small bugs nobody has time for, some of which may not be bugs at all.
+
+## What You Get
+
+Each bug reproduced first. Real bugs fixed with a test, checked and reviewed, each in its own pull
+request. Reports that are not bugs closed out with an explanation. Anything unclear handed back to a person.
+
+## Set It Up
+
+<Steps>
+  <Step title="Make Sure Work Starts From Issues">
+    Your administrator turns on [issue intake](/features/issues#turn-it-on).
+  </Step>
+  <Step title="Label the Bugs">
+    Add `flask` to each bug that already has the `bug` label, or add `flask:bugfix`. Each one starts the
+    [bugfix pipeline](/use-cases/task#fix-a-reported-bug).
+  </Step>
+  <Step title="On Monday, Merge What Passed">
+    Filter the [Live board](/dashboard/live) or [Streams](/dashboard/streams) to the repository. Merge the **Ready**
+    ones, read the explanations on the **Unchanged** ones, and decide on the **Taken over** ones.
+  </Step>
+</Steps>
+
+{/* Screenshot: the Live board on Monday: a full Ready column of bug fixes, two in Taken over, and the History
+filter showing the ones that ended Unchanged. */}
+
+## Tips
+
+- The better the report, the more likely it is reproduced: steps, expected and actual behaviour, error messages.
+- Many tasks at once spend money at once. Check the [budgets](/config/budgets) and how many builders may work at a
+  time before labelling fifty.
+
+## Related
+
+- [Fix a Reported Bug](/use-cases/task#fix-a-reported-bug)
+- [Issue Intake](/features/issues)
+- [Merge and Keep Your Codebase Healthy](/use-cases/codebase)

@@ -1,0 +1,47 @@
+---
+title: "Ship a Feature Overnight"
+description: "Hand over a large feature at the end of the day and review one pull request in the morning."
+---
+
+## The Challenge
+
+A feature is too large for one task but clear enough to describe: a new settings page with its
+API, storage and tests. You want it built while you are away, and to review it once.
+
+## What You Get
+
+Each part built in order, each checked and reviewed on its own, all merged into one branch, and one
+pull request waiting in the morning. If the server restarts during the night, the work carries on where it was.
+
+## Set It Up
+
+<Steps>
+  <Step title="Describe the Feature on a Parent Issue">
+    The goal, the constraints, and what done looks like. Every part of the work sees this as background.
+  </Step>
+  <Step title="Split It Into Sub-Issues">
+    One per step, in the order they should be built, each written to make sense on its own: *"Add the settings
+    table"*, *"Add the settings API"*, *"Add the settings page"*. Not sure how to split it? Ask for a
+    [plan](/use-cases/plan-first) first and turn its steps into sub-issues.
+  </Step>
+  <Step title="Label the Parent Issue">
+    Add `flask` to the parent issue before you leave.
+  </Step>
+  <Step title="Review in the Morning">
+    Open the pull request from the stream branch. Each sub-issue is closed and links the task that built it.
+  </Step>
+</Steps>
+
+{/* Screenshot: the Streams panel in the morning: a stream with all five sub-issues merged and its pull request open. */}
+
+## Tips
+
+- Keep each sub-issue small enough to review on its own; up to 20 per stream.
+- If one sub-task gets stuck, the stream pauses and comments on the parent. Answer it with a follow-up and it
+  continues.
+
+## Related
+
+- [Workstream Automations](/automations/workstreams)
+- [Ask for a Plan](/use-cases/plan-first)
+- [Execution History](/features/history)

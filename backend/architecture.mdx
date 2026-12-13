@@ -1,0 +1,112 @@
+---
+title: "Cloud Backend Architecture"
+description: "The components of the Cloud Backend, how a task moves through them, where state lives, and how it scales."
+icon: sitemap
+---
+
+The Cloud Backend is a server, a worker and the web chat, with a MySQL database and the Temporal workflow engine.
+Agents and checks run in Docker containers that the worker starts, one for each step.
+
+## How It Works
+
+The Dashboard, the CLI Client and your issue tracker talk to the **server**. The server starts a durable
+**workflow** in Temporal for each job. The **worker** runs the workflow's steps: it starts a container for each agent
+step and each code check, and pushes the result to GitHub.
+
+```mermaid
+flowchart TB
+  Browser["Dashboard"]
+  Client["CLI Client and coding agents"]
+  Trackers["GitHub and Linear"]
+
+  subgraph Backend["Cloud Backend"]
+    direction TB
+    Server["Server<br/><i>Dashboard, REST API, MCP server, sign-in</i>"]
+    Chat["Web chat<br/><i>the manager agent</i>"]
+    Temporal["Temporal<br/><i>durable workflows</i>"]
+    Worker["Worker<br/><i>runs the pipelines</i>"]
+    DB[("MySQL<br/><i>accounts, tasks, workflow history</i>")]
+    Files[("Task files and repository copies")]
+  end
+
+  Sandboxes["Agent and check containers<br/><i>one per step, on a sealed network</i>"]
+  Model["Your model provider"]
+
+  Browser --> Server
+  Browser --> Chat
+  Client --> Server
+  Trackers --> Server
+  Chat --> Server
+  Server --> Temporal
+  Server --> DB
+  Temporal --> Worker
+  Temporal --> DB
+  Worker --> Sandboxes
+  Worker --> Files
+  Worker --> Trackers
+  Sandboxes --> Model
+```
+
+## Core Components
+
+| Component | Responsibility | Started With |
+|---|---|---|
+| **Server** | Serves the Dashboard, the REST API and the MCP server, signs people in, checks permissions, and reads issues, comments and CI results from GitHub and Linear every 30 seconds | `npm run control` |
+| **Worker** | Runs the pipelines: starts a container for each agent step and code check, pushes branches and opens pull requests | `npm run worker` |
+| **Web chat** | The manager agent behind the Dashboard's Chat panel. It starts and steers tasks, and cannot change files | `npm run manager` |
+| **Temporal** | Keeps each job as a durable workflow, so it carries on from its last finished step after a restart | Docker Compose |
+| **MySQL** | Stores accounts, tokens, tasks, schedules and Temporal's history | Docker Compose |
+| **Agent containers** | Where agents and checks run, made from the sandbox image, each on a network of its own | The worker |
+
+`npm start` starts every component on one machine. See [Install Dashboard](/dashboard/install).
+
+## Execution and Isolation
+
+Each agent step runs in a fresh container with its own repository checked out. The container has no route to the
+database, Temporal, the host or other containers. Through a small gateway, it reaches only the model provider, the
+package registries and the hosts the repository declares. The code check never runs in the container the agent used.
+See [Sandboxes](/features/sandboxes).
+
+On the backend, agents run in [OpenCode](https://opencode.ai), with the model named in your [settings](/config/models).
+
+## State Ownership
+
+| State | Where It Lives |
+|---|---|
+| Accounts, tokens, tasks, schedules, workflow history | MySQL, in the Docker volume `factory_mysql-data` |
+| Task files and work not yet pushed | `.factory/` in the `openflask` folder, or shared storage set by `FACTORY_STORAGE` |
+| Copies of your repositories | `.factory/mirrors/` |
+| Your configuration | `.flask/<your configuration folder>/` |
+| Settings and secrets | `.env` |
+
+Back up all of these. See [Back Up](/backend/docker#back-up).
+
+## Ports
+
+| Part | Address |
+|---|---|
+| Dashboard, REST API and MCP server | Port `4141` |
+| Web chat | Port `4143`, shown inside the Dashboard's Chat panel |
+| Temporal UI | Port `8233` |
+| MySQL | `127.0.0.1:3307` |
+
+## Deployment Patterns
+
+| Pattern | What Changes |
+|---|---|
+| **All in one** | `npm start` runs every component on one machine. This is the [Docker](/backend/docker) deployment |
+| **More workers** | Add workers on other machines; they take work from the same queues. See [Scaling](/config/factory#scaling) |
+| **Shared storage** | Point every copy at the same storage with `FACTORY_STORAGE`, such as an S3 bucket |
+
+Run one server at a time: every server reads comments, checks and issues. Run one web chat at a time.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Deploy With Docker" icon="docker" href="/backend/docker">
+    Run the Cloud Backend for your team.
+  </Card>
+  <Card title="Environment Variables" icon="sliders" href="/config/environment">
+    Every setting the backend reads.
+  </Card>
+</CardGroup>

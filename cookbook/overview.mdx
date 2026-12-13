@@ -1,0 +1,68 @@
+---
+title: "Cookbook Overview"
+sidebarTitle: "Overview"
+description: "Recipes for common situations: what teams hand over to OpenFlask, and how to set each one up."
+---
+
+Each recipe starts from a real situation, says what you get, and shows how to set it up with the features in this
+documentation. Most work as a one-off task, and many work best as an [automation](/automations/overview). Pick the one
+closest to yours.
+
+## Everyday Development
+
+<CardGroup cols={2}>
+  <Card title="Let Anyone Ask for a Change" icon="comments" href="/cookbook/anyone-can-ask">
+    A product manager asks in the chat; the change gets the same checks and review as an engineer's.
+  </Card>
+  <Card title="Onboard a Developer in a Day" icon="user-plus" href="/cookbook/onboard-developer">
+    Their own coding agent follows the team's checks and reviews from the first task.
+  </Card>
+  <Card title="Start on Your Laptop, Finish on the Server" icon="right-left" href="/cookbook/laptop-to-server">
+    Hand a change over when you leave, pick it up tomorrow.
+  </Card>
+  <Card title="Agent-Driven Daily Workflow" icon="list-check" href="/cookbook/daily-workflow">
+    Review what finished overnight, hand out the clear work, and do the hard part yourself.
+  </Card>
+  <Card title="Answer “Who Changed This, and Why?”" icon="magnifying-glass" href="/cookbook/who-changed-this">
+    Who asked, which agent wrote it, what the checks and review found, and what it cost.
+  </Card>
+</CardGroup>
+
+## Quality and Maintenance
+
+<CardGroup cols={2}>
+  <Card title="Code Review" icon="code-pull-request" href="/cookbook/code-review">
+    An independent review with your team's checks, on agents' work and your own branches.
+  </Card>
+  <Card title="Fix the Build Before Anyone Is Paged" icon="circle-exclamation" href="/cookbook/fix-the-build">
+    A failed check on a pull request is read and fixed on the same branch.
+  </Card>
+  <Card title="Incident Triage" icon="triangle-exclamation" href="/cookbook/incident-triage">
+    An error from production becomes a reproduced bug and a fix with a regression test.
+  </Card>
+  <Card title="Clear the Bug Backlog" icon="bug" href="/cookbook/bug-backlog">
+    Label bugs on Friday; each is reproduced, fixed with a test and reviewed. Merge what passed on Monday.
+  </Card>
+  <Card title="Dependency Upgrades" icon="arrows-rotate" href="/cookbook/dependency-upgrades">
+    A weekly schedule updates dependencies in every repository, within a monthly budget.
+  </Card>
+  <Card title="Vulnerability Remediation" icon="shield-halved" href="/cookbook/vulnerability-remediation">
+    Upgrade vulnerable dependencies and fix scanner findings across your repositories.
+  </Card>
+</CardGroup>
+
+## Autonomous Delivery
+
+<CardGroup cols={2}>
+  <Card title="Ship a Feature Overnight" icon="moon" href="/cookbook/feature-overnight">
+    Sub-issues built one after another through the night, one pull request in the morning.
+  </Card>
+  <Card title="Software Factory" icon="industry" href="/cookbook/software-factory">
+    Issues through development, checks, review and merge, with people deciding what to build and approve.
+  </Card>
+</CardGroup>
+
+## Automate Any Recipe
+
+Many recipes work best without anyone asking each time. Use a [recurring automation](/automations/recurring) for work
+on a timetable, and an [event automation](/automations/events) to start the next step when a task becomes ready.

@@ -1,11 +1,12 @@
 ---
-title: "Sandboxes and network access"
+title: "Sandboxes"
 description: "Every agent works in its own container, on a sealed network, seeing only its own repository."
+icon: box
 ---
 
 Agents run code. OpenFlask keeps that code away from everything it does not need.
 
-## How agents are isolated
+## How Agents Are Isolated
 
 - **A container per agent.** Each agent works in a fresh container made from the sandbox image, with its repository
   checked out.
@@ -16,13 +17,13 @@ Agents run code. OpenFlask keeps that code away from everything it does not need
 - **Its own repository only.** An agent sees nothing of your other repositories.
 - **Checks in a fresh container.** The code check never runs in the container the agent used.
 
-## What is checked before anything leaves
+## What Is Checked Before Anything Leaves
 
 - **Secrets.** Every change is scanned for secrets before it is pushed. A change with one is rejected and never pushed.
 - **Protected paths.** Paths such as acceptance tests can be protected: an agent that changes one is rejected.
 - **No force-pushes.** OpenFlask never rewrites a branch people have pushed to.
 
-## When to change it
+## When to Change It
 
 | You need | Do |
 |---|---|
@@ -35,7 +36,7 @@ task's `egress-blocked.log`.
 
 {/* Screenshot: a failed code check report listing a refused destination and the hint to add it to egress. */}
 
-## Good to know
+## Good to Know
 
 - Only HTTP and HTTPS go through. Tools must honour `HTTPS_PROXY`; npm, pip, cargo, git and curl do.
-- Tests that need databases or credentials belong in your own CI. See [Failing checks are fixed for you](/features/codebase#failing-checks-are-fixed-for-you).
+- Tests that need databases or credentials belong in your own CI. See [Failing Checks Are Fixed for You](/use-cases/codebase#failing-checks-are-fixed-for-you).

@@ -1,0 +1,53 @@
+---
+title: "Live"
+description: "Follow every working task on a board, with a column for each step, and open any task to act on it."
+icon: table-columns
+---
+
+The `Live` panel shows every task that is working or waiting for a person, on a board with a column for each step.
+It opens when you open the Dashboard.
+
+{/* Screenshot: the Live board with cards in every column: Plan, Build, Review, Taken over and Ready. */}
+
+## Use It To
+
+- See what agents are working on right now, and where each task is.
+- Find the tasks that wait for you: a plan to approve, a handoff to read, a pull request to merge.
+- Open a task to read its whole story and act on it.
+
+## The Columns
+
+The shipped board has these columns:
+
+| Column | Holds |
+|---|---|
+| **Plan** | Tasks being triaged or planned |
+| **Build** | Tasks a builder is working on |
+| **Review** | Tasks in the code check, the review, the merge or the handoff |
+| **Taken over** | Tasks that wait for a person |
+| **Ready** | Tasks whose checks and review passed, with a pull request open |
+
+Finished tasks leave the board and stay in [Streams](/dashboard/streams). A task whose pull request was merged or
+closed leaves the board too, even when it was merged by hand. Your administrator can change the columns with
+`board.columns` in the [settings](/config/factory#the-board).
+
+## Read a Card
+
+Each card shows:
+
+- the task's id and repository, and its title;
+- its rounds: a chip for each build, check and review, with a dashed chip for the one in progress;
+- what it has cost so far and how long it has taken, and how many runs it has had;
+- **local** when it runs in a developer's own coding agent, and the workstream it belongs to, if any.
+
+A card that waits for a person is marked so you can find it quickly. A pulsing dot means the task is working now.
+
+## Open a Task
+
+Select a card to open its [task details](/dashboard/task-details): every step, its result and cost, and the actions
+you can take, such as a follow-up or a merge.
+
+## Show Older Work
+
+When the board has a column of finished tasks, its `recent` box shows only those from the last 7 days. Clear it to
+see older ones, and use `Load more` at the bottom of a column for the next page.

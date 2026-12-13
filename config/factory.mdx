@@ -1,9 +1,10 @@
 ---
-title: "Settings"
-description: "Models, the web chat's model, the task budget, the default branch, the board, workstreams and repository defaults."
+title: "Other Settings"
+description: "The settings file: models, the web chat's model, the job budget, the default branch, the board, workstreams and repository defaults, and how to scale."
+icon: gear
 ---
 
-Write only what differs from the shipped file into `.flask/<namespace>/factory.yaml`; it is merged over it, setting by
+Most of OpenFlask's behaviour is set in `factory.yaml`, the settings file. Write only what differs from the shipped file into `.flask/<namespace>/factory.yaml`; it is merged over it, setting by
 setting. An unknown setting stops the start.
 
 ```yaml .flask/acme/factory.yaml
@@ -36,9 +37,9 @@ repoDefaults:
 | `streams` | Workstreams | See below |
 | `repoDefaults` | Settings for repositories found by scanning, by language | See below |
 
-See [Model providers](/integrations/models) and [Budgets and limits](/features/budgets).
+See [Models](/config/models) and [Budgets](/config/budgets).
 
-## The board
+## The Board
 
 ```yaml
 board:
@@ -54,7 +55,7 @@ board:
 - A column lists `stages`, the steps of any pipeline, for tasks still working, or `outcomes` for tasks that ended.
 - `pr: [merged, closed]` takes tasks by their pull request, whatever their last run ended as, so a task merged by
   hand leaves the board.
-- `show: false` keeps a column off the board; finished work is in [Streams](/dashboard#streams).
+- `show: false` keeps a column off the board; finished work is in [Streams](/dashboard/streams).
 - A step or outcome in no column gets a column of its own, so nothing is ever hidden by mistake.
 
 ## Workstreams
@@ -65,9 +66,9 @@ streams:
   maxSubIssues: 20
 ```
 
-Remove the block to switch [workstreams](/features/work-streams) off: a parent issue then starts as an ordinary task.
+Remove the block to switch [workstreams](/automations/workstreams) off: a parent issue then starts as an ordinary task.
 
-## Repository defaults
+## Repository Defaults
 
 Repositories found by scanning a GitHub organization get settings by their language:
 
@@ -84,3 +85,66 @@ A repository's own file overrides them. See [Repositories](/config/repositories)
   OpenFlask's own repository ignores every namespace's `factory.yaml` and `access.yaml`, so they are never pushed to it
   by mistake. In your repository, commit them or not as you choose: `access.yaml` holds people's email addresses.
 </Accordion>
+
+## Scaling
+
+One server and one worker serve a small team. As more tasks run at once, raise the agents' limits, then add workers.
+
+### More Agents at Once
+
+Each agent role has `maxConcurrent`: 10 builders and 3 reviewers ship. Raise it in the [agent's file](/config/agents),
+or for one deployment with `FACTORY_MAX_BUILDERS` and `FACTORY_MAX_REVIEWERS`. Each agent works in its own container,
+so the machine's memory and processors are the real limit.
+
+Docker gives each container network its own subnet and has room for about 30 by default. For more at once, add
+address pools in Docker's `daemon.json` (`default-address-pools`).
+
+### More Workers
+
+A worker takes work from the queues, so adding one needs no change to the server. Every worker needs:
+
+- the same version and the same `.flask/` configuration;
+- access to Temporal, the database and the shared storage (below);
+- the GitHub, tracker and model keys;
+- a name of its own: the machine's name is used, so set `FACTORY_WORKER_ID` for two on one machine.
+
+A task's container lives on the worker that made it, so the task's agent steps stay on that worker. If a worker
+disappears, another takes its tasks over and starts new containers from the saved work, within about five minutes.
+
+### Add Workers With the Work
+
+```bash .env
+FACTORY_SCALER=local        # start and stop workers on this machine
+FACTORY_WORKER_JOBS=4       # runs per worker
+FACTORY_WORKERS_MIN=1
+FACTORY_WORKERS_MAX=3
+```
+
+The server keeps enough workers for the runs held and waiting, within the limits, and drains workers it no longer
+needs. On one machine the workers share its memory and processors, so this adds little capacity there. Adding workers
+as Kubernetes pods is planned.
+
+With `FACTORY_WORKER_JOBS` set, a worker holds at most that many runs, and the rest wait in the
+[Queue](/dashboard/queue), longest-waiting first.
+
+### Shared Storage
+
+By default, task files and unpushed work are folders on one machine. To run more than one copy of the services, give
+them all the same storage:
+
+```bash .env
+FACTORY_STORAGE=s3://bucket/prefix      # an S3 bucket, or a folder every copy mounts
+```
+
+For S3, credentials and region come from the usual AWS settings or the machine's role; `AWS_ENDPOINT_URL_S3` names a
+compatible server. To move an existing installation, stop the services, set `FACTORY_STORAGE` and run:
+
+```bash
+npm run flask -- storage-migrate
+```
+
+### Limits Today
+
+- Run one server: every server reads comments, checks and issues.
+- Run one web chat at a time.
+- Nothing deletes old task files or saved work.

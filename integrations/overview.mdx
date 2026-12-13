@@ -1,27 +1,31 @@
 ---
-title: "Integrations"
+title: "Integrations Overview"
 description: "What OpenFlask connects to, and how to connect each one."
+sidebarTitle: "Overview"
+icon: puzzle-piece
 ---
+
+Connect OpenFlask to the services your team already uses: a code host for repositories and pull requests, an issue
+tracker to start work from issues, and the coding agents developers run on their own machines.
 
 | Area | Available | Planned |
 |---|---|---|
 | **Code hosts** | [GitHub](/integrations/github) | GitLab, Bitbucket |
 | **Issue trackers** | [GitHub Issues](/integrations/github-issues), [Linear](/integrations/linear) | Jira, Notion |
-| **Sign-in** | [Google](/integrations/google-sign-in), [GitHub](/integrations/github-sign-in) | SAML single sign-on, SCIM |
 | **Coding agents** | [Claude Code](/integrations/claude-code), [Codex](/integrations/codex), [OpenCode](/integrations/opencode), [Cursor](/integrations/cursor) | |
-| **Models** | [Any provider OpenCode supports](/integrations/models), with your own keys | |
-| **Chat** | The built-in [web chat](/features/web-chat) | Slack, Microsoft Teams |
-| **Running it** | [Your machine](/quickstart), [Team setup](/install/team) | Kubernetes, AWS, Google Cloud |
+| **Sign-in** | Google and GitHub. See [Authentication](/backend/authentication) | SAML single sign-on, SCIM |
+| **Models** | Any provider OpenCode supports, with your own keys. See [Models](/config/models) | |
+| **Chat** | The Dashboard's [Chat](/dashboard/chat) | Slack, Microsoft Teams |
 
-## What a team deployment needs
+## What a Team Deployment Needs
 
 1. A **code host**, where repositories live and pull requests are opened: [GitHub](/integrations/github).
 2. An **issue tracker**, to start work from issues: [GitHub Issues](/integrations/github-issues) or
-   [Linear](/integrations/linear). Optional: work can start from the chat and the terminal alone.
-3. A **sign-in provider**, so people can use the dashboard, the chat and the client:
-   [Google](/integrations/google-sign-in) or [GitHub](/integrations/github-sign-in).
-4. A **model provider** key for the agents: [Models](/integrations/models).
+   [Linear](/integrations/linear). It is optional: work can start from the chat and the terminal alone.
+3. A **sign-in provider**, so people can use the Dashboard and the CLI Client. See
+   [Authentication](/backend/authentication).
+4. A **model provider** key for the agents. See [Models](/config/models).
 
-Each developer then connects their own [coding agent](/integrations/claude-code).
+Each developer then connects their own coding agent, such as [Claude Code](/integrations/claude-code).
 
-Your machine needs none of these to [try OpenFlask](/quickstart) except a model key.
+Your machine needs none of these to [try OpenFlask](/quickstart), except a model key.

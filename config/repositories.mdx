@@ -1,12 +1,13 @@
 ---
 title: "Repositories"
 description: "What OpenFlask works on, how to build and check it, and what its sandboxes may reach."
+icon: code-branch
 ---
 
-One YAML file per entry, in `.flask/<namespace>/repositories/`. Nothing is added by accident: the dashboard shows
+One YAML file per entry, in `.flask/<namespace>/repositories/`. Nothing is added by accident: the Dashboard shows
 exactly what you declared, either one repository per file or a whole GitHub organization.
 
-## A single repository
+## A Single Repository
 
 ```yaml .flask/acme/repositories/web-app.yaml
 id: web-app
@@ -27,7 +28,7 @@ it names the namespace after the repository: this makes `.flask/web-app/reposito
 npm run flask -- setup web-app --repo git@github.com:acme/web-app.git --check "npm test" --tracker github
 ```
 
-## A whole GitHub organization
+## A Whole GitHub Organization
 
 ```yaml .flask/acme/repositories/acme.yaml
 type: namespace
@@ -38,7 +39,7 @@ url: https://github.com/acme
 Every repository in it appears with defaults from `repoDefaults` in `factory.yaml`, matched on its language. A
 `type: repo` file with the same `id` overrides them.
 
-## What building the code needs
+## What Building the Code Needs
 
 ```yaml
 environment:
@@ -72,19 +73,19 @@ Tests that need services or credentials belong to the repository's own CI. Repos
   repository found on GitHub, the branch GitHub calls its default; else `main`.
 </Accordion>
 
-## What sandboxes may reach
+## What Sandboxes May Reach
 
 Each sandbox reaches only the model provider, the package registries and the hosts a repository lists in `egress`. See
-[Sandboxes and network access](/features/sandboxes), including `FACTORY_EGRESS_ALLOW` and
+[Sandboxes](/features/sandboxes), including `FACTORY_EGRESS_ALLOW` and
 `FACTORY_SANDBOX_EGRESS=open`.
 
-## All settings
+## All Settings
 
 | Setting | Meaning |
 |---|---|
 | `id` | The name people use for it, such as `flask start web-app` |
 | `type` | `repo` or `namespace` |
-| `name` | Shown in the dashboard. Defaults to the id |
+| `name` | Shown in the Dashboard. Defaults to the id |
 | `repoUrl` | Its git address. Defaults to the local mirror |
 | `defaultBranch` | See above |
 | `checkCommand` | What the code check runs. Empty skips it |

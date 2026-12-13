@@ -6,9 +6,9 @@ description: "Hand work to OpenFlask from OpenCode, and run the team's pipelines
 OpenCode is also what runs agents on the OpenFlask server. On your machine, it is one of the coding agents you can
 connect.
 
-## Connect it
+## Connect It
 
-With the [client](/install/your-agent) installed and signed in:
+With the [client](/client/install) installed and signed in:
 
 ```bash
 flask setup opencode
@@ -19,13 +19,13 @@ This:
 - adds an MCP server named `flask` globally, the same as `opencode mcp add flask --global -- flask mcp`;
 - links the OpenFlask skill into `~/.agents/skills`;
 - writes a subagent for each review role into `~/.config/opencode/agent`, for the steps of a
-  [local job](/features/local-runs) that need a fresh context.
+  [local job](/client/local-jobs) that need a fresh context.
 
 Restart OpenCode, then check with `flask doctor`.
 
 {/* Screenshot: OpenCode with the flask MCP server connected and its tools listed. */}
 
-## Use it
+## Use It
 
 Ask in plain words:
 
@@ -37,9 +37,9 @@ Send this to OpenFlask: add a health endpoint.
 Use OpenFlask here to add a pricing page.
 ```
 
-See [Your coding agent](/install/your-agent) and [Local jobs](/features/local-runs).
+See [Install CLI Client](/client/install) and [Local Jobs](/client/local-jobs).
 
-## Remove it
+## Remove It
 
 Delete the `flask` server from the `mcp` section of `~/.config/opencode/opencode.json`, and the `flask` link in
 `~/.agents/skills`.

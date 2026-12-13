@@ -1,0 +1,64 @@
+---
+title: "Prompting Best Practices"
+description: "Write tasks that agents get right the first time: concrete, self-contained, scoped to one change, and checkable."
+icon: lightbulb
+---
+
+The agents that work on a task never see your screen, your conversation or your folder. They see the task you wrote,
+the repository as it is pushed, and the team's skills. A clear task is the biggest single thing you control.
+
+## Characteristics of Good Tasks
+
+Good tasks are:
+
+- **Concrete**: say what should change, or what error should go away.
+- **Self-contained**: the task makes sense without your earlier conversation, because the agent reads only the task.
+- **Checkable**: say how to know it is done, such as a test that should pass or a response the endpoint should give.
+- **Located**: name the repository, and the files or modules, if you know them.
+- **Scoped to one change**: one task is one branch and one pull request in one repository.
+
+## Examples
+
+### Good Tasks
+
+```bash
+flask start web-app "Add GET /health. Return 200 with {\"status\":\"ok\"} when the database answers, 503 otherwise. Add a test for both cases."
+```
+
+```bash
+flask start billing "Round invoice totals to cents in src/invoices/total.ts. Today 10.005 shows as 10.00; it should be 10.01. Add a test." --pipeline bugfix
+```
+
+```text
+On web-app, validate the email field in the registration form before it is sent. Show "Enter a valid email" under the
+field. Don't change the API.
+```
+
+### Tasks That Go Wrong
+
+- *"Make the code better."* Too vague: nothing says what better means or how to check it.
+- *"Rewrite the backend in another framework."* Too large for one task. Ask for a plan, or split it.
+- *"There's a bug in sign-in somewhere, find it."* No steps, no error and no place to start.
+- *"Do what we discussed."* The agent never saw the discussion.
+
+## Tips for Effective Tasks
+
+- **Paste the error.** Include the message, the stack trace or the failing test's output.
+- **Say it is a bug.** Choose the `bugfix` pipeline, or tell the chat *"this is a bug"*. The agent reproduces it first,
+  then fixes it with a test. See [Fix a Reported Bug](/use-cases/task#fix-a-reported-bug).
+- **Say what not to touch.** Name files, APIs or behaviour that must stay as they are. For tests that must never
+  change, ask your administrator to protect their paths. See [Code Checks](/features/code-checks).
+- **Ask for a plan when it is big or vague.** The `plan` pipeline proposes an approach and waits for your go-ahead.
+  See [Ask for a Plan](/use-cases/plan-first).
+- **Split large features.** Write a parent issue with sub-issues and let a
+  [workstream](/automations/workstreams) build them into one pull request.
+- **Follow up instead of starting over.** For a small change to work in progress, send a follow-up on the same branch
+  and pull request. See [Review and Iterate](/use-cases/review).
+- **Put lasting rules in a skill.** If you find yourself writing the same instruction in every task, such as how your
+  team names things, it belongs in a [skill](/config/skills), so every agent follows it.
+
+## In Your Coding Agent
+
+When you ask your own agent to send work to OpenFlask, it writes the task for you. Give it what it needs: the goal,
+how to check it, and anything it must not touch. Ask it to show you the task before it sends it, if you want to
+review the wording. See [Delegate to the Backend](/client/delegate).

@@ -1,7 +1,8 @@
 ---
-title: "MCP server"
+title: "MCP Reference"
 sidebarTitle: "Overview"
 description: "The tools OpenFlask gives a coding agent, and how to connect to them."
+icon: plug
 ---
 
 Your coding agent uses these tools when you ask it in plain words: *"send this to OpenFlask: …"*, *"wait for
@@ -10,12 +11,12 @@ that job"*, *"merge it"*. You rarely call them by name.
 ## Connect
 
 <Tabs>
-  <Tab title="Local: flask mcp">
+  <Tab title="Local: flask Mcp">
     [`flask setup`](/cli/setup) adds the command `flask mcp` to your agents. It uses your saved sign-in, and it can work
     with your clone: [`delegate`](/mcp/delegate) and [`verify`](/mcp/verify) take its folder.
   </Tab>
   <Tab title="Remote: /v1/mcp">
-    Nothing to install. Point your agent at the server, with a personal access token from the dashboard:
+    Nothing to install. Point your agent at the server, with a personal access token from the Dashboard:
 
     | Setting | Value |
     |---|---|
@@ -35,13 +36,13 @@ that job"*, *"merge it"*. You rarely call them by name.
 | Find out | [projects](/mcp/projects), [pipelines](/mcp/pipelines), [list](/mcp/list), [status](/mcp/status), [task](/mcp/task), [wait](/mcp/wait), [result](/mcp/result), [checkout](/mcp/checkout), [artifacts](/mcp/artifacts), [queue](/mcp/queue) |
 | Change work | [followup](/mcp/followup), [send_message](/mcp/send-message), [stop](/mcp/stop), [retry](/mcp/retry), [cancel](/mcp/cancel), [merge](/mcp/merge), [reschedule](/mcp/reschedule), [unschedule](/mcp/unschedule) |
 
-## What a token may do
+## What a Token May Do
 
 Starting work and reading are always allowed. Following up, stopping, sending messages and merging are allowed only
 where your company's `cli` trigger lists them under `can`. See [Triggers](/config/triggers#what-a-way-of-asking-may-do-can).
 A token can also be read-only.
 
-## Results and errors
+## Results and Errors
 
 Each tool answers with text: JSON for data, a sentence for an action. When something fails, such as an unknown job or
 an action you may not take, the tool answers with the reason and marks the result as an error.

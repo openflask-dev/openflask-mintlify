@@ -1,0 +1,77 @@
+---
+title: "Software Factory"
+description: "Take GitHub issues through development, checks, independent review and merge, with people deciding only what to build and what to approve."
+---
+
+A software factory turns an issue into a tested, reviewed pull request, and merges it when its checks pass. People
+write the issues and decide what to approve; agents build, check and review.
+
+## The Challenge
+
+Most of the work between "we should do this" and "it is merged" is routine: branch, build, run the tests, review, fix
+the review, merge, fix the build. Each step waits for a person who has something more important to do.
+
+## What You Get
+
+- **Issues become pull requests**: label an issue and a task starts, with the issue kept up to date.
+- **Bugs are reproduced first**, and fixed with a regression test.
+- **Every change is checked and reviewed** by a second agent before a person sees it.
+- **Failing CI is fixed** on the same branch.
+- **Merging is automatic** in repositories whose checks you trust, and a person's decision everywhere else.
+
+## Set It Up
+
+<Steps>
+  <Step title="Turn On Issue Intake">
+    An administrator sets `FACTORY_INTAKE=1` on the backend. See [Issue Intake](/features/issues).
+  </Step>
+  <Step title="Protect Your Acceptance Tests">
+    List the tests that define done in each repository's `protectedTestPaths`, so no agent changes them to make them
+    pass. See [Code Checks](/features/code-checks).
+  </Step>
+  <Step title="Merge When Ready">
+    For repositories whose checks you trust, add an [event automation](/automations/events):
+
+    ```yaml .flask/acme/triggers/auto-merge.yaml
+    on: task.ready
+    repositories: [web-app]
+    takes: job
+    pipeline: merge
+    display:
+      name: Merge when ready
+      description: Merges web-app pull requests once checks and review pass.
+      behavior: Starts the merge pipeline for every task that ends ready.
+    ```
+  </Step>
+  <Step title="Feed It Issues">
+    Write issues that stand on their own: what should change, how to know it is right, and what must not change. Then
+    label them:
+
+    | Label | Runs |
+    |---|---|
+    | `flask` | Build, check, review |
+    | `flask` and `bug` | Reproduce first, then fix |
+    | `flask:plan` | A plan that waits for your go-ahead |
+    | `flask` on an issue with sub-issues | A workstream: every sub-issue into one pull request |
+  </Step>
+  <Step title="Watch It Work">
+    Follow the factory on [Live](/dashboard/live). Your part is the **Taken over** column: tasks that need a person,
+    each with a summary of what was done and what is left.
+  </Step>
+</Steps>
+
+{/* Screenshot: the Live board with a dozen issue tasks across Build and Review, three in Ready, and one in Taken over
+with its handoff open. */}
+
+## Tips
+
+- Start with one repository and a handful of issues, then widen as you trust the checks.
+- Set [Budgets](/config/budgets) and the number of builders before labelling many issues at once.
+- Failing CI fixes are on by default for pull requests OpenFlask opened. See
+  [Fix the Build Before Anyone Is Paged](/cookbook/fix-the-build).
+
+## Related
+
+- [Ship a Feature Overnight](/cookbook/feature-overnight)
+- [Clear the Bug Backlog](/cookbook/bug-backlog)
+- [Event Automations](/automations/events)

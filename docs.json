@@ -36,128 +36,281 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Try it",
+      "label": "Try It",
       "href": "/quickstart"
     }
   },
   "navigation": {
     "tabs": [
       {
-        "tab": "Basics",
+        "tab": "Home",
         "groups": [
           {
-            "group": "Get started",
+            "group": "Get Started",
             "pages": [
               "introduction",
               "quickstart",
-              "install/team"
+              "system-overview",
+              "concepts"
             ]
           },
           {
-            "group": "Ways of working",
+            "group": "Use Cases",
             "pages": [
-              "features/web-chat",
-              "dashboard",
-              "features/issues",
-              "features/terminal",
-              "install/your-agent",
-              "features/local-runs"
+              "use-cases/task",
+              "use-cases/review",
+              "use-cases/plan-first",
+              "use-cases/codebase",
+              "use-cases/verify",
+              "use-cases/delegate"
             ]
           },
           {
-            "group": "What you can do",
+            "group": "Automations",
             "pages": [
-              "features/task",
-              "features/review",
-              "features/plan-first",
-              "features/codebase",
-              "features/verify",
-              "features/delegate"
+              "automations/overview",
+              "automations/workstreams",
+              "automations/one-time",
+              "automations/recurring",
+              "automations/events"
             ]
           },
           {
-            "group": "Software factory",
+            "group": "Community",
             "pages": [
-              "features/work-streams",
-              "features/future",
-              "features/schedules",
-              "features/automations"
-            ]
-          },
-          {
-            "group": "Stay in control",
-            "pages": [
-              "features/access",
-              "features/budgets",
-              "features/sandboxes",
-              "features/history"
-            ]
-          },
-          {
-            "group": "Help",
-            "pages": [
-              "concepts",
-              "troubleshooting"
+              "faq"
             ]
           }
         ]
       },
       {
-        "tab": "Use cases",
+        "tab": "Dashboard",
         "groups": [
           {
-            "group": "Overview",
+            "group": "Get Started",
             "pages": [
-              "use-cases/overview"
+              "dashboard/overview",
+              "dashboard/install",
+              "dashboard/first-time-setup"
             ]
           },
           {
-            "group": "Use cases",
+            "group": "Use Dashboard",
             "pages": [
-              "use-cases/feature-overnight",
-              "use-cases/bug-backlog",
-              "use-cases/onboard-developer",
-              "use-cases/anyone-can-ask",
-              "use-cases/fix-the-build",
-              "use-cases/many-repositories",
-              "use-cases/laptop-to-server",
-              "use-cases/who-changed-this"
+              "dashboard/chat",
+              "dashboard/live",
+              "dashboard/task-details",
+              "dashboard/streams",
+              "dashboard/workflows",
+              "dashboard/schedule",
+              "dashboard/queue",
+              "dashboard/pipelines",
+              "dashboard/skills",
+              "dashboard/agents",
+              "dashboard/repos",
+              "dashboard/account"
+            ]
+          },
+          {
+            "group": "Community",
+            "pages": [
+              "dashboard/contributing",
+              "dashboard/troubleshooting"
             ]
           }
         ]
       },
       {
-        "tab": "Integrations",
+        "tab": "CLI Client",
         "groups": [
           {
-            "group": "Overview",
+            "group": "Get Started",
             "pages": [
-              "integrations/overview"
+              "client/introduction",
+              "client/install"
             ]
           },
           {
-            "group": "Code hosts",
+            "group": "Using Client",
             "pages": [
-              "integrations/github"
+              "client/login",
+              "client/account",
+              "client/prompting",
+              "client/delegate",
+              "client/pull",
+              "client/local-jobs",
+              "client/coding-with-openflask"
             ]
           },
           {
-            "group": "Issue trackers",
+            "group": "Client API",
             "pages": [
+              {
+                "group": "CLI Commands",
+                "icon": "terminal",
+                "pages": [
+                  "cli/overview",
+                  {
+                    "group": "Set Up",
+                    "pages": [
+                      "cli/login",
+                      "cli/logout",
+                      "cli/whoami",
+                      "cli/setup",
+                      "cli/doctor",
+                      "cli/projects",
+                      "cli/standards",
+                      "cli/reporting"
+                    ]
+                  },
+                  {
+                    "group": "Start Work",
+                    "pages": [
+                      "cli/start",
+                      "cli/finish",
+                      "cli/verify",
+                      "cli/stream"
+                    ]
+                  },
+                  {
+                    "group": "Follow Work",
+                    "pages": [
+                      "cli/list",
+                      "cli/status",
+                      "cli/wait",
+                      "cli/result",
+                      "cli/artifacts",
+                      "cli/checkout",
+                      "cli/watch",
+                      "cli/streams",
+                      "cli/queue",
+                      "cli/schedules"
+                    ]
+                  },
+                  {
+                    "group": "Change Work",
+                    "pages": [
+                      "cli/followup",
+                      "cli/say",
+                      "cli/stop",
+                      "cli/retry",
+                      "cli/cancel",
+                      "cli/merge",
+                      "cli/reschedule",
+                      "cli/unschedule",
+                      "cli/pull"
+                    ]
+                  },
+                  {
+                    "group": "Local Jobs",
+                    "pages": [
+                      "cli/run",
+                      "cli/next",
+                      "cli/done"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Cloud Backend",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "backend/overview",
+              "backend/architecture"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "backend/docker",
+              {
+                "group": "Server Commands",
+                "icon": "server",
+                "pages": [
+                  "cli/server/overview",
+                  {
+                    "group": "Set Up",
+                    "pages": [
+                      "cli/server/doctor",
+                      "cli/server/setup",
+                      "cli/server/mirror",
+                      "cli/server/linear-labels",
+                      "cli/server/linear-states"
+                    ]
+                  },
+                  {
+                    "group": "Jobs",
+                    "pages": [
+                      "cli/server/start",
+                      "cli/server/list",
+                      "cli/server/status",
+                      "cli/server/result",
+                      "cli/server/retry",
+                      "cli/server/cancel"
+                    ]
+                  },
+                  {
+                    "group": "Issues",
+                    "pages": [
+                      "cli/server/listen",
+                      "cli/server/label-sync"
+                    ]
+                  },
+                  {
+                    "group": "Running It",
+                    "pages": [
+                      "cli/server/schedules",
+                      "cli/server/prebuild",
+                      "cli/server/storage-migrate",
+                      "cli/server/backfill",
+                      "cli/server/ask-chat"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "config/environment",
+              "backend/authentication",
+              "config/models",
+              "config/budgets",
+              "config/factory"
+            ]
+          },
+          {
+            "group": "Extend OpenFlask",
+            "pages": [
+              "config/overview",
+              "config/agents",
+              "config/skills",
+              {
+                "group": "Automations",
+                "icon": "bolt",
+                "pages": [
+                  "config/pipelines",
+                  "config/triggers",
+                  "config/schedules"
+                ]
+              },
+              "config/repositories"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/overview",
+              "integrations/github",
               "integrations/github-issues",
-              "integrations/linear"
-            ]
-          },
-          {
-            "group": "Sign-in",
-            "pages": [
-              "integrations/google-sign-in",
-              "integrations/github-sign-in"
-            ]
-          },
-          {
-            "group": "Coding agents",
-            "pages": [
+              "integrations/linear",
               "integrations/claude-code",
               "integrations/codex",
               "integrations/opencode",
@@ -165,157 +318,143 @@
             ]
           },
           {
-            "group": "Models",
+            "group": "Features",
             "pages": [
-              "integrations/models"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Configuration",
-        "groups": [
-          {
-            "group": "General",
-            "pages": [
-              "config/overview",
-              "config/factory",
-              "config/environment",
-              "config/scaling"
+              "features/sandboxes",
+              "features/code-checks",
+              "features/access",
+              "features/issues",
+              "features/history"
             ]
           },
           {
-            "group": "Agents",
+            "group": "Cloud API",
             "pages": [
-              "config/agents",
-              "config/skills"
-            ]
-          },
-          {
-            "group": "Workflows",
-            "pages": [
-              "config/pipelines",
-              "config/triggers",
-              "config/schedules"
-            ]
-          },
-          {
-            "group": "Organization",
-            "pages": [
-              "config/repositories",
-              "config/access"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "CLI",
-        "groups": [
-          {
-            "group": "Client commands",
-            "pages": [
-              "cli/overview",
               {
-                "group": "Set up",
+                "group": "REST API Reference",
+                "icon": "code",
                 "pages": [
-                  "cli/login",
-                  "cli/logout",
-                  "cli/whoami",
-                  "cli/setup",
-                  "cli/doctor",
-                  "cli/projects",
-                  "cli/standards",
-                  "cli/reporting"
+                  "api/overview",
+                  {
+                    "group": "Jobs",
+                    "pages": [
+                      "api/list-jobs",
+                      "api/start-job",
+                      "api/get-job",
+                      "api/job-result",
+                      "api/job-conversation",
+                      "api/job-task",
+                      "api/job-checkout",
+                      "api/job-artifacts",
+                      "api/job-artifact"
+                    ]
+                  },
+                  {
+                    "group": "Job Actions",
+                    "pages": [
+                      "api/followup",
+                      "api/stop-job",
+                      "api/cancel-job",
+                      "api/retry-job",
+                      "api/merge-job",
+                      "api/message-job",
+                      "api/pull-job"
+                    ]
+                  },
+                  {
+                    "group": "Queue",
+                    "pages": [
+                      "api/queue",
+                      "api/start-now",
+                      "api/move-start",
+                      "api/unschedule"
+                    ]
+                  },
+                  {
+                    "group": "Workstreams",
+                    "pages": [
+                      "api/list-streams",
+                      "api/start-stream"
+                    ]
+                  },
+                  {
+                    "group": "Schedules",
+                    "pages": [
+                      "api/list-schedules",
+                      "api/get-schedule",
+                      "api/schedule-runs",
+                      "api/run-schedule",
+                      "api/pause-schedule",
+                      "api/resume-schedule"
+                    ]
+                  },
+                  {
+                    "group": "Repositories",
+                    "pages": [
+                      "api/projects",
+                      "api/pipelines",
+                      "api/standards",
+                      "api/get-issue",
+                      "api/get-sub-issues"
+                    ]
+                  },
+                  {
+                    "group": "Account",
+                    "pages": [
+                      "api/me",
+                      "api/list-tokens",
+                      "api/create-token",
+                      "api/delete-token"
+                    ]
+                  },
+                  {
+                    "group": "Server",
+                    "pages": [
+                      "api/health"
+                    ]
+                  }
                 ]
               },
               {
-                "group": "Start work",
+                "group": "MCP Reference",
+                "icon": "plug",
                 "pages": [
-                  "cli/start",
-                  "cli/finish",
-                  "cli/verify",
-                  "cli/stream"
-                ]
-              },
-              {
-                "group": "Follow work",
-                "pages": [
-                  "cli/list",
-                  "cli/status",
-                  "cli/wait",
-                  "cli/result",
-                  "cli/artifacts",
-                  "cli/checkout",
-                  "cli/watch",
-                  "cli/streams",
-                  "cli/queue",
-                  "cli/schedules"
-                ]
-              },
-              {
-                "group": "Change work",
-                "pages": [
-                  "cli/followup",
-                  "cli/say",
-                  "cli/stop",
-                  "cli/retry",
-                  "cli/cancel",
-                  "cli/merge",
-                  "cli/reschedule",
-                  "cli/unschedule",
-                  "cli/pull"
-                ]
-              },
-              {
-                "group": "Local jobs",
-                "pages": [
-                  "cli/run",
-                  "cli/next",
-                  "cli/done"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Server commands",
-            "pages": [
-              "cli/server/overview",
-              {
-                "group": "Set up",
-                "pages": [
-                  "cli/server/doctor",
-                  "cli/server/setup",
-                  "cli/server/mirror",
-                  "cli/server/linear-labels",
-                  "cli/server/linear-states"
-                ]
-              },
-              {
-                "group": "Jobs",
-                "pages": [
-                  "cli/server/start",
-                  "cli/server/list",
-                  "cli/server/status",
-                  "cli/server/result",
-                  "cli/server/retry",
-                  "cli/server/cancel"
-                ]
-              },
-              {
-                "group": "Issues",
-                "pages": [
-                  "cli/server/listen",
-                  "cli/server/label-sync"
-                ]
-              },
-              {
-                "group": "Running it",
-                "pages": [
-                  "cli/server/schedules",
-                  "cli/server/prebuild",
-                  "cli/server/storage-migrate",
-                  "cli/server/backfill",
-                  "cli/server/ask-chat"
+                  "mcp/overview",
+                  {
+                    "group": "Start Work",
+                    "pages": [
+                      "mcp/delegate",
+                      "mcp/verify"
+                    ]
+                  },
+                  {
+                    "group": "Find Out",
+                    "pages": [
+                      "mcp/projects",
+                      "mcp/pipelines",
+                      "mcp/list",
+                      "mcp/status",
+                      "mcp/task",
+                      "mcp/wait",
+                      "mcp/result",
+                      "mcp/checkout",
+                      "mcp/artifacts",
+                      "mcp/queue"
+                    ]
+                  },
+                  {
+                    "group": "Change Work",
+                    "pages": [
+                      "mcp/followup",
+                      "mcp/send-message",
+                      "mcp/stop",
+                      "mcp/retry",
+                      "mcp/cancel",
+                      "mcp/merge",
+                      "mcp/reschedule",
+                      "mcp/unschedule"
+                    ]
+                  }
                 ]
               }
             ]
@@ -323,147 +462,40 @@
         ]
       },
       {
-        "tab": "API",
+        "tab": "Cookbook",
         "groups": [
           {
-            "group": "REST API",
+            "group": "Overview",
             "pages": [
-              "api/overview"
+              "cookbook/overview"
             ]
           },
           {
-            "group": "Jobs",
+            "group": "Everyday Development",
             "pages": [
-              "api/list-jobs",
-              "api/start-job",
-              "api/get-job",
-              "api/job-result",
-              "api/job-conversation",
-              "api/job-task",
-              "api/job-checkout",
-              "api/job-artifacts",
-              "api/job-artifact"
+              "cookbook/anyone-can-ask",
+              "cookbook/onboard-developer",
+              "cookbook/laptop-to-server",
+              "cookbook/daily-workflow",
+              "cookbook/who-changed-this"
             ]
           },
           {
-            "group": "Job actions",
+            "group": "Quality and Maintenance",
             "pages": [
-              "api/followup",
-              "api/stop-job",
-              "api/cancel-job",
-              "api/retry-job",
-              "api/merge-job",
-              "api/message-job",
-              "api/pull-job"
+              "cookbook/code-review",
+              "cookbook/fix-the-build",
+              "cookbook/incident-triage",
+              "cookbook/bug-backlog",
+              "cookbook/dependency-upgrades",
+              "cookbook/vulnerability-remediation"
             ]
           },
           {
-            "group": "Queue",
+            "group": "Autonomous Delivery",
             "pages": [
-              "api/queue",
-              "api/start-now",
-              "api/move-start",
-              "api/unschedule"
-            ]
-          },
-          {
-            "group": "Workstreams",
-            "pages": [
-              "api/list-streams",
-              "api/start-stream"
-            ]
-          },
-          {
-            "group": "Schedules",
-            "pages": [
-              "api/list-schedules",
-              "api/get-schedule",
-              "api/schedule-runs",
-              "api/run-schedule",
-              "api/pause-schedule",
-              "api/resume-schedule"
-            ]
-          },
-          {
-            "group": "Repositories",
-            "pages": [
-              "api/projects",
-              "api/pipelines",
-              "api/standards",
-              "api/get-issue",
-              "api/get-sub-issues"
-            ]
-          },
-          {
-            "group": "Account",
-            "pages": [
-              "api/me",
-              "api/list-tokens",
-              "api/create-token",
-              "api/delete-token"
-            ]
-          },
-          {
-            "group": "Server",
-            "pages": [
-              "api/health"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "MCP",
-        "groups": [
-          {
-            "group": "MCP server",
-            "pages": [
-              "mcp/overview"
-            ]
-          },
-          {
-            "group": "Start work",
-            "pages": [
-              "mcp/delegate",
-              "mcp/verify"
-            ]
-          },
-          {
-            "group": "Find out",
-            "pages": [
-              "mcp/projects",
-              "mcp/pipelines",
-              "mcp/list",
-              "mcp/status",
-              "mcp/task",
-              "mcp/wait",
-              "mcp/result",
-              "mcp/checkout",
-              "mcp/artifacts",
-              "mcp/queue"
-            ]
-          },
-          {
-            "group": "Change work",
-            "pages": [
-              "mcp/followup",
-              "mcp/send-message",
-              "mcp/stop",
-              "mcp/retry",
-              "mcp/cancel",
-              "mcp/merge",
-              "mcp/reschedule",
-              "mcp/unschedule"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "FAQ",
-        "groups": [
-          {
-            "group": "FAQ",
-            "pages": [
-              "faq"
+              "cookbook/feature-overnight",
+              "cookbook/software-factory"
             ]
           }
         ]
@@ -478,39 +510,39 @@
   "redirects": [
     {
       "source": "/features/bugfix",
-      "destination": "/features/task#fix-a-reported-bug"
+      "destination": "/use-cases/task#fix-a-reported-bug"
     },
     {
       "source": "/features/start-later",
-      "destination": "/features/future"
+      "destination": "/automations/one-time"
     },
     {
       "source": "/features/follow-ups",
-      "destination": "/features/review"
+      "destination": "/use-cases/review"
     },
     {
       "source": "/features/watch",
-      "destination": "/features/review#follow-along-and-send-a-message"
+      "destination": "/use-cases/review#follow-along-and-send-a-message"
     },
     {
       "source": "/features/handoffs",
-      "destination": "/features/review#when-a-task-comes-back-to-you"
+      "destination": "/use-cases/review#when-a-task-comes-back-to-you"
     },
     {
       "source": "/features/ci-fixes",
-      "destination": "/features/codebase#failing-checks-are-fixed-for-you"
+      "destination": "/use-cases/codebase#failing-checks-are-fixed-for-you"
     },
     {
       "source": "/features/merge",
-      "destination": "/features/codebase"
+      "destination": "/use-cases/codebase"
     },
     {
       "source": "/features/finish",
-      "destination": "/features/delegate"
+      "destination": "/use-cases/delegate"
     },
     {
       "source": "/features/hand-over",
-      "destination": "/features/delegate"
+      "destination": "/use-cases/delegate"
     },
     {
       "source": "/install/own-repository",
@@ -518,31 +550,31 @@
     },
     {
       "source": "/team/decide",
-      "destination": "/install/team"
+      "destination": "/backend/docker"
     },
     {
       "source": "/install/docker",
-      "destination": "/install/team"
+      "destination": "/backend/docker"
     },
     {
       "source": "/install/upgrade",
-      "destination": "/install/team#upgrade"
+      "destination": "/backend/docker#upgrade"
     },
     {
       "source": "/install/kubernetes",
-      "destination": "/install/team#run-it"
+      "destination": "/backend/docker#install"
     },
     {
       "source": "/install/aws",
-      "destination": "/install/team#run-it"
+      "destination": "/backend/docker#install"
     },
     {
       "source": "/install/gcp",
-      "destination": "/install/team#run-it"
+      "destination": "/backend/docker#install"
     },
     {
       "source": "/see-use-cases",
-      "destination": "/use-cases/overview"
+      "destination": "/cookbook/overview"
     },
     {
       "source": "/glossary",
@@ -611,6 +643,134 @@
     {
       "source": "/cli/mcp",
       "destination": "/mcp/overview"
+    },
+    {
+      "source": "/use-cases/anyone-can-ask",
+      "destination": "/cookbook/anyone-can-ask"
+    },
+    {
+      "source": "/use-cases/bug-backlog",
+      "destination": "/cookbook/bug-backlog"
+    },
+    {
+      "source": "/use-cases/feature-overnight",
+      "destination": "/cookbook/feature-overnight"
+    },
+    {
+      "source": "/use-cases/fix-the-build",
+      "destination": "/cookbook/fix-the-build"
+    },
+    {
+      "source": "/use-cases/laptop-to-server",
+      "destination": "/cookbook/laptop-to-server"
+    },
+    {
+      "source": "/use-cases/onboard-developer",
+      "destination": "/cookbook/onboard-developer"
+    },
+    {
+      "source": "/use-cases/overview",
+      "destination": "/cookbook/overview"
+    },
+    {
+      "source": "/use-cases/who-changed-this",
+      "destination": "/cookbook/who-changed-this"
+    },
+    {
+      "source": "/use-cases/many-repositories",
+      "destination": "/cookbook/dependency-upgrades"
+    },
+    {
+      "source": "/features/task",
+      "destination": "/use-cases/task"
+    },
+    {
+      "source": "/features/review",
+      "destination": "/use-cases/review"
+    },
+    {
+      "source": "/features/plan-first",
+      "destination": "/use-cases/plan-first"
+    },
+    {
+      "source": "/features/codebase",
+      "destination": "/use-cases/codebase"
+    },
+    {
+      "source": "/features/verify",
+      "destination": "/use-cases/verify"
+    },
+    {
+      "source": "/features/delegate",
+      "destination": "/use-cases/delegate"
+    },
+    {
+      "source": "/features/work-streams",
+      "destination": "/automations/workstreams"
+    },
+    {
+      "source": "/features/future",
+      "destination": "/automations/one-time"
+    },
+    {
+      "source": "/features/schedules",
+      "destination": "/automations/recurring"
+    },
+    {
+      "source": "/features/automations",
+      "destination": "/automations/events"
+    },
+    {
+      "source": "/features/web-chat",
+      "destination": "/dashboard/chat"
+    },
+    {
+      "source": "/troubleshooting",
+      "destination": "/dashboard/troubleshooting"
+    },
+    {
+      "source": "/install/your-agent",
+      "destination": "/client/install"
+    },
+    {
+      "source": "/features/terminal",
+      "destination": "/client/introduction"
+    },
+    {
+      "source": "/features/local-runs",
+      "destination": "/client/local-jobs"
+    },
+    {
+      "source": "/install/team",
+      "destination": "/backend/docker"
+    },
+    {
+      "source": "/integrations/models",
+      "destination": "/config/models"
+    },
+    {
+      "source": "/features/budgets",
+      "destination": "/config/budgets"
+    },
+    {
+      "source": "/integrations/google-sign-in",
+      "destination": "/backend/authentication"
+    },
+    {
+      "source": "/integrations/github-sign-in",
+      "destination": "/backend/authentication"
+    },
+    {
+      "source": "/config/access",
+      "destination": "/features/access#grant-access-without-github"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard/overview"
+    },
+    {
+      "source": "/config/scaling",
+      "destination": "/config/factory#scaling"
     }
   ]
 }

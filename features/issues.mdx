@@ -1,61 +1,62 @@
 ---
-title: "Issues"
+title: "Issue Intake"
 description: "Label an issue and OpenFlask works on it, keeping the issue up to date until the pull request is merged."
+icon: tag
 ---
 
 Add the `flask` label to a GitHub or Linear issue, and OpenFlask starts a task for it. The issue's title and text
 are the task. The issue then follows the work: its state moves along, one status comment is kept up to date, and it is
 closed when the pull request is merged.
 
-## When to use it
+## When to Use It
 
 - Your team already plans work as issues, and you want agents to pick up some of them.
 - Someone triaging a backlog decides which issues an agent should take, by labelling them.
 - You want a record of the request, the discussion and the pull request in one place.
 
-For something you have not written down yet, [the web chat](/features/web-chat) or
-[your terminal](/features/terminal) is quicker.
+For something you have not written down yet, [the web chat](/dashboard/chat) or
+[your terminal](/client/introduction) is quicker.
 
-## How to use it
+## How to Use It
 
 <Steps>
-  <Step title="Write the issue so it stands on its own">
+  <Step title="Write the Issue so It Stands on Its Own">
     Say what should change, how you will know it is right, and anything the agent must not touch. The agent reads
     the issue, not your mind.
   </Step>
-  <Step title="Add the label">
+  <Step title="Add the Label">
     Add `flask` to the issue. Within about 30 seconds a task starts, and OpenFlask adds a status comment to the issue.
 
     {/* Screenshot: a GitHub issue with the flask label, and OpenFlask's status comment below it showing the task
     in Build. */}
   </Step>
-  <Step title="Follow it on the issue or the dashboard">
+  <Step title="Follow It on the Issue or the Dashboard">
     The status comment is edited in place as the task moves: building, checking, reviewing, ready. When the task is
     ready, the comment links the pull request.
 
     {/* Screenshot: the same status comment once the task is Ready: rounds, review approved, cost and the pull
     request link. */}
   </Step>
-  <Step title="Merge the pull request">
-    Review it as you would any other, then merge it yourself or [ask OpenFlask to](/features/codebase). The issue is
+  <Step title="Merge the Pull Request">
+    Review it as you would any other, then merge it yourself or [ask OpenFlask to](/use-cases/codebase). The issue is
     marked done.
   </Step>
 </Steps>
 
-## Choose the pipeline with a label
+## Choose the Pipeline With a Label
 
 | Labels on the issue | What runs |
 |---|---|
 | `flask` | The [standard](/concepts#pipeline) pipeline: build, check, review |
-| `flask` and `bug` | [Fix a reported bug](/features/task#fix-a-reported-bug): reproduce it first |
-| `flask:plan` | [Ask for a plan](/features/plan-first), then wait for your go-ahead |
+| `flask` and `bug` | [Fix a Reported Bug](/use-cases/task#fix-a-reported-bug): reproduce it first |
+| `flask:plan` | [Ask for a Plan](/use-cases/plan-first), then wait for your go-ahead |
 | `flask:bugfix` | Fix a reported bug |
-| `flask` on an issue with sub-issues | A [workstream](/features/work-streams): every sub-issue, into one pull request |
+| `flask` on an issue with sub-issues | A [workstream](/automations/workstreams): every sub-issue, into one pull request |
 
 OpenFlask creates the labels it accepts in the GitHub repositories it watches. For Linear, see
 [Linear](/integrations/linear).
 
-## What the issue shows
+## What the Issue Shows
 
 | Task | GitHub issue | Linear issue |
 |---|---|---|
@@ -67,24 +68,24 @@ OpenFlask creates the labels it accepts in the GitHub repositories it watches. F
 The pull request says `Closes owner/repo#n` on GitHub, or `Fixes ENG-12` for Linear, so the issue is linked both
 ways.
 
-## Talk to it from the issue
+## Talk to It From the Issue
 
-A comment that starts with `/flask` asks for a [follow-up](/features/review) on the same branch and pull request:
+A comment that starts with `/flask` asks for a [follow-up](/use-cases/review) on the same branch and pull request:
 
 ```text
 /flask also return 503 while the database is starting
 ```
 
-## Who may start work
+## Who May Start Work
 
 The person who added the label is checked like anyone else: by their role on the repository on GitHub, or by what
 your company grants them. People who label issues before ever signing in are recognized by their GitHub account or
-Linear email, and the work is credited to them. See [Access](/features/access).
+Linear email, and the work is credited to them. See [Roles and Permissions](/features/access).
 
-## Turn it on
+## Turn It On
 
 Starting work from issues spends money, so a deployment starts with it off. The administrator sets
-`FACTORY_INTAKE=1` on the server. See [Environment](/config/environment).
+`FACTORY_INTAKE=1` on the server. See [Environment Variables](/config/environment).
 
 ## Related
 

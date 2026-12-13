@@ -1,0 +1,89 @@
+---
+title: "System Overview"
+description: "See the three pieces of OpenFlask, what each one does, and how a task moves through them."
+---
+
+OpenFlask has three pieces: the Dashboard, the CLI Client and the Cloud Backend. The Dashboard and the Cloud Backend
+are installed together, on your machine or on a server of your own. The CLI Client is installed on each developer's
+machine and talks to that backend.
+
+## The Three Pieces
+
+| Piece | What It Does | Who Uses It | Where It Runs |
+|---|---|---|---|
+| **Dashboard** | Shows every task on a live board, with the web chat, history, schedules and how OpenFlask is configured | Everyone your sign-in admits | Your browser. The Cloud Backend serves it on port 4141 |
+| **CLI Client** | Gives you the `flask` command and an MCP server for your coding agent, and runs local jobs | Developers | Each developer's machine |
+| **Cloud Backend** | Runs pipelines: agents in containers, code checks, reviews and pull requests. Serves the REST API and the MCP server, and keeps the record of every task | Administrators set it up; everyone uses it through the other two | Your machine for the [Quick Start](/quickstart), or a server of your own |
+
+"Cloud" means the backend runs on a server instead of on your laptop. OpenFlask has no hosted service: you run the
+backend yourself.
+
+## How They Work Together
+
+```mermaid
+flowchart LR
+  subgraph You["Where you ask"]
+    Dashboard["Dashboard and web chat"]
+    Client["CLI Client"]
+    Agent["Your coding agent"]
+    Issue["GitHub or Linear issue"]
+  end
+  subgraph Backend["Cloud Backend"]
+    Server["Server: REST API, MCP server, web chat"]
+    Worker["Worker: runs the pipelines"]
+  end
+  Agent --> Client
+  Dashboard --> Server
+  Client --> Server
+  Issue --> Server
+  Server --> Worker
+  Worker --> Sandboxes["Agents and checks in containers"]
+  Sandboxes --> Model["Your model provider"]
+  Worker --> GitHub["Branch and pull request"]
+```
+
+## A Task From Start to Finish
+
+1. **You ask.** Use the web chat, a label on an issue, `flask start`, your coding agent, or the REST API. Each way
+   starts the same kind of task.
+2. **The backend checks who you are.** Your role on the repository decides what you may do. See
+   [Roles and Permissions](/features/access).
+3. **The worker runs the pipeline.** A builder agent works in its own container. The code check runs in a fresh
+   container, and a reviewer agent reads the result. See [Concepts](/concepts#pipeline).
+4. **The work comes back.** OpenFlask pushes a branch, opens a pull request, and updates the linked issue.
+5. **You decide.** Follow the task in the [Dashboard](/dashboard/live) or with [`flask`](/client/pull), ask for
+   changes, and merge when you are happy.
+
+## Where Agents Run
+
+| Where | Agent | Model |
+|---|---|---|
+| **On the Cloud Backend** | [OpenCode](https://opencode.ai), in a container per step | The one named in your [settings](/config/models), with the backend's key |
+| **On your machine, as a [local job](/client/local-jobs)** | Your own Claude Code, Codex, OpenCode or Cursor | Your own agent's model |
+
+Both run the same pipelines, skills and checks, and both are recorded on the team's board.
+
+## Component and Repository Map
+
+| Component | Responsibility | Source |
+|---|---|---|
+| **Dashboard** | Browser interface: board, web chat, history, schedules and configuration views | [`embleo/openflask`](https://github.com/embleo/openflask) |
+| **Cloud Backend** | Server, worker, web chat agent and the shipped configuration | [`embleo/openflask`](https://github.com/embleo/openflask) |
+| **CLI Client** | The `flask` command, its MCP server and the OpenFlask skill for coding agents | [`embleo/openflask-client`](https://github.com/embleo/openflask-client) |
+| **Your configuration** | Your agents, skills, pipelines, triggers, schedules and repositories | A repository of your own. See [Extend OpenFlask](/config/overview) |
+
+See [Cloud Backend Architecture](/backend/architecture) for the services inside the backend.
+
+## Where to Go Next
+
+<CardGroup cols={3}>
+  <Card title="Dashboard Overview" icon="table-columns" href="/dashboard/overview">
+    Find your way around the board, the chat and the other panels.
+  </Card>
+  <Card title="CLI Client" icon="terminal" href="/client/introduction">
+    Send work from your terminal or your coding agent.
+  </Card>
+  <Card title="Cloud Backend Overview" icon="server" href="/backend/overview">
+    Run OpenFlask for your team.
+  </Card>
+</CardGroup>

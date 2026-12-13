@@ -1,0 +1,38 @@
+---
+title: "Task Details"
+description: "Read a task's whole story, step by step, and ask for more work, stop, retry or merge it."
+icon: file-lines
+---
+
+Select a task on [Live](/dashboard/live) or [Streams](/dashboard/streams) to open its details beside the board.
+
+{/* Screenshot: a task's details: who asked, build round 1 with a failed code check, round 2 passing, the review with
+one finding and its answer, the cost of each step, and the follow-up box at the bottom. */}
+
+## Use It To
+
+- Read what an agent was asked, what it did and what the checks and review found.
+- See what each step cost.
+- Ask for more work on the same branch, or stop, retry or merge the task.
+
+## What You See
+
+- **The request**, and who asked for it.
+- **Each build round**, with its code check result.
+- **Each review**, with its findings and the answers to them.
+- **The agents' conversations**, and what each step cost.
+- **The branch, pull request and issue**, linked.
+
+Use the task's workflow link to open it in [Workflows](/dashboard/workflows).
+
+## What You Can Do
+
+| Action | When | What Happens |
+|---|---|---|
+| **Send follow-up** | The task's pull request is still open | More work on the same branch and pull request. While a run is working, the follow-up runs after it. See [Review and Iterate](/use-cases/review) |
+| **Stop** | The task is working | It stops and keeps its work |
+| **Retry** | The task failed, was rejected, blocked or cancelled | It runs again with the same request, starting over from the base branch |
+| **Merge** | The task is ready | The merge pipeline lands the pull request. See [Merge and Keep Your Codebase Healthy](/use-cases/codebase) |
+| **Verify again** | The task checked your own branch | Push your fix first, then check it again. See [Verify Your Work](/use-cases/verify) |
+
+Which actions you see depends on your role on the repository. See [Roles and Permissions](/features/access).

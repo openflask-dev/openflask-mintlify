@@ -1,0 +1,91 @@
+---
+title: "CLI Client Introduction"
+sidebarTitle: "Introduction"
+description: "Understand the CLI Client: the flask command, its connection to your coding agent, and local jobs."
+icon: compass
+---
+
+The CLI Client connects your terminal and your coding agent to the Cloud Backend. With it you can send a coding task,
+follow it, ask for changes, merge it, and bring the work back into your clone, without leaving Claude Code, Codex,
+OpenCode or Cursor. It also runs the team's pipelines on your own machine as local jobs.
+
+## When to Use the CLI Client
+
+<CardGroup cols={2}>
+  <Card title="Delegate to the Backend" icon="paper-plane" href="/client/delegate">
+    Send a task, or the rest of what you started, from your terminal or your coding agent.
+  </Card>
+  <Card title="Pull From the Backend" icon="download" href="/client/pull">
+    Follow a task and bring its branch into your clone.
+  </Card>
+  <Card title="Local Jobs" icon="laptop-code" href="/client/local-jobs">
+    Run the team's pipeline in your own coding agent, with your own model.
+  </Card>
+  <Card title="Coding With OpenFlask" icon="route" href="/client/coding-with-openflask">
+    Use OpenFlask at every step, from planning to merge.
+  </Card>
+</CardGroup>
+
+## How the CLI Client Works
+
+| Part | What It Is | What It Is For |
+|---|---|---|
+| **`flask` command** | A command for your terminal, scripts and CI | Start, follow and change work, and run local jobs |
+| **MCP server** | `flask mcp`, added to your coding agent as a server named `flask` | Lets your agent start and follow work when you ask in plain words |
+| **OpenFlask skill** | Instructions linked into your coding agent | Tells your agent when and how to use OpenFlask |
+| **Team standards** | The team's pipelines, agent instructions, skills and check rules, kept on your machine | Lets local jobs follow the same steps as the backend |
+
+```mermaid
+flowchart LR
+  You["You"] --> Agent["Your coding agent"]
+  You --> Flask["flask command"]
+  Agent --> MCP["flask MCP server"]
+  MCP --> Backend["Cloud Backend"]
+  Flask --> Backend
+```
+
+Every command acts as you, with your role on each repository. See [Roles and Permissions](/features/access).
+
+## A Day With It
+
+```bash
+cd ~/code/web-app
+flask start web-app "Add a health endpoint that returns 200 when the database answers"
+# flask start prints the job id, such as job-77d2e410, and the commands below take it
+flask wait job-77d2e410          # until it ends
+flask checkout job-77d2e410      # its branch in your clone, with the summary and open findings
+flask followup job-77d2e410 "Also return 503 while the database is starting"
+flask merge job-77d2e410
+```
+
+{/* Screenshot: a terminal running flask start and flask wait, ending with the task ready and its pull request address. */}
+
+## The Commands You'll Use Most
+
+| To | Run |
+|---|---|
+| See the repositories you can work on | [`flask projects`](/cli/projects) |
+| Start a task | [`flask start`](/cli/start) |
+| See your tasks | [`flask list`](/cli/list), [`flask status`](/cli/status) |
+| Wait for one | [`flask wait`](/cli/wait) |
+| Get its work | [`flask checkout`](/cli/checkout) |
+| Ask for changes | [`flask followup`](/cli/followup) |
+| Merge it | [`flask merge`](/cli/merge) |
+
+Every command is in [CLI Commands](/cli/overview).
+
+## Before You Start
+
+You need Node.js 22 or later and git, on Linux or macOS, and the address of a Cloud Backend: your company's, or
+[the one on your machine](/quickstart) at `http://127.0.0.1:4141`.
+
+## Where to Go Next
+
+<CardGroup cols={2}>
+  <Card title="Install CLI Client" icon="rocket" href="/client/install">
+    Install it with your coding agent, or by hand.
+  </Card>
+  <Card title="Prompting Best Practices" icon="lightbulb" href="/client/prompting">
+    Write tasks that agents get right the first time.
+  </Card>
+</CardGroup>

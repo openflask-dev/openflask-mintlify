@@ -1,54 +1,61 @@
 ---
 title: "Introduction"
-description: "OpenFlask brings every coding agent your team uses, local or remote, under one way of working."
+description: "Learn what OpenFlask is, how its pieces fit together, and where to start."
 ---
+
+OpenFlask is an open-source platform that runs your team's coding agents through your team's pipelines. Give it a
+coding task from an issue, the web chat, your terminal or your own coding agent. An agent builds the change in an
+isolated container, a fresh container runs your checks, another agent reviews the result, and you get a pull request
+that has already passed.
 
 Coding agents are good at writing code. What they lack is the environment around them: the same instructions for
 everyone, checks that always run, a review before anything reaches a person, and a record of what happened. OpenFlask
 is that environment.
 
-You give OpenFlask a coding task, from an issue, a chat message, your terminal or your own coding agent. It runs your team's
-**pipeline**: an agent builds the change in an isolated container, a fresh container runs your checks, another agent
-reviews the result, and you get a pull request that has already passed.
+{/* Screenshot: the Live board with tasks in its columns, from Plan to Ready, one card open showing its rounds, cost
+and pull request link. */}
 
-**Same pipeline, two places.** On the OpenFlask server, agents run in [OpenCode](https://opencode.ai), an open-source coding agent, with the model
-you choose. As local jobs, the same pipelines run on your machine, in your own Claude Code, Codex, OpenCode or Cursor.
+## Choose Where to Start
 
-{/* Screenshot: the Live board with tasks in its columns, from Plan to Ready, one card open
-showing its rounds, cost and pull request link. */}
+OpenFlask has three pieces. The Dashboard and the Cloud Backend are installed together; the CLI Client goes on each
+developer's machine.
 
-<CardGroup cols={2}>
-  <Card title="Try it in 10 minutes" icon="rocket" href="/quickstart">
-    One command installs a local server on your machine. No sign-in; you need a model provider's API key. The practice
-    task ends as a branch you read; pull requests need GitHub.
-  </Card>
-  <Card title="Your coding agent" icon="terminal" href="/install/your-agent">
-    Install the client and hand over work from Claude Code, Codex, OpenCode or Cursor.
-  </Card>
-  <Card title="Team setup" icon="users" href="/install/team">
-    What it costs, what it needs, and how to deploy it.
-  </Card>
-</CardGroup>
+| Piece | Use It When | Where It Runs |
+|---|---|---|
+| [Dashboard](/dashboard/overview) | You want to ask for work in plain words, see every task, and steer it | Your browser, served by the Cloud Backend |
+| [CLI Client](/client/introduction) | You work in a terminal or in Claude Code, Codex, OpenCode or Cursor | Your machine |
+| [Cloud Backend](/backend/overview) | You run OpenFlask for yourself or for your team | Your machine, or a server of your own |
 
-## Ways to work with it
+We recommend starting with the [Quick Start](/quickstart): one command runs the Cloud Backend and the Dashboard on
+your machine. The practice task ends as a branch you read; pull requests need GitHub.
 
-Use whichever is closest to where you already are. They all start the same kind of task, with the same checks.
+## How the Pieces Fit Together
 
-<CardGroup cols={3}>
-  <Card title="Web chat" icon="comments" href="/features/web-chat">Ask in plain words, in the dashboard.</Card>
-  <Card title="Issues" icon="tag" href="/features/issues">Label a GitHub or Linear issue.</Card>
-  <Card title="Your coding agent" icon="robot" href="/install/your-agent">Delegate from Claude Code, Codex, OpenCode or Cursor.</Card>
-  <Card title="Terminal" icon="terminal" href="/features/terminal">The `flask` command.</Card>
-  <Card title="Dashboard" icon="table-columns" href="/dashboard">See every task and steer it.</Card>
-  <Card title="Local jobs" icon="laptop-code" href="/features/local-runs">The team's pipeline in your own agent.</Card>
-</CardGroup>
+```mermaid
+flowchart LR
+  Browser[Dashboard] --> Backend[Cloud Backend]
+  Client[CLI Client and your coding agent] --> Backend
+  Issues[GitHub or Linear issues] --> Backend
+  Backend --> Sandboxes[Agents in containers]
+  Backend --> GitHub[Branches and pull requests]
+```
 
-Then see [what you can do](/features/task) with it.
+- **Cloud Backend** runs the pipelines: agents in containers, code checks, reviews and pull requests. It keeps the
+  record of every task.
+- **Dashboard** shows that work and lets you start and steer it, from the web chat or the board.
+- **CLI Client** gives developers the `flask` command and connects their coding agent to the backend.
 
-## Works out of the box, yours to change
+**Same pipeline, two places.** On the Cloud Backend, agents run in [OpenCode](https://opencode.ai), an open-source
+coding agent, with the model you choose. As [local jobs](/client/local-jobs), the same pipelines run on your machine,
+in your own Claude Code, Codex, OpenCode or Cursor.
 
-OpenFlask ships with a working, autonomous software factory (agents that work through a pipeline on their own): agents that build, check and review, skills (the instructions they follow),
-pipelines that tie them together, and ways to start work from an issue, a chat or a schedule. You can use it as it is.
+See [System Overview](/system-overview) for how a task moves through the pieces.
+
+## Works Out of the Box, Yours to Change
+
+OpenFlask ships with a working, autonomous software factory: agents that build, check and review, skills (the
+instructions they follow), pipelines that tie them together, and ways to start work from an issue, a chat or a
+schedule. You can use it as it is.
 
 When you want it to work differently, change it. Everything shipped by default is a plain file, and you can:
 
@@ -56,37 +63,41 @@ When you want it to work differently, change it. Everything shipped by default i
 - **remove** what you don't need, or **replace** it with your own;
 - **add** your own agents, skills, pipelines, triggers and schedules.
 
-Your changes live in a folder of your own, beside the defaults, so you never edit what ships.
+Your changes live in a folder of your own, beside the defaults, so you never edit what ships. See
+[Extend OpenFlask](/config/overview).
 
-<Card title="Configuration" icon="sliders" href="/config/overview">
-  How configuration works, and where to change what.
-</Card>
-
-## What makes it different
+## What Makes It Different
 
 <CardGroup cols={3}>
-  <Card title="Define once, reuse everywhere" icon="layer-group">
+  <Card title="Define Once, Reuse Everywhere" icon="layer-group">
     Skills, agents and pipelines are set up once for the organization and work in every project and on every machine.
   </Card>
-  <Card title="Human-assisted or autonomous" icon="user-check">
+  <Card title="Human-Assisted or Autonomous" icon="user-check">
     Decide which steps need a person, or none at all. Hand work between people and agents at any point.
   </Card>
-  <Card title="Nothing lost" icon="clock-rotate-left">
+  <Card title="Nothing Lost" icon="clock-rotate-left">
     Every task survives restarts, and every step, prompt, result and cost is kept.
   </Card>
 </CardGroup>
 
-## Why use it?
+## Why Use It?
 
 Models are good enough to do a lot alone, but they can't promise that the same checks ran, every time, for everyone.
 OpenFlask is the layer that does: one standard for how software gets built, the way CI is for how it gets checked.
-Tasks run on a server while you do something else, belong to the team and can be taken over by anyone, and leave a
+Tasks run on the backend while you do something else, belong to the team and can be taken over by anyone, and leave a
 record of every step, verdict and cost. Good practice lives in the pipeline, so you don't have to remember it.
-And it works without vendor lock-in: any model provider, any of the coding agents your team prefers, open source, and on your own servers.
 
-[More in the FAQ →](/faq)
+It works without vendor lock-in: any model provider, any of the coding agents your team prefers, open source, and on
+your own servers. See the [FAQ](/faq) for more.
+
+## Features in Every Piece
+
+- [Use Cases](/use-cases/task): perform a coding task, review and iterate, ask for a plan, merge, verify and delegate.
+- [Automations](/automations/overview): start work on a timetable, at a later time, or when something happens.
+- [Cookbook](/cookbook/overview): recipes for common situations, such as clearing a bug backlog overnight.
+
+## Community
 
 OpenFlask is free and open source under the MIT licence. It runs on your machine or your own servers; one deployment
-serves one company.
-
-Curious how teams use it? See the [use cases](/use-cases/overview).
+serves one company. [View the source](https://github.com/embleo/openflask) or see
+[Contributing](/dashboard/contributing).

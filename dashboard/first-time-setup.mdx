@@ -1,0 +1,74 @@
+---
+title: "First Time Setup"
+description: "Sign in, check your repositories, connect your accounts, create a token and start your first task."
+icon: wand-magic-sparkles
+---
+
+When you open the Dashboard for the first time, go through these steps. Each one can be done later.
+
+<Steps>
+  <Step title="Open the Dashboard" icon="right-to-bracket">
+    Open [http://127.0.0.1:4141](http://127.0.0.1:4141) on your machine, or your company's address.
+
+    - **On your machine**, there is no sign-in: you are the only user, with every permission.
+    - **On your company's backend**, sign in with Google or GitHub, as your administrator set up. The owner named by
+      `FACTORY_OWNER_EMAIL` gets every permission on first sign-in; everyone else starts as a member.
+
+    {/* Screenshot: the sign-in page with the "Sign in with Google" button. */}
+  </Step>
+  <Step title="Check Your Repositories" icon="code-branch">
+    Open `Repos`. A fresh install on your machine lists `scratch`, the practice repository. A team backend lists the
+    repositories your administrator added and you may see.
+
+    If one is missing, see [Add Your Repositories](/backend/docker#add-your-repositories), or
+    [connect your own repository](/quickstart#5-connect-your-own-repository) on your machine.
+
+    {/* Screenshot: the Repos panel with the repository list on the left and one repository open. */}
+  </Step>
+  <Step title="Connect Your Accounts" icon="link">
+    Open the account menu, then `Configure account`. Under `Connections`, connect your GitHub account, and your Linear
+    account if your company uses Linear.
+
+    Connect GitHub when you sign in with Google: your role on each repository then applies to you. Without it,
+    OpenFlask looks for your GitHub account by your company email. A connection your administrator has not set up shows
+    `Not configured`.
+
+    {/* Screenshot: Configure account with the Connections section: GitHub connected, Linear with a Connect button. */}
+  </Step>
+  <Step title="Create an Access Token" icon="key">
+    Under `Access tokens`, give the token a name, such as `my laptop`, choose when it expires, and select
+    `Create token`. Copy it straight away: it is not shown again. Tick `read only` for a token that may only look.
+
+    You need a token to sign in from a terminal without a browser, or from CI. See
+    [Login to Backend](/client/login).
+  </Step>
+  <Step title="Start Your First Task" icon="comments">
+    Open `Chat` and ask for a change:
+
+    ```text
+    In scratch, add a function that reverses a string, with tests.
+    ```
+
+    Then open `Live` to watch it move through Build and Review.
+
+    {/* Screenshot: the Chat panel with the request and the reply naming the task, and the Live board beside it. */}
+  </Step>
+</Steps>
+
+## After Your First Session
+
+Keep the terminal that runs `npm start` open while you use the Dashboard on your machine. Press Ctrl+C to stop it, and
+run `npm start` again when you return. See [Install Dashboard](/dashboard/install#update-the-dashboard) to update.
+
+If something does not work, start with [Troubleshooting](/dashboard/troubleshooting).
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Live" icon="table-columns" href="/dashboard/live">
+    Follow every task on the board.
+  </Card>
+  <Card title="Install the CLI Client" icon="terminal" href="/client/install">
+    Send work from your terminal or your coding agent.
+  </Card>
+</CardGroup>

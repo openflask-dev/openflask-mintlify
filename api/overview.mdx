@@ -1,7 +1,8 @@
 ---
-title: "REST API"
+title: "REST API Reference"
 sidebarTitle: "Overview"
-description: "The server's HTTP API. The dashboard, the flask command and MCP all use it."
+description: "The server's HTTP API. The Dashboard, the flask command and MCP all use it."
+icon: code
 ---
 
 ## Base URL
@@ -10,11 +11,11 @@ description: "The server's HTTP API. The dashboard, the flask command and MCP al
 https://openflask.acme.com/v1
 ```
 
-The same routes also answer without the `/v1` prefix, for the dashboard; use `/v1`.
+The same routes also answer without the `/v1` prefix, for the Dashboard; use `/v1`.
 
 ## Authentication
 
-Send a personal access token from the dashboard (**Configure account**, or [`POST /tokens`](/api/create-token)):
+Send a personal access token from the Dashboard (**Configure account**, or [`POST /tokens`](/api/create-token)):
 
 ```bash
 curl https://openflask.acme.com/v1/me -H "Authorization: Bearer $TOKEN"
@@ -53,5 +54,5 @@ Errors answer with an HTTP status and a JSON body:
 Job ids look like `job-77d2e410`, task ids like `task-3f9a01bc`. Any job of a task stands for the task's latest job,
 unless a request says `exact`.
 
-The dashboard uses further routes of its own, for its board, workflows and configuration views. They are not listed
+The Dashboard uses further routes of its own, for its board, workflows and configuration views. They are not listed
 here and may change.

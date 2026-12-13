@@ -1,0 +1,53 @@
+---
+title: "Let Anyone Ask for a Change"
+description: "A product manager asks in the chat, without a GitHub account. The change gets the same checks and review."
+---
+
+## The Challenge
+
+Product managers, designers and support leads see small things that need changing: a label, a
+default, a message. Each one becomes a ticket in an engineer's queue.
+
+## What You Get
+
+They ask in the web chat, in plain words. The change goes through the same checks and review as an
+engineer's, and an engineer only looks at a finished pull request.
+
+## Set It Up
+
+<Steps>
+  <Step title="Let Them Sign In">
+    Use [Authentication](/backend/authentication): everyone with a company address can sign in. With GitHub
+    sign-in, everyone needs a GitHub account.
+  </Step>
+  <Step title="Grant Them Repositories">
+    People without a GitHub account get access from your company's access file:
+
+    ```yaml .flask/acme/access.yaml
+    grants:
+      - person: maria@acme.com
+        repos: [web-app, marketing-site]
+        role: run
+    ```
+
+    See [Roles and Permissions](/features/access).
+  </Step>
+  <Step title="They Ask in the Chat">
+    *"On marketing-site, change the pricing page's headline to 'Plans for every team'."* See
+    [Chat](/dashboard/chat).
+  </Step>
+</Steps>
+
+{/* Screenshot: the Chat panel with a product manager's request, the assistant starting the task, and the task ready
+with its pull request a few minutes later. */}
+
+## Tips
+
+- Engineers keep the last word: nothing is merged until someone with write access merges it.
+- Start with `view` for people who only want to follow work, and `run` for those who ask for it.
+
+## Related
+
+- [Chat](/dashboard/chat)
+- [Roles and Permissions](/features/access)
+- [Roles and Permissions](/features/access)

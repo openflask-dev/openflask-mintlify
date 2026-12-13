@@ -1,6 +1,7 @@
 ---
-title: "Environment"
+title: "Environment Variables"
 description: "Every setting a deployment reads from its .env file."
+icon: sliders
 ---
 
 Start with an empty `.env` and add what you need. To use another file, such as for a test instance, set
@@ -10,10 +11,10 @@ Start with an empty `.env` and add what you need. To use another file, such as f
   Keys and secrets go in `.env` only. Never paste them into an issue, a chat or a coding agent.
 </Warning>
 
-## For a team deployment
+## For a Team Deployment
 
 You do not need most of this page. A team deployment sets the GitHub App, the issue tracker, sign-in and the owner:
-see [the whole `.env`](/install/team#the-whole-env). Two defaults to change on purpose: `FACTORY_IDENTITY_PROVIDER`
+see [the whole `.env`](/backend/docker#example-env). Two defaults to change on purpose: `FACTORY_IDENTITY_PROVIDER`
 is `env` (no sign-in, one user, local only) and `FACTORY_TRACKER` is Linear, so set it to `github` if you use GitHub
 Issues.
 
@@ -35,7 +36,7 @@ Issues.
 | `GITHUB_TOKEN` | Scanning organizations. Otherwise the `gh` command's sign-in |
 | `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` | Letting people link their GitHub account |
 
-## Issue tracker
+## Issue Tracker
 
 | Variable | Meaning |
 |---|---|
@@ -44,13 +45,13 @@ Issues.
 | `LINEAR_API_KEY` | Only for creating Linear labels and states, once |
 | `LINEAR_OAUTH_CLIENT_ID`, `LINEAR_OAUTH_CLIENT_SECRET` | Letting people link their Linear account |
 
-## Sign-in
+## Sign-In
 
 | Variable | Meaning |
 |---|---|
 | `FACTORY_IDENTITY_PROVIDER` | `env` (no sign-in, one user; the default), `google` or `github` |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | [Google sign-in](/integrations/google-sign-in) |
-| `GITHUB_LOGIN_CLIENT_ID`, `GITHUB_LOGIN_CLIENT_SECRET` | [GitHub sign-in](/integrations/github-sign-in) |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | [Authentication](/backend/authentication) |
+| `GITHUB_LOGIN_CLIENT_ID`, `GITHUB_LOGIN_CLIENT_SECRET` | [Authentication](/backend/authentication) |
 | `FACTORY_ADMISSION_DOMAINS` | Google Workspace domains allowed in |
 | `FACTORY_ADMISSION_GITHUB_ORGS`, `FACTORY_ADMISSION_GITHUB_LOGINS` | GitHub organizations and usernames allowed in |
 | `FACTORY_ADMISSION_EMAILS` | Single addresses allowed in, with any provider |
@@ -72,14 +73,14 @@ Issues.
 
 | Variable | Meaning |
 |---|---|
-| `FACTORY_API_HOST`, `FACTORY_API_PORT` | Where the dashboard, API and MCP listen. `127.0.0.1`, `4141` |
+| `FACTORY_API_HOST`, `FACTORY_API_PORT` | Where the Dashboard, API and MCP listen. `127.0.0.1`, `4141` |
 | `FACTORY_API_TOKEN` | Without sign-in only: the token writes require |
 | `FACTORY_MANAGER_PROXY_HOST`, `FACTORY_MANAGER_PROXY_PORT` | Where the web chat is served. Port `4143` |
-| `FACTORY_MANAGER_PROXY_URL` | The web chat's address, when it is not the dashboard's host name |
+| `FACTORY_MANAGER_PROXY_URL` | The web chat's address, when it is not the Dashboard's host name |
 | `FACTORY_INTAKE` | `1` starts work from labelled issues |
 | `FACTORY_FOLLOWUP_SECONDS` | How often comments and checks are read. `30`; `0` never |
 
-## Agents' containers
+## Agents' Containers
 
 | Variable | Meaning |
 |---|---|
@@ -89,9 +90,9 @@ Issues.
 | `FACTORY_EGRESS_ALLOW` | More hosts every container may reach |
 | `FACTORY_PREBUILDS`, `FACTORY_PREBUILD_MINUTES` | [Prebuilt images](/config/repositories#what-building-the-code-needs): `0` turns them off; how often they are refreshed |
 
-## Agent limits
+## Agent Limits
 
-These override the agents' own settings for one deployment. See [Roles](/config/agents).
+These override the agents' own settings for one deployment. See [Agents](/config/agents).
 
 | Variable | Overrides |
 |---|---|
@@ -100,7 +101,7 @@ These override the agents' own settings for one deployment. See [Roles](/config/
 | `FACTORY_MAX_ITERATIONS_BUILDER`, `FACTORY_MAX_ITERATIONS_REVIEWER` | Iterations per run |
 | `FACTORY_BUDGET_JOB_USD` | The job budget |
 
-## Scaling and storage
+## Scaling and Storage
 
 | Variable | Meaning |
 |---|---|
@@ -110,4 +111,4 @@ These override the agents' own settings for one deployment. See [Roles](/config/
 | `FACTORY_WORKERS_MIN`, `FACTORY_WORKERS_MAX` | `1` and `3` |
 | `FACTORY_WORKER_ID` | A worker's name, when two run on one machine |
 
-See [Scaling](/config/scaling).
+See [Scaling](/config/factory#scaling).

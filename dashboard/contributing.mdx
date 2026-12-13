@@ -1,0 +1,48 @@
+---
+title: "Contributing"
+description: "Report a problem, suggest a change, or work on OpenFlask from source."
+icon: code
+---
+
+OpenFlask is open source under the MIT licence. You can help by using it and reporting what you find, or by changing
+it yourself.
+
+## Report a Problem
+
+Open an issue on [GitHub](https://github.com/embleo/openflask/issues). Say what you did, what you expected, and what
+happened instead. Include the output of `npm run flask -- doctor` on the backend, or `flask doctor` on your machine,
+and anything relevant from `.factory/logs/`.
+
+For the CLI Client, use [`embleo/openflask-client`](https://github.com/embleo/openflask-client/issues).
+
+## Work From Source
+
+The Dashboard and the Cloud Backend live in one repository:
+
+1. Clone the repository and install its dependencies:
+    ```bash
+    git clone https://github.com/embleo/openflask.git
+    cd openflask
+    npm install
+    ```
+2. Run the tests:
+    ```bash
+    npm test
+    ```
+3. Run your checkout as a full local stack:
+    ```bash
+    npm start
+    ```
+
+`npm run typecheck` checks the types without building. The repository's `AGENTS.md` describes its conventions for
+people and coding agents alike.
+
+## Propose a Change
+
+1. Fork the repository and create a branch.
+2. Make the change, with tests.
+3. Run `npm test`.
+4. Open a pull request that says what the change does and why.
+
+You can use OpenFlask to make the change: point it at your fork as in
+[Connect Your Own Repository](/quickstart#5-connect-your-own-repository).

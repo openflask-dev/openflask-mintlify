@@ -1,11 +1,12 @@
 ---
-title: "Client commands"
+title: "CLI Commands"
 sidebarTitle: "Overview"
-description: "The command developers use to hand over work, follow it, and run the team's pipelines on their own machine."
+description: "Every flask command: hand over work, follow it, change it, and run the team's pipelines on your own machine."
+icon: terminal
 ---
 
-Install it with [Your coding agent](/install/your-agent). Every command talks to your company's server,
-and what you may do follows your role on each repository.
+Install the CLI Client with [Install CLI Client](/client/install). Every command talks to your Cloud Backend, and what
+you may do follows your role on each repository.
 
 ```bash
 flask <command> [arguments] [options]
@@ -22,7 +23,7 @@ flask --help
 | Change work | [followup](/cli/followup), [say](/cli/say), [stop](/cli/stop), [retry](/cli/retry), [cancel](/cli/cancel), [merge](/cli/merge), [reschedule](/cli/reschedule), [unschedule](/cli/unschedule), [pull](/cli/pull) |
 | Local jobs | [run](/cli/run), [next](/cli/next), [done](/cli/done) |
 
-## Job ids
+## Job IDs
 
 Commands that take a `<job>` take a job's id, such as `job-77d2e410`. Any job of a task will do: it stands for the
 task's latest job. See [Concepts](/concepts#task-and-job).

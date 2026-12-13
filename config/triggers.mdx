@@ -1,16 +1,17 @@
 ---
 title: "Triggers"
 description: "What starts work, which pipeline it runs, and what each way of asking is allowed to do."
+icon: bolt
 ---
 
 One YAML file per way work is asked for, in `.flask/<namespace>/triggers/`. A trigger says: *when this happens, start
 this pipeline, with these variables.*
 
-## Common changes
+## Common Changes
 
 | You want | Do |
 |---|---|
-| Merge automatically when a task is ready | Add a trigger `on: task.ready`. See [Follow up automatically](/features/automations) |
+| Merge automatically when a task is ready | Add a trigger `on: task.ready`. See [Event Automations](/automations/events) |
 | Let the web chat merge | Copy `manager.yaml` into your namespace and add `merge` to its `can` list |
 | Stop tokens from merging | Copy `cli.yaml` into your namespace and remove `merge` from its `can` list |
 | Switch off CI fixes | Add `ci.yaml` to your namespace holding only `enabled: false` |
@@ -18,7 +19,7 @@ this pipeline, with these variables.*
 Copy shipped files from `.flask/default/triggers/` into `.flask/<namespace>/triggers/`; your file replaces the shipped
 one whole.
 
-## Shipped triggers
+## Shipped Triggers
 
 | Trigger | Fires on | Runs |
 |---|---|---|
@@ -46,7 +47,7 @@ one whole.
 | `task.needs-person` | A task ended taken over or blocked |
 | `pr.merged`, `pr.closed`, `pr.review-commented` | Something happened on the task's pull request |
 
-## Chain work together
+## Chain Work Together
 
 Triggers that fire on a task's events let you build longer flows without a person in between. For example, build a
 plan as soon as it is proposed:
@@ -80,11 +81,11 @@ Starting the pipeline and reading are always allowed. Anything more is listed un
 | `steer` | Send a running agent a message (`flask say`) | yes | no |
 | `issues` | Create and label Linear issues | no | yes |
 
-`cli` covers the command line and your own agent over MCP; `manager` is the web chat. The dashboard is not held to
+`cli` covers the command line and your own agent over MCP; `manager` is the web chat. The Dashboard is not held to
 either list: it acts as the signed-in person, with their repository access. The other triggers each do one thing and
 take no `can`.
 
-## Which pipelines can be asked for
+## Which Pipelines Can Be Asked For
 
 A trigger runs its `pipeline` when none is named. `choices` lists the others it may be asked for by name, and nothing
 else is accepted:
@@ -132,12 +133,12 @@ copy of the pipeline.
 A **way to merge** is any request with `takes: job` whose pipeline has a `merge` step. Add your own beside the shipped
 one, such as a squash variant, and each is offered as its own button and as `flask merge <job> --how <name>`.
 
-## How it is shown
+## How It Is Shown
 
 Under `display:`, `name`, `description` and `behavior` are required; `subtitle`, `useWhen`, `commands`, `edgeLabel`
 and `edgeWhen` are optional. Nothing under `display:` changes what runs.
 
-## Switch one off
+## Switch One Off
 
 A file holding `enabled: false` removes a trigger and switches that way of asking off:
 

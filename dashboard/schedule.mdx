@@ -1,0 +1,40 @@
+---
+title: "Schedule"
+description: "Follow every recurring automation: its next run, this month's spending, its history, and run, pause or resume it."
+icon: calendar
+---
+
+The `Schedule` panel lists every [recurring automation](/automations/recurring) your company has set up.
+
+{/* Screenshot: the Schedule panel with the dependency update schedule open: next run, the month's spending against its
+limit, its owner, and its recent runs per repository. */}
+
+## Use It To
+
+- See when each schedule runs next, and when it last ran.
+- Check what a schedule has spent this month against its limit.
+- Run a schedule now, or pause it while you look into a problem.
+
+## Read the List
+
+Each row shows the schedule's state (`scheduled`, `paused` or running), its timetable, its repositories, the next and
+last run, this month's spending and its owner. Search by name, repository or owner, and use the chips to show only
+scheduled or paused ones.
+
+## Open a Schedule
+
+A schedule's details show its next run, its spending this month against its monthly budget, its owner, and its recent
+runs on each repository, with the task each one started.
+
+## What You Can Do
+
+| Action | What Happens |
+|---|---|
+| **Run now** | Starts a run straight away, outside the timetable |
+| **Pause** | No more runs start until someone resumes it |
+| **Resume** | The timetable starts again. A schedule paused after three failed runs in a row on a repository resumes too |
+
+These buttons need run access to every repository the schedule works on. From the CLI Client, `flask schedules` lists
+schedules and `flask schedules pause <id>` pauses one.
+
+Schedules are written by an administrator. See [Schedules](/config/schedules).

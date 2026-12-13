@@ -1,0 +1,60 @@
+---
+title: "Models"
+description: "Any provider OpenCode supports works, with your own keys. Agents use the models named in your settings."
+icon: brain
+---
+
+Server agents run in [OpenCode](https://opencode.ai), so OpenFlask can use any provider OpenCode supports. You bring
+your own keys; nothing goes through a third party. [Local Jobs](/client/local-jobs) use your own agent's model instead.
+
+## What Comes With OpenFlask
+
+The agents that come with OpenFlask name `deepseek/deepseek-v4-pro`, so the first run of [`npm start`](/quickstart) asks for
+`DEEPSEEK_API_KEY`. Name other models, and point the agents at them, to use another provider.
+
+## Use Another Provider
+
+Each agent names its model, so switching means telling OpenFlask about the new model and pointing the agents at it.
+From the OpenFlask folder, with `me` as your [namespace](/concepts#your-configuration) and Anthropic as the example:
+
+<Steps>
+  <Step title="List the Model and Its Key">
+    ```yaml .flask/me/factory.yaml
+    models:
+      anthropic/claude-sonnet-5-5:
+        keyEnv: ANTHROPIC_API_KEY
+    ```
+    Your list replaces the shipped one, so agents can use no provider you did not name.
+  </Step>
+  <Step title="Point the Agents at It">
+    Copy the five shipped agents into your namespace with the model changed:
+
+    ```bash
+    mkdir -p .flask/me/agents
+    for a in builder reviewer planner triage handoff; do
+      sed 's#deepseek/deepseek-v4-pro#anthropic/claude-sonnet-5-5#' .flask/default/agents/$a.yaml > .flask/me/agents/$a.yaml
+    done
+    ```
+    Or change only some, and give each its own model.
+  </Step>
+  <Step title="Name the Namespace and Add the Key">
+    ```bash .env
+    FACTORY_NAMESPACE=me
+    ANTHROPIC_API_KEY=...
+    ```
+    Then restart with `npm start`. It builds an image for your namespace the first time.
+  </Step>
+</Steps>
+
+Name `keyEnv` as OpenCode expects it for that provider. DeepSeek, Anthropic, OpenAI and Moonshot are known to the
+agents' network. For any other provider, add its API host so the containers can reach it:
+
+```yaml
+models:
+  example/model-x:
+    keyEnv: EXAMPLE_API_KEY
+    hosts: [api.example.com]
+```
+
+The web chat uses `manager.model` in `factory.yaml`, or the first model listed. A pipeline step can also override its
+agent's model with `model`. See [Agents](/config/agents) and [Pipelines](/config/pipelines).

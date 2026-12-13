@@ -1,0 +1,67 @@
+---
+title: "Cloud Backend Overview"
+description: "Choose how to run the Cloud Backend on your own infrastructure, and decide whether it is right for your team."
+icon: map
+---
+
+The Cloud Backend runs OpenFlask on your own infrastructure: the pipelines, the agents' containers, the REST API, the
+MCP server and the Dashboard. There is no hosted service. Your tasks, history and configuration stay on your server.
+
+## Deployment Options
+
+| Best For | Deployment | Runs On |
+|---|---|---|
+| Trying it, or using it alone | [`npm start` on your machine](/quickstart) | Your laptop, with no sign-in |
+| A team | [Docker](/backend/docker) | One Linux server, with sign-in and your GitHub organization |
+
+We recommend trying OpenFlask on your machine first, then deploying it for your team with Docker. Kubernetes, AWS and
+Google Cloud are planned.
+
+## Is It Right for Your Team?
+
+- **Cost**: OpenFlask is free (MIT). You pay your model provider, at its pricing. Every task shows what it cost, and
+  [budgets](/config/budgets) cap it.
+- **Where your code goes**: to the model provider you choose, to GitHub, and to the package registries and hosts you
+  allow. Agents' containers can reach nothing else, and the database and task files stay on your server. See
+  [Sandboxes](/features/sandboxes).
+- **Availability**: one deployment is one server, so there is no failover. A restart costs little: every task is a
+  durable workflow and carries on from its last finished step when the backend is back, and new requests wait
+  meanwhile.
+- **Who may do what**: it follows your GitHub roles, so there is no separate user list to maintain. See
+  [Roles and Permissions](/features/access).
+- **What it needs today**: GitHub, and Google or GitHub accounts for sign-in. GitLab and SAML single sign-on are not
+  supported yet. See [Integrations](/integrations/overview).
+
+## Architecture
+
+The Cloud Backend is a server, a worker and the web chat, with a database and a workflow engine. Each agent step runs
+in a container of its own.
+
+```mermaid
+flowchart LR
+  People["Dashboard, CLI Client, issues"] --> Server
+  subgraph Backend["Cloud Backend"]
+    Server["Server"] --> Temporal["Workflow engine"]
+    Temporal --> Worker["Worker"]
+    Server --> DB[("Database")]
+  end
+  Worker --> Containers["Agent containers"]
+```
+
+See [Cloud Backend Architecture](/backend/architecture) for every component and what it stores.
+
+## Get Help
+
+- [Troubleshooting](/dashboard/troubleshooting) covers common install and runtime problems.
+- [Open an issue](https://github.com/embleo/openflask/issues) to report a problem.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Deploy With Docker" icon="docker" href="/backend/docker">
+    Run the Cloud Backend for your team on one server.
+  </Card>
+  <Card title="Cloud Backend Architecture" icon="sitemap" href="/backend/architecture">
+    See the components, where state lives, and how to scale.
+  </Card>
+</CardGroup>

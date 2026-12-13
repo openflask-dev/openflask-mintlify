@@ -3,9 +3,9 @@ title: "Cursor"
 description: "Hand work to OpenFlask from Cursor, and run the team's pipelines in it."
 ---
 
-## Connect it
+## Connect It
 
-With the [client](/install/your-agent) installed and signed in:
+With the [client](/client/install) installed and signed in:
 
 ```bash
 flask setup cursor
@@ -21,7 +21,7 @@ Restart Cursor, then check with `flask doctor`.
 
 {/* Screenshot: Cursor's MCP settings showing the flask server enabled, with its tools. */}
 
-## Use it
+## Use It
 
 Ask in plain words, in Cursor's agent:
 
@@ -29,13 +29,13 @@ Ask in plain words, in Cursor's agent:
 Send this to OpenFlask: add a health endpoint.
 ```
 
-See [Your coding agent](/install/your-agent).
+See [Install CLI Client](/client/install).
 
-## Local jobs in Cursor
+## Local Jobs in Cursor
 
-Cursor has no subagents, so in a [local job](/features/local-runs) the review steps also run in the main
+Cursor has no subagents, so in a [local job](/client/local-jobs) the review steps also run in the main
 conversation.
 
-## Remove it
+## Remove It
 
 Delete the `flask` entry from `~/.cursor/mcp.json`, and the `flask` link in `~/.agents/skills`.

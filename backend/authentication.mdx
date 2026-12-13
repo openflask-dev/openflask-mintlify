@@ -1,0 +1,128 @@
+---
+title: "Authentication"
+description: "Let people sign in with Google or GitHub, decide who gets in, and link the accounts that decide their permissions."
+icon: shield-check
+---
+
+Until you turn on sign-in, the Cloud Backend has no sign-in at all: one user, with every permission, listening only on
+its own machine. Turn it on before you open the backend to your team.
+
+## Choose a Sign-In Provider
+
+| Provider | Use It When | Who Gets In |
+|---|---|---|
+| **Google** | Your company is on Google Workspace, and people outside engineering ask for work too | Accounts on your Workspace domains, and addresses you list |
+| **GitHub** | Everyone who uses OpenFlask has a GitHub account | Members of your GitHub organizations, and usernames or addresses you list |
+
+We recommend Google when product managers, designers or others without a GitHub account will use the web chat. With
+GitHub, everyone's account is known from the start, so their role on each repository applies straight away.
+
+## Set Up Sign-In
+
+<Tabs>
+  <Tab title="Google">
+    <Steps>
+      <Step title="Set the Consent Screen to Internal">
+        In Google Cloud, set the **OAuth consent screen** to user type **Internal**, with the scopes `openid`, `email`
+        and `profile`. Google asks for this before it lets you create a client.
+      </Step>
+      <Step title="Create an OAuth Client">
+        Go to **APIs & Services → Credentials → Create credentials → OAuth client ID**, of type **Web application**.
+        Under **Authorized redirect URIs**, add every address people open the Dashboard with, ending in
+        `/auth/google/callback`:
+
+        ```text
+        https://openflask.acme.com/auth/google/callback
+        ```
+
+        {/* Screenshot: Google Cloud's OAuth client form with the type Web application and the redirect URI filled in. */}
+      </Step>
+      <Step title="Add It to the Backend">
+        ```bash .env
+        FACTORY_IDENTITY_PROVIDER=google
+        GOOGLE_CLIENT_ID=...
+        GOOGLE_CLIENT_SECRET=...
+        FACTORY_ADMISSION_DOMAINS=acme.com          # your Workspace domains, comma-separated
+        FACTORY_OWNER_EMAIL=you@acme.com
+        ```
+        Restart OpenFlask.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="GitHub">
+    <Steps>
+      <Step title="Create an OAuth App">
+        In your organization's settings on GitHub, go to **Developer settings → OAuth Apps → New OAuth App**. This is
+        separate from the [GitHub App](/integrations/github) OpenFlask works as.
+
+        - **Homepage URL**: your Dashboard's address.
+        - **Authorization callback URL**: `https://openflask.acme.com/auth/github/callback`.
+
+        Create it, note the **Client ID**, and select **Generate a new client secret**.
+
+        {/* Screenshot: GitHub's Register a new OAuth application form with the homepage and callback URLs filled in. */}
+      </Step>
+      <Step title="Add It to the Backend">
+        ```bash .env
+        FACTORY_IDENTITY_PROVIDER=github
+        GITHUB_LOGIN_CLIENT_ID=...
+        GITHUB_LOGIN_CLIENT_SECRET=...
+        FACTORY_ADMISSION_GITHUB_ORGS=acme           # members of these organizations get in
+        FACTORY_OWNER_EMAIL=you@acme.com
+        ```
+        Restart OpenFlask. GitHub asks each person to share their profile, email addresses and organization
+        memberships.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+Sign in last, after [Open It to Your Team](/backend/docker#open-it-to-your-team) has made the backend reachable at
+your address. Open the Dashboard and sign in with the owner's account.
+
+{/* Screenshot: OpenFlask's sign-in page with the "Sign in with Google" button. */}
+
+## Decide Who Gets In
+
+| Setting | Who Gets In |
+|---|---|
+| `FACTORY_ADMISSION_DOMAINS` | Google accounts on these Workspace domains. Personal `@gmail.com` accounts have no Workspace domain |
+| `FACTORY_ADMISSION_GITHUB_ORGS` | Members of these GitHub organizations |
+| `FACTORY_ADMISSION_GITHUB_LOGINS` | These GitHub usernames, such as contractors outside the organization |
+| `FACTORY_ADMISSION_EMAILS` | These addresses, with either provider, such as your own for testing |
+
+The owner, named by `FACTORY_OWNER_EMAIL`, gets every permission on first sign-in. Everyone else starts with the role
+in `FACTORY_DEFAULT_ROLE`, `member` by default. What a person may do on each repository comes from GitHub. See
+[Roles and Permissions](/features/access).
+
+There are no invitations: anyone these settings admit can sign in.
+
+## Link GitHub Accounts
+
+People who sign in with Google can link their GitHub account in their [account](/dashboard/account), so their role on
+each repository applies to them. Without a link, OpenFlask finds their GitHub account by their company email.
+
+To offer the link, create a second OAuth app on GitHub with the callback URL
+`https://openflask.acme.com/profile/github/callback`, then add it:
+
+```bash .env
+GITHUB_OAUTH_CLIENT_ID=...
+GITHUB_OAUTH_CLIENT_SECRET=...
+```
+
+To let people link their Linear account, see [Linear](/integrations/linear).
+
+## Tokens
+
+People create personal access tokens in their [account](/dashboard/account), for the CLI Client without a browser, for
+CI, or for an agent that connects over remote MCP. A token acts as the person who made it, until it expires or is
+revoked. When someone is removed from your GitHub organization, their access, tokens included, ends within 10 minutes,
+if the GitHub App can read organization members.
+
+## If Something Goes Wrong
+
+| You See | Fix |
+|---|---|
+| `redirect_uri is not associated` | Add the exact address you opened, ending in `/auth/google/callback` or `/auth/github/callback`, to the OAuth client or app |
+| `email domain is not allowed` | The account is not on a Workspace domain you listed. Add the domain, or the address to `FACTORY_ADMISSION_EMAILS` |
+| No sign-in page at all | Set `FACTORY_DB_HOST` and run `npm run db:migrate` |

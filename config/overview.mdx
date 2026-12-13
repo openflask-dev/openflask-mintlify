@@ -1,12 +1,14 @@
 ---
-title: "Configuration"
+title: "Extend OpenFlask"
 description: "Everything OpenFlask does is configured in plain files: agents, skills, pipelines, triggers, schedules and repositories."
+sidebarTitle: "Overview"
+icon: puzzle-piece
 ---
 
 You don't need any of this to start: OpenFlask runs on its shipped defaults. Change a file when you want agents to
 work differently.
 
-## Where it lives
+## Where It Lives
 
 All configuration lives in the `.flask/` folder of the OpenFlask folder on the server. Your company's settings go in
 a folder of their own, your **configuration folder**, named by `FACTORY_NAMESPACE`:
@@ -56,23 +58,22 @@ After changing agents or skills, restart with `npm start`, which rebuilds what t
 
 Every file refuses a setting it does not know, and says which.
 
-## The kinds
+## The Kinds
 
 <CardGroup cols={2}>
-  <Card title="Settings" icon="gear" href="/config/factory">Models, budgets, the board, defaults.</Card>
-  <Card title="Roles" icon="robot" href="/config/agents">Roles, models, budgets and instructions.</Card>
+  <Card title="Agents" icon="robot" href="/config/agents">Roles, models, budgets and instructions.</Card>
   <Card title="Skills" icon="book" href="/config/skills">Skill packages pinned to a commit, and your own.</Card>
   <Card title="Pipelines" icon="diagram-project" href="/config/pipelines">How a task is done, as a graph.</Card>
   <Card title="Triggers" icon="bolt" href="/config/triggers">What starts work, and what each way may do.</Card>
-  <Card title="Repositories" icon="code-branch" href="/config/repositories">What OpenFlask works on, and how to build it.</Card>
   <Card title="Schedules" icon="calendar" href="/config/schedules">Work on a timetable.</Card>
-  <Card title="Access" icon="key" href="/config/access">People without a GitHub account.</Card>
-  <Card title="Environment" icon="terminal" href="/config/environment">Keys, sign-in and server settings.</Card>
-  <Card title="Scaling" icon="arrows-up-down" href="/config/scaling">More workers, more agents, shared storage.</Card>
+  <Card title="Repositories" icon="code-branch" href="/config/repositories">What OpenFlask works on, and how to build it.</Card>
+  <Card title="Other Settings" icon="gear" href="/config/factory">Models, budgets, the board, defaults and scaling.</Card>
+  <Card title="Roles and Permissions" icon="key" href="/features/access#grant-access-without-github">People without a GitHub account.</Card>
 </CardGroup>
 
-## Check a change before it runs
+## Check a Change Before It Runs
 
 - Every file refuses a setting it does not know, and the server refuses to start, naming the file and the field.
-- The dashboard's [Pipelines, Skills, Agents and Repos](/dashboard#configuration-tabs) tabs draw what the files say.
+- The Dashboard's [Pipelines](/dashboard/pipelines), [Skills](/dashboard/skills), [Agents](/dashboard/agents) and
+  [Repos](/dashboard/repos) panels draw what the files say.
 - `npm run flask -- doctor` checks the whole setup.

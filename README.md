@@ -12,20 +12,19 @@ npx mint broken-links   # check links before pushing
 
 ## Layout
 
-- `docs.json`: site settings and navigation
-- `introduction.mdx`, `quickstart.mdx`, `concepts.mdx`: getting started (the Quickstart is the one local install page)
-- `dashboard.mdx`: the dashboard, on one page
-- `outcomes.mdx`, `troubleshooting.mdx`, `faq.mdx`: help
-- `install/`: `team.mdx` (set up for your team: requirements, ways to run it, GitHub, sign-in, repositories, upgrade) and `your-agent.mdx`
-- `features/`: one page per feature: what it is, when to use it, how to use it
-- `use-cases/`: the Use cases tab, one page per use case on the website
-- `integrations/`: one page per connection that works today; what is planned is listed in the overview table
-- `config/`: every configuration file and environment variable, and scaling
-- `cli/`: the CLI tab: one page per `flask` command; `cli/server/`, one per `npm run flask` command
-- `mcp/`: the MCP tab: one page per tool
-- `api/`: the API tab: one page per request, with `api:` in its frontmatter; the base URL is in `docs.json`
+Five tabs, written in one style (Title Case headings, the reader as the actor, "Next Steps"
+cards at the end of a page):
 
-Every command, tool and request was checked against the code (`faber`, `faber-client`) under its current name.
+- **Home**: `introduction.mdx`, `quickstart.mdx`, `system-overview.mdx`, `concepts.mdx`, `faq.mdx`;
+  `use-cases/` (what you can do with a task) and `automations/`
+- **Dashboard**: `dashboard/`: overview, install, first-time setup, one page per panel, contributing, troubleshooting
+- **CLI Client**: `client/` (guides) and `cli/` (one page per `flask` command)
+- **Cloud Backend**: `backend/` (overview, architecture, Docker, authentication), `config/` (configuration and
+  extending), `integrations/`, `features/`, `cli/server/` (one page per `npm run flask` command), `api/` (one page per
+  request, with `api:` in its frontmatter; the base URL is in `docs.json`) and `mcp/` (one page per tool)
+- **Cookbook**: `cookbook/`, one recipe per page
+
+Every command, tool and request was checked against the product's code under its current name.
 
 ## Screenshots
 
@@ -36,10 +35,5 @@ grep -rn "Screenshot:" --include=*.mdx .
 ```
 
 Replace the comment with `<Frame><img src="/images/<name>.png" alt="..." /></Frame>` and put the image in `images/`.
-
-## Planned pages
-
-Pages for what is not built yet have `tag: "Planned"` and a comment saying what to write. Remove the tag when the
-page is written.
 
 Pushing to `main` publishes the site.

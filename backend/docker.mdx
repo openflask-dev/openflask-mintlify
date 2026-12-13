@@ -1,0 +1,245 @@
+---
+title: "Docker"
+description: "Deploy the Cloud Backend for your team on one server with Docker: GitHub, your repositories, sign-in and your developers."
+icon: docker
+---
+
+Use Docker to run the Cloud Backend for your team on one server. It is the same OpenFlask as the
+[Quick Start](/quickstart), on a server that is always on, with sign-in and your GitHub organization connected. Most of
+the time goes on creating the GitHub App and the sign-in client in their consoles; everything else is a few lines in
+one settings file.
+
+<Tip>
+  Let your coding agent guide you. On the server, give Claude Code, Codex, OpenCode or Cursor this sentence:
+  *"Set up OpenFlask for our team from https://github.com/embleo/openflask, following its guided install."* It walks
+  through the steps below with you and checks each one. You add every key and secret yourself.
+</Tip>
+
+## Before You Start
+
+| You Need | Notes |
+|---|---|
+| **A server** | Linux, with Docker, Node.js 22 and git. Each agent works in its own container, so the server needs room for the agents you let run at once. See [Scaling](/config/factory#scaling) |
+| **A host name and a TLS certificate** | Such as `openflask.acme.com`. OpenFlask polls GitHub, so it needs no inbound webhooks |
+| **Admin rights on your GitHub organization** | To create a GitHub App. If you aren't an owner, ask one to create it and send you its App ID and private key |
+| **A GitHub token, if you add a whole organization** | `GITHUB_TOKEN`, or the `gh` command signed in, on the server. The GitHub App alone does not list your repositories |
+| **Google Workspace or GitHub accounts** | For sign-in. For Google, a Google Cloud project and an admin who can create the OAuth client |
+| **A model provider key** | The key for the model your agents use. See [Models](/config/models) |
+
+Check that the server has what it needs:
+
+```bash
+docker info          # Docker, running
+node --version       # 22 or later
+git --version
+```
+
+### What You Will Create
+
+| Where | What | When |
+|---|---|---|
+| GitHub | A **GitHub App**: OpenFlask works on your repositories as it. Keep its private key (a `.pem` file) on the server, outside any git repository | Always |
+| Google Cloud | An **OAuth client** for sign-in | If people sign in with Google |
+| GitHub | An **OAuth app** for sign-in | If people sign in with GitHub |
+| GitHub | A second **OAuth app**, so people who sign in with Google can link their GitHub account | Optional. Without it, OpenFlask finds each person's GitHub account by their company email |
+| Linear | An **OAuth application** | If you use Linear for issues |
+
+## Install
+
+On the server:
+
+```bash
+git clone https://github.com/embleo/openflask.git && cd openflask && BROWSER=none npm start
+```
+
+It asks for your model key, prepares everything as in the Quick Start, and writes `.env` with a generated secret and
+the local database. When it prints `Ready.`, press Ctrl+C. Everything else on this page goes in the same `.env`.
+
+`npm start` runs every component and brings the database and the build up to date each time it starts, so restart it
+after each change to `.env`. Logs are in `.factory/logs/`. Until you turn on sign-in, it listens only on its own
+machine.
+
+## Connect GitHub
+
+Create the GitHub App as in [GitHub](/integrations/github), then add it to `.env` and use GitHub Issues:
+
+```bash .env
+GITHUB_APP_ID=123456
+GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem
+FACTORY_TRACKER=github            # leave this out only if you use Linear
+```
+
+Using Linear instead? See [Linear](/integrations/linear).
+
+To start work from issues labelled `flask`, turn on issue intake. It spends money, so it is off until you set it:
+
+```bash .env
+FACTORY_INTAKE=1
+```
+
+## Add Your Repositories
+
+OpenFlask works only on repositories you have declared, one file each in your
+[configuration folder](/config/overview#where-it-lives).
+
+<Tabs>
+  <Tab title="A Whole GitHub Organization">
+    Every repository of your organization, with real branches and pull requests. Connect GitHub first, then:
+
+    ```bash
+    npm run flask -- setup acme --namespace acme --tracker github
+    ```
+
+    This writes `.flask/acme/repositories/acme.yaml`. The first `acme` names your configuration folder, the second
+    your GitHub organization. Then name the folder in `.env`:
+
+    ```bash .env
+    FACTORY_NAMESPACE=acme
+    ```
+
+    Each repository gets settings for its language. Give one its own test command or other settings with a
+    [repository file](/config/repositories).
+  </Tab>
+  <Tab title="One Repository">
+    One repository, declared by hand:
+
+    ```bash
+    mkdir -p .flask/acme/repositories
+    ```
+
+    ```yaml .flask/acme/repositories/web-app.yaml
+    id: web-app
+    type: repo
+    repoUrl: git@github.com:acme/web-app.git
+    checkCommand: npm test
+    ```
+
+    ```bash .env
+    FACTORY_NAMESPACE=acme
+    ```
+
+    `checkCommand` is what the code check runs: your test command, or leave the line out to skip it. Every setting is
+    in [Repositories](/config/repositories).
+  </Tab>
+</Tabs>
+
+## Turn On Sign-In
+
+Until you do, OpenFlask has no sign-in at all: one user, listening only on its own machine. Choose Google or GitHub,
+create the client it needs, and add it to `.env` as in [Authentication](/backend/authentication). Set the owner, who
+gets every permission on first sign-in:
+
+```bash .env
+FACTORY_OWNER_EMAIL=you@acme.com
+```
+
+## Open It to Your Team
+
+Make the server reachable. You can only sign in once it is, so the sign-in test is at the end of this section.
+
+```bash .env
+FACTORY_API_HOST=0.0.0.0
+FACTORY_MANAGER_PROXY_HOST=0.0.0.0
+```
+
+This listens on every network interface over plain HTTP, so only your proxy should reach ports 4141 and 4143: put them
+behind a firewall, or leave the host at `127.0.0.1` if the proxy runs on the same machine. Behind your TLS proxy, serve
+port 4141 (the Dashboard) and port 4143 (the web chat) under the same host name, and pass the `Host` header through
+unchanged. If the chat is reached at a different address, set it with `FACTORY_MANAGER_PROXY_URL`.
+
+Restart, and check it:
+
+```bash
+npm run flask -- doctor
+npm run flask -- start <repository id> "Add a health endpoint"
+```
+
+`doctor` checks every part live. The task should push a `flask/…` branch and open a pull request. Then open your
+address in a browser and sign in with the owner's account. To check work from issues too, label one `flask`.
+
+{/* Screenshot: the sign-in page at the company's address, with the "Sign in with Google" button. */}
+
+## Roll It Out to Your Developers
+
+There are no invitations: anyone your sign-in settings admit can sign in. Send each developer one sentence to give
+their coding agent, with your address:
+
+```text
+Set up OpenFlask from https://github.com/embleo/openflask-client for https://openflask.acme.com
+```
+
+Or the steps in [Install CLI Client](/client/install). Developers don't need a model key for tasks that run on the
+backend: those use the backend's. Jobs they run on their own machine use their own agent's model.
+
+## Example .env
+
+What a GitHub and Google deployment ends up with. `npm start` writes the secret and the database line itself:
+
+```bash .env
+# written by npm start
+FACTORY_SECRET=...
+FACTORY_DB_HOST=127.0.0.1
+DEEPSEEK_API_KEY=...                  # the key your agents' model needs
+
+# GitHub
+GITHUB_APP_ID=123456
+GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem
+FACTORY_TRACKER=github
+FACTORY_INTAKE=1
+
+# Sign-in with Google
+FACTORY_IDENTITY_PROVIDER=google
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+FACTORY_ADMISSION_DOMAINS=acme.com
+FACTORY_OWNER_EMAIL=you@acme.com
+
+# Optional: let Google users link their GitHub account, and scan an organization
+# GITHUB_OAUTH_CLIENT_ID=...
+# GITHUB_OAUTH_CLIENT_SECRET=...
+# GITHUB_TOKEN=...
+
+# Your configuration folder, and opening it to your team
+FACTORY_NAMESPACE=acme
+FACTORY_API_HOST=0.0.0.0
+FACTORY_MANAGER_PROXY_HOST=0.0.0.0
+```
+
+Every setting is in [Environment Variables](/config/environment).
+
+## Upgrade
+
+Pick a quiet moment and let running tasks finish first. A task started on the old version cannot continue on the new
+one, and new tasks wait while OpenFlask restarts.
+
+Stop OpenFlask, run `git pull`, and start it again with `npm start`. Then open the Dashboard and run
+`npm run flask -- doctor`.
+
+`npm start` installs, builds, updates the database, and rebuilds the agents' images when what they are made from has
+changed. If a repository uses the Rust image, rebuild it yourself:
+
+```bash
+docker build -f src/sandbox/Dockerfile -t factory-sandbox-rust:dev --build-arg BASE=rust:slim-bookworm .
+```
+
+Developers update the CLI Client with `git pull && npm install` in its folder.
+
+## The Database
+
+MySQL listens only on `127.0.0.1`, so it is not reachable from the network. Its default password is for local use. To
+change it, set `MYSQL_ROOT_PASSWORD` for Docker and `FACTORY_DB_PASSWORD` for OpenFlask.
+
+## Back Up
+
+Back up the Docker volume `factory_mysql-data` (the database and Temporal's history), the `.factory/` folder in the
+`openflask` folder (task files and repository copies), your configuration folder `.flask/<namespace>/`, and the `.env`
+file. Test a restore on another machine before you need it.
+
+## Run a Test Instance
+
+An instance is set apart by its settings file and its configuration folder. From the same folder:
+
+```bash
+cp .env .env.test               # then change the database name, tracker, configuration folder and ports
+npm start -- --env .env.test
+```

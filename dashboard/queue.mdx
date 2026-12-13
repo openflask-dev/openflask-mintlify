@@ -1,0 +1,48 @@
+---
+title: "Queue"
+description: "See tasks waiting for their time or for a free agent, start a task later, and start, move or cancel a waiting one."
+icon: hourglass-half
+---
+
+The `Queue` panel holds [One-Time Automations](/automations/one-time): tasks asked for now that start later. It also
+shows tasks whose next step waits for a free agent.
+
+{/* Screenshot: the Queue panel with two waiting starts: title, repository, who asked, when it starts and the time left,
+with Start now, Change time and Cancel on each, and the Start later form open above them. */}
+
+## Use It To
+
+- Start a long task after working hours, or once something else lands.
+- See what waits, and for how long.
+- Find out why a task has not started: tasks waiting for an agent show as **no agent**.
+
+## Start a Task Later
+
+<Steps>
+  <Step title="Open the Form">
+    Select `Start later`.
+  </Step>
+  <Step title="Describe the Task">
+    Choose the `Repository`, and a `Pipeline` or the usual one. Under `What to do`, describe the task so it stands on
+    its own: the goal, and how to know it is done.
+  </Step>
+  <Step title="Choose When">
+    Choose `in a length of time`, such as `15m`, `2h` or `1d`, or `at a date and time`. Then select `Queue it`.
+  </Step>
+</Steps>
+
+## Change a Waiting Task
+
+| Action | What Happens |
+|---|---|
+| **Start now** | It starts straight away |
+| **Change time** | It starts at the new time |
+| **Cancel** | It never starts |
+
+The person who asked, or an administrator, can change it. Search by task, repository or who asked.
+
+## Tasks Waiting for an Agent
+
+A task whose next step needs an agent of a role that is fully busy waits here as **no agent**. It starts as soon as an
+agent is free. If tasks often wait, ask your administrator to raise the limit. See
+[Other Settings](/config/factory#scaling).

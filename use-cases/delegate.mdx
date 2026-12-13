@@ -1,0 +1,72 @@
+---
+title: "Delegate Your Work"
+description: "Start a change yourself and hand the rest to OpenFlask, or move work between your machine and the server."
+---
+
+Sometimes you start the work. You wrote the hard part, or you are mid-way through a change and have to leave, and you
+want OpenFlask to carry on from where you are. Pick the situation:
+
+<Tabs>
+  <Tab title="I Wrote Part of It">
+    **You know how the change should go, and the rest is clear but tedious: the tests, the edge cases, the docs.**
+
+    Commit what you have, then hand over the rest:
+
+    <Tabs>
+      <Tab title="Your Coding Agent">
+        ```text
+        Complete it with OpenFlask.
+        ```
+      </Tab>
+      <Tab title="Terminal">
+        ```bash
+        flask finish web-app "Add tests for the new parser and update the README"
+        ```
+      </Tab>
+    </Tabs>
+
+    Say what the goal is, what is done and what is left. OpenFlask pushes your commits and continues from them on a
+    branch of its own, through the usual checks and review. **Your branch is never written.** When it is ready,
+    `flask checkout <job>` brings the result into your clone.
+
+    {/* Screenshot: the task's panel showing the person's commits listed first, then the builder's round and the
+    review. */}
+
+    | Your clone has | What happens |
+    |---|---|
+    | Commits beyond the base branch | They are pushed, and OpenFlask continues from them |
+    | Nothing of yours | `flask start` starts a new task; `flask finish` refuses |
+    | Uncommitted changes | Refused: commit first |
+
+    If you changed a protected path, such as acceptance tests, the task ends asking a person to approve it; if
+    OpenFlask's agent changed one, it is rejected. See [Repositories](/config/repositories).
+  </Tab>
+  <Tab title="I'm Leaving Mid-Change">
+    **You are running the team's pipeline on your own machine and have to go.** The server can carry on at the step you
+    reached, with its context and round counts.
+
+    In your clone, with a [local job](/client/local-jobs):
+
+    ```bash
+    flask finish web-app "Finish the tests and the docs"
+    ```
+
+    Your branch is pushed, and the server carries the job on at its step. Tomorrow, pick it up with
+    `flask checkout <job>`, with every step recorded.
+
+    {/* Screenshot: the Live board with a task marked as moved from a local job: its first round marked local, the next
+    ones on the server. */}
+  </Tab>
+  <Tab title="The Server Is Going the Wrong Way">
+    **A task on the server is heading the wrong way, and it is quicker to take it yourself.**
+
+    ```bash
+    flask pull job-77d2e410
+    ```
+
+    Stops the task on the server and carries it on in your clone, at its step, as a [local job](/client/local-jobs).
+  </Tab>
+</Tabs>
+
+`flask finish` always means *hand what I have to the server*: your commits, or the local job in progress. While the
+server works, you can [follow along and send it a message](/use-cases/review#follow-along-and-send-a-message).

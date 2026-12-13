@@ -1,0 +1,63 @@
+---
+title: "Code Checks"
+description: "After every build, a script checks the work in a fresh container: something changed, no protected path was touched, no secret was added, and the tests pass."
+icon: list-check
+---
+
+The code check is a script, not an agent. It runs after every build, in a fresh container, on the committed work. A
+change reaches review only when it passes, so the reviewer and you never spend time on work that fails the basics.
+
+## What It Checks
+
+In this order:
+
+| Check | Fails When | Outcome |
+|---|---|---|
+| **Something changed** | The build committed nothing | Back to the builder, or **Unchanged** where the pipeline allows it |
+| **Protected paths** | A protected path was changed | **Rejected** |
+| **Secret scan** | The change adds something that looks like a secret | **Rejected**, and nothing is pushed |
+| **The repository's check command** | The command fails, such as `npm test` | Back to the builder with the output, up to 3 times |
+
+A builder sent back gets the check's output, so it fixes what failed instead of guessing.
+
+{/* Screenshot: a task's details with a failed code check: the test output, and the next build round passing. */}
+
+## Set It Up for a Repository
+
+In the repository's file:
+
+```yaml .flask/acme/repositories/web-app.yaml
+id: web-app
+type: repo
+repoUrl: git@github.com:acme/web-app.git
+checkCommand: npm test            # what the check runs; leave it out to skip it
+protectedTestPaths:               # paths agents may not change
+  - tests/acceptance/**
+```
+
+Repositories found by scanning a GitHub organization get a check command for their language. See
+[Repositories](/config/repositories) and [Other Settings](/config/factory#repository-defaults).
+
+The [Repos](/dashboard/repos) panel shows each repository's check command, whether the secret scan is on, and its
+protected paths.
+
+## Protect Acceptance Tests
+
+Protect the tests that define what done means, so no agent can change a test to make it pass. An agent that changes a
+protected path is rejected.
+
+On a branch a person pushed and asked to [verify](/use-cases/verify), protected paths are checked last. When only a
+protected path changed, the task ends asking a person to approve it, instead of being rejected.
+
+## What the Check Can Reach
+
+The check runs in a container on a sealed network, like the agents. Tests that call an outside service need its host
+on the repository's `egress` list. Tests that need databases or credentials belong in your own CI. See
+[Sandboxes](/features/sandboxes).
+
+## Where It Runs in a Pipeline
+
+The check is the `check-code` step, or `check-branch` for a person's branch. Your pipeline decides where each outcome
+leads. See [Pipelines](/config/pipelines#code-check-steps).
+
+On a [local job](/client/local-jobs), the same checks run in your clone, and you see their output.
