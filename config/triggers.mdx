@@ -11,7 +11,7 @@ this pipeline, with these variables.*
 
 | You want | Do |
 |---|---|
-| Merge automatically when a task is ready | Add a trigger `on: task.ready`. See [Event Automations](/automations/events) |
+| Merge automatically when a task is ready | Add a trigger `on: task.ready`. See [Event-Based Automation](/automations/events) |
 | Let the web chat merge | Copy `manager.yaml` into your namespace and add `merge` to its `can` list |
 | Stop tokens from merging | Copy `cli.yaml` into your namespace and remove `merge` from its `can` list |
 | Switch off CI fixes | Add `ci.yaml` to your namespace holding only `enabled: false` |

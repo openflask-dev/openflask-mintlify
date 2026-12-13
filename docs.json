@@ -60,6 +60,7 @@
               "use-cases/task",
               "use-cases/review",
               "use-cases/plan-first",
+              "use-cases/workstreams",
               "use-cases/codebase",
               "use-cases/verify",
               "use-cases/delegate"
@@ -69,7 +70,7 @@
             "group": "Automations",
             "pages": [
               "automations/overview",
-              "automations/workstreams",
+              "automations/create",
               "automations/one-time",
               "automations/recurring",
               "automations/events"
@@ -728,7 +729,7 @@
     },
     {
       "source": "/features/work-streams",
-      "destination": "/automations/workstreams"
+      "destination": "/use-cases/workstreams"
     },
     {
       "source": "/features/future",
@@ -821,6 +822,10 @@
     {
       "source": "/cookbook/incident-triage",
       "destination": "/cookbook/bug-backlog"
+    },
+    {
+      "source": "/automations/workstreams",
+      "destination": "/use-cases/workstreams"
     }
   ]
 }
