@@ -546,7 +546,7 @@
     },
     {
       "source": "/install/own-repository",
-      "destination": "/quickstart#5-connect-your-own-repository"
+      "destination": "/dashboard/first-time-setup#use-your-own-repository"
     },
     {
       "source": "/team/decide",

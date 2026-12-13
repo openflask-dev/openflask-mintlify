@@ -1,157 +1,26 @@
 ---
 title: "Quick Start"
-description: "Run OpenFlask on your machine with one command, give it a task, read the code it wrote, and connect your own repository."
+description: "Choose what to set up: the Dashboard with its Cloud Backend on your machine, the CLI Client, or a Cloud Backend for your team."
 ---
 
-About 10 minutes, most of it waiting for the first build. Everything runs on your machine: there is no sign-in, and the only account you need is a model provider's API key.
-
-## What You Need
-
-- [Docker](https://docs.docker.com/get-docker/), running
-- [Node.js 22](https://nodejs.org) or newer, and git
-- Linux or macOS (on Windows, use WSL)
-- OpenCode, which runs the web chat. If you don't have it, `npm start` downloads it into the `openflask` folder: nothing
-  is installed elsewhere.
-- An API key for a model provider. The first run asks for the key your agents' configuration names: the configuration
-  that comes with OpenFlask names [DeepSeek's](https://platform.deepseek.com/api_keys), and you can name another provider
-  (see [Models](/config/models)).
-
-## 1. Start It
-
-This installs a complete OpenFlask server on your machine, in Docker containers: a database, a workflow engine
-(Temporal, which lets tasks survive restarts) and the agents' container image. If a step fails, see [Troubleshooting](/dashboard/troubleshooting).
-
-
-```bash
-git clone https://github.com/embleo/openflask.git && cd openflask && npm start
-```
-
-It asks for that model key, then prepares everything it needs. The first time this takes a few minutes, mostly
-building the container agents work in. When it prints `Ready.`, it opens the Dashboard at
-[http://127.0.0.1:4141](http://127.0.0.1:4141).
-
-{/* Screenshot: the terminal after npm start: Checking this machine, Settings, Database and Temporal, Building, Sandbox
-image, Practice repository and Web chat ticked off, ending in "Ready." with the Dashboard address. */}
-
-<Tip>
-  Prefer to be guided? Give your coding agent this sentence instead: *"Install OpenFlask on this machine from
-  https://github.com/embleo/openflask, following its guided install."* The agent checks your machine and walks you through the same steps, but you paste the key
-  yourself.
-</Tip>
-
-## 2. Ask for a Change
-
-In the Dashboard's **Chat** panel, ask:
-
-```text
-In scratch, add a function that returns the greatest common divisor of two numbers, with tests.
-```
-
-`scratch` is a practice repository created for you, so nothing of yours is touched.
-
-{/* Screenshot: the Chat panel with that request sent and the reply saying the task has started. */}
-
-## 3. Watch It Work
-
-Open the **Live** panel. The task moves through **Build** and **Review** and ends in **Ready**, usually within a few
-minutes. Click it to see each step: what the builder did, what the checks found, what the reviewer said, and the cost.
-
-{/* Screenshot: the Live board with the task in Review, and its panel open showing build round 1 with a passed code
-check and the review in progress. */}
-
-## 4. Read the Code It Wrote
-
-The task's panel shows its branch. The practice repository lives inside
-the `openflask` folder (`~/openflask` below stands for where you cloned it), so from there get your own copy to read, or open
-it in your editor:
-
-```bash
-git clone ~/openflask/.factory/mirrors/scratch.git ~/scratch
-cd ~/scratch
-git log -p --remotes --not origin/main
-```
-
-That shows the commits on the task's branch, such as `flask/task-3f9a01bc-add-gcd-function` in the panel. That's the whole loop: a request in, a checked and reviewed change out. On
-GitHub the same change arrives as a **pull request**; the practice repository has no GitHub, so you read the branch
-instead. Step 5 points OpenFlask at your own code.
-
-{/* Screenshot: the git log output: the builder's commit with the new gcd function and its tests. */}
-
-## 5. Connect Your Own Repository
-
-Now use it on code of yours. Agents work on a copy of your repository, and you read the result as a branch, as above.
-In the `openflask` folder, with `~/code/web-app` standing for your repository:
-
-```bash
-mkdir -p .flask/me/repositories
-printf 'id: web-app\ntype: repo\ncheckCommand: npm test\n' > .flask/me/repositories/web-app.yaml
-echo FACTORY_NAMESPACE=me >> .env
-npm run flask -- mirror web-app ~/code/web-app
-```
-
-- The first two lines create your [configuration folder](/concepts#your-configuration) (`me` is just its name) and a
-  file declaring the repository. `checkCommand` is what the checks run: your test command, or leave the line out to
-  skip them.
-- The third tells OpenFlask to use that folder.
-- `mirror` copies your repository into the `openflask` folder. Agents work on that copy and never touch yours.
-
-Restart with Ctrl+C and `npm start` (if it doesn't come up, see [Troubleshooting](/dashboard/troubleshooting)), then ask in the chat:
-*"In web-app, …"*. When the task is ready, bring its branch into your repository (`~/openflask` stands for where you
-cloned OpenFlask):
-
-```bash
-cd ~/code/web-app
-git fetch ~/openflask/.factory/mirrors/web-app.git 'refs/heads/flask/*:refs/remotes/openflask/*'
-git log -p --remotes=openflask --not main
-```
-
-These commands assume your repository's main branch is called `main`; use its name if it differs.
-
-The copy does not follow your repository. To give agents your latest commits, update it from the `openflask` folder:
-
-```bash
-git --git-dir .factory/mirrors/web-app.git fetch ~/code/web-app main:main     # your repository's main branch
-```
-
-For real branches and pull requests on GitHub, connect GitHub instead: see
-[Add Your Repositories](/backend/docker#add-your-repositories).
-
-**Two commands.** `npm run flask -- …` is the administrator's tool: you run it inside the `openflask` folder, on the
-Cloud Backend. `flask …` is the CLI Client developers install on their own machines, from a second repository, to hand
-over work from their terminal or coding agent. See [Install CLI Client](/client/install).
-
-## Stop and Start Again
-
-**Ctrl+C** stops it. `npm start` again carries on, with your tasks kept. The database and Temporal keep running in
-Docker until you run `docker compose down`.
-
-## Next Steps
+Choose what you want to set up. If you're not sure, start with the Dashboard on your own machine: one command runs it
+with its Cloud Backend, and you need only a model provider's API key. See the [Introduction](/introduction) to compare
+the pieces.
 
 <CardGroup cols={2}>
-  <Card title="Perform a Coding Task" icon="list-check" href="/use-cases/task">
-    Plan first, fix bugs, ask for changes and merge: everything you can do with a task.
+  <Card title="Dashboard" icon="table-columns" href="/dashboard/install">
+    Install the Dashboard and the Cloud Backend on your machine with one command, and run your first task.
   </Card>
-  <Card title="Install CLI Client" icon="terminal" href="/client/install">
-    The `flask` command and your coding agent, to hand over work from your own tools.
+  <Card title="CLI Client" icon="terminal" href="/client/install">
+    Install the `flask` command and connect Claude Code, Codex, OpenCode or Cursor to a Cloud Backend.
   </Card>
-  <Card title="Extend OpenFlask" icon="puzzle-piece" href="/config/overview">
-    What ships by default works out of the box; change any of it.
+  <Card title="Cloud Backend" icon="server" href="/backend/docker">
+    Deploy OpenFlask for your team on a server with Docker, with GitHub and sign-in.
   </Card>
-  <Card title="Deploy With Docker" icon="docker" href="/backend/docker">
-    Run it on a server with GitHub and sign-in, for your team.
+  <Card title="Let Your Agent Guide You" icon="robot" href="/dashboard/install#quick-start">
+    Give your coding agent one sentence, and it walks you through the install.
   </Card>
 </CardGroup>
 
-<Accordion title="Ports, logs and options">
-  | Part | Address |
-  |---|---|
-  | Dashboard, REST API and MCP server | [http://127.0.0.1:4141](http://127.0.0.1:4141) |
-  | Web chat | Port 4143, inside the Dashboard's **Chat** panel |
-  | Temporal UI, the workflow engine's own interface | [http://localhost:8233](http://localhost:8233) |
-  | MySQL | `127.0.0.1:3307` |
-
-  - Logs are in `.factory/logs/`.
-  - `BROWSER=none npm start` does not open the Dashboard; `npm start -- --env .env.test` uses another settings file.
-  - If a port is taken, it says which and stops before changing anything.
-  - `docker compose down -v` deletes all data.
-</Accordion>
+After you run your first task, read [Prompting Best Practices](/client/prompting) and
+[Perform a Coding Task](/use-cases/task), then [set up an automation](/automations/overview).

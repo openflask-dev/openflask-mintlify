@@ -1,10 +1,11 @@
 ---
 title: "First Time Setup"
-description: "Sign in, check your repositories, connect your accounts, create a token and start your first task."
+description: "Sign in, run your first task, read the code it wrote, connect your accounts, and use your own repository."
 icon: wand-magic-sparkles
 ---
 
-When you open the Dashboard for the first time, go through these steps. Each one can be done later.
+When you open the Dashboard for the first time, go through these steps. On your machine, the whole loop takes about 10
+minutes.
 
 <Steps>
   <Step title="Open the Dashboard" icon="right-to-bracket">
@@ -17,43 +18,87 @@ When you open the Dashboard for the first time, go through these steps. Each one
     {/* Screenshot: the sign-in page with the "Sign in with Google" button. */}
   </Step>
   <Step title="Check Your Repositories" icon="code-branch">
-    Open `Repos`. A fresh install on your machine lists `scratch`, the practice repository. A team backend lists the
-    repositories your administrator added and you may see.
-
-    If one is missing, see [Add Your Repositories](/backend/docker#add-your-repositories), or
-    [connect your own repository](/quickstart#5-connect-your-own-repository) on your machine.
+    Open `Repos`. A fresh install on your machine lists `scratch`, a practice repository created for you, so nothing
+    of yours is touched. A team backend lists the repositories your administrator added and you may see.
 
     {/* Screenshot: the Repos panel with the repository list on the left and one repository open. */}
   </Step>
-  <Step title="Connect Your Accounts" icon="link">
-    Open the account menu, then `Configure account`. Under `Connections`, connect your GitHub account, and your Linear
-    account if your company uses Linear.
-
-    Connect GitHub when you sign in with Google: your role on each repository then applies to you. Without it,
-    OpenFlask looks for your GitHub account by your company email. A connection your administrator has not set up shows
-    `Not configured`.
-
-    {/* Screenshot: Configure account with the Connections section: GitHub connected, Linear with a Connect button. */}
-  </Step>
-  <Step title="Create an Access Token" icon="key">
-    Under `Access tokens`, give the token a name, such as `my laptop`, choose when it expires, and select
-    `Create token`. Copy it straight away: it is not shown again. Tick `read only` for a token that may only look.
-
-    You need a token to sign in from a terminal without a browser, or from CI. See
-    [Login to Backend](/client/login).
-  </Step>
-  <Step title="Start Your First Task" icon="comments">
-    Open `Chat` and ask for a change:
+  <Step title="Ask for a Change" icon="comments">
+    Open `Chat` and ask:
 
     ```text
-    In scratch, add a function that reverses a string, with tests.
+    In scratch, add a function that returns the greatest common divisor of two numbers, with tests.
     ```
 
-    Then open `Live` to watch it move through Build and Review.
+    {/* Screenshot: the Chat panel with that request sent and the reply saying the task has started. */}
+  </Step>
+  <Step title="Watch It Work" icon="table-columns">
+    Open `Live`. The task moves through **Build** and **Review** and ends in **Ready**, usually within a few minutes.
+    Select it to see each step: what the builder did, what the checks found, what the reviewer said, and the cost.
 
-    {/* Screenshot: the Chat panel with the request and the reply naming the task, and the Live board beside it. */}
+    {/* Screenshot: the Live board with the task in Review, and its details open showing build round 1 with a passed
+    code check and the review in progress. */}
+  </Step>
+  <Step title="Read the Code It Wrote" icon="code">
+    On a team backend, the task's pull request is linked in its details. On your machine, the practice repository lives
+    inside the `openflask` folder, so get your own copy to read (`~/openflask` stands for where you cloned it):
+
+    ```bash
+    git clone ~/openflask/.factory/mirrors/scratch.git ~/scratch
+    cd ~/scratch
+    git log -p --remotes --not origin/main
+    ```
+
+    That shows the commits on the task's branch, such as `flask/task-3f9a01bc-add-gcd-function`. The practice
+    repository has no GitHub, so you read the branch instead of a pull request.
+  </Step>
+  <Step title="Connect Your Accounts" icon="link">
+    On a team backend, open the account menu, then `Configure account`. Connect your GitHub account, so your role on
+    each repository applies to you, and create an access token if you will use the CLI Client without a browser. See
+    [Configure Your Account](/client/account).
   </Step>
 </Steps>
+
+## Use Your Own Repository
+
+On a team backend, your administrator adds repositories from GitHub. See
+[Add Your Repositories](/backend/docker#add-your-repositories).
+
+On your machine, agents can work on a copy of a repository on your disk, without GitHub. In the `openflask` folder,
+with `~/code/web-app` standing for your repository:
+
+```bash
+mkdir -p .flask/me/repositories
+printf 'id: web-app\ntype: repo\ncheckCommand: npm test\n' > .flask/me/repositories/web-app.yaml
+echo FACTORY_NAMESPACE=me >> .env
+npm run flask -- mirror web-app ~/code/web-app
+```
+
+- The first two lines create your [configuration folder](/concepts#your-configuration) (`me` is just its name) and a
+  file declaring the repository. `checkCommand` is what the code check runs: your test command, or leave the line out
+  to skip it.
+- The third tells OpenFlask to use that folder.
+- `mirror` copies your repository into the `openflask` folder. Agents work on that copy and never touch yours.
+
+Restart with Ctrl+C and `npm start`, then ask in the chat: *"In web-app, …"*. When the task is ready, bring its branch
+into your repository:
+
+```bash
+cd ~/code/web-app
+git fetch ~/openflask/.factory/mirrors/web-app.git 'refs/heads/flask/*:refs/remotes/openflask/*'
+git log -p --remotes=openflask --not main
+```
+
+These commands assume your repository's main branch is called `main`; use its name if it differs.
+
+The copy does not follow your repository. To give agents your latest commits, update it from the `openflask` folder:
+
+```bash
+git --git-dir .factory/mirrors/web-app.git fetch ~/code/web-app main:main     # your repository's main branch
+```
+
+`npm run flask -- …` is the administrator's tool, run inside the `openflask` folder on the Cloud Backend. The `flask`
+command is the [CLI Client](/client/introduction), which developers install on their own machines.
 
 ## After Your First Session
 
@@ -65,10 +110,10 @@ If something does not work, start with [Troubleshooting](/dashboard/troubleshoot
 ## Next Steps
 
 <CardGroup cols={2}>
-  <Card title="Live" icon="table-columns" href="/dashboard/live">
-    Follow every task on the board.
+  <Card title="Perform a Coding Task" icon="list-check" href="/use-cases/task">
+    Plan first, fix bugs, ask for changes and merge: everything you can do with a task.
   </Card>
-  <Card title="Install the CLI Client" icon="terminal" href="/client/install">
+  <Card title="Install CLI Client" icon="terminal" href="/client/install">
     Send work from your terminal or your coding agent.
   </Card>
 </CardGroup>

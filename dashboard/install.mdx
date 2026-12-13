@@ -1,22 +1,33 @@
 ---
 title: "Install Dashboard"
-description: "Install, run, update or remove the Dashboard and the Cloud Backend that serves it."
+description: "Install, run, update or remove the Dashboard and the Cloud Backend that serves it, on your own machine."
 icon: rocket
 ---
 
 ## Quick Start
 
-The Dashboard comes with the Cloud Backend. Install both and start them with one command:
+The Dashboard comes with the Cloud Backend. Install both on your machine and start them with one command:
 
 ```bash
 git clone https://github.com/embleo/openflask.git && cd openflask && npm start
 ```
 
-`npm start` asks for your model key, prepares everything it needs and opens the Dashboard at
-[http://127.0.0.1:4141](http://127.0.0.1:4141). The first start takes a few minutes, mostly building the agents'
-image. Then follow [First Time Setup](/dashboard/first-time-setup).
+`npm start` asks for your model key and prepares everything it needs: a database, the Temporal workflow engine and the
+agents' container image, all in Docker. The first start takes a few minutes, mostly building that image. When it
+prints `Ready.`, it opens the Dashboard at [http://127.0.0.1:4141](http://127.0.0.1:4141). Then follow
+[First Time Setup](/dashboard/first-time-setup).
 
-For a step-by-step first task, see the [Quick Start](/quickstart).
+{/* Screenshot: the terminal after npm start: Checking this machine, Settings, Database and Temporal, Building, Sandbox
+image, Practice repository and Web chat ticked off, ending in "Ready." with the Dashboard address. */}
+
+There is no sign-in on your machine: you are the only user. If a step fails, see
+[Troubleshooting](/dashboard/troubleshooting).
+
+<Tip>
+  Prefer to be guided? Give your coding agent this sentence instead: *"Install OpenFlask on this machine from
+  https://github.com/embleo/openflask, following its guided install."* It checks your machine and walks you through
+  the same steps. You paste the key yourself.
+</Tip>
 
 ## Choose How to Install
 
@@ -27,8 +38,19 @@ For a step-by-step first task, see the [Quick Start](/quickstart).
 
 ## Verify Prerequisites
 
-Install [Docker](https://docs.docker.com/get-docker/), [Node.js](https://nodejs.org) 22 or later and git, on Linux or
-macOS. On Windows, use WSL. Then check that each is available and Docker is running:
+You need:
+
+- [Docker](https://docs.docker.com/get-docker/), running
+- [Node.js](https://nodejs.org) 22 or later, and git
+- Linux or macOS. On Windows, use WSL
+- An API key for a model provider. The first start asks for the key your agents' configuration names: the
+  configuration that comes with OpenFlask names [DeepSeek's](https://platform.deepseek.com/api_keys). To use another
+  provider, see [Models](/config/models)
+
+The web chat needs [OpenCode](https://opencode.ai). If you don't have it, `npm start` downloads it into the `openflask`
+folder; nothing is installed elsewhere.
+
+Check that each tool is available and Docker is running:
 
 ```bash
 docker info
@@ -39,9 +61,22 @@ git --version
 ## Run the Dashboard Again
 
 Keep the terminal that runs `npm start` open while you use the Dashboard. Press Ctrl+C to stop it. To start again, run
-`npm start` in the `openflask` folder.
+`npm start` in the `openflask` folder: your tasks are kept. The database and Temporal keep running in Docker until you
+run `docker compose down`.
 
-To start without opening a browser, such as on a server, run `BROWSER=none npm start`.
+## Ports, Logs and Options
+
+| Part | Address |
+|---|---|
+| Dashboard, REST API and MCP server | [http://127.0.0.1:4141](http://127.0.0.1:4141) |
+| Web chat | Port 4143, shown inside the Dashboard's Chat panel |
+| Temporal UI, the workflow engine's own interface | [http://localhost:8233](http://localhost:8233) |
+| MySQL | `127.0.0.1:3307` |
+
+- Logs are in `.factory/logs/`.
+- `BROWSER=none npm start` does not open the Dashboard, such as on a server.
+- `npm start -- --env .env.test` uses another settings file.
+- If a port is taken, `npm start` says which and stops before changing anything.
 
 ## Update the Dashboard
 
@@ -70,7 +105,7 @@ Then delete the `openflask` folder. To free the disk space of the agents' images
 
 <CardGroup cols={2}>
   <Card title="First Time Setup" icon="wand-magic-sparkles" href="/dashboard/first-time-setup">
-    Sign in, connect your accounts and start a first task.
+    Run your first task, read the code it wrote, and use your own repository.
   </Card>
   <Card title="Troubleshooting" icon="life-ring" href="/dashboard/troubleshooting">
     Fix problems with starting, ports and sign-in.
