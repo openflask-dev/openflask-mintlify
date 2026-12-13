@@ -1,0 +1,108 @@
+---
+title: "Your Team's Standards as a Skill"
+description: "Write your team's conventions once as a skill, give it to the builder and the reviewer, and pin shared skill packages to a commit."
+icon: book
+---
+
+If you find yourself writing the same instruction in every task, such as how your team names things or handles
+errors, it belongs in a skill. A skill is a `SKILL.md` file that agents follow. Give it to the builder so the code
+follows it, and to the reviewer so the review checks it.
+
+## What's in the Box
+
+| File | What It Does |
+|---|---|
+| `skills/house-style/SKILL.md` | Your team's conventions |
+| `agents/builder.yaml`, `agents/reviewer.yaml` | Your copies of the shipped agents, with the skill added |
+| `skills/acme-shared.yaml` | Optional: a shared skill package, pinned to a commit |
+
+## How It Works
+
+```mermaid
+flowchart LR
+  skill["skills/house-style/SKILL.md"] --> image["Your folder's sandbox image"]
+  pkg["Pinned skill package"] --> image
+  image --> builder[Builder]
+  image --> reviewer[Reviewer]
+```
+
+Skills are built into the agents' image, so every agent uses the same version, on the backend and in
+[local jobs](/client/local-jobs). An agent names the skills it follows in its wrapper, and OpenFlask does not start if
+an agent names a skill that is not installed.
+
+## The Skill
+
+```markdown .flask/acme/skills/house-style/SKILL.md
+---
+name: House style
+description: How the Acme web team writes TypeScript, names things and handles errors.
+---
+
+# House Style
+
+- Name files in kebab-case, and React components in PascalCase.
+- Return errors as `Result<T, AppError>` from services. Throw only in route handlers.
+- Every public function has a test in the same folder, named `<file>.test.ts`.
+- Dates are UTC in the database and in the API. Format them only in the UI.
+- Never log request bodies: they hold personal data.
+```
+
+The folder's name, `house-style`, is the skill's id. `name` and `description` are what the Dashboard shows.
+
+## Give It to the Agents
+
+Copy the shipped builder and reviewer, and add the skill to each:
+
+```bash
+mkdir -p .flask/acme/agents
+cp .flask/default/agents/builder.yaml .flask/default/agents/reviewer.yaml .flask/acme/agents/
+```
+
+```yaml .flask/acme/agents/reviewer.yaml
+prototype: reviewer
+model: deepseek/deepseek-v4-pro
+skills:
+  - code-review
+  - codebase-design
+  - house-style                   # added
+# ...the rest as shipped
+```
+
+Do the same in `builder.yaml`. Your copies replace the shipped files whole, so compare them with the shipped ones after
+each upgrade.
+
+## Pin a Shared Skill Package
+
+Skills shared across teams live in a repository. Pin it to a full commit, so every agent works from the same version
+until you change it:
+
+```yaml .flask/acme/skills/acme-shared.yaml
+repo: acme/engineering-skills
+ref: 5863806dd4e15c63174bee4e7515a4256792ecfa    # a full commit sha, not a branch
+paths: [typescript, testing]                     # folders under its skills/ tree
+```
+
+Every folder under those paths that holds a `SKILL.md` is one skill. A skill of your own with the same id replaces a
+downloaded one. Give the file a name of its own: a file named like a shipped one, such as `engineering.yaml`, replaces
+the shipped package and the skills it brings.
+
+## Run It
+
+<Steps>
+  <Step title="Restart">
+    Run `npm start`. It rebuilds your folder's sandbox image, `factory-sandbox:dev-acme`, with the skills in it.
+  </Step>
+  <Step title="Check It">
+    Open [Skills](/dashboard/skills): **House style** is listed, used by the builder and the reviewer.
+  </Step>
+  <Step title="Share It With Developers">
+    Developers run `flask standards refresh` and `flask setup`, so local jobs follow it too.
+  </Step>
+</Steps>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Skills" icon="book" href="/config/skills">Skill packages and skills of your own.</Card>
+  <Card title="Agents" icon="robot" href="/config/agents">Giving skills to agents.</Card>
+</CardGroup>

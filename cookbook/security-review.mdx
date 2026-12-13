@@ -1,0 +1,157 @@
+---
+title: "Add a Security Review Step"
+description: "Add a new agent role that reviews every change for security only, wire it into the pipeline after the normal review, and show it on the board."
+icon: shield-halved
+---
+
+Add a second, independent review to every task: a security reviewer with its own instructions, its own model and its
+own budget, that runs after the normal review approves. A change reaches **Ready** only when both reviewers approve.
+
+## What's in the Box
+
+| File | What It Does |
+|---|---|
+| `agents/security.yaml` | The new role's wrapper: model, budget, limits, read-only |
+| `agents/prototypes/security.md` | The role's instructions: what to look for, how to report |
+| `pipelines/standard.yaml` | Your copy of the standard pipeline, with a `security-review` step |
+| `factory.yaml` | The board, with the new step in the Review column |
+
+All four go in your [configuration folder](/config/overview#where-it-lives), here `.flask/acme/`.
+
+## How It Works
+
+```mermaid
+flowchart LR
+  build[Build] -->|done| check[Check code]
+  check -->|pass| review[Review]
+  check -->|fail, up to 3| build
+  review -->|changes, up to 2| build
+  review -->|approve| sec[Security review]
+  sec -->|changes, once| build
+  sec -->|approve| ready([Ready])
+```
+
+A role is defined by its agent files, so adding `security.yaml` with `prototype: security` creates a new role. The
+worker starts a queue for it, with its own concurrency limit.
+
+## The Agent
+
+```yaml .flask/acme/agents/security.yaml
+prototype: security                # the role's name, and its instructions' file name
+model: deepseek/deepseek-v4-pro    # any model listed in factory.yaml
+shell: false                       # it reads; it never runs commands
+skills: [code-review]
+timeout: 1 hour
+budgetUsd: 1                       # the most one review may spend
+maxConcurrent: 2                   # at most two security reviews at once
+maxIterations: 60
+env:                               # environment variables that override these per deployment
+  maxConcurrent: FACTORY_MAX_SECURITY
+  budgetUsd: FACTORY_BUDGET_SECURITY_USD
+  maxIterations: FACTORY_MAX_ITERATIONS_SECURITY
+label: Security
+color: "#cf222e"
+```
+
+```markdown .flask/acme/agents/prototypes/security.md
+---
+description: Reviews a diff for security problems only. Read-only.
+mode: primary
+permissions:
+  - { action: "*", resource: "*", effect: deny }
+  - { action: read, resource: "*", effect: allow }
+---
+
+You review a change for security only. Correctness, style and design were reviewed already.
+
+Look for:
+- injection: SQL, shell commands, paths and templates built from input;
+- authentication and authorization checks that are missing or can be skipped;
+- secrets, tokens or personal data written to logs, errors or responses;
+- unsafe deserialization, and new dependencies with known problems.
+
+Report "approve" when you find nothing that should block the change. Otherwise report "changes", with one finding per
+problem: the file and line, what an attacker could do, and the fix.
+```
+
+## The Pipeline
+
+Copy the shipped pipeline, then add the step and change two transitions:
+
+```bash
+cp .flask/default/pipelines/standard.yaml .flask/acme/pipelines/standard.yaml
+```
+
+```yaml .flask/acme/pipelines/standard.yaml
+nodes:
+  # build, check-code, review, handoff and the end steps stay as shipped
+  security-review:
+    type: agent
+    role: security
+    session: fresh
+    outcomes: [approve, changes]
+    commit: false
+    prompt: |
+      Review the change on branch {branch} against {baseBranch}, for security only. The diff is in
+      .flask-job/security-review/{visit}/diff.patch and the request is in .flask-job/task.md.
+    display: { name: "Security review", description: "A second agent checks the diff for security problems." }
+
+transitions:
+  # ...the shipped transitions, except review → ready, which becomes:
+  - { from: review, on: approve, to: security-review }
+  - { from: security-review, on: approve, to: ready }
+  - { from: security-review, on: changes, to: build, max: 1, exhausted: handoff, label: security findings }
+```
+
+Your `standard.yaml` replaces the shipped one whole, so every task gets the security review. To offer it only on
+request, name the file `secure.yaml` instead and add `secure` to the `choices` of the triggers that should offer it.
+See [Triggers](/config/triggers#which-pipelines-can-be-asked-for).
+
+## The Board
+
+A step in no column gets a column of its own. To show it in the Review column, write the board in your settings:
+
+```yaml .flask/acme/factory.yaml
+board:
+  columns:
+    - { label: Plan, stages: [triage, plan] }
+    - { label: Build, stages: [build, resolve] }
+    - { label: Review, stages: [check-code, check-branch, review, security-review, merge, handoff] }
+    - { label: Taken over, outcomes: [taken-over, blocked] }
+    - { label: Ready, outcomes: [ready] }
+    - { label: History, outcomes: [done, unchanged, failed, rejected, cancelled, stopped], pr: [merged, closed], show: false }
+```
+
+## Run It
+
+<Steps>
+  <Step title="Restart">
+    Run `npm start`. Instructions are built into the agents' image, so it builds an image for your configuration
+    folder, `factory-sandbox:dev-acme`, the first time.
+  </Step>
+  <Step title="Check the Pipeline">
+    Open [Pipelines](/dashboard/pipelines): the new step sits between Review and Ready. [Agents](/dashboard/agents)
+    lists the Security role with its limits.
+  </Step>
+  <Step title="Try It">
+    ```bash
+    flask start web-app "Add a search endpoint that filters products by name"
+    ```
+    The task's details show the security review as its own step, with its findings and cost.
+  </Step>
+</Steps>
+
+## Extend It
+
+- **Another model**: set a different `model` in `security.yaml`, so the second review is not the same model again.
+  See [Mix Models Across Steps](/cookbook/mix-models).
+- **Your own rules**: put your company's security standards in a [skill](/cookbook/team-skill) and add it to `skills`.
+- **Only where it matters**: keep the shipped `standard` and run `secure` with a label, such as `flask:secure` on an
+  issue.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Pipelines" icon="diagram-project" href="/config/pipelines">Every step, outcome and transition setting.</Card>
+  <Card title="Agents" icon="robot" href="/config/agents">Every agent setting.</Card>
+</CardGroup>

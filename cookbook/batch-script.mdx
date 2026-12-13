@@ -1,0 +1,116 @@
+---
+title: "Start Tasks From a Script"
+description: "Start one task per line of a file through the REST API, spread their starts over the night, and collect every result in a table."
+icon: list
+---
+
+Some work comes as a list: rename a deprecated call in twelve services, add a health endpoint everywhere, fix the
+findings of an audit. This script starts one task per line of a file, spreads the starts out so they don't all run at
+once, and prints a table of results when they finish.
+
+## What's in the Box
+
+| File | What It Does |
+|---|---|
+| `tasks.txt` | One task per line: the repository id, a tab, the request |
+| `start-tasks.sh` | Starts each task, at a later time if you ask |
+| `results.sh` | Prints each task's outcome, pull request and cost |
+
+## How It Works
+
+```mermaid
+sequenceDiagram
+  participant S as start-tasks.sh
+  participant API as OpenFlask REST API
+  participant Q as Queue
+  S->>API: POST /v1/jobs with startIn: 0m, 10m, 20m, ...
+  API->>Q: waits until each start time
+  Q->>Q: starts each task on time
+  S->>API: results.sh: GET /v1/jobs/{id}/result for each
+```
+
+With `startIn`, a task waits in the [Queue](/dashboard/queue) until its time, and nothing is spent until then.
+
+## The Task List
+
+```text tasks.txt
+web-app	Replace every call to legacyFetch with fetchJson from src/http. Keep the behaviour the same.
+billing	Replace every call to legacyFetch with fetchJson from src/http. Keep the behaviour the same.
+api	Replace every call to legacyFetch with fetchJson from src/http. Keep the behaviour the same.
+```
+
+Each line is a repository id from `GET /v1/projects`, a tab, and the request.
+
+## Start the Tasks
+
+```bash start-tasks.sh
+#!/usr/bin/env bash
+# Usage: OPENFLASK_URL=... OPENFLASK_TOKEN=... ./start-tasks.sh tasks.txt
+set -euo pipefail
+gap=10                                    # minutes between starts
+i=0
+while IFS=$'\t' read -r project prompt; do
+  [ -z "$project" ] && continue
+  body=$(jq -n --arg p "$project" --arg q "$prompt" --arg s "$((i * gap))m" \
+    '{project: $p, prompt: $q} + (if $s == "0m" then {} else {startIn: $s} end)')
+  curl -sf -X POST "$OPENFLASK_URL/v1/jobs" \
+    -H "Authorization: Bearer $OPENFLASK_TOKEN" -H "Content-Type: application/json" -d "$body" \
+    | jq -r --arg p "$project" '"\(.jobId)\t\($p)"' >> jobs.txt
+  i=$((i + 1))
+done < "$1"
+echo "Started $i tasks; job ids are in jobs.txt"
+```
+
+## Collect the Results
+
+```bash results.sh
+#!/usr/bin/env bash
+# Usage: OPENFLASK_URL=... OPENFLASK_TOKEN=... ./results.sh
+while IFS=$'\t' read -r job project; do
+  status=$(curl -sf "$OPENFLASK_URL/v1/jobs/$job" -H "Authorization: Bearer $OPENFLASK_TOKEN" | jq -r .workflowStatus || true)
+  case "$status" in
+    "")      printf '%s\t%s\twaiting\n' "$job" "$project" ;;      # still in the Queue
+    RUNNING) printf '%s\t%s\trunning\n' "$job" "$project" ;;
+    *)       curl -sf "$OPENFLASK_URL/v1/jobs/$job/result" -H "Authorization: Bearer $OPENFLASK_TOKEN" \
+               | jq -r --arg j "$job" --arg p "$project" '"\($j)\t\($p)\t\(.status)\t\(.prUrl // "-")\t$\(.costUsd)"' ;;
+  esac
+done < jobs.txt | column -t -s $'\t'
+```
+
+```text
+job-77d2e410  web-app  ready      https://github.com/acme/web-app/pull/431  $0.214
+job-5c21e0a9  billing  ready      https://github.com/acme/billing/pull/88   $0.087
+job-a91f03c2  api      running
+```
+
+## Run It
+
+<Steps>
+  <Step title="Create a Token">
+    Create one in your account. See [Configure Your Account](/client/account#create-an-access-token).
+  </Step>
+  <Step title="Start Them">
+    ```bash
+    export OPENFLASK_URL=https://openflask.acme.com OPENFLASK_TOKEN=...
+    ./start-tasks.sh tasks.txt
+    ```
+  </Step>
+  <Step title="Check In the Morning">
+    Run `./results.sh`, or watch them on [Live](/dashboard/live) and [Queue](/dashboard/queue).
+  </Step>
+</Steps>
+
+## Extend It
+
+- **Change your mind**: a waiting start can be moved or taken back with `flask reschedule` and `flask unschedule`, or
+  in the Queue.
+- **Limits**: a person may have up to 20 waiting starts, at most 30 days ahead.
+- **Cap the batch's spending**: lower `FACTORY_MAX_BUILDERS` for the night, so the tasks queue for builders instead of
+  running all at once. See [Budgets](/config/budgets).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Start a Job" icon="code" href="/api/start-job">The request, with every field.</Card>
+  <Card title="One-Time Automations" icon="clock" href="/automations/one-time">Starting tasks later.</Card>
+</CardGroup>

@@ -1,0 +1,112 @@
+---
+title: "Plan Before Building"
+description: "Send large issues to a planner first, approve or correct the plan with a comment, and build approved plans automatically where you trust them."
+icon: map
+---
+
+For large or vague work, a plan is cheaper to correct than code. Route issues with a label to the `plan` pipeline, let
+a person approve or correct the plan with one comment, and, for repositories where you trust the planner, build every
+plan as soon as it is proposed.
+
+## What's in the Box
+
+| File | What It Does |
+|---|---|
+| `triggers/issue-tracker.yaml` | Sends issues labelled `epic` to the plan pipeline |
+| `triggers/build-plan.yaml` | Optional: builds a plan by itself, on chosen repositories |
+
+## How It Works
+
+```mermaid
+flowchart LR
+  issue["Issue labelled flask and epic"] --> plan[Planner writes a plan]
+  plan --> wait([Waits for a person])
+  wait -->|"/flask go ahead"| build[Build, check, review]
+  wait -->|"/flask go ahead, but ..."| build
+  plan -.->|"build-plan trigger"| build
+  build --> ready([Ready])
+```
+
+The `plan` pipeline never changes the repository. The planner posts the plan on the issue, with the goal, the steps,
+the files they touch and how to tell it is done, and the task waits. A `/flask` comment answers it: the plan is built
+as a follow-up, with your corrections.
+
+## Route Issues by Label
+
+Copy the shipped issue trigger and add a label that picks the plan:
+
+```yaml .flask/acme/triggers/issue-tracker.yaml
+on: issue.labeled
+pipeline: standard
+choices: [plan, bugfix]
+byLabel: { bug: bugfix, epic: plan }      # flask + epic runs the plan pipeline
+display:
+  name: Issue tracker
+  description: "Label an issue flask and a task starts for it."
+  behavior: "Starts one task for the labelled issue. An issue also labelled epic is planned first."
+```
+
+Your file replaces the shipped one whole, so keep its `choices`. The `flask:plan` label asks for the plan pipeline by
+name too, without the change.
+
+## Approve or Correct the Plan
+
+Comment on the issue:
+
+```text
+/flask go ahead
+```
+
+```text
+/flask go ahead, but keep the old endpoint for one release
+```
+
+The plan is built on the same branch and pull request, through the usual checks and review.
+
+## Build Plans Automatically
+
+Where you trust the planner, skip the wait. This trigger builds every proposed plan on the repositories it names:
+
+```yaml .flask/acme/triggers/build-plan.yaml
+on: task.plan-proposed
+repositories: [web-app]           # only these repositories
+takes: job                        # it continues the task that proposed the plan
+pipeline: standard
+instructions: The plan is approved as written. Build it.
+display:
+  name: Build the plan
+  description: Builds every plan on web-app as soon as it is proposed.
+  behavior: Starts a follow-up that builds the plan.
+```
+
+You still get the plan step: the builder starts from an agreed approach, and the plan is on the issue for anyone to
+read later.
+
+## Run It
+
+<Steps>
+  <Step title="Restart">
+    Run `npm start`, then open [Pipelines](/dashboard/pipelines) to see the new label and trigger drawn.
+  </Step>
+  <Step title="Label an Issue">
+    Write an issue for a large change and add `flask` and `epic`. Within about 30 seconds the planner starts, and the
+    plan appears on the issue.
+  </Step>
+  <Step title="Answer It">
+    Comment `/flask go ahead`, and follow the build on [Live](/dashboard/live).
+  </Step>
+</Steps>
+
+## Extend It
+
+- **From the terminal**: `flask start web-app "..." --pipeline plan`.
+- **From the chat**: ask *"plan it first"*.
+- **Split instead of plan**: for work that breaks into steps, a [workstream](/cookbook/feature-overnight) builds each
+  sub-issue into one pull request.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Ask for a Plan" icon="map" href="/use-cases/plan-first">How people use plans day to day.</Card>
+  <Card title="Triggers" icon="bolt" href="/config/triggers">Labels, choices and task events.</Card>
+</CardGroup>

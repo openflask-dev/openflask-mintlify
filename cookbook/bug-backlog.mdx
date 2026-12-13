@@ -1,44 +1,124 @@
 ---
 title: "Clear the Bug Backlog"
-description: "Label the bugs on Friday. On Monday, merge what passed."
+description: "Run the bugfix pipeline on a backlog of labelled issues: triage reproduces each report first, builders fix real bugs with a test, and limits keep the spending in check."
+icon: bug
 ---
 
-## The Challenge
+Label the bugs on Friday; on Monday, merge what passed. The shipped `bugfix` pipeline starts with a triage agent that
+tries to reproduce each report. Real bugs are fixed with a test that fails without the fix. Reports that are not bugs
+end with an explanation, and unclear ones go to a person.
 
-Dozens of small bugs nobody has time for, some of which may not be bugs at all.
+## What's in the Box
 
-## What You Get
+| File | What It Does |
+|---|---|
+| `pipelines/bugfix.yaml` | Shipped: triage, then build, check and review |
+| `triggers/issue-tracker.yaml` | Shipped: an issue labelled `flask` and `bug` runs `bugfix` |
+| `triggers/bug-confirmed.yaml` | Shipped: a request for reports a person already confirmed |
+| `.env` | Limits on how many agents work at once |
 
-Each bug reproduced first. Real bugs fixed with a test, checked and reviewed, each in its own pull
-request. Reports that are not bugs closed out with an explanation. Anything unclear handed back to a person.
+## How It Works
 
-## Set It Up
+```mermaid
+flowchart LR
+  issue["Issue labelled flask and bug"] --> triage[Triage reproduces it]
+  triage -->|bug| build[Build: failing test first, then the fix]
+  triage -->|expected| unchanged([Unchanged: explained])
+  triage -->|unclear| handoff[Handoff] --> person([Taken over])
+  build --> check[Check code] --> review[Review] --> ready([Ready])
+```
+
+Triage notes how to reproduce the bug and where the cause is. The builder reads them, writes a test that fails because
+of the bug, and makes it pass with the smallest change. The reviewer checks that the test fails without the fix.
+
+## The Pipeline, as Shipped
+
+```yaml .flask/default/pipelines/bugfix.yaml
+entry: triage
+nodes:
+  triage:
+    type: agent
+    role: triage                     # shell: true, so it can run the code to reproduce
+    outcomes: [bug, expected, unclear]
+    commit: false
+  build:
+    type: agent
+    role: builder
+    outcomes: [done, blocked, nothing]
+    commit: true
+  # check-code, review, handoff and the end steps as in the standard pipeline
+transitions:
+  - { from: triage, on: bug, to: build }
+  - { from: triage, on: expected, to: unchanged, label: expected behaviour }
+  - { from: triage, on: unclear, to: handoff }
+  - { from: build, on: done, to: check-code }
+  # ...
+```
+
+## Pick the Pipeline With Labels
+
+The shipped issue trigger maps the `bug` label:
+
+```yaml .flask/default/triggers/issue-tracker.yaml
+on: issue.labeled
+pipeline: standard
+choices: [plan, bugfix]
+byLabel: { bug: bugfix }          # flask + bug runs bugfix
+```
+
+| Labels | What Runs |
+|---|---|
+| `flask` and `bug` | `bugfix`: triage judges whether it is a bug |
+| `flask:bugfix` | `bugfix`, by name |
+
+For a report a person already confirmed, the `bug-confirmed` request tells triage not to judge it, only to reproduce
+and document it. It is offered from the CLI, the chat and the Dashboard:
+`flask start web-app "..." --pipeline bug-confirmed`.
+
+Your tracker uses another label for bugs? Copy the file and change `byLabel`, such as `{ defect: bugfix }`.
+
+## Keep a Big Batch Under Control
+
+Fifty labelled bugs start fifty tasks. Limit how many agents of each role work at once, and what each run may spend:
+
+```bash .env
+FACTORY_MAX_TRIAGE=3              # triage agents at once
+FACTORY_MAX_BUILDERS=4            # builders at once
+FACTORY_BUDGET_TRIAGE_USD=1       # the most one triage run may spend
+FACTORY_BUDGET_BUILDER_USD=3      # the most one build run may spend
+```
+
+The rest wait in the [Queue](/dashboard/queue) as **no agent** and start as agents free up. The job budget,
+`limits.jobBudgetUsd` in your [settings](/config/factory), caps each task as a whole. See [Budgets](/config/budgets).
+
+## Run It
 
 <Steps>
-  <Step title="Make Sure Work Starts From Issues">
-    Your administrator turns on [issue intake](/features/issues#turn-it-on).
+  <Step title="Turn On Issue Intake">
+    Set `FACTORY_INTAKE=1` on the backend and restart. See [Issue Intake](/features/issues).
   </Step>
   <Step title="Label the Bugs">
-    Add `flask` to each bug that already has the `bug` label, or add `flask:bugfix`. Each one starts the
-    [bugfix pipeline](/use-cases/task#fix-a-reported-bug).
+    Add `flask` to each issue that already has `bug`. Each starts within about 30 seconds, and its issue shows a status
+    comment.
   </Step>
-  <Step title="On Monday, Merge What Passed">
-    Filter the [Live board](/dashboard/live) or [Streams](/dashboard/streams) to the repository. Merge the **Ready**
-    ones, read the explanations on the **Unchanged** ones, and decide on the **Taken over** ones.
+  <Step title="On Monday, Sort the Results">
+    On [Live](/dashboard/live), merge the **Ready** ones and decide on the **Taken over** ones. In
+    [Streams](/dashboard/streams), filter to the repository to read the explanations on the ones that ended
+    **Unchanged**.
   </Step>
 </Steps>
 
-{/* Screenshot: the Live board on Monday: a full Ready column of bug fixes, two in Taken over, and the History
-filter showing the ones that ended Unchanged. */}
+{/* Screenshot: the Live board on Monday: a full Ready column of bug fixes and two in Taken over. */}
 
 ## Tips
 
 - The better the report, the more likely it is reproduced: steps, expected and actual behaviour, error messages.
-- Many tasks at once spend money at once. Check the [budgets](/config/budgets) and how many builders may work at a
-  time before labelling fifty.
+- For an error from production, paste the stack trace and the request that caused it into the issue. Agents cannot
+  reach your production systems.
 
 ## Related
 
-- [Fix a Reported Bug](/use-cases/task#fix-a-reported-bug)
-- [Issue Intake](/features/issues)
-- [Manage Your Codebase](/use-cases/codebase)
+<CardGroup cols={2}>
+  <Card title="Fix a Reported Bug" icon="bug" href="/use-cases/task#fix-a-reported-bug">Bug fixes, day to day.</Card>
+  <Card title="Pipelines" icon="diagram-project" href="/config/pipelines">Every pipeline setting.</Card>
+</CardGroup>

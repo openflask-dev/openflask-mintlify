@@ -1,0 +1,106 @@
+---
+title: "Start Tasks From GitHub Actions"
+description: "Call the REST API from a workflow: start a task when a release is published, wait for it, and print its pull request."
+icon: github
+---
+
+Any CI system can start work through the REST API with a personal access token. This recipe uses GitHub Actions: when
+a release is published, a task updates the changelog, and the workflow waits for it and prints the pull request.
+
+## What's in the Box
+
+| File | What It Does |
+|---|---|
+| `.github/workflows/changelog.yml` | In your repository: starts the task, waits, prints the result |
+| Two repository secrets | `OPENFLASK_URL` and `OPENFLASK_TOKEN` |
+
+## How It Works
+
+```mermaid
+sequenceDiagram
+  participant GH as GitHub Actions
+  participant API as OpenFlask REST API
+  participant P as Pipeline
+  GH->>API: POST /v1/jobs (project, prompt)
+  API-->>GH: jobId
+  API->>P: build, check, review
+  loop every 30 seconds
+    GH->>API: GET /v1/jobs/{id}
+  end
+  GH->>API: GET /v1/jobs/{id}/result
+  API-->>GH: status, prUrl, costUsd
+```
+
+The token acts as the person who created it, with their role on the repository. The work goes through the same
+checks and review as any other task.
+
+## Set Up the Secrets
+
+<Steps>
+  <Step title="Create a Token">
+    In the Dashboard, open the account menu, then `Configure account`, and create a token named `ci`. See
+    [Configure Your Account](/client/account#create-an-access-token).
+  </Step>
+  <Step title="Add Repository Secrets">
+    In the repository's settings on GitHub, add `OPENFLASK_URL`, such as `https://openflask.acme.com`, and
+    `OPENFLASK_TOKEN`.
+  </Step>
+</Steps>
+
+The runner must reach your backend's address.
+
+## The Workflow
+
+```yaml .github/workflows/changelog.yml
+name: Changelog
+on:
+  release:
+    types: [published]
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Ask OpenFlask
+        env:
+          URL: ${{ secrets.OPENFLASK_URL }}
+          TOKEN: ${{ secrets.OPENFLASK_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          body=$(jq -n --arg tag "$TAG" '{
+            project: "web-app",
+            prompt: ("Update CHANGELOG.md for release " + $tag + ": one line per merged pull request since the previous release, grouped by Added, Changed and Fixed.")
+          }')
+          job=$(curl -sf -X POST "$URL/v1/jobs" -H "Authorization: Bearer $TOKEN" \
+                -H "Content-Type: application/json" -d "$body" | jq -r .jobId)
+          echo "Started $job"
+
+          while [ "$(curl -sf "$URL/v1/jobs/$job" -H "Authorization: Bearer $TOKEN" | jq -r .workflowStatus)" = "RUNNING" ]; do
+            sleep 30
+          done
+
+          curl -sf "$URL/v1/jobs/$job/result" -H "Authorization: Bearer $TOKEN" \
+            | jq -r '"\(.status): \(.prUrl // "no pull request")  ($\(.costUsd))"'
+```
+
+## Run It
+
+Publish a release. The workflow's log shows the job id, then the outcome and the pull request. The task also appears
+on [Live](/dashboard/live), with the token's owner as who asked.
+
+## Extend It
+
+- **Don't wait**: drop the loop, and the workflow ends as soon as the task starts. The pull request arrives anyway.
+- **Start later**: add `"startIn": "2h"` to the body to start outside working hours. See
+  [Start a Job](/api/start-job).
+- **Another pipeline**: add `"pipeline": "plan"` or the id of a [request](/config/triggers#requests) of your own.
+- **The CLI Client instead of curl**: with `OPENFLASK_URL` and `OPENFLASK_TOKEN` set, `flask start web-app "..." --fresh`
+  works in CI. See [Login to Backend](/client/login#sign-in-without-a-browser).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="REST API Reference" icon="code" href="/api/overview">Every request.</Card>
+  <Card title="Start Tasks From a Script" icon="list" href="/cookbook/batch-script">Many tasks at once.</Card>
+</CardGroup>

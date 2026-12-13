@@ -1,47 +1,91 @@
 ---
 title: "Ship a Feature Overnight"
-description: "Hand over a large feature at the end of the day and review one pull request in the morning."
+description: "Turn a parent issue and its sub-issues into one pull request built overnight: the streams settings, the merge into the stream branch, and what pauses a stream."
+icon: moon
 ---
 
-## The Challenge
+A feature too large for one task but clear enough to describe, such as a settings page with its API, storage and
+tests, can be built while you are away. Write a parent issue, split it into sub-issues, and label the parent. Each
+sub-issue is built as an ordinary task, merged into a stream branch, and one pull request waits in the morning.
 
-A feature is too large for one task but clear enough to describe: a new settings page with its
-API, storage and tests. You want it built while you are away, and to review it once.
+## What's in the Box
 
-## What You Get
+| File | What It Does |
+|---|---|
+| `factory.yaml` | The `streams` settings: which pipeline merges each sub-task, and how many sub-issues a stream may have |
+| `pipelines/stream-merge.yaml` | Shipped: merges a sub-task into the stream branch |
 
-Each part built in order, each checked and reviewed on its own, all merged into one branch, and one
-pull request waiting in the morning. If the server restarts during the night, the work carries on where it was.
+## How It Works
 
-## Set It Up
+```mermaid
+flowchart TB
+  parent["Parent issue, labelled flask"] --> s1["Sub-issue 1: task"]
+  s1 -->|ready| m1["stream-merge into the stream branch"]
+  m1 --> s2["Sub-issue 2: task, from the stream branch"]
+  s2 -->|ready| m2["stream-merge"]
+  m2 --> s3["Sub-issue 3: task"]
+  s3 -->|ready| m3["stream-merge"]
+  m3 --> pr(["One pull request: stream branch → base"])
+```
+
+- Sub-issues are built in order. "Blocked by" relations between them set the order.
+- Each sub-task sees the parent issue as background, and starts from the stream branch, so it builds on the ones
+  before it.
+- A stream is a durable workflow: if the backend restarts during the night, it carries on from the sub-issue it was on.
+- The last pull request is yours to review and merge.
+
+## The Settings
+
+```yaml .flask/acme/factory.yaml
+streams:
+  merge: stream-merge             # the pipeline that merges a sub-task into the stream branch
+  maxSubIssues: 20                # a parent with more is refused
+```
+
+Remove the `streams` block to switch workstreams off: a parent issue then starts as an ordinary task.
+
+The shipped `stream-merge` pipeline merges with `method: rebase`, and counts a stream branch without CI as passed,
+since CI usually never starts there.
+
+## What Stops a Stream
+
+| What Happened | What OpenFlask Does |
+|---|---|
+| More than `maxSubIssues` sub-issues, a sub-issue with sub-issues of its own, or one in another repository | Refuses the stream, with a comment on the parent |
+| A sub-task did not end ready or unchanged | Pauses, with a comment on the parent. Fix it with a follow-up or by hand, and the stream continues |
+| A merge into the stream branch did not go through | Pauses the same way |
+
+## Run It
 
 <Steps>
   <Step title="Describe the Feature on a Parent Issue">
-    The goal, the constraints, and what done looks like. Every part of the work sees this as background.
+    The goal, the constraints, and what done looks like.
   </Step>
   <Step title="Split It Into Sub-Issues">
-    One per step, in the order they should be built, each written to make sense on its own: *"Add the settings
-    table"*, *"Add the settings API"*, *"Add the settings page"*. Not sure how to split it? Ask for a
-    [plan](/use-cases/plan-first) first and turn its steps into sub-issues.
+    One per step, each written to make sense on its own: *"Add the settings table"*, *"Add the settings API"*, *"Add
+    the settings page"*. Not sure how to split it? [Plan it first](/cookbook/plan-then-build) and turn the plan's steps
+    into sub-issues.
   </Step>
-  <Step title="Label the Parent Issue">
-    Add `flask` to the parent issue before you leave.
+  <Step title="Start the Stream">
+    Add `flask` to the parent issue, or run `flask stream web-app 412` with the parent's number.
   </Step>
   <Step title="Review in the Morning">
-    Open the pull request from the stream branch. Each sub-issue is closed and links the task that built it.
+    Follow it on [Streams](/dashboard/streams) or with `flask streams`. Each sub-issue links the task that built it.
   </Step>
 </Steps>
 
 {/* Screenshot: the Streams panel in the morning: a stream with all five sub-issues merged and its pull request open. */}
 
-## Tips
+## Extend It
 
-- Keep each sub-issue small enough to review on its own; up to 20 per stream.
-- If one sub-task gets stuck, the stream pauses and comments on the parent. Answer it with a follow-up and it
-  continues.
+- **Work through it yourself**: `flask run --stream 412` runs the same stream as [local jobs](/client/local-jobs) in
+  your own coding agent.
+- **A careful pipeline for each part**: sub-tasks run the usual pipeline, so a
+  [security review](/cookbook/security-review) in your `standard` applies to each of them.
 
 ## Related
 
-- [Workstream Automations](/automations/workstreams)
-- [Ask for a Plan](/use-cases/plan-first)
-- [Execution History](/features/history)
+<CardGroup cols={2}>
+  <Card title="Workstream Automations" icon="layer-group" href="/automations/workstreams">How people use workstreams.</Card>
+  <Card title="Other Settings" icon="gear" href="/config/factory#workstreams">The streams settings.</Card>
+</CardGroup>

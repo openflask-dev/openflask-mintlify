@@ -1,41 +1,109 @@
 ---
 title: "Fix the Build Before Anyone Is Paged"
-description: "When a check fails on a pull request, an agent finds the cause and pushes the fix to the same branch."
+description: "Tune the ci trigger that reads a failed check's log and pushes a fix: how many tries, which checks count, and its own instructions."
+icon: circle-exclamation
 ---
 
-## The Challenge
+OpenFlask's code check runs your quick tests. Everything else, such as integration tests, linters and other
+platforms, is your repository's CI. When one of those checks fails on a pull request OpenFlask opened, the shipped
+`ci` trigger has an agent read the log and push a fix to the same branch. This recipe shows how to tune it.
 
-A pull request passes OpenFlask's quick checks but fails the full CI: an integration test,
-another platform, a linter rule. Someone has to read the log and fix it.
+## What's in the Box
 
-## What You Get
+| File | What It Does |
+|---|---|
+| `triggers/ci.yaml` | Your copy of the shipped CI trigger, with more tries |
+| `triggers/ci-fix.yaml` | Optional: a request with instructions only for CI fixes |
 
-OpenFlask reads the failed check's log and pushes a fix to the same branch, through the usual
-checks and review. If two tries do not fix it, it says "over to you" on the pull request.
+## How It Works
 
-## Set It Up
+```mermaid
+flowchart LR
+  pr["Pull request OpenFlask opened"] --> ci{"Required checks finished"}
+  ci -->|a check failed| fix["Follow-up: read the log, fix the cause"]
+  fix --> checks["Code check and review"]
+  checks --> push["Push to the same branch"]
+  push --> ci
+  ci -->|all passed| done([Done])
+  fix -.->|"tries used up"| person["Comment: over to you"]
+```
+
+- **Required checks decide.** The checks your branch rules require decide; where none are required, any failed check
+  does.
+- **It waits** until those checks have finished.
+- **It stays out of people's work.** Once someone else has pushed to the branch, it does not act, and it never acts on
+  a branch a person gave it to verify.
+- **The agent reads the log** for GitHub Actions. Other CI gives its summary.
+
+## Allow More Tries
+
+The shipped trigger tries twice. Copy it and raise `attempts`:
+
+```yaml .flask/acme/triggers/ci.yaml
+on: ci.failed
+pipeline: followup                # a follow-up on the same branch
+attempts: 3                       # tries per task before "over to you"
+display:
+  name: CI failure
+  description: A required check failed on a pull request OpenFlask opened.
+  behavior: Waits until the checks that count have finished. Stops when someone else has pushed, or after 3 tries.
+```
+
+## Give CI Fixes Their Own Instructions
+
+A CI fix is a follow-up, so it uses the shipped `followup` instructions. To tell the agent more, such as where your
+CI configuration lives, write a request and point the trigger at it:
+
+```yaml .flask/acme/triggers/ci-fix.yaml
+on: asked
+takes: job                        # it continues the task whose check failed
+pipeline: standard
+instructions: |
+  A required CI check failed on this branch. What failed is the request in .flask-job/task.md.
+  Find the cause and fix it in the code, not in the CI configuration under .github/workflows/, unless the
+  workflow itself is wrong. Never skip or delete a test to make it pass.
+display:
+  name: CI fix
+  description: Fixes a failed CI check on the task's branch.
+  behavior: Reads the check's log and fixes the cause on the same branch.
+```
+
+```yaml .flask/acme/triggers/ci.yaml
+on: ci.failed
+pipeline: ci-fix                  # the request above, instead of followup
+attempts: 3
+display:
+  name: CI failure
+  description: A required check failed on a pull request OpenFlask opened.
+  behavior: Fixes it with the ci-fix request, up to 3 times.
+```
+
+## Switch It Off
+
+```yaml .flask/acme/triggers/ci.yaml
+enabled: false
+```
+
+## Run It
 
 <Steps>
-  <Step title="Give the GitHub App Access to Checks">
-    The App needs read access to **Checks** and **Actions**. See [GitHub](/integrations/github).
+  <Step title="Give the GitHub App Access">
+    The App needs **Checks: Read** and **Actions: Read**. See [GitHub](/integrations/github).
   </Step>
   <Step title="Mark the Checks That Matter as Required">
-    In your branch rules on GitHub. Where any are required, only those decide; otherwise any failed check does.
+    In your branch rules on GitHub.
   </Step>
-  <Step title="That's It">
-    It is on by default, for every pull request OpenFlask opened.
+  <Step title="Restart">
+    Run `npm start`, then open [Pipelines](/dashboard/pipelines) to see the trigger drawn.
   </Step>
 </Steps>
 
 {/* Screenshot: a pull request timeline: the failed check, OpenFlask's comment that it is fixing it, the fix commit,
 and the check passing. */}
 
-## Tips
-
-- It leaves branches alone once a person has pushed to them, so it never fights you.
-- Change the number of tries with `attempts` in the `ci` trigger. See [Triggers](/config/triggers).
-
 ## Related
 
-- [Failing Checks Are Fixed for You](/use-cases/codebase#failing-checks-are-fixed-for-you)
-- [GitHub](/integrations/github)
+<CardGroup cols={2}>
+  <Card title="Manage Your Codebase" icon="code-merge" href="/use-cases/codebase#failing-checks-are-fixed-for-you">How CI fixes look day to day.</Card>
+  <Card title="Triggers" icon="bolt" href="/config/triggers#requests">Requests and instructions.</Card>
+</CardGroup>

@@ -1,53 +1,109 @@
 ---
 title: "Let Anyone Ask for a Change"
-description: "A product manager asks in the chat, without a GitHub account. The change gets the same checks and review."
+description: "Open the web chat to product managers and designers without GitHub accounts: Google sign-in, grants in the access file, the chat's model and what it may do."
+icon: comments
 ---
 
-## The Challenge
+Product managers, designers and support leads see small things that need changing: a label, a default, a message.
+Let them ask in the web chat, in plain words. The change goes through the same checks and review as an engineer's, and
+an engineer only looks at a finished pull request.
 
-Product managers, designers and support leads see small things that need changing: a label, a
-default, a message. Each one becomes a ticket in an engineer's queue.
+## What's in the Box
 
-## What You Get
+| File | What It Does |
+|---|---|
+| `.env` | Google sign-in, so people without GitHub accounts can sign in |
+| `access.yaml` | Which repositories each of them may ask for work on |
+| `factory.yaml` | The model the web chat talks with |
+| `triggers/manager.yaml` | Optional: what the web chat may do beyond starting work |
 
-They ask in the web chat, in plain words. The change goes through the same checks and review as an
-engineer's, and an engineer only looks at a finished pull request.
+## How It Works
 
-## Set It Up
+```mermaid
+flowchart LR
+  pm["Product manager, Google account"] --> chat["Web chat"]
+  chat -->|"access.yaml: run on marketing-site"| task["Task: build, check, review"]
+  task --> pr(["Pull request"])
+  pr --> eng["Engineer with Write merges"]
+```
+
+People with a GitHub account get what their GitHub role allows. People without one get what the access file grants
+their email. Merging always needs Write on GitHub, so engineers keep the last word. See
+[ACL Configuration](/config/acl).
+
+## Sign-In for Everyone
+
+```bash .env
+FACTORY_IDENTITY_PROVIDER=google
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+FACTORY_ADMISSION_DOMAINS=acme.com        # everyone with a company Google account
+FACTORY_OWNER_EMAIL=cto@acme.com
+```
+
+With GitHub sign-in, everyone would need a GitHub account. See [Authentication](/backend/authentication).
+
+## Grant Repositories
+
+```yaml .flask/acme/access.yaml
+grants:
+  - person: maria@acme.com                # product manager
+    repos: [web-app, marketing-site]
+    role: run                             # start and follow work
+  - person: tom@acme.com                  # designer
+    repos: [marketing-site]
+    role: run
+  - person: director@acme.com
+    repos: ["*"]
+    role: view                            # see every task, start none
+```
+
+The file is read again whenever it changes, with no restart. Anyone in it who has a GitHub account gets their GitHub
+role instead.
+
+## The Chat's Model and Abilities
+
+The web chat's agent, the manager, only starts and steers work: it has no shell and cannot change files. Give it a
+model that is good at conversation:
+
+```yaml .flask/acme/factory.yaml
+manager:
+  model: anthropic/claude-sonnet-5-5      # listed under models, with its key
+```
+
+The shipped web chat may follow up, stop work and create Linear issues, but not merge:
+
+```yaml .flask/default/triggers/manager.yaml
+on: asked
+provider: manager
+pipeline: standard
+choices: [plan, bugfix]
+can: [followup, stop, issues]
+```
+
+Keep it that way for people outside engineering. See [Lock Down Merging](/cookbook/lock-down-merging).
+
+## Run It
 
 <Steps>
-  <Step title="Let Them Sign In">
-    Use [Authentication](/backend/authentication): everyone with a company address can sign in. With GitHub
-    sign-in, everyone needs a GitHub account.
+  <Step title="Restart">
+    Run `npm start` after changing `.env` or `factory.yaml`.
   </Step>
-  <Step title="Grant Them Repositories">
-    People without a GitHub account get access from your company's access file:
-
-    ```yaml .flask/acme/access.yaml
-    grants:
-      - person: maria@acme.com
-        repos: [web-app, marketing-site]
-        role: run
-    ```
-
-    See [Roles and Permissions](/features/access).
+  <Step title="Ask in the Chat">
+    Maria signs in with her Google account and opens `Chat`: *"On marketing-site, change the pricing page's headline to
+    'Plans for every team'."*
   </Step>
-  <Step title="They Ask in the Chat">
-    *"On marketing-site, change the pricing page's headline to 'Plans for every team'."* See
-    [Chat](/dashboard/chat).
+  <Step title="Review and Merge">
+    An engineer reviews the pull request and merges it.
   </Step>
 </Steps>
 
-{/* Screenshot: the Chat panel with a product manager's request, the assistant starting the task, and the task ready
-with its pull request a few minutes later. */}
-
-## Tips
-
-- Engineers keep the last word: nothing is merged until someone with write access merges it.
-- Start with `view` for people who only want to follow work, and `run` for those who ask for it.
+{/* Screenshot: the Chat panel with a product manager's request, the reply starting the task, and the task ready with
+its pull request a few minutes later. */}
 
 ## Related
 
-- [Chat](/dashboard/chat)
-- [Roles and Permissions](/features/access)
-- [Roles and Permissions](/features/access)
+<CardGroup cols={2}>
+  <Card title="Chat" icon="comments" href="/dashboard/chat">What people can ask for.</Card>
+  <Card title="ACL Configuration" icon="user-lock" href="/config/acl">How access is decided.</Card>
+</CardGroup>

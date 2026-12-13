@@ -471,30 +471,52 @@
             ]
           },
           {
-            "group": "Everyday Development",
+            "group": "Pipelines and Agents",
+            "pages": [
+              "cookbook/security-review",
+              "cookbook/mix-models",
+              "cookbook/plan-then-build",
+              "cookbook/merge-options",
+              "cookbook/bug-backlog"
+            ]
+          },
+          {
+            "group": "Automations",
+            "pages": [
+              "cookbook/auto-merge",
+              "cookbook/review-comments",
+              "cookbook/fix-the-build",
+              "cookbook/dependency-upgrades",
+              "cookbook/vulnerability-remediation",
+              "cookbook/feature-overnight"
+            ]
+          },
+          {
+            "group": "Repositories and Skills",
+            "pages": [
+              "cookbook/custom-sandbox-image",
+              "cookbook/acceptance-tests",
+              "cookbook/team-skill"
+            ]
+          },
+          {
+            "group": "Access and Guardrails",
             "pages": [
               "cookbook/anyone-can-ask",
-              "cookbook/onboard-developer",
-              "cookbook/laptop-to-server",
-              "cookbook/daily-workflow",
-              "cookbook/who-changed-this"
+              "cookbook/lock-down-merging"
             ]
           },
           {
-            "group": "Quality and Maintenance",
+            "group": "API and Integrations",
             "pages": [
-              "cookbook/code-review",
-              "cookbook/fix-the-build",
-              "cookbook/incident-triage",
-              "cookbook/bug-backlog",
-              "cookbook/dependency-upgrades",
-              "cookbook/vulnerability-remediation"
+              "cookbook/github-actions",
+              "cookbook/batch-script",
+              "cookbook/remote-mcp"
             ]
           },
           {
-            "group": "Autonomous Delivery",
+            "group": "Putting It Together",
             "pages": [
-              "cookbook/feature-overnight",
               "cookbook/software-factory"
             ]
           }
@@ -662,11 +684,11 @@
     },
     {
       "source": "/use-cases/laptop-to-server",
-      "destination": "/cookbook/laptop-to-server"
+      "destination": "/client/local-jobs"
     },
     {
       "source": "/use-cases/onboard-developer",
-      "destination": "/cookbook/onboard-developer"
+      "destination": "/client/install"
     },
     {
       "source": "/use-cases/overview",
@@ -674,7 +696,7 @@
     },
     {
       "source": "/use-cases/who-changed-this",
-      "destination": "/cookbook/who-changed-this"
+      "destination": "/features/history"
     },
     {
       "source": "/use-cases/many-repositories",
@@ -775,6 +797,30 @@
     {
       "source": "/dashboard/account",
       "destination": "/client/account"
+    },
+    {
+      "source": "/cookbook/onboard-developer",
+      "destination": "/client/install"
+    },
+    {
+      "source": "/cookbook/laptop-to-server",
+      "destination": "/client/local-jobs"
+    },
+    {
+      "source": "/cookbook/daily-workflow",
+      "destination": "/client/coding-with-openflask"
+    },
+    {
+      "source": "/cookbook/who-changed-this",
+      "destination": "/features/history"
+    },
+    {
+      "source": "/cookbook/code-review",
+      "destination": "/cookbook/security-review"
+    },
+    {
+      "source": "/cookbook/incident-triage",
+      "destination": "/cookbook/bug-backlog"
     }
   ]
 }

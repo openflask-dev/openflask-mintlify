@@ -1,62 +1,133 @@
 ---
 title: "Software Factory"
-description: "Take GitHub issues through development, checks, independent review and merge, with people deciding only what to build and what to approve."
+description: "The whole configuration for taking GitHub issues through planning, development, checks, review, CI fixes and merge, with people deciding only what to build and what to approve."
+icon: industry
 ---
 
 A software factory turns an issue into a tested, reviewed pull request, and merges it when its checks pass. People
-write the issues and decide what to approve; agents build, check and review.
+write issues and decide what to approve; agents triage, plan, build, check, review and fix CI. This recipe puts the
+other recipes together into one configuration folder.
 
-## The Challenge
+## What's in the Box
 
-Most of the work between "we should do this" and "it is merged" is routine: branch, build, run the tests, review, fix
-the review, merge, fix the build. Each step waits for a person who has something more important to do.
+```text
+.flask/acme/                              your configuration repository
+├── factory.yaml                          models, the board, budgets
+├── access.yaml                           people without GitHub
+├── repositories/
+│   ├── acme.yaml                         every repository of the organization
+│   └── web-app.yaml                      protected acceptance tests, setup
+├── triggers/
+│   ├── issue-tracker.yaml                labels pick the pipeline
+│   ├── auto-merge.yaml                   merges trusted repositories by itself
+│   └── review-comments.yaml              every review comment becomes a follow-up
+└── schedules/
+    └── weekly-dependencies.yaml          upkeep
+```
 
-## What You Get
+## How It Works
 
-- **Issues become pull requests**: label an issue and a task starts, with the issue kept up to date.
-- **Bugs are reproduced first**, and fixed with a regression test.
-- **Every change is checked and reviewed** by a second agent before a person sees it.
-- **Failing CI is fixed** on the same branch.
-- **Merging is automatic** in repositories whose checks you trust, and a person's decision everywhere else.
+```mermaid
+flowchart LR
+  issue["Issue labelled flask"] --> route{"Labels"}
+  route -->|bug| triage["Triage reproduces it"] --> build
+  route -->|epic| plan["Plan, approved with /flask go ahead"] --> build
+  route -->|none| build["Build"]
+  build --> check["Code check: protected tests"] --> review["Review"] --> ready(["Ready"])
+  ready -->|"trusted repository"| merge["Merge when CI passes"]
+  ready -->|"other repositories"| person["A person merges"]
+  ci["CI fails on the pull request"] --> build
+  comment["Review comment"] --> build
+```
 
-## Set It Up
+## Turn On Intake
+
+```bash .env
+FACTORY_INTAKE=1                  # start work from labelled issues
+FACTORY_TRACKER=github
+FACTORY_MAX_BUILDERS=6            # how many build at once; the rest wait in the Queue
+```
+
+## Route Issues by Label
+
+```yaml .flask/acme/triggers/issue-tracker.yaml
+on: issue.labeled
+pipeline: standard
+choices: [plan, bugfix]
+byLabel: { bug: bugfix, epic: plan }
+display:
+  name: Issue tracker
+  description: "Label an issue flask and a task starts for it."
+  behavior: "Bugs are reproduced first; epics are planned first; everything else is built."
+```
+
+See [Clear the Bug Backlog](/cookbook/bug-backlog) and [Plan Before Building](/cookbook/plan-then-build).
+
+## Protect What Defines Done
+
+```yaml .flask/acme/repositories/web-app.yaml
+id: web-app
+type: repo
+repoUrl: git@github.com:acme/web-app.git
+checkCommand: npm test
+protectedTestPaths: [tests/acceptance/**]
+environment:
+  setup: npm ci
+```
+
+See [Protect Acceptance Tests](/cookbook/acceptance-tests).
+
+## Close the Loop on Pull Requests
+
+```yaml .flask/acme/triggers/review-comments.yaml
+on: pr.review-commented
+takes: job
+pipeline: standard
+instructions: |
+  A person commented on this task's pull request. Their comment is the new request in .flask-job/task.md.
+  Do what it asks and keep the rest as it is. If it asks nothing, change nothing and say so.
+display:
+  name: Answer review comments
+  description: Every comment on a pull request becomes a follow-up.
+  behavior: Starts a follow-up for each new comment from a person who may run work on the repository.
+```
+
+Failing CI is fixed by the shipped `ci` trigger. See [Fix the Build Before Anyone Is Paged](/cookbook/fix-the-build)
+and [Answer Review Comments Automatically](/cookbook/review-comments).
+
+## Merge Where You Trust the Checks
+
+```yaml .flask/acme/triggers/auto-merge.yaml
+on: task.ready
+repositories: [docs-site, web-app]
+takes: job
+pipeline: merge
+with: { method: squash, withoutCi: refuse }
+display:
+  name: Merge when ready
+  description: Merges docs-site and web-app pull requests once checks and review pass.
+  behavior: Starts the merge pipeline for every ready task on these repositories.
+```
+
+See [Merge Trusted Repositories Automatically](/cookbook/auto-merge).
+
+## Run It
 
 <Steps>
-  <Step title="Turn On Issue Intake">
-    An administrator sets `FACTORY_INTAKE=1` on the backend. See [Issue Intake](/features/issues).
-  </Step>
-  <Step title="Protect Your Acceptance Tests">
-    List the tests that define done in each repository's `protectedTestPaths`, so no agent changes them to make them
-    pass. See [Code Checks](/features/code-checks).
-  </Step>
-  <Step title="Merge When Ready">
-    For repositories whose checks you trust, add an [event automation](/automations/events):
+  <Step title="Keep the Folder in a Repository">
+    Clone your configuration repository into place, and change it with pull requests like any other code:
 
-    ```yaml .flask/acme/triggers/auto-merge.yaml
-    on: task.ready
-    repositories: [web-app]
-    takes: job
-    pipeline: merge
-    display:
-      name: Merge when ready
-      description: Merges web-app pull requests once checks and review pass.
-      behavior: Starts the merge pipeline for every task that ends ready.
+    ```bash
+    git clone git@github.com:acme/openflask-config.git .flask/acme
     ```
   </Step>
-  <Step title="Feed It Issues">
-    Write issues that stand on their own: what should change, how to know it is right, and what must not change. Then
-    label them:
-
-    | Label | Runs |
-    |---|---|
-    | `flask` | Build, check, review |
-    | `flask` and `bug` | Reproduce first, then fix |
-    | `flask:plan` | A plan that waits for your go-ahead |
-    | `flask` on an issue with sub-issues | A workstream: every sub-issue into one pull request |
+  <Step title="Restart and Check">
+    Run `npm start`, then `npm run flask -- doctor`. Open [Pipelines](/dashboard/pipelines) to see every trigger and
+    pipeline drawn.
   </Step>
-  <Step title="Watch It Work">
-    Follow the factory on [Live](/dashboard/live). Your part is the **Taken over** column: tasks that need a person,
-    each with a summary of what was done and what is left.
+  <Step title="Feed It a Small Issue">
+    Write an issue with clear acceptance criteria and label it `flask`. Follow it on [Live](/dashboard/live): your part
+    is the **Taken over** column, where each task waits with a summary of what was done and what is left.
   </Step>
 </Steps>
 
@@ -66,12 +137,12 @@ with its handoff open. */}
 ## Tips
 
 - Start with one repository and a handful of issues, then widen as you trust the checks.
-- Set [Budgets](/config/budgets) and the number of builders before labelling many issues at once.
-- Failing CI fixes are on by default for pull requests OpenFlask opened. See
-  [Fix the Build Before Anyone Is Paged](/cookbook/fix-the-build).
+- Add the [security review](/cookbook/security-review) before you let it merge by itself on repositories that handle
+  customer data.
 
 ## Related
 
-- [Ship a Feature Overnight](/cookbook/feature-overnight)
-- [Clear the Bug Backlog](/cookbook/bug-backlog)
-- [Event Automations](/automations/events)
+<CardGroup cols={2}>
+  <Card title="Extend OpenFlask" icon="puzzle-piece" href="/config/overview">How the configuration folder works.</Card>
+  <Card title="Event Automations" icon="bolt" href="/automations/events">Every task event.</Card>
+</CardGroup>

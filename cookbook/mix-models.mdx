@@ -1,0 +1,148 @@
+---
+title: "Mix Models Across Steps"
+description: "Use a strong model where judgment matters and a cheaper one for the rest: per role, per pipeline step, and for the web chat."
+icon: brain
+---
+
+Every agent role names its model, and every pipeline step can override it. Use that to put a strong model on planning
+and a second review, and a cheaper one on building, without changing how your team asks for work.
+
+## What's in the Box
+
+| File | What It Does |
+|---|---|
+| `factory.yaml` | Lists the models agents may use, and the web chat's model |
+| `agents/planner.yaml` | The planner, on the strong model |
+| `pipelines/careful.yaml` | A pipeline whose second review runs on another provider's model |
+| `.env` | One key per provider |
+
+## How It Works
+
+| Where | Setting | Wins Over |
+|---|---|---|
+| A pipeline step | `model:` on the step | The role's model |
+| An agent role | `model:` in its wrapper | Nothing: every role names one |
+| The web chat | `manager.model` in `factory.yaml` | The first model listed |
+
+Every model an agent uses must be listed in `factory.yaml`, with the environment variable that holds its key.
+
+## The Models
+
+Your list replaces the shipped one, so list every model your agents use, the shipped one included:
+
+```yaml .flask/acme/factory.yaml
+models:
+  deepseek/deepseek-v4-pro:
+    keyEnv: DEEPSEEK_API_KEY
+  anthropic/claude-sonnet-5-5:
+    keyEnv: ANTHROPIC_API_KEY
+
+manager:
+  model: anthropic/claude-sonnet-5-5     # the web chat
+```
+
+```bash .env
+DEEPSEEK_API_KEY=...
+ANTHROPIC_API_KEY=...
+```
+
+DeepSeek, Anthropic, OpenAI and Moonshot are known to the agents' network. For another provider, add its API host to
+the model with `hosts: [api.example.com]`. See [Models](/config/models).
+
+## A Strong Planner
+
+Copy the shipped planner and change its model:
+
+```bash
+mkdir -p .flask/acme/agents
+sed 's#deepseek/deepseek-v4-pro#anthropic/claude-sonnet-5-5#' .flask/default/agents/planner.yaml > .flask/acme/agents/planner.yaml
+```
+
+Every plan is now written by the strong model. Builders, reviewers, triage and handoffs keep the shipped one.
+
+## A Second Opinion From Another Model
+
+Two reviews by the same model tend to miss the same things. In a pipeline, give the second review another model:
+
+```yaml .flask/acme/pipelines/careful.yaml
+entry: build
+onBudgetExhausted: handoff
+useWhen: changes to billing code
+display: { name: "Careful", description: "Two reviews, by two models, before a pull request." }
+
+nodes:
+  build:
+    type: agent
+    role: builder
+    session: continue
+    outcomes: [done, blocked]
+    commit: true
+    tracker: { state: In Progress }
+    prompt: "Do the task in .flask-job/task.md.{protectedNote}"
+  check-code:
+    type: check-code
+  review:
+    type: agent
+    role: reviewer
+    outcomes: [approve, changes]
+    prompt: "Review .flask-job/review/{visit}/diff.patch against .flask-job/task.md."
+  second-review:
+    type: agent
+    role: reviewer
+    model: anthropic/claude-sonnet-5-5     # this step only
+    budgetUsd: 2                           # this step only
+    outcomes: [approve, changes]
+    prompt: "Review .flask-job/second-review/{visit}/diff.patch against .flask-job/task.md. Look for what a first review missed."
+  handoff:
+    type: agent
+    role: handoff
+    outcomes: [done]
+    prompt: "Write the handoff for a person from .flask-job/."
+  ready: { type: terminal, outcome: ready }
+  rejected: { type: terminal, outcome: rejected }
+  taken-over: { type: terminal, outcome: taken-over }
+
+transitions:
+  - { from: build, on: done, to: check-code }
+  - { from: build, on: blocked, to: handoff }
+  - { from: check-code, on: pass, to: review }
+  - { from: check-code, on: fail, to: build, max: 3, exhausted: handoff }
+  - { from: check-code, on: violation, to: rejected }
+  - { from: review, on: approve, to: second-review }
+  - { from: review, on: changes, to: build, max: 2, exhausted: handoff }
+  - { from: second-review, on: approve, to: ready }
+  - { from: second-review, on: changes, to: build, max: 1, exhausted: handoff }
+  - { from: handoff, on: done, to: taken-over }
+```
+
+Offer it by adding `careful` to the `choices` of the triggers that should offer it, then ask for it by name:
+`flask start billing "..." --pipeline careful`, or the `flask:careful` label on an issue.
+
+## Run It
+
+<Steps>
+  <Step title="Restart">
+    Run `npm start`. Changing an agent rebuilds your configuration folder's image.
+  </Step>
+  <Step title="Check the Agents">
+    [Agents](/dashboard/agents) shows each role's model and what it has spent, and the priciest run against its budget.
+  </Step>
+  <Step title="Compare">
+    After a week, compare spending per role on [Agents](/dashboard/agents), and how often the second review sends work
+    back, in the task details.
+  </Step>
+</Steps>
+
+## Extend It
+
+- **Per deployment**: set budgets without editing files, such as `FACTORY_BUDGET_BUILDER_USD`. See
+  [Budgets](/config/budgets).
+- **A cheaper builder for routine work**: give a maintenance pipeline's build step a cheaper `model`, and leave the
+  standard pipeline on the strong one.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Models" icon="brain" href="/config/models">Providers, keys and hosts.</Card>
+  <Card title="Add a Security Review Step" icon="shield-halved" href="/cookbook/security-review">A new role, with its own instructions.</Card>
+</CardGroup>

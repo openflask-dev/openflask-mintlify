@@ -1,0 +1,84 @@
+---
+title: "Connect an Agent Over Remote MCP"
+description: "Point any agent that supports remote MCP at your backend with a token, with no CLI Client to install, and give observers a read-only token."
+icon: plug
+---
+
+The Cloud Backend serves an MCP server at `/v1/mcp`. Any coding agent that supports remote MCP can start, follow and
+change work through it with a personal access token, without installing the CLI Client. It suits machines where you
+can't install software, shared agents, and people who only follow work.
+
+## What's in the Box
+
+| Item | What It Does |
+|---|---|
+| A personal access token | Acts as you. Full, or read only |
+| Your agent's MCP settings | The URL and the `Authorization` header |
+
+## How It Works
+
+```mermaid
+flowchart LR
+  agent["Your coding agent"] -->|"HTTPS + Bearer token"| mcp["Cloud Backend /v1/mcp"]
+  mcp --> tools["delegate, status, wait, result, followup, merge, ..."]
+```
+
+| | Local MCP (`flask mcp`) | Remote MCP (`/v1/mcp`) |
+|---|---|---|
+| Install | The CLI Client | Nothing |
+| Sign-in | Your saved sign-in | A token in the agent's settings |
+| `delegate` | Can continue from the commits in your clone | Always starts a new task |
+| `verify` | Takes your clone's branch | Takes a branch name |
+
+## Connect Your Agent
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http openflask https://openflask.acme.com/v1/mcp \
+      --header "Authorization: Bearer $OPENFLASK_TOKEN"
+    ```
+  </Tab>
+  <Tab title="Cursor">
+    ```json .cursor/mcp.json
+    {
+      "mcpServers": {
+        "openflask": {
+          "url": "https://openflask.acme.com/v1/mcp",
+          "headers": { "Authorization": "Bearer <your token>" }
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Any Other Agent">
+    | Setting | Value |
+    |---|---|
+    | URL | `https://openflask.acme.com/v1/mcp` |
+    | Header | `Authorization: Bearer <your token>` |
+  </Tab>
+</Tabs>
+
+Create the token in your account. See [Configure Your Account](/client/account#create-an-access-token).
+
+## Give Observers a Read-Only Token
+
+A token with `read only` ticked can list, follow and read work, but not start or change it: a lead who wants to ask
+their agent *"what finished on web-app this week?"*, or a dashboard of your own.
+
+| Token | Tools It May Use |
+|---|---|
+| Full | Every tool, within what your role and the `cli` trigger's `can` list allow |
+| Read only | `projects`, `pipelines`, `list`, `status`, `task`, `wait`, `result`, `artifacts`, `queue` |
+
+## Run It
+
+Ask your agent: *"List my OpenFlask tasks that are ready."* It calls `list` and answers with the tasks and their pull
+requests.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="MCP Reference" icon="plug" href="/mcp/overview">Every tool.</Card>
+  <Card title="ACL Configuration" icon="user-lock" href="/config/acl#tokens">What tokens may do.</Card>
+</CardGroup>

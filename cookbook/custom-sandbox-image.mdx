@@ -1,0 +1,109 @@
+---
+title: "Build a Custom Sandbox Image"
+description: "Give agents and the code check the tools a repository needs, such as another language's toolchain, with a sandbox image built on another base."
+icon: box
+---
+
+Agents and the code check run in containers made from the sandbox image, `factory-sandbox:dev`, built on Node.js 22.
+For a repository in another language, or one that needs a tool the image lacks, build an image on another base and
+point the repository at it.
+
+## What's in the Box
+
+| File | What It Does |
+|---|---|
+| `factory-sandbox-python:dev` | A sandbox image built on a Python base |
+| `repositories/data-pipeline.yaml` | A repository that uses it, with its setup command |
+| `factory.yaml` | Optional: the same image for every Python repository found by scanning |
+
+## How It Works
+
+The sandbox image's Dockerfile takes its base image as a build argument, `BASE`. On top of a Debian-based image, it
+installs what agents need: git, common command-line tools, the coding agent and the skills. A repository names
+the image its agents work in, `sandboxImage`, and the image its code check runs in, `gateImage`, which defaults to the
+same.
+
+| Image | Used For |
+|---|---|
+| `sandboxImage` | Every agent step on the repository |
+| `gateImage` | The code check. Defaults to `sandboxImage` |
+
+## Build the Image
+
+From the `openflask` folder:
+
+```bash
+docker build -f src/sandbox/Dockerfile -t factory-sandbox-python:dev --build-arg BASE=python:3.12-slim-bookworm .
+```
+
+OpenFlask ships the same pattern for Rust:
+
+```bash
+docker build -f src/sandbox/Dockerfile -t factory-sandbox-rust:dev --build-arg BASE=rust:slim-bookworm .
+```
+
+If your configuration folder has agents or skills of its own, OpenFlask runs a `factory-sandbox…:dev` image as your
+folder's build of it, such as `factory-sandbox-python:dev-acme`. Build that one too:
+
+```bash
+docker build -f src/sandbox/Dockerfile -t factory-sandbox-python:dev-acme \
+  --build-arg BASE=python:3.12-slim-bookworm --build-arg NAMESPACE=acme .
+```
+
+## Use It in a Repository
+
+```yaml .flask/acme/repositories/data-pipeline.yaml
+id: data-pipeline
+type: repo
+repoUrl: git@github.com:acme/data-pipeline.git
+sandboxImage: factory-sandbox-python:dev
+checkCommand: python -m pytest -q
+environment:
+  setup: pip install -r requirements.txt     # once per sandbox, and before the code check
+  env: { PYTHONDONTWRITEBYTECODE: "1" }
+```
+
+A repository with a `setup` command also gets a prebuilt image: your image with the checkout and setup done, rebuilt
+every 15 minutes when the base branch, the setup command or the image changed. Jobs start from it, so `setup` is quick.
+
+## Use It for Every Repository in a Language
+
+Repositories found by scanning a GitHub organization get settings by their language:
+
+```yaml .flask/acme/factory.yaml
+repoDefaults:
+  python:
+    checkCommand: python -m pytest -q
+    sandboxImage: factory-sandbox-python:dev
+```
+
+## Run It
+
+<Steps>
+  <Step title="Build the Image and Restart">
+    Build it as above, then run `npm start`.
+  </Step>
+  <Step title="Check the Repository">
+    Open [Repos](/dashboard/repos): `data-pipeline` shows the agent image and the code check image.
+  </Step>
+  <Step title="Try a Task">
+    ```bash
+    flask start data-pipeline "Add a test for the CSV loader's handling of empty files"
+    ```
+  </Step>
+</Steps>
+
+`npm start` rebuilds only the shipped image. After upgrading OpenFlask, rebuild your own images with the same commands.
+
+## Extend It
+
+- **A tool on top of the default image**: build a base image of your own, `FROM node:22-bookworm-slim` with the tool
+  installed, then pass it as `BASE` and name the result in `sandboxImage`.
+- **Hosts the tests call**: add them to the repository's `egress`. See [Sandboxes](/features/sandboxes).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Repositories" icon="code-branch" href="/config/repositories">Every repository setting.</Card>
+  <Card title="Code Checks" icon="list-check" href="/features/code-checks">What the code check runs.</Card>
+</CardGroup>
