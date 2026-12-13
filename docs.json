@@ -50,8 +50,7 @@
             "pages": [
               "introduction",
               "quickstart",
-              "system-overview",
-              "concepts"
+              "system-overview"
             ]
           },
           {
@@ -601,7 +600,7 @@
     },
     {
       "source": "/glossary",
-      "destination": "/concepts#other-names-you-may-meet"
+      "destination": "/system-overview#other-names-you-may-meet"
     },
     {
       "source": "/api/job-ticket",
@@ -609,7 +608,7 @@
     },
     {
       "source": "/outcomes",
-      "destination": "/concepts#outcomes"
+      "destination": "/system-overview#outcomes"
     },
     {
       "source": "/integrations/gitlab",
@@ -826,6 +825,10 @@
     {
       "source": "/automations/workstreams",
       "destination": "/use-cases/workstreams"
+    },
+    {
+      "source": "/concepts",
+      "destination": "/system-overview"
     }
   ]
 }

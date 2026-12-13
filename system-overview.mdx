@@ -1,24 +1,12 @@
 ---
 title: "System Overview"
-description: "See the three pieces of OpenFlask, what each one does, and how a task moves through them."
+description: "How a task moves through the Dashboard, the CLI Client and the Cloud Backend, and the concepts the rest of the documentation builds on."
 ---
 
-OpenFlask has three pieces: the Dashboard, the CLI Client and the Cloud Backend. The Dashboard and the Cloud Backend
-are installed together, on your machine or on a server of your own. The CLI Client is installed on each developer's
-machine and talks to that backend.
+The [Introduction](/introduction) names OpenFlask's three pieces: the Dashboard, the CLI Client and the Cloud Backend.
+This page explains how work moves through them, and the ideas the rest of the documentation builds on.
 
-## The Three Pieces
-
-| Piece | What It Does | Who Uses It | Where It Runs |
-|---|---|---|---|
-| **Dashboard** | Shows every task on a live board, with the web chat, history, schedules and how OpenFlask is configured | Everyone your sign-in admits | Your browser. The Cloud Backend serves it on port 4141 |
-| **CLI Client** | Gives you the `flask` command and an MCP server for your coding agent, and runs local jobs | Developers | Each developer's machine |
-| **Cloud Backend** | Runs pipelines: agents in containers, code checks, reviews and pull requests. Serves the REST API and the MCP server, and keeps the record of every task | Administrators set it up; everyone uses it through the other two | Your machine (see [Install Dashboard](/dashboard/install)), or a server of your own |
-
-"Cloud" means the backend runs on a server instead of on your laptop. OpenFlask has no hosted service: you run the
-backend yourself.
-
-## How They Work Together
+## How a Task Moves Through the Pieces
 
 ```mermaid
 flowchart LR
@@ -42,39 +30,146 @@ flowchart LR
   Worker --> GitHub["Branch and pull request"]
 ```
 
-## A Task From Start to Finish
-
 1. **You ask.** Use the web chat, a label on an issue, `flask start`, your coding agent, or the REST API. Each way
    starts the same kind of task.
 2. **The backend checks who you are.** Your role on the repository decides what you may do. See
-   [Roles and Permissions](/features/access).
+   [ACL Configuration](/config/acl).
 3. **The worker runs the pipeline.** A builder agent works in its own container. The code check runs in a fresh
-   container, and a reviewer agent reads the result. See [Concepts](/concepts#pipeline).
+   container, and a reviewer agent reads the result.
 4. **The work comes back.** OpenFlask pushes a branch, opens a pull request, and updates the linked issue.
 5. **You decide.** Follow the task in the [Dashboard](/dashboard/live) or with [`flask`](/client/pull), ask for
    changes, and merge when you are happy.
 
+The Dashboard and the Cloud Backend come from [`embleo/openflask`](https://github.com/embleo/openflask), the CLI
+Client from [`embleo/openflask-client`](https://github.com/embleo/openflask-client). See
+[Cloud Backend Architecture](/backend/architecture) for the services inside the backend.
+
 ## Where Agents Run
+
+The same pipelines run in two places:
 
 | Where | Agent | Model |
 |---|---|---|
-| **On the Cloud Backend** | [OpenCode](https://opencode.ai), in a container per step | The one named in your [settings](/config/models), with the backend's key |
+| **On the Cloud Backend** | [OpenCode](https://opencode.ai), an open-source coding agent, in a container per step | The one named in your [settings](/config/models), with the backend's key |
 | **On your machine, as a [local job](/client/local-jobs)** | Your own Claude Code, Codex, OpenCode or Cursor | Your own agent's model |
 
-Both run the same pipelines, skills and checks, and both are recorded on the team's board.
+Both use the same skills and checks, and both are recorded on the team's board.
 
-## Component and Repository Map
+## Task and Job
 
-| Component | Responsibility | Source |
+- A **task** is a request to change one repository: *add a health endpoint*, *fix issue #412*. It has one branch and
+  one pull request.
+- A **job** is one execution of a pipeline to accomplish a task. The first job builds it; [follow-ups](/use-cases/review),
+  merges and CI fixes are more jobs on the same branch and pull request. Each job has its own budget and record.
+
+| Id | Names | Example |
 |---|---|---|
-| **Dashboard** | Browser interface: board, web chat, history, schedules and configuration views | [`embleo/openflask`](https://github.com/embleo/openflask) |
-| **Cloud Backend** | Server, worker, web chat agent and the shipped configuration | [`embleo/openflask`](https://github.com/embleo/openflask) |
-| **CLI Client** | The `flask` command, its MCP server and the OpenFlask skill for coding agents | [`embleo/openflask-client`](https://github.com/embleo/openflask-client) |
-| **Your configuration** | Your agents, skills, pipelines, triggers, schedules and repositories | A repository of your own. See [Extend OpenFlask](/config/overview) |
+| `task-…` | A task. Its branch is `flask/<task id>-<what it does>` | `task-3f9a01bc`, on `flask/task-3f9a01bc-add-dark-mode` |
+| `job-…` | A job. Commands that take `<job>`, such as `flask status`, take this one | `job-77d2e410` |
 
-See [Cloud Backend Architecture](/backend/architecture) for the services inside the backend.
+Any job id of a task stands for the task's latest job.
 
-## Where to Go Next
+## Pipeline
+
+A **pipeline** decides how a task is done: which agent builds, which checks run, who reviews, and what happens on every
+outcome. It is a YAML file your team owns. The worker runs exactly that file, and the Dashboard draws it. The `standard`
+pipeline:
+
+```mermaid
+flowchart LR
+  build[Build] -->|done| check[Check code]
+  check -->|pass| review[Review]
+  check -->|fail, up to 3 times| build
+  review -->|changes, up to 2 times| build
+  review -->|approve| ready([Ready])
+  check -->|protected path or secret| rejected([Rejected])
+  build -->|blocked| handoff[Handoff]
+  handoff --> taken([Taken over])
+```
+
+| Pipeline | Use It For |
+|---|---|
+| `standard` | A clear task: build, check, review, pull request |
+| `plan` | A large or vague task: [ask for a plan](/use-cases/plan-first) and wait for a go-ahead |
+| `bugfix` | A reported bug: [reproduce it first](/use-cases/task#fix-a-reported-bug), then fix it |
+| `verify` | A branch you wrote: [have it checked and reviewed](/use-cases/verify) |
+| `merge` | Land a finished pull request, [resolving conflicts](/use-cases/codebase) |
+
+- An **agent** is a role OpenFlask gives to a model, with a budget, a time limit and instructions: **builder** (the only
+  one that writes code), **reviewer**, **planner**, **triage** and **handoff**. Not to be confused with your own coding
+  agent, such as Claude Code.
+- The **manager** is the agent behind the [web chat](/dashboard/chat). It only starts and steers tasks: it has no shell
+  and cannot change files.
+- **Skills** are instructions agents follow, pinned to a version so every agent uses the same one.
+- The **code check** is a script, not an agent: after every build, in a fresh container, it confirms something changed,
+  no protected path was touched and no secret was added, and runs the repository's check command, such as `npm test`.
+  See [Code Checks](/features/code-checks).
+
+## Outcomes
+
+Every job ends in one of these outcomes:
+
+| Outcome | Meaning | Work Pushed |
+|---|---|---|
+| **Ready** | Checks passed and the review approved. A pull request is open | Yes |
+| **Done** | Merged, by the merge pipeline or by anyone | Yes |
+| **Unchanged** | Nothing needed changing. No pull request | Nothing to push |
+| **Taken over** | The work is with a person now: it could not finish, a plan waits for a go-ahead, or a branch you asked to [verify](/use-cases/verify) passed and is yours again. The written summary that comes with it is the **handoff** | Yes |
+| **Blocked** | Nothing moves until a person acts | Yes |
+| **Rejected** | A protected path was changed or a secret was found | No |
+| **Stopped** | Someone stopped it; its work is kept | Yes |
+| **Failed** | Something broke, such as an agent error | Yes |
+| **Cancelled** | Someone cancelled it | No |
+
+Work is pushed after a scan for secrets, and the linked issue follows the outcome: see
+[Issue Intake](/features/issues#what-the-issue-shows). Nothing is merged unless someone asks, or a trigger you wrote
+does, and every outcome can start an [automation](/automations/events). **Taken over** is not a failure: for a verify
+job it means the branch passed, or only a protected path changed. A verify job with findings for you ends **Blocked**;
+one with a secret, **Rejected**.
+
+## Workstream
+
+A **workstream** is a larger piece of work made of several tasks: a parent issue and its sub-issues. OpenFlask builds
+the sub-issues one after another, each as an ordinary task with its own checks and review, merges each into a stream
+branch, and opens one pull request at the end. Stream ids start with `wst-`. See
+[Run a Workstream](/use-cases/workstreams).
+
+## Workflow
+
+Every task, job and workstream runs as a **workflow**: a durable record, kept by [Temporal](https://temporal.io), of
+each step as it finishes. If the backend restarts, an agent times out or a machine fails, the workflow carries on from
+the last finished step instead of starting over. The same record is the history of what happened: every step, its
+result and its cost. A workflow is not a pipeline: the pipeline is the plan, the workflow is the record of one
+execution of it. See [Execution History](/features/history).
+
+## Schedule, Trigger and Automation
+
+- A **trigger** says what starts work and which pipeline it runs: a labelled issue, a chat message, the command line, a
+  failed CI check, a schedule, or another task finishing.
+- An **automation** starts work without anyone asking each time: once at a later time, on a timetable (a
+  **schedule**), or when something happens to a task. See [Automations](/automations/overview).
+
+## Your Configuration
+
+Your settings live in a folder of your own, `.flask/<name>/`, inside the `openflask` folder, over the shipped defaults
+in `.flask/default/`. It holds only what differs. See [Extend OpenFlask](/config/overview).
+
+## Other Names You May Meet
+
+Commands, settings and the Dashboard sometimes use other words for the same things:
+
+| You See | It Means |
+|---|---|
+| **Server**, **backend** | The Cloud Backend. Administrator commands such as `npm run flask -- doctor` run on it |
+| **Client**, `flask` | The CLI Client |
+| **Streams** panel | All work: every task, not only workstreams |
+| **Namespace**, `FACTORY_NAMESPACE` | Your configuration folder |
+| `type: namespace`, `setup --namespace` | A repository file that makes every repository of a GitHub organization available. Not a configuration folder |
+| `control`, as in `npm run control` | The server (its control plane) |
+| **Delegate**, `flask finish`, *"complete it with OpenFlask"* | Hand a task, or what you started, to OpenFlask. See [Delegate Your Work](/use-cases/delegate) |
+| **gate**, `check-code` | The code check |
+
+## Where To Go Next
 
 <CardGroup cols={3}>
   <Card title="Dashboard Overview" icon="table-columns" href="/dashboard/overview">

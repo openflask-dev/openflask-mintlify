@@ -26,30 +26,11 @@ developer's machine.
 | [CLI Client](/client/introduction) | You work in a terminal or in Claude Code, Codex, OpenCode or Cursor | Your machine |
 | [Cloud Backend](/backend/overview) | You run OpenFlask for yourself or for your team | Your machine, or a server of your own |
 
-We recommend starting with the Dashboard on your machine (see the [Quick Start](/quickstart)): one command runs the Cloud Backend and the Dashboard on
-your machine. The practice task ends as a branch you read; pull requests need GitHub.
+We recommend starting with the Dashboard on your machine (see the [Quick Start](/quickstart)): one command runs the
+Cloud Backend and the Dashboard on your machine. The practice task ends as a branch you read; pull requests need GitHub.
 
-## How the Pieces Fit Together
-
-```mermaid
-flowchart LR
-  Browser[Dashboard] --> Backend[Cloud Backend]
-  Client[CLI Client and your coding agent] --> Backend
-  Issues[GitHub or Linear issues] --> Backend
-  Backend --> Sandboxes[Agents in containers]
-  Backend --> GitHub[Branches and pull requests]
-```
-
-- **Cloud Backend** runs the pipelines: agents in containers, code checks, reviews and pull requests. It keeps the
-  record of every task.
-- **Dashboard** shows that work and lets you start and steer it, from the web chat or the board.
-- **CLI Client** gives developers the `flask` command and connects their coding agent to the backend.
-
-**Same pipeline, two places.** On the Cloud Backend, agents run in [OpenCode](https://opencode.ai), an open-source
-coding agent, with the model you choose. As [local jobs](/client/local-jobs), the same pipelines run on your machine,
-in your own Claude Code, Codex, OpenCode or Cursor.
-
-See [System Overview](/system-overview) for how a task moves through the pieces.
+See [System Overview](/system-overview) for how a task moves through the pieces, and the concepts the rest of the
+documentation builds on.
 
 ## Works Out of the Box, Yours to Change
 
