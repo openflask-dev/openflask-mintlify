@@ -107,8 +107,7 @@
               "dashboard/pipelines",
               "dashboard/skills",
               "dashboard/agents",
-              "dashboard/repos",
-              "dashboard/account"
+              "dashboard/repos"
             ]
           },
           {
@@ -236,6 +235,7 @@
             "pages": [
               "config/environment",
               "backend/authentication",
+              "config/acl",
               "config/models",
               "config/budgets",
               "config/factory"
@@ -762,7 +762,7 @@
     },
     {
       "source": "/config/access",
-      "destination": "/features/access#grant-access-without-github"
+      "destination": "/config/acl#4-no-github-account-the-access-file"
     },
     {
       "source": "/dashboard",
@@ -771,6 +771,10 @@
     {
       "source": "/config/scaling",
       "destination": "/config/factory#scaling"
+    },
+    {
+      "source": "/dashboard/account",
+      "destination": "/client/account"
     }
   ]
 }

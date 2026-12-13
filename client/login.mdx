@@ -30,7 +30,7 @@ flask login http://127.0.0.1:4141
 ## Sign In Without a Browser
 
 Over SSH, in CI, or anywhere without a browser on the same computer, use a personal access token. Create one in your
-[Account](/dashboard/account), then choose one way:
+[account](/client/account#create-an-access-token), then choose one way:
 
 <Tabs>
   <Tab title="Saved Sign-In">
@@ -69,4 +69,4 @@ flask logout
 ```
 
 Ends a browser sign-in on the backend too, and removes the saved sign-in from this machine. It does not revoke a
-personal access token: revoke that in your [account](/dashboard/account). See [`flask logout`](/cli/logout).
+personal access token: revoke that in your [account](/client/account). See [`flask logout`](/cli/logout).

@@ -9,14 +9,35 @@ role; a few settings are yours to choose.
 
 ## Connect Your Accounts
 
-In the Dashboard, open the account menu, then `Configure account`:
+In the Dashboard, open the account menu, then `Configure account`. Under `Connections`, select `Connect` next to:
 
-- **Connect GitHub**, so your role on each repository applies to you. Without it, OpenFlask looks for your GitHub
-  account by your company email.
-- **Connect Linear**, if your company uses Linear.
-- **Create access tokens** for SSH, CI or remote MCP.
+- **GitHub**, so your role on each repository applies to you. Without it, OpenFlask looks for your GitHub account by
+  your company email.
+- **Linear**, if your company uses Linear.
 
-See [Account](/dashboard/account).
+`Disconnect` removes a link. A connection your administrator has not set up shows `Not configured`.
+
+## Create an Access Token
+
+Use a token to sign in without a browser, such as over SSH or in CI, or for a coding agent that connects over remote
+MCP. In `Configure account`, under `Access tokens`:
+
+<Steps>
+  <Step title="Name the Token">
+    Give it a name you will recognize, such as `my laptop` or `ci`.
+  </Step>
+  <Step title="Choose When It Expires">
+    After 30 days, 90 days or 1 year. Tick `read only` for a token that may only follow work.
+  </Step>
+  <Step title="Create and Copy It">
+    Select `Create token` and copy the token straight away: it is not shown again. The Dashboard also shows how to use
+    it from a terminal and from an agent that supports remote MCP, at your backend's address followed by `/v1/mcp`.
+  </Step>
+</Steps>
+
+A token acts as you, until it expires or you select `Revoke`. See [Login to Backend](/client/login) to use it.
+
+{/* Screenshot: Configure account with the Connections and Access tokens sections. */}
 
 ## Check What You Can Work On
 

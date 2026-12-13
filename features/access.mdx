@@ -13,16 +13,14 @@ and roles are the permissions. For people without a GitHub account, a small file
 - A product manager or designer without a GitHub account needs to ask for changes.
 - Someone leaves the company.
 
-## Who Decides What, and Where to Set It Up
+## Who Decides What
 
-Access has four parts. Each is set in one place:
-
-| Question | Decided by | Set up in |
+| Question | Decided By | Set Up In |
 |---|---|---|
 | Who may sign in at all? | Your sign-in provider and its admission rules | [Authentication](/backend/authentication) |
-| What may someone do on a repository? | Their GitHub role: the rules below | GitHub itself |
-| What may someone without a GitHub account do? | The access file | [Grant Access Without GitHub](#grant-access-without-github) |
-| Who is the owner, and what role do new people get? | `FACTORY_OWNER_EMAIL` and `FACTORY_DEFAULT_ROLE` | [Environment Variables](/config/environment#sign-in) |
+| What may someone do on a repository? | Their GitHub role | GitHub itself |
+| What may someone without a GitHub account do? | The access file | [ACL Configuration](/config/acl#4-no-github-account-the-access-file) |
+| Who is the owner, and what role do new people get? | `FACTORY_OWNER_EMAIL` and `FACTORY_DEFAULT_ROLE` | [ACL Configuration](/config/acl#2-owners-and-admins-everything) |
 
 ## The Rules
 
@@ -30,17 +28,15 @@ Every request is checked the same way, whether it comes from the Dashboard, the 
 or a comment:
 
 <Steps>
-  <Step title="Owners and Administrators May Do Everything">
+  <Step title="Owners and Admins May Do Everything">
     The owner is named by `FACTORY_OWNER_EMAIL`. Everyone else starts as a member.
   </Step>
   <Step title="People With a GitHub Account Get What Their Role Allows">
     **Triage** or higher on a repository may start work there, follow up, retry, stop and cancel. **Read** may see
-    its tasks. **Write** is needed to [merge](/use-cases/codebase). The account is the one linked on their profile, or
-    the one found by their company email.
+    its tasks. **Write** is needed to [merge](/use-cases/codebase).
   </Step>
   <Step title="People Without a GitHub Account Get What the Access File Grants">
-    `run` to start and follow work, or `view` to see it, per repository. See
-    [Grant Access Without GitHub](#grant-access-without-github).
+    `run` to start and follow work, or `view` to see it, per repository.
   </Step>
   <Step title="Everyone Else Gets Nothing">
     Tasks you may not see do not appear and cannot be opened.
@@ -49,41 +45,8 @@ or a comment:
 
 {/* Screenshot: the account menu in the Dashboard showing the signed-in person's role and linked GitHub account. */}
 
-<Accordion title="Details: GitHub base permissions, caching, people leaving">
-  - If your organization's base permission on GitHub is **Write**, every member may run work on every repository,
-    because that is what GitHub says.
-  - GitHub's answer is kept for 5 minutes. If GitHub cannot be reached, nothing is granted.
-  - When someone is removed from the organization, their access, tokens included, ends within 10 minutes, if the
-    GitHub App can read organization members.
-</Accordion>
-
-## Grant Access Without GitHub
-
-For people who will never have a GitHub account, such as product managers and directors, write
-`.flask/<namespace>/access.yaml`:
-
-```yaml .flask/acme/access.yaml
-grants:
-  - person: maria@acme.com    # company email
-    repos: [web-app]          # repository ids, or "*"
-    role: run                 # run: start and follow work; view: see it
-```
-
-- One source decides for each person: if their email has a GitHub account, GitHub decides and the entry is ignored.
-- The file is read again whenever it changes. A file with a mistake grants nothing until it is fixed.
-- It holds people's email addresses. OpenFlask's own repository ignores it; in your
-  [configuration repository](/config/overview#where-it-lives), commit it or not as you choose.
-- Nothing shipped grants anyone anything.
-
 People with a grant sign in to the Dashboard and use the web chat and the CLI Client like everyone else, and their
 changes pass the same checks and review.
 
-## Who Can Sign In at All
-
-Sign-in decides who exists in OpenFlask: company Google accounts, members of your GitHub organization, or listed
-addresses. See [Authentication](/backend/authentication).
-
-## Limit What Each Way of Asking May Do
-
-Separately from people, your company can limit what the terminal, agents and the chat may do, for example that a
-token may not merge. See [Triggers](/config/triggers#what-a-way-of-asking-may-do-can).
+For how each step falls back to the next, how accounts are found, and how to configure every part, see
+[ACL Configuration](/config/acl).
