@@ -228,52 +228,7 @@
           {
             "group": "Deployment",
             "pages": [
-              "backend/docker",
-              {
-                "group": "Server Commands",
-                "icon": "server",
-                "pages": [
-                  "cli/server/overview",
-                  {
-                    "group": "Set Up",
-                    "pages": [
-                      "cli/server/doctor",
-                      "cli/server/setup",
-                      "cli/server/mirror",
-                      "cli/server/linear-labels",
-                      "cli/server/linear-states"
-                    ]
-                  },
-                  {
-                    "group": "Jobs",
-                    "pages": [
-                      "cli/server/start",
-                      "cli/server/list",
-                      "cli/server/status",
-                      "cli/server/result",
-                      "cli/server/retry",
-                      "cli/server/cancel"
-                    ]
-                  },
-                  {
-                    "group": "Issues",
-                    "pages": [
-                      "cli/server/listen",
-                      "cli/server/label-sync"
-                    ]
-                  },
-                  {
-                    "group": "Running It",
-                    "pages": [
-                      "cli/server/schedules",
-                      "cli/server/prebuild",
-                      "cli/server/storage-migrate",
-                      "cli/server/backfill",
-                      "cli/server/ask-chat"
-                    ]
-                  }
-                ]
-              }
+              "backend/docker"
             ]
           },
           {
@@ -453,6 +408,51 @@
                       "mcp/merge",
                       "mcp/reschedule",
                       "mcp/unschedule"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Server Commands",
+                "icon": "server",
+                "pages": [
+                  "cli/server/overview",
+                  {
+                    "group": "Set Up",
+                    "pages": [
+                      "cli/server/doctor",
+                      "cli/server/setup",
+                      "cli/server/mirror",
+                      "cli/server/linear-labels",
+                      "cli/server/linear-states"
+                    ]
+                  },
+                  {
+                    "group": "Jobs",
+                    "pages": [
+                      "cli/server/start",
+                      "cli/server/list",
+                      "cli/server/status",
+                      "cli/server/result",
+                      "cli/server/retry",
+                      "cli/server/cancel"
+                    ]
+                  },
+                  {
+                    "group": "Issues",
+                    "pages": [
+                      "cli/server/listen",
+                      "cli/server/label-sync"
+                    ]
+                  },
+                  {
+                    "group": "Running It",
+                    "pages": [
+                      "cli/server/schedules",
+                      "cli/server/prebuild",
+                      "cli/server/storage-migrate",
+                      "cli/server/backfill",
+                      "cli/server/ask-chat"
                     ]
                   }
                 ]
