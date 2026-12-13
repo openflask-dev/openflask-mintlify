@@ -600,7 +600,7 @@
     },
     {
       "source": "/glossary",
-      "destination": "/system-overview#other-names-you-may-meet"
+      "destination": "/system-overview"
     },
     {
       "source": "/api/job-ticket",
