@@ -10,7 +10,9 @@ follow every task on a live board, find past work, manage automations, and see h
 The Cloud Backend serves the Dashboard: [http://127.0.0.1:4141](http://127.0.0.1:4141) on your machine, or your
 company's address. You see only the tasks and repositories you have access to.
 
-{/* Screenshot: the whole Dashboard on the Live panel, with the panel names along the top and the account menu. */}
+<Frame>
+  <img src="/images/dashboard/live.png" alt="The Dashboard on the Live panel: the panel names along the top, and a board of tasks below." />
+</Frame>
 
 ## When to Use the Dashboard
 
@@ -43,6 +45,79 @@ company's address. You see only the tasks and repositories you have access to.
 | [Skills](/dashboard/skills) | Skills and the agents that use them | See what agents are told |
 | [Agents](/dashboard/agents) | Each agent role, its limits and spending | See how agents are doing and what they cost |
 | [Repos](/dashboard/repos) | Every repository and its settings | Check how a repository is built and checked |
+
+## A Tour of the Panels
+
+<Tabs>
+  <Tab title="Chat">
+    {/* Screenshot: the Chat panel with a conversation open: the request, the reply naming the task and its pipeline. */}
+
+    Ask for a change in plain words, and ask how it is going. See [Chat](/dashboard/chat).
+  </Tab>
+  <Tab title="Live">
+    <Frame>
+      <img src="/images/dashboard/live.png" alt="The Live panel of the Dashboard." />
+    </Frame>
+
+    Every working task on a board, with a column for each step, and the ones that wait for you marked. See [Live](/dashboard/live).
+  </Tab>
+  <Tab title="Streams">
+    <Frame>
+      <img src="/images/dashboard/streams.png" alt="The Streams panel of the Dashboard." />
+    </Frame>
+
+    All work, newest first, with search and filters. Workstreams show their sub-issues. See [Streams](/dashboard/streams).
+  </Tab>
+  <Tab title="Workflows">
+    <Frame>
+      <img src="/images/dashboard/workflows.png" alt="The Workflows panel of the Dashboard." />
+    </Frame>
+
+    Every workflow that ran, with its timeline, retries and timings. See [Workflows](/dashboard/workflows).
+  </Tab>
+  <Tab title="Schedule">
+    <Frame>
+      <img src="/images/dashboard/schedule.png" alt="The Schedule panel of the Dashboard." />
+    </Frame>
+
+    Each recurring automation: its next run, its spending this month, and **Run now**, **Pause** and **Resume**. See [Schedule](/dashboard/schedule).
+  </Tab>
+  <Tab title="Queue">
+    <Frame>
+      <img src="/images/dashboard/queue.png" alt="The Queue panel of the Dashboard." />
+    </Frame>
+
+    One-time automations and tasks waiting for a free agent, with **Start later**. See [Queue](/dashboard/queue).
+  </Tab>
+  <Tab title="Pipelines">
+    <Frame>
+      <img src="/images/dashboard/pipelines.png" alt="The Pipelines panel of the Dashboard." />
+    </Frame>
+
+    Every pipeline and trigger drawn as a graph, from the files the worker runs. See [Pipelines](/dashboard/pipelines).
+  </Tab>
+  <Tab title="Skills">
+    <Frame>
+      <img src="/images/dashboard/skills.png" alt="The Skills panel of the Dashboard." />
+    </Frame>
+
+    The skills agents follow, and which agents use each one. See [Skills](/dashboard/skills).
+  </Tab>
+  <Tab title="Agents">
+    <Frame>
+      <img src="/images/dashboard/agents.png" alt="The Agents panel of the Dashboard." />
+    </Frame>
+
+    Each agent role's limits, model and spending, next to its recent work. See [Agents](/dashboard/agents).
+  </Tab>
+  <Tab title="Repos">
+    <Frame>
+      <img src="/images/dashboard/repos.png" alt="The Repos panel of the Dashboard." />
+    </Frame>
+
+    Every repository's source, code check, protected paths and latest jobs. See [Repos](/dashboard/repos).
+  </Tab>
+</Tabs>
 
 Open a task from Live or Streams to see its [task details](/dashboard/task-details). Your connections and access
 tokens are under `Configure account` in the account menu: see [Configure Your Account](/client/account).
