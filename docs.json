@@ -59,7 +59,7 @@
               "use-cases/task",
               "use-cases/review",
               "use-cases/plan-first",
-              "use-cases/workstreams",
+              "use-cases/complex-work",
               "use-cases/codebase",
               "use-cases/verify",
               "use-cases/delegate"
@@ -725,7 +725,7 @@
     },
     {
       "source": "/features/work-streams",
-      "destination": "/use-cases/workstreams"
+      "destination": "/use-cases/complex-work"
     },
     {
       "source": "/features/future",
@@ -821,7 +821,7 @@
     },
     {
       "source": "/automations/workstreams",
-      "destination": "/use-cases/workstreams"
+      "destination": "/use-cases/complex-work"
     },
     {
       "source": "/concepts",
@@ -842,6 +842,10 @@
     {
       "source": "/integrations/cursor",
       "destination": "/integrations/harnesses"
+    },
+    {
+      "source": "/use-cases/workstreams",
+      "destination": "/use-cases/complex-work"
     }
   ]
 }

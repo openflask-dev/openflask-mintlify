@@ -1,14 +1,29 @@
 ---
-title: "Run a Workstream"
-description: "Split a feature into sub-issues and get one pull request for the whole thing, built while you are away."
+title: "Organize Complex Work"
+description: "Break a large feature into steps and get one reviewed pull request for the whole thing, built while you are away, with a workstream."
 ---
 
-Write a parent issue, split it into sub-issues, and label it. OpenFlask builds the sub-issues one after another, each
-through the usual checks and review, merges each into a stream branch, and opens **one pull request** at the end. It
-suits a feature too large for one task that splits into steps, such as the model, then the API, then the UI, and work
-you want done overnight or over a weekend.
+Some changes are too big for one task: a settings page with its storage, API and screen, or a migration across a
+whole module. One task would be too large to review, and splitting it by hand means starting each part yourself and
+keeping them in order. Organize the work as a **workstream**.
 
-## Set It Up
+## What a Workstream Is
+
+A workstream is a larger piece of work made of several tasks: a parent issue and its sub-issues. OpenFlask builds the
+sub-issues one after another, each as an ordinary task with its own checks and review. It merges each into a stream
+branch, and opens **one pull request** at the end.
+
+## Why It Fits
+
+- **You split the work once.** Write the parent issue and its steps; you don't start or order the tasks yourself.
+- **Each part is small and checked.** Every sub-issue passes the code check and a review before the next one starts.
+- **Each part builds on the last.** Every sub-task starts from the stream branch, so the API is built on the model.
+- **You review once.** One pull request holds the whole feature, and it can be built while you are away.
+
+It suits features that split into steps, such as the model, then the API, then the UI, and work you want done overnight
+or over a weekend.
+
+## How to Use It
 
 <Steps>
   <Step title="Write the Parent Issue">
