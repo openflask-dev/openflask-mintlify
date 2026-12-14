@@ -266,10 +266,7 @@
               "integrations/github",
               "integrations/github-issues",
               "integrations/linear",
-              "integrations/claude-code",
-              "integrations/codex",
-              "integrations/opencode",
-              "integrations/cursor"
+              "integrations/harness"
             ]
           },
           {
@@ -829,6 +826,22 @@
     {
       "source": "/concepts",
       "destination": "/system-overview"
+    },
+    {
+      "source": "/integrations/claude-code",
+      "destination": "/integrations/harness"
+    },
+    {
+      "source": "/integrations/codex",
+      "destination": "/integrations/harness"
+    },
+    {
+      "source": "/integrations/opencode",
+      "destination": "/integrations/harness"
+    },
+    {
+      "source": "/integrations/cursor",
+      "destination": "/integrations/harness"
     }
   ]
 }

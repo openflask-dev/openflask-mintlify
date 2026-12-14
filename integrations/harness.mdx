@@ -1,0 +1,120 @@
+---
+title: "Harness Integrations"
+description: "Hand work to OpenFlask from Claude Code, Codex, OpenCode or Cursor, and run the team's pipelines in them."
+icon: plug
+---
+
+A harness is the coding agent you already work in. Connect it to OpenFlask with one command, and you can hand work to
+the Cloud Backend in plain words, follow it, and run the team's pipelines in your own agent as
+[local jobs](/client/local-jobs). OpenCode is also what runs agents on the Cloud Backend; on your machine, it is one of
+the harnesses you can connect.
+
+| Harness | Connects Through | Review Steps of a Local Job |
+|---|---|---|
+| **Claude Code** | An MCP server, the OpenFlask skill and a subagent per review role | In a subagent, with a fresh context |
+| **Codex** | An MCP server and the OpenFlask skill | In the main conversation |
+| **OpenCode** | An MCP server, the OpenFlask skill and a subagent per review role | In a subagent, with a fresh context |
+| **Cursor** | An MCP server and the OpenFlask skill | In the main conversation |
+
+## Connect It
+
+With the [CLI Client](/client/install) installed and signed in, run `flask setup` with the harness's name, or without
+one to connect every harness it finds. Then restart the harness and check with `flask doctor`.
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```bash
+    flask setup claude
+    ```
+
+    This:
+
+    - adds an MCP server named `flask` for your user, the same as `claude mcp add --scope user flask -- flask mcp`;
+    - links the OpenFlask skill into `~/.claude/skills`, so Claude knows when and how to use it;
+    - writes a subagent for each review role into `~/.claude/agents`.
+  </Tab>
+  <Tab title="Codex">
+    ```bash
+    flask setup codex
+    ```
+
+    This:
+
+    - adds an MCP server named `flask`, the same as `codex mcp add flask -- flask mcp`;
+    - links the OpenFlask skill into `~/.agents/skills`.
+  </Tab>
+  <Tab title="OpenCode">
+    ```bash
+    flask setup opencode
+    ```
+
+    This:
+
+    - adds an MCP server named `flask` globally, the same as `opencode mcp add flask --global -- flask mcp`;
+    - links the OpenFlask skill into `~/.agents/skills`;
+    - writes a subagent for each review role into `~/.config/opencode/agent`.
+  </Tab>
+  <Tab title="Cursor">
+    ```bash
+    flask setup cursor
+    ```
+
+    This:
+
+    - adds an MCP server named `flask` to `~/.cursor/mcp.json`, with full paths, since Cursor is often started without
+      your shell's `PATH`;
+    - links the OpenFlask skill into `~/.agents/skills`.
+  </Tab>
+</Tabs>
+
+{/* Screenshot: a harness's MCP list showing the flask server connected, with its tools. */}
+
+## Use It
+
+Ask in plain words, in the harness's agent:
+
+```text
+Send this to OpenFlask: add a health endpoint.
+```
+
+```text
+Use OpenFlask here to add a pricing page.
+```
+
+See [Delegate to the Backend](/client/delegate) and [Local Jobs](/client/local-jobs).
+
+## Local Jobs Without Subagents
+
+Codex and Cursor have no subagents, so in a [local job](/client/local-jobs) the review steps also run in the main
+conversation. Claude Code and OpenCode run each review step in a subagent for that role.
+
+## Keep It Current
+
+The subagents are written from your company's roles. `flask standards refresh` takes the latest, and `flask setup`
+rewrites them.
+
+## Remove It
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp remove flask --scope user
+    ```
+
+    Then delete the `flask` link in `~/.claude/skills`.
+  </Tab>
+  <Tab title="Codex">
+    ```bash
+    codex mcp remove flask
+    ```
+
+    Then delete the `flask` link in `~/.agents/skills`.
+  </Tab>
+  <Tab title="OpenCode">
+    Delete the `flask` server from the `mcp` section of `~/.config/opencode/opencode.json`, and the `flask` link in
+    `~/.agents/skills`.
+  </Tab>
+  <Tab title="Cursor">
+    Delete the `flask` entry from `~/.cursor/mcp.json`, and the `flask` link in `~/.agents/skills`.
+  </Tab>
+</Tabs>
