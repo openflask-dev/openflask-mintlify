@@ -1,10 +1,20 @@
 ---
 title: "Review and Iterate"
-description: "Ask for changes on a finished task, follow what agents are doing, and pick up a task that needs you."
+description: "A task is rarely right the first time. Ask for changes on the same pull request, watch what agents are doing, and pick up a task that needs you."
+icon: rotate
 ---
 
-A task is rarely right first time. Ask for more on the same branch and pull request, as many times as you like. Each
-request runs through the same checks and review.
+The endpoint works, but it should return 503 while the database is starting. You don't need a new task for that. Ask
+for more on the same branch and pull request, as many times as you like. Each request runs through the same checks and
+review, so a small change never skips the bar.
+
+```mermaid
+flowchart LR
+  pr["Pull request, ready"] --> ask["You ask for a change"]
+  ask --> job["Follow-up job, same branch"]
+  job --> checks["Checks and review"]
+  checks --> pr
+```
 
 ## Ask for a Change
 
@@ -45,7 +55,9 @@ the branch are kept: OpenFlask never force-pushes.
     closed.
 </Accordion>
 
-## Stop, Retry or Cancel
+## Pull the Handbrake
+
+Sometimes the agent is going the wrong way, or you changed your mind. Three ways out:
 
 | To | Terminal | Effect |
 |---|---|---|
@@ -55,10 +67,10 @@ the branch are kept: OpenFlask never force-pushes.
 
 The same actions are in the task's panel, in your coding agent and in the chat.
 
-## Follow Along and Send a Message
+## Look Over Its Shoulder
 
-While an agent works, the task's panel on the **Live** board shows its conversation. To tell it something without
-stopping it, such as *"use the existing retry helper"*:
+While an agent works, the task's panel on the **Live** board shows its conversation. Spot it about to reinvent a helper
+you already have? Tell it without stopping it, such as *"use the existing retry helper"*:
 
 <Tabs>
   <Tab title="Terminal">
@@ -74,7 +86,7 @@ stopping it, such as *"use the existing retry helper"*:
 
 The agent has it within a few seconds. Review steps take no messages, so a review stays independent.
 
-## When a Task Comes Back to You
+## When the Task Comes Back to You
 
 Some tasks need a person: the builder is blocked, the checks or review findings survived the allowed rounds, or the
 budget ran out. The task ends **Taken over**, and you get everything needed to carry on:

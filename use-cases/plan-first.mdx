@@ -1,12 +1,25 @@
 ---
 title: "Ask for a Plan"
-description: "For large or vague work, get a plan first and approve it before anything is built."
+description: "For large or vague work, get a plan first and approve it before a line of code is written."
+icon: map
 ---
 
-An agent reads the repository and your request, writes a short plan, and stops. Nothing is built until you answer:
-approve it as written, or correct it. Use it when the task is large (several files, a new module, a migration), vague,
-or has several possible approaches and you want to choose. For a clear, contained change, just
-[perform the task](/use-cases/task).
+"Rework the billing module" can mean five different things, and finding out after the code is written is the expensive
+way. Ask for a plan first. An agent reads the repository and your request, writes a short plan, and stops. Nothing is
+built until you answer: approve it as written, or correct it.
+
+```mermaid
+flowchart LR
+  ask["You ask for a plan"] --> plan["Planner reads the repository"]
+  plan --> post["Plan posted, task waits for you"]
+  post -->|"/flask go ahead"| build["Built as a follow-up: checks and review"]
+  post -->|"/flask go ahead, but ..."| build
+```
+
+## When It Pays Off
+
+Use it when the task is large (several files, a new module, a migration), vague, or has several possible approaches
+and you want to choose. For a clear, contained change, just [perform the task](/use-cases/task).
 
 ## How It Works
 
@@ -36,6 +49,8 @@ or has several possible approaches and you want to choose. For a clear, containe
     on the same branch and pull request, through the usual checks and review.
   </Step>
 </Steps>
+
+## Skip the Wait
 
 To skip the wait for a repository, write a trigger that builds a plan as soon as it is proposed. See
 [Event-Based Automation](/automations/events).

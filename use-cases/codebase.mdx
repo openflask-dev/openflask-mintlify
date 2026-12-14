@@ -1,12 +1,13 @@
 ---
 title: "Manage Your Codebase"
-description: "Merge finished work with conflicts resolved, keep CI green, and keep repositories up to date."
+description: "Land finished work with conflicts resolved, keep CI green without lifting a finger, and keep repositories current."
+icon: code-merge
 ---
 
-Once a task is ready, OpenFlask can land it, keep its checks passing, and keep your repositories current. Each is
-something you ask for, or set up once and forget.
+A pull request that is ready but not merged is just a to-do. Once a task is ready, OpenFlask can land it, keep its checks
+passing, and keep your repositories current. Each is something you ask for, or set up once and forget.
 
-## Merge a Pull Request
+## Land a Pull Request
 
 Ask OpenFlask to merge a ready task's pull request. **Asking is the decision**: nothing asks again. The branch is
 brought up to date, conflicts are resolved and checked, and it merges, in one job that shows on the board like any job.
@@ -26,6 +27,16 @@ brought up to date, conflicts are resolved and checked, and it merges, in one jo
     *"Merge the health endpoint task."*
   </Tab>
 </Tabs>
+
+```mermaid
+flowchart LR
+  ask["You ask to merge"] --> up["Branch brought up to date"]
+  up --> conf{"Conflicts?"}
+  conf -->|yes| fix["Agent resolves them, check and review"]
+  conf -->|no| wait
+  fix --> wait["Wait for the checks"]
+  wait --> merge(["Merged, issue marked done"])
+```
 
 <Steps>
   <Step title="The Branch Is Brought Up to Date">
@@ -55,11 +66,13 @@ only where your company allows it; from the web chat, only if your administrator
   CI counts as passed, but only for the commit OpenFlask itself pushed.
 </Accordion>
 
-For a repository that trusts its checks, [a trigger](/automations/events) can merge every task as soon as it is
-ready. The method (`rebase`, `squash` or `merge`), the waits and deleting the branch afterwards are in the `merge`
-[pipeline](/config/pipelines#merge-steps).
+<Note>
+  For a repository that trusts its checks, [a trigger](/automations/events) can merge every task as soon as it is
+  ready. The method (`rebase`, `squash` or `merge`), the waits and deleting the branch afterwards are in the `merge`
+  [pipeline](/config/pipelines#merge-steps).
+</Note>
 
-## Failing Checks Are Fixed for You
+## Red Checks Get Fixed for You
 
 OpenFlask's own code check runs the quick tests. Everything else, such as integration tests, linters and other
 platforms, is your repository's CI. When one of those checks fails on a pull request OpenFlask opened, an agent reads
@@ -80,8 +93,8 @@ It needs read access to **Checks** and **Actions** on the [GitHub App](/integrat
     on a branch you gave it to [verify](/use-cases/verify).
 </Accordion>
 
-## Keep Repositories Up to Date
+## Keep Forty Repositories Current
 
 Routine upkeep, such as updating dependencies across many repositories, runs on a [schedule](/automations/recurring)
 with a budget, and a run with nothing to change ends without a pull request. Combine it with a merge trigger for
-repositories whose checks you trust. See [Keep forty repositories current](/cookbook/dependency-upgrades).
+repositories whose checks you trust. See [Dependency Upgrades](/cookbook/dependency-upgrades).

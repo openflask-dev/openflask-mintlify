@@ -1,11 +1,20 @@
 ---
 title: "Organize Complex Work"
 description: "Break a large feature into steps and get one reviewed pull request for the whole thing, built while you are away, with a workstream."
+icon: layer-group
 ---
 
-Some changes are too big for one task: a settings page with its storage, API and screen, or a migration across a
-whole module. One task would be too large to review, and splitting it by hand means starting each part yourself and
-keeping them in order. Organize the work as a **workstream**.
+Picture a settings page: the table, then the API on top of it, then the screen on top of that. One task would be too big
+to review. Splitting it by hand means starting each part yourself and keeping them in order, and by Friday you are the
+project manager of your own feature. Organize the work as a **workstream** instead, and go home.
+
+```mermaid
+flowchart TB
+  parent["Parent issue: the whole feature"] --> a["Sub-issue 1: the table"]
+  a -->|"checked and reviewed"| b["Sub-issue 2: the API, on top of 1"]
+  b -->|"checked and reviewed"| c["Sub-issue 3: the page, on top of 2"]
+  c --> pr(["One pull request for the whole feature"])
+```
 
 ## What a Workstream Is
 
@@ -23,7 +32,7 @@ branch, and opens **one pull request** at the end.
 It suits features that split into steps, such as the model, then the API, then the UI, and work you want done overnight
 or over a weekend.
 
-## How to Use It
+## Set One Up
 
 <Steps>
   <Step title="Write the Parent Issue">
@@ -60,6 +69,8 @@ Each sub-task appears on the Live board, marked with the stream's id. A stream i
   - **Paused**, with a comment on the parent: a sub-task that did not end ready or unchanged, or a merge into the
     stream branch that did not go through. Fix it with a follow-up, or by hand, and the stream continues.
 </Accordion>
+
+## Prefer to Drive?
 
 To work through the sub-issues in your own coding agent instead, use `flask run --stream <issue>`. See
 [Local Jobs](/client/local-jobs). The `streams` setting in [`factory.yaml`](/config/factory#workstreams)

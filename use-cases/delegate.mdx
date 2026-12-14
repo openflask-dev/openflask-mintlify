@@ -1,10 +1,20 @@
 ---
 title: "Delegate Your Work"
 description: "Start a change yourself and hand the rest to OpenFlask, or move work between your machine and the server."
+icon: right-left
 ---
 
-Sometimes you start the work. You wrote the hard part, or you are mid-way through a change and have to leave, and you
-want OpenFlask to carry on from where you are. Pick the situation:
+You wrote the hard part. What's left is the tedious part, or the clock says it's time to go. Hand the rest over and
+leave, or take a task back when the server is heading the wrong way. Work moves between you and OpenFlask in both
+directions, even when it is unfinished.
+
+```mermaid
+flowchart LR
+  you["Your machine"] -->|"flask finish: your commits, or a local job"| srv["The server carries on"]
+  srv -->|"flask pull: stop it here, continue there"| you
+```
+
+Pick the situation:
 
 <Tabs>
   <Tab title="I Wrote Part of It">
@@ -68,5 +78,7 @@ want OpenFlask to carry on from where you are. Pick the situation:
   </Tab>
 </Tabs>
 
-`flask finish` always means *hand what I have to the server*: your commits, or the local job in progress. While the
-server works, you can [follow along and send it a message](/use-cases/review#follow-along-and-send-a-message).
+<Note>
+  `flask finish` always means *hand what I have to the server*: your commits, or the local job in progress. While the
+  server works, you can [follow along and send it a message](/use-cases/review#look-over-its-shoulder).
+</Note>

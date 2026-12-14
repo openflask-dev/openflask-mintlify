@@ -1,13 +1,29 @@
 ---
 title: "Perform a Coding Task"
-description: "Describe a coding change and get back a pull request that has passed your checks and a review."
+description: "Say what should change. Get back a pull request that already passed your checks and a second pair of eyes."
+icon: wand-magic-sparkles
 ---
 
-The everyday use of OpenFlask, and where to start. You say what should change in a repository. An agent builds it in
-its own container, a fresh container runs your checks, another agent reviews it, and a pull request is opened. If the
-checks or the review find problems, the work goes back to the builder, a few times at most, before anyone is asked.
+It's 4:45 on a Thursday, and the health endpoint still isn't written. Say it in one sentence instead of starting it
+now. An agent builds it in its own container, a fresh container runs your checks, another agent reviews the result, and
+a pull request is waiting when you come back. This is the everyday use of OpenFlask, and the place to start.
 
-## Start It
+```mermaid
+flowchart LR
+  you["You: one sentence"] --> build[Builder agent]
+  build --> check[Code check, fresh container]
+  check -->|pass| review[Reviewer agent]
+  check -->|fail| build
+  review -->|changes| build
+  review -->|approve| pr(["Pull request, ready"])
+```
+
+If the checks or the review find problems, the work goes back to the builder, a few times at most, before anyone is
+asked. You only see it when it is worth your time.
+
+## Ask in Whichever Way Is Closest
+
+Start where you already are. Every way ends in the same kind of task.
 
 <Tabs>
   <Tab title="Web Chat">
@@ -45,22 +61,26 @@ checks or the review find problems, the work goes back to the builder, a few tim
 
 {/* Screenshot: the Live board with the new task in Build, its card showing the repository and the first round. */}
 
-Say what should change, how you will know it is right, and anything the agent must not touch. The agent reads only
-what you wrote and the repository as it is pushed.
+<Tip>
+  Write for a colleague who has never seen your screen: say what should change, how you will know it is right, and
+  anything the agent must not touch. The agent reads only what you wrote and the repository as it is pushed.
+</Tip>
 
-## What You Get
+## What Comes Back
 
 When the task ends **Ready**, a pull request is open, with a summary, the review's findings and their answers. It is
-never merged unless someone asks. Every step and its cost is on the task's panel in the [dashboard](/dashboard/overview).
+never merged unless someone asks. Every step and its cost is on the task's panel in the
+[dashboard](/dashboard/overview).
 
-**On a normal day** the loop is: ask for a task, wait for it, [review it and ask for changes](/use-cases/review), then
-[merge it](/use-cases/codebase). Run the task on the server by default. Use [your own machine](/client/local-jobs) when
-you want to work on it yourself with your own agent beside you.
+**On a normal day** the loop is: ask for a task, wait for it, [review it and ask for changes](/use-cases/review),
+then [merge it](/use-cases/codebase). The task runs on the server by default. Use
+[your own machine](/client/local-jobs) when you want to work on it yourself with your own agent beside you.
 
-## Fix a Reported Bug
+## When It's a Bug Report
 
-For a bug report, reproduce it before fixing it. A **triage** agent tries to reproduce the report and decides whether
-it is a real bug; it changes nothing.
+"Login fails sometimes" is not yet a bug, and fixing it blind wastes everyone's time. For a bug report, reproduce it
+before fixing it. A **triage** agent tries to reproduce the report and decides whether it is a real bug; it changes
+nothing.
 
 | Triage finds | What happens |
 |---|---|
@@ -80,10 +100,8 @@ Include what you did, what you expected, what happened, and any error message: t
 reproduces it. When you already know it is a bug, say so: triage still reproduces it and writes down how, but does not
 question it.
 
-## Start It Later
+## Not Right Now
 
-To have a task start at a time, such as after working hours, see [One-Time Automation](/automations/one-time).
-
-## Plan First
-
-For a large or vague task, [Ask for a Plan](/use-cases/plan-first) before anything is built.
+- **Start it later.** To have a task start at a time, such as after working hours, see
+  [One-Time Automation](/automations/one-time).
+- **Plan first.** For a large or vague task, [ask for a plan](/use-cases/plan-first) before anything is built.

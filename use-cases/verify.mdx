@@ -1,11 +1,21 @@
 ---
 title: "Verify Your Work"
-description: "Get your own branch checked and reviewed to the same standard as an agent's work."
+description: "Get your own branch checked and reviewed to the same standard as an agent's work, before a colleague spends time on it."
+icon: shield-check
 ---
 
-You wrote the change yourself, by hand or with your own agent. Verify runs the team's checks and an independent review
-on your pushed branch, the same bar an agent's work must pass, before a colleague spends time on it. Nothing is built
-and nothing is committed: it only judges your work. If it passes, a pull request is opened from your branch.
+You wrote the change yourself, by hand or with your own agent. Before you ask a colleague for their time, hold it to the
+same bar an agent's work must pass. Verify runs the team's checks and an independent review on your pushed branch.
+Nothing is built and nothing is committed: it only judges your work. If it passes, a pull request is opened from your
+branch.
+
+```mermaid
+flowchart LR
+  push["You push your branch"] --> v["Verify: checks and independent review"]
+  v -->|pass| pr(["Pull request from your branch"])
+  v -->|findings| you["Findings for you: fix, push, retry"]
+  you --> v
+```
 
 ## How to Use It
 
@@ -27,7 +37,9 @@ and nothing is committed: it only judges your work. If it passes, a pull request
   </Tab>
 </Tabs>
 
-Say what the branch is meant to do: the reviewer judges the diff against it.
+<Tip>
+  Say what the branch is meant to do: the reviewer judges the diff against it.
+</Tip>
 
 {/* Screenshot: a verify job's panel: the branch check passed, the review approved with one minor finding, and the
 pull request opened from the person's branch. */}
@@ -41,4 +53,5 @@ pull request opened from the person's branch. */}
 | **Findings for you** | Checks failed or the reviewer asked for changes | Fix, push, and run `flask retry <job>` |
 | **Rejected** | The diff contains something that looks like a secret | Remove it from the branch's history |
 
-The branch stays yours throughout. OpenFlask never pushes to it, and [CI fixes](/use-cases/codebase#failing-checks-are-fixed-for-you) leave it alone.
+The branch stays yours throughout. OpenFlask never pushes to it, and
+[CI fixes](/use-cases/codebase#red-checks-get-fixed-for-you) leave it alone.

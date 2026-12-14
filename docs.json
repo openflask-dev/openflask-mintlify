@@ -84,23 +84,6 @@
         ]
       },
       {
-        "tab": "Use Cases v2",
-        "groups": [
-          {
-            "group": "Use Cases",
-            "pages": [
-              "use-cases-v2/task",
-              "use-cases-v2/review",
-              "use-cases-v2/plan-first",
-              "use-cases-v2/complex-work",
-              "use-cases-v2/codebase",
-              "use-cases-v2/verify",
-              "use-cases-v2/delegate"
-            ]
-          }
-        ]
-      },
-      {
         "tab": "Dashboard",
         "groups": [
           {
@@ -546,7 +529,7 @@
   "redirects": [
     {
       "source": "/features/bugfix",
-      "destination": "/use-cases/task#fix-a-reported-bug"
+      "destination": "/use-cases/task#when-its-a-bug-report"
     },
     {
       "source": "/features/start-later",
@@ -558,15 +541,15 @@
     },
     {
       "source": "/features/watch",
-      "destination": "/use-cases/review#follow-along-and-send-a-message"
+      "destination": "/use-cases/review#look-over-its-shoulder"
     },
     {
       "source": "/features/handoffs",
-      "destination": "/use-cases/review#when-a-task-comes-back-to-you"
+      "destination": "/use-cases/review#when-the-task-comes-back-to-you"
     },
     {
       "source": "/features/ci-fixes",
-      "destination": "/use-cases/codebase#failing-checks-are-fixed-for-you"
+      "destination": "/use-cases/codebase#red-checks-get-fixed-for-you"
     },
     {
       "source": "/features/merge",
