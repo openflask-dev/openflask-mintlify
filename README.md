@@ -1,7 +1,7 @@
 # OpenFlask documentation
 
 The documentation site for OpenFlask, built with [Mintlify](https://mintlify.com) and published at
-https://openflask.mintlify.app.
+https://docs.openflask.dev.
 
 ## Preview locally
 
