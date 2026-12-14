@@ -84,6 +84,23 @@
         ]
       },
       {
+        "tab": "Use Cases v2",
+        "groups": [
+          {
+            "group": "Use Cases",
+            "pages": [
+              "use-cases-v2/task",
+              "use-cases-v2/review",
+              "use-cases-v2/plan-first",
+              "use-cases-v2/complex-work",
+              "use-cases-v2/codebase",
+              "use-cases-v2/verify",
+              "use-cases-v2/delegate"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "Dashboard",
         "groups": [
           {

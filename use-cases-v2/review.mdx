@@ -1,0 +1,102 @@
+---
+title: "Review and Iterate"
+description: "A task is rarely right the first time. Ask for changes on the same pull request, watch what agents are doing, and pick up a task that needs you."
+icon: rotate
+---
+
+The endpoint works, but it should return 503 while the database is starting. You don't need a new task for that. Ask
+for more on the same branch and pull request, as many times as you like. Each request runs through the same checks and
+review, so a small change never skips the bar.
+
+```mermaid
+flowchart LR
+  pr["Pull request, ready"] --> ask["You ask for a change"]
+  ask --> job["Follow-up job, same branch"]
+  job --> checks["Checks and review"]
+  checks --> pr
+```
+
+## Ask for a Change
+
+<Tabs>
+  <Tab title="Pull Request or Issue">
+    Comment, starting with `/flask`:
+
+    ```text
+    /flask also return 503 while the database is starting
+    ```
+
+    {/* Screenshot: a pull request comment starting with /flask, and OpenFlask's status comment updated to show the
+    follow-up building. */}
+  </Tab>
+  <Tab title="Dashboard">
+    Open the task and use **Send follow-up**.
+  </Tab>
+  <Tab title="Your Coding Agent or Chat">
+    *"Follow up on that task: also return 503 while the database is starting."*
+  </Tab>
+  <Tab title="Terminal">
+    ```bash
+    flask followup job-77d2e410 "Also return 503 while the database is starting"
+    ```
+  </Tab>
+</Tabs>
+
+A follow-up is a new job on the same task, with everything the earlier ones did as context. Commits people added to
+the branch are kept: OpenFlask never force-pushes.
+
+<Accordion title="Details: budgets, merged branches, comments">
+  - Each job has its own budget, so a follow-up is agreeing to spend that much again.
+  - Jobs of one task run one at a time.
+  - Once the pull request is merged, a follow-up starts a new branch (the same name ending `--2`) and a new pull
+    request.
+  - If both sides changed the branch, the follow-up fails and says so.
+  - Comments are read every 30 seconds, for 30 days after a task's last job, until its pull request is merged or
+    closed.
+</Accordion>
+
+## Pull the Handbrake
+
+Sometimes the agent is going the wrong way, or you changed your mind. Three ways out:
+
+| To | Terminal | Effect |
+|---|---|---|
+| Stop it, keeping the work | `flask stop <job>` | Ends the job; the work stays on the branch |
+| Run it again | `flask retry <job>` | A stopped task carries on; any other starts over |
+| Cancel it | `flask cancel <job>` | Ends it and drops what is queued; nothing is pushed |
+
+The same actions are in the task's panel, in your coding agent and in the chat.
+
+## Look Over Its Shoulder
+
+While an agent works, the task's panel on the **Live** board shows its conversation. Spot it about to reinvent a helper
+you already have? Tell it without stopping it, such as *"use the existing retry helper"*:
+
+<Tabs>
+  <Tab title="Terminal">
+    ```bash
+    flask watch job-77d2e410
+    flask say job-77d2e410 "Use the existing retry helper in src/net/retry.ts"
+    ```
+  </Tab>
+  <Tab title="Your Coding Agent">
+    *"Tell the OpenFlask agent on that job: use the existing retry helper in src/net/retry.ts."*
+  </Tab>
+</Tabs>
+
+The agent has it within a few seconds. Review steps take no messages, so a review stays independent.
+
+## When the Task Comes Back to You
+
+Some tasks need a person: the builder is blocked, the checks or review findings survived the allowed rounds, or the
+budget ran out. The task ends **Taken over**, and you get everything needed to carry on:
+
+- the branch, pushed, and the pull request opened or updated;
+- a written **handoff**: what was tried, what blocks it, what you must decide, and how to check it;
+- the review findings still open.
+
+{/* Screenshot: a Taken over task's panel: the handoff summary and the open review findings below. */}
+
+Answer it with a follow-up, such as *"/flask use the v2 API, v1 is going away"*, or finish it yourself:
+`flask checkout <job>` puts the branch in your clone, with the summary and open findings. How often a person is asked
+is part of the [pipeline](/config/pipelines).
