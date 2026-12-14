@@ -12,8 +12,8 @@ npx mint broken-links   # check links before pushing
 
 ## Layout
 
-Five tabs, written in one style (Title Case headings, the reader as the actor, "Next Steps"
-cards at the end of a page):
+Five tabs, written in one style (Title Case headings, the reader as the actor, "Next Steps" cards at the end of a
+page):
 
 - **Home**: `introduction.mdx`, `quickstart.mdx`, `system-overview.mdx`, `concepts.mdx`, `faq.mdx`;
   `use-cases/` (what you can do with a task) and `automations/`
