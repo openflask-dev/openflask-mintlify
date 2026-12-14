@@ -15,7 +15,7 @@ npx mint broken-links   # check links before pushing
 Five tabs, written in one style (Title Case headings, the reader as the actor, "Next Steps" cards at the end of a
 page):
 
-- **Home**: `introduction.mdx`, `quickstart.mdx`, `system-overview.mdx`, `concepts.mdx`, `faq.mdx`;
+- **Home**: `introduction.mdx`, `quickstart.mdx`, `system-overview.mdx`, `faq.mdx`;
   `use-cases/` (what you can do with a task) and `automations/`
 - **Dashboard**: `dashboard/`: overview, install, first-time setup, one page per panel, contributing, troubleshooting
 - **CLI Client**: `client/` (guides) and `cli/` (one page per `flask` command)
