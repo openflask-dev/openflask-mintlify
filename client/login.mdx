@@ -12,18 +12,18 @@ sign-in.
 We recommend signing in with your browser:
 
 ```bash
-flask login https://openflask.acme.com
+flask login http://127.0.0.1:4141
 ```
+
+<Tip>
+  These examples use the Cloud Backend on your machine, `http://127.0.0.1:4141`. When you work with your organization's
+  setup, change the address to the one your administrator gave you.
+</Tip>
 
 Your browser opens, and you sign in as you do to the Dashboard. The CLI Client receives a token that nobody sees or
 copies, and saves it with the address in `~/.config/openflask/config.json`. The browser must be on the same computer
-as the command.
-
-A backend without sign-in, such as the one on your machine, needs none:
-
-```bash
-flask login http://127.0.0.1:4141
-```
+as the command. A backend without sign-in, such as the one on your machine, needs none: the command only saves its
+address.
 
 {/* Screenshot: the browser page after signing in, saying the terminal is now signed in and the tab can be closed. */}
 
@@ -35,13 +35,13 @@ Over SSH, in CI, or anywhere without a browser on the same computer, use a perso
 <Tabs>
   <Tab title="Saved Sign-In">
     ```bash
-    flask login https://openflask.acme.com --token
+    flask login http://127.0.0.1:4141 --token
     ```
     Paste the token when asked.
   </Tab>
   <Tab title="Environment Variables">
     ```bash
-    export OPENFLASK_URL=https://openflask.acme.com
+    export OPENFLASK_URL=http://127.0.0.1:4141
     export OPENFLASK_TOKEN=...
     ```
     They take the place of the saved sign-in, which suits CI.

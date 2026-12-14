@@ -20,13 +20,18 @@ copies, and saves it with the address. A server with no sign-in needs none.
 ## Example
 
 ```bash
-flask login https://openflask.acme.com
+flask login http://127.0.0.1:4141
 ```
+
+<Tip>
+  These examples use the Cloud Backend on your machine, `http://127.0.0.1:4141`. When you work with your organization's
+  setup, change the address to the one your administrator gave you.
+</Tip>
 
 ```text
 Opening your browser to sign in. If it does not open, go to:
-  https://openflask.acme.com/...
-logged in to https://openflask.acme.com as you@acme.com (saved in ~/.config/openflask/config.json)
+  http://127.0.0.1:4141/...
+logged in to http://127.0.0.1:4141 as you@acme.com (saved in ~/.config/openflask/config.json)
 signed in until 3 days pass without use, and 30 days at most
 ```
 

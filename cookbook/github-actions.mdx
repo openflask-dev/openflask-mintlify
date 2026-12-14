@@ -42,12 +42,17 @@ checks and review as any other task.
     [Configure Your Account](/client/account#create-an-access-token).
   </Step>
   <Step title="Add Repository Secrets">
-    In the repository's settings on GitHub, add `OPENFLASK_URL`, such as `https://openflask.acme.com`, and
+    In the repository's settings on GitHub, add `OPENFLASK_URL`, such as `http://127.0.0.1:4141`, and
     `OPENFLASK_TOKEN`.
   </Step>
 </Steps>
 
-The runner must reach your backend's address.
+The runner must reach your backend's address, so on a team setup use the address your administrator gave you.
+
+<Tip>
+  These examples use the Cloud Backend on your machine, `http://127.0.0.1:4141`. When you work with your organization's
+  setup, change the address to the one your administrator gave you.
+</Tip>
 
 ## The Workflow
 

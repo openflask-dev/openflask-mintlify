@@ -7,12 +7,16 @@ icon: code
 
 ## Base URL
 
-OpenFlask has no hosted service: every deployment runs on its own address. In this reference, `openflask.acme.com` is an
-example. Use your own Cloud Backend's address, such as `http://127.0.0.1:4141` on your machine.
+The examples use the address of the Cloud Backend on your machine.
 
 ```text
-https://openflask.acme.com/v1
+http://127.0.0.1:4141/v1
 ```
+
+<Tip>
+  These examples use the Cloud Backend on your machine, `http://127.0.0.1:4141`. When you work with your organization's
+  setup, change the address to the one your administrator gave you.
+</Tip>
 
 The same routes also answer without the `/v1` prefix, for the Dashboard; use `/v1`.
 
@@ -21,7 +25,7 @@ The same routes also answer without the `/v1` prefix, for the Dashboard; use `/v
 Send a personal access token from the Dashboard (**Configure account**, or [`POST /tokens`](/api/create-token)):
 
 ```bash
-curl https://openflask.acme.com/v1/me -H "Authorization: Bearer $TOKEN"
+curl http://127.0.0.1:4141/v1/me -H "Authorization: Bearer $TOKEN"
 ```
 
 | Scope | Allows |

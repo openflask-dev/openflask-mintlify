@@ -20,8 +20,13 @@ that job"*, *"merge it"*. You rarely call them by name.
 
     | Setting | Value |
     |---|---|
-    | URL | `https://openflask.acme.com/v1/mcp` |
+    | URL | `http://127.0.0.1:4141/v1/mcp` |
     | Header | `Authorization: Bearer <token>` |
+
+    <Tip>
+      This is the Cloud Backend on your machine. When you work with your organization's setup, change the address to the
+      one your administrator gave you.
+    </Tip>
 
     Without a clone to look at, [`delegate`](/mcp/delegate) always starts a new task, and [`verify`](/mcp/verify)
     takes a branch name.

@@ -32,7 +32,7 @@ GitHub, everyone's account is known from the start, so their role on each reposi
         `/auth/google/callback`:
 
         ```text
-        https://openflask.acme.com/auth/google/callback
+        https://your-host/auth/google/callback
         ```
 
         {/* Screenshot: Google Cloud's OAuth client form with the type Web application and the redirect URI filled in. */}
@@ -56,7 +56,7 @@ GitHub, everyone's account is known from the start, so their role on each reposi
         separate from the [GitHub App](/integrations/github) OpenFlask works as.
 
         - **Homepage URL**: your Dashboard's address.
-        - **Authorization callback URL**: `https://openflask.acme.com/auth/github/callback`.
+        - **Authorization callback URL**: `https://your-host/auth/github/callback`.
 
         Create it, note the **Client ID**, and select **Generate a new client secret**.
 
@@ -103,7 +103,7 @@ People who sign in with Google can link their GitHub account in their [account](
 each repository applies to them. Without a link, OpenFlask finds their GitHub account by their company email.
 
 To offer the link, create a second OAuth app on GitHub with the callback URL
-`https://openflask.acme.com/profile/github/callback`, then add it:
+`https://your-host/profile/github/callback`, then add it:
 
 ```bash .env
 GITHUB_OAUTH_CLIENT_ID=...

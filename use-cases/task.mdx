@@ -50,13 +50,18 @@ Start where you already are. Every way ends in the same kind of task.
   <Tab title="API">
     ```bash
     # $TOKEN: a personal access token, made under Configure account in the Dashboard
-    curl -X POST https://openflask.acme.com/v1/jobs -H "Authorization: Bearer $TOKEN" \
+    curl -X POST http://127.0.0.1:4141/v1/jobs -H "Authorization: Bearer $TOKEN" \
       -H "Content-Type: application/json" \
       -d '{"project": "web-app", "prompt": "Add a health endpoint that returns 200 when the database answers"}'
     ```
     See [Start a Job](/api/start-job).
   </Tab>
 </Tabs>
+
+<Tip>
+  These examples use the Cloud Backend on your machine, `http://127.0.0.1:4141`. When you work with your organization's
+  setup, change the address to the one your administrator gave you.
+</Tip>
 
 {/* Screenshot: the Live board with the new task in Build, its card showing the repository and the first round. */}
 

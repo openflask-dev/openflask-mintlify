@@ -91,7 +91,7 @@ job-a91f03c2  api      running
   </Step>
   <Step title="Start Them">
     ```bash
-    export OPENFLASK_URL=https://openflask.acme.com OPENFLASK_TOKEN=...
+    export OPENFLASK_URL=http://127.0.0.1:4141 OPENFLASK_TOKEN=...
     ./start-tasks.sh tasks.txt
     ```
   </Step>
@@ -99,6 +99,11 @@ job-a91f03c2  api      running
     Run `./results.sh`, or watch them on [Live](/dashboard/live) and [Queue](/dashboard/queue).
   </Step>
 </Steps>
+
+<Tip>
+  These examples use the Cloud Backend on your machine, `http://127.0.0.1:4141`. When you work with your organization's
+  setup, change the address to the one your administrator gave you.
+</Tip>
 
 ## Extend It
 

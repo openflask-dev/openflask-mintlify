@@ -18,7 +18,7 @@
   },
   "api": {
     "mdx": {
-      "server": "https://openflask.acme.com/v1",
+      "server": "http://127.0.0.1:4141/v1",
       "auth": {
         "method": "bearer"
       }

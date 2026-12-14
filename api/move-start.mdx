@@ -14,7 +14,7 @@ The person who asked for it, or an administrator, may. Give one of `startAt` or 
 
 <RequestExample>
 ```bash
-curl -X POST https://openflask.acme.com/v1/jobs/scheduled/job-9e04b7c2/move \
+curl -X POST http://127.0.0.1:4141/v1/jobs/scheduled/job-9e04b7c2/move \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"startIn": "2h"}'

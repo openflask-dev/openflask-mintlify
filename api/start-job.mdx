@@ -25,7 +25,7 @@ With `startIn` or `startAt`, it waits in the Queue instead, and the answer is `{
 
 <RequestExample>
 ```bash
-curl -X POST https://openflask.acme.com/v1/jobs \
+curl -X POST http://127.0.0.1:4141/v1/jobs \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"project": "web-app", "prompt": "Add a health endpoint that returns 200 when the database answers"}'

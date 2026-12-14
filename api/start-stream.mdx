@@ -15,7 +15,7 @@ description: "Build a parent issue's sub-issues one by one, into one pull reques
 
 <RequestExample>
 ```bash
-curl -X POST https://openflask.acme.com/v1/streams \
+curl -X POST http://127.0.0.1:4141/v1/streams \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"project": "web-app", "issue": "412"}'

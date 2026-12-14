@@ -14,7 +14,7 @@ Runs as a new job, after the current one if one is going. With a token, needs `f
 
 <RequestExample>
 ```bash
-curl -X POST https://openflask.acme.com/v1/jobs/job-77d2e410/followup \
+curl -X POST http://127.0.0.1:4141/v1/jobs/job-77d2e410/followup \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"message": "Also return 503 while the database is starting"}'

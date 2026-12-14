@@ -13,15 +13,19 @@ The CLI Client talks to a running Cloud Backend: your company's, or the one on y
 
 ## Quick Start
 
-Give your coding agent this sentence, with your backend's address. `openflask.acme.com` below is an example: use your
-own:
+Give your coding agent this sentence, with your backend's address:
 
 ```text
-Set up OpenFlask from https://github.com/embleo/openflask-client for https://openflask.acme.com
+Set up OpenFlask from https://github.com/embleo/openflask-client for http://127.0.0.1:4141
 ```
 
 It installs the CLI Client, connects itself and checks the result. The one thing you do yourself is sign in, in the
-browser it opens. For the backend on your machine, use `http://127.0.0.1:4141` as the address.
+browser it opens.
+
+<Tip>
+  These examples use the Cloud Backend on your machine, `http://127.0.0.1:4141`. When you work with your organization's
+  setup, change the address to the one your administrator gave you.
+</Tip>
 
 ## Set It Up by Hand
 
@@ -45,7 +49,7 @@ Install [Node.js](https://nodejs.org) 22 or later and git, on Linux or macOS.
   </Step>
   <Step title="Sign In">
     ```bash
-    flask login https://openflask.acme.com
+    flask login http://127.0.0.1:4141
     ```
     Your browser opens and you sign in as you do to the Dashboard. A backend without sign-in, such as the one on your
     machine at `http://127.0.0.1:4141`, just saves its address. See [Login to Backend](/client/login).
