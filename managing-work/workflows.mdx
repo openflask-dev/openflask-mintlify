@@ -1,0 +1,22 @@
+---
+title: "Workflows"
+description: "Every task, job and workstream runs as a durable workflow: each step is recorded, so a restart never loses work."
+---
+
+Every task, job and workstream runs as a **workflow**: a durable record, kept by [Temporal](https://temporal.io), of each
+step as it finishes. If the backend restarts, an agent times out or a machine fails, the workflow carries on from the
+last finished step instead of starting over. The same record is the history of what happened: every step, its result
+and its cost.
+
+A workflow is not a pipeline: the pipeline is the plan, the workflow is the record of one execution of it.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Durable Workflows" icon="arrows-rotate" href="/features/durable-workflows">
+    How steps are retried, stopped and taken over by another worker.
+  </Card>
+  <Card title="Execution History" icon="clock-rotate-left" href="/features/history">
+    What is kept for each task, and for how long.
+  </Card>
+</CardGroup>

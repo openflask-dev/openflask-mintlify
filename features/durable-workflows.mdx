@@ -36,7 +36,7 @@ sequenceDiagram
 | Workflow | One Of | What It Does |
 |---|---|---|
 | **Task** | Each task | Queues the task's jobs and runs one at a time, so two never write to the branch at once. It runs only while there is work; a follow-up opens it again |
-| **Job** | Each pipeline execution | Runs the [pipeline](/system-overview#pipeline) step by step: agents, code checks, merges and the outcome |
+| **Job** | Each pipeline execution | Runs the [pipeline](/managing-work/pipelines) step by step: agents, code checks, merges and the outcome |
 | **Workstream** | Each [workstream](/use-cases/complex-work) | Builds the sub-issues one after another, reading them again before each step, so changes in the tracker are followed |
 | **Schedule run** | Each firing of a [schedule](/automations/recurring) | Starts the schedule's jobs. It is tried once, because trying again could start the same job twice |
 

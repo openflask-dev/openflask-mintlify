@@ -49,6 +49,16 @@
             ]
           },
           {
+            "group": "Managing Work",
+            "pages": [
+              "managing-work/tasks-and-jobs",
+              "managing-work/pipelines",
+              "managing-work/outcomes",
+              "managing-work/workstreams",
+              "managing-work/workflows"
+            ]
+          },
+          {
             "group": "Use Cases",
             "pages": [
               "use-cases/task",
@@ -601,7 +611,7 @@
     },
     {
       "source": "/outcomes",
-      "destination": "/system-overview#outcomes"
+      "destination": "/managing-work/outcomes"
     },
     {
       "source": "/integrations/gitlab",

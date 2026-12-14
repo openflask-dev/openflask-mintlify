@@ -1,0 +1,50 @@
+---
+title: "Pipelines"
+description: "A pipeline decides how a task is done: which agent builds, which checks run, who reviews, and what happens on every outcome."
+---
+
+A **pipeline** is a YAML file your team owns. It decides which agent builds, which checks run, who reviews, and what
+happens on every outcome. The worker runs exactly that file, and the Dashboard draws it. The `standard` pipeline:
+
+```mermaid
+flowchart LR
+  build[Build] -->|done| check[Check code]
+  check -->|pass| review[Review]
+  check -->|fail, up to 3 times| build
+  review -->|changes, up to 2 times| build
+  review -->|approve| ready([Ready])
+  check -->|protected path or secret| rejected([Rejected])
+  build -->|blocked| handoff[Handoff]
+  handoff --> taken([Taken over])
+```
+
+| Pipeline | Use It For |
+|---|---|
+| `standard` | A clear task: build, check, review, pull request |
+| `plan` | A large or vague task: [ask for a plan](/use-cases/plan-first) and wait for a go-ahead |
+| `bugfix` | A reported bug: [reproduce it first](/use-cases/task#when-its-a-bug-report), then fix it |
+| `verify` | A branch you wrote: [have it checked and reviewed](/use-cases/verify) |
+| `merge` | Land a finished pull request, [resolving conflicts](/use-cases/codebase) |
+
+## The Parts
+
+- An **agent** is a role OpenFlask gives to a model, with a budget, a time limit and instructions: **builder** (the only
+  one that writes code), **reviewer**, **planner**, **triage** and **handoff**. Not to be confused with your own coding
+  agent, such as Claude Code.
+- The **manager** is the agent behind the [web chat](/dashboard/chat). It only starts and steers tasks: it has no shell
+  and cannot change files.
+- **Skills** are instructions agents follow, pinned to a version so every agent uses the same one.
+- The **code check** is a script, not an agent: after every build, in a fresh container, it confirms something changed,
+  no protected path was touched and no secret was added, and runs the repository's check command, such as `npm test`.
+  See [Code Checks](/features/code-checks).
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Outcomes" icon="flag-checkered" href="/managing-work/outcomes">
+    The nine ways a job can end.
+  </Card>
+  <Card title="Pipelines Configuration" icon="gear" href="/config/pipelines">
+    Change a pipeline: steps, rounds and outcomes.
+  </Card>
+</CardGroup>

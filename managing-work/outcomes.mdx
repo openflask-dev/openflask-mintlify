@@ -1,0 +1,36 @@
+---
+title: "Outcomes"
+description: "Every job ends in one of nine outcomes. Ready means a pull request is open; Taken over means the work is with a person."
+---
+
+Every job ends in one of these outcomes:
+
+| Outcome | Meaning | Work Pushed |
+|---|---|---|
+| **Ready** | Checks passed and the review approved. A pull request is open | Yes |
+| **Done** | Merged, by the merge pipeline or by anyone | Yes |
+| **Unchanged** | Nothing needed changing. No pull request | Nothing to push |
+| **Taken over** | The work is with a person now: it could not finish, a plan waits for a go-ahead, or a branch you asked to [verify](/use-cases/verify) passed and is yours again. The written summary that comes with it is the **handoff** | Yes |
+| **Blocked** | Nothing moves until a person acts | Yes |
+| **Rejected** | A protected path was changed or a secret was found | No |
+| **Stopped** | Someone stopped it; its work is kept | Yes |
+| **Failed** | Something broke, such as an agent error | Yes |
+| **Cancelled** | Someone cancelled it | No |
+
+Work is pushed after a scan for secrets, and the linked issue follows the outcome: see
+[Issue Intake](/features/issues#what-the-issue-shows). Nothing is merged unless someone asks, or a trigger you wrote
+does, and every outcome can start an [automation](/automations/events).
+
+**Taken over** is not a failure: for a verify job it means the branch passed, or only a protected path changed. A verify
+job with findings for you ends **Blocked**; one with a secret, **Rejected**.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Review and Iterate" icon="rotate" href="/use-cases/review">
+    What to do when a task comes back to you.
+  </Card>
+  <Card title="Workstreams" icon="layer-group" href="/managing-work/workstreams">
+    Work made of several tasks.
+  </Card>
+</CardGroup>
