@@ -50,7 +50,7 @@ Create it under your organization; for repositories on a personal account, creat
     GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem   # or GITHUB_APP_PRIVATE_KEY with the key itself
     GITHUB_APP_INSTALLATION_ID=7890123                               # optional; found by itself
     ```
-    Restart the server and the worker.
+    Restart OpenFlask with `npm start`.
   </Step>
   <Step title="Check">
     ```bash
@@ -63,8 +63,8 @@ Create it under your organization; for repositories on a personal account, creat
 ## Make Repositories Available
 
 Declare single repositories, or a whole organization, in your configuration. See
-[Repositories](/config/repositories). Scanning an organization uses `GITHUB_TOKEN` when set, otherwise the `gh`
-command's sign-in.
+[Repositories](/config/repositories). Scanning an organization lists the repositories the App is installed on. `GITHUB_TOKEN`, a personal access token, is only
+a fallback for local development with no App.
 
 ## Let People Link Their GitHub Account
 

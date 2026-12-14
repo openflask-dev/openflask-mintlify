@@ -65,23 +65,25 @@ On a team backend, your administrator adds repositories from GitHub. See
 [Add Your Repositories](/backend/docker#add-your-repositories).
 
 On your machine, agents can work on a copy of a repository on your disk, without GitHub. In the `openflask` folder,
-with `~/code/web-app` standing for your repository:
+with `~/code/web-app` standing for your repository. (`~/openflask` below stands for where you cloned OpenFlask: run `pwd`
+in the `openflask` folder to see it.)
 
 ```bash
 mkdir -p .flask/me/repositories
-printf 'id: web-app\ntype: repo\ncheckCommand: npm test\n' > .flask/me/repositories/web-app.yaml
+printf 'id: web-app\ntype: repo\ncheckCommand: npm test\nenvironment:\n  setup: npm ci\n' > .flask/me/repositories/web-app.yaml
 echo FACTORY_NAMESPACE=me >> .env
 npm run flask -- mirror web-app ~/code/web-app
 ```
 
 - The first two lines create your [configuration folder](/system-overview#your-configuration) (`me` is just its name) and a
   file declaring the repository. `checkCommand` is what the code check runs: your test command, or leave the line out
-  to skip it.
+  to skip it. `setup` installs the repository's dependencies before the check: change it to your install command, or
+  leave it out. See [What Building the Code Needs](/config/repositories#what-building-the-code-needs).
 - The third tells OpenFlask to use that folder. The practice repository `scratch` stays: your folder adds `web-app` beside
   what ships.
 - [`mirror`](/cli/server/mirror) copies your repository into the `openflask` folder. Agents work on that copy and never touch yours.
 
-Restart with Ctrl+C and `npm start`, then ask in the chat: *"In web-app, …"*. When the task is ready, bring its branch
+Restart with Ctrl+C and `npm start`. Open `Repos` to see `web-app` listed, then ask in the chat: *"In web-app, …"*. When the task is ready, bring its branch
 into your repository:
 
 ```bash

@@ -9,7 +9,7 @@ description: "Common questions about OpenFlask."
     OpenFlask supports. The idea is different. OpenFlask is not a way to get better code; it is one standard for how
     software gets built, the way CI is the standard for how it gets checked.
 
-    A better model makes the layer around it cheaper and makes it reject less often. It does not replace it: no model
+    A better model makes it reject less often. It does not replace it: no model
     can guarantee that the same checks were run, every time, for everyone.
   </Accordion>
   <Accordion title="Does it lock me in to a vendor?">
@@ -52,11 +52,6 @@ description: "Common questions about OpenFlask."
 
     In a team it matters more: you don't know what each person uses or how. With OpenFlask, everyone who asks for work
     goes through the same process, whatever their tool or habits.
-  </Accordion>
-  <Accordion title="Does it cost less?">
-    It can. Without a layer like this you squeeze every rule into the prompt and hope the model keeps it in mind, which
-    is extra context in every session. In OpenFlask the rules live in the pipeline, not in tokens, and a budget per task
-    caps the rest. See [Budgets](/config/budgets).
   </Accordion>
   <Accordion title="What record is kept?">
     For every task: the steps taken, each verdict and each cost, so you can see what passed the checks and who approved

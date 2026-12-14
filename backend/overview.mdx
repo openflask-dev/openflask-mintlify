@@ -30,7 +30,12 @@ Google Cloud are planned.
 - **Who may do what**: it follows your GitHub roles, so there is no separate user list to maintain. See
   [Roles and Permissions](/features/access).
 - **What it needs today**: GitHub, and Google or GitHub accounts for sign-in. GitLab and SAML single sign-on are not
-  supported yet. See [Integrations](/integrations/overview).
+  supported yet. See [Integrations](/integrations/overview). The GitHub App works on the repositories it is installed on,
+  with the permissions listed in [GitHub](/integrations/github).
+- **Upgrades**: let running tasks finish first. A task started on the old version cannot continue on the new one. See
+  [Upgrade](/backend/docker#upgrade).
+- **Backups**: everything lives on the server: the database, task files, your configuration and `.env`. See
+  [Back Up](/backend/docker#back-up).
 
 ## Architecture
 

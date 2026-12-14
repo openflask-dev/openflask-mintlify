@@ -4,7 +4,7 @@ description: "Every setting a deployment reads from its .env file."
 icon: sliders
 ---
 
-Start with an empty `.env` and add what you need. To use another file, such as for a test instance, set
+`npm start` creates `.env`. Add what you need to it. To use another file, such as for a test instance, set
 `FACTORY_ENV_FILE` in the shell, or pass `--env <file>` to `npm run flask`.
 
 <Warning>
@@ -24,7 +24,7 @@ Issues.
 |---|---|
 | `FACTORY_SECRET` | Any long random string, used for cookies and sandbox passwords. `openssl rand -hex 24` |
 | A model key, such as `DEEPSEEK_API_KEY` | The `keyEnv` of each model in [`factory.yaml`](/config/factory) |
-| `FACTORY_NAMESPACE` | Your namespace in `.flask/`. Required once you have one |
+| `FACTORY_NAMESPACE` | The name of your configuration folder in `.flask/`. Required once you have one |
 
 ## GitHub
 
@@ -33,7 +33,7 @@ Issues.
 | `GITHUB_APP_ID` | The [GitHub App](/integrations/github) |
 | `GITHUB_APP_PRIVATE_KEY` or `GITHUB_APP_PRIVATE_KEY_PATH` | Its key, itself or as a file |
 | `GITHUB_APP_INSTALLATION_ID` | Optional; found by itself |
-| `GITHUB_TOKEN` | Scanning organizations. Otherwise the `gh` command's sign-in |
+| `GITHUB_TOKEN` | A personal access token, only as a fallback for local development with no GitHub App |
 | `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` | Letting people link their GitHub account |
 
 ## Issue Tracker

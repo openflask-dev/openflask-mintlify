@@ -9,6 +9,8 @@ Use Docker to run the Cloud Backend for your team on one server. It is the same 
 the time goes on creating the GitHub App and the sign-in client in their consoles; everything else is a few lines in
 one settings file.
 
+If a step fails, see [Troubleshooting](/dashboard/troubleshooting).
+
 <Tip>
   Let your coding agent guide you. On the server, give Claude Code, Codex, OpenCode or Cursor this sentence:
   *"Set up OpenFlask for our team from https://github.com/embleo/openflask, following its guided install."* It walks
@@ -21,8 +23,7 @@ one settings file.
 |---|---|
 | **A server** | Linux, with Docker, Node.js 22 and git. Each agent works in its own container, so the server needs room for the agents you let run at once. See [Scaling](/config/factory#scaling) |
 | **A host name and a TLS certificate** | Such as `openflask.acme.com`. OpenFlask polls GitHub, so it needs no inbound webhooks |
-| **Admin rights on your GitHub organization** | To create a GitHub App. If you aren't an owner, ask one to create it and send you its App ID and private key |
-| **A GitHub token, if you add a whole organization** | `GITHUB_TOKEN`, or the `gh` command signed in, on the server. The GitHub App alone does not list your repositories |
+| **Admin rights on your GitHub organization** | To create and install a GitHub App. If you aren't an owner, ask one to create it and send you its App ID and private key. OpenFlask works on the repositories the App is installed on |
 | **Google Workspace or GitHub accounts** | For sign-in. For Google, a Google Cloud project and an admin who can create the OAuth client |
 | **A model provider key** | The key for the model your agents use. See [Models](/config/models) |
 
@@ -91,8 +92,8 @@ OpenFlask works only on repositories you have declared, one file each in your
     ```
 
     This writes `.flask/acme/repositories/acme.yaml`. The first `acme` names your configuration folder, the second
-    your GitHub organization. Scanning needs a `GITHUB_TOKEN`, or the `gh` command signed in, on the server: the GitHub
-    App alone does not list your repositories. Then name the folder in `.env`:
+    your GitHub organization. Scanning lists the repositories your GitHub App is installed on, so install it on the ones you
+    want. Then name the folder in `.env`:
 
     ```bash .env
     FACTORY_NAMESPACE=acme
@@ -127,7 +128,8 @@ OpenFlask works only on repositories you have declared, one file each in your
 The `git@github.com:…` address only names the repository. The server fetches and pushes over HTTPS with the GitHub App's
 token, so it needs no SSH key.
 
-Check it: `npm run flask -- doctor` confirms the GitHub App can reach your repositories.
+Check it: `npm run flask -- doctor` confirms the GitHub App can reach your repositories. If it does not, see
+[Troubleshooting](/dashboard/troubleshooting).
 
 ## Turn On Sign-In
 
@@ -212,8 +214,8 @@ FACTORY_OWNER_EMAIL=you@acme.com
 # GITHUB_OAUTH_CLIENT_ID=...
 # GITHUB_OAUTH_CLIENT_SECRET=...
 
-# Needed to scan a whole organization's repositories (or sign the gh command in)
-GITHUB_TOKEN=...
+# Only without a GitHub App, for local development: a personal access token instead
+# GITHUB_TOKEN=...
 
 # Your configuration folder, and opening it to your team
 FACTORY_NAMESPACE=acme
