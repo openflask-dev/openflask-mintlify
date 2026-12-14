@@ -33,12 +33,7 @@
         "label": "Code",
         "href": "https://github.com/embleo/openflask"
       }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Try It",
-      "href": "/quickstart"
-    }
+    ]
   },
   "navigation": {
     "tabs": [
