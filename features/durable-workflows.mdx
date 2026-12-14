@@ -1,0 +1,93 @@
+---
+title: "Durable Workflows"
+description: "Every task, job and workstream is a durable workflow: each step is recorded as it finishes, so a restart, a crash or a timeout never loses the work."
+icon: arrows-rotate
+---
+
+A task can take an hour, spend money, and touch a pull request. If the backend restarts in the middle, you don't want it
+to start over, or forget what it did. OpenFlask runs everything as a durable workflow, kept by
+[Temporal](https://temporal.io): each step is recorded as it finishes, and after any interruption the work carries on
+from the last finished step.
+
+```mermaid
+sequenceDiagram
+  participant W as Workflow (recorded in Temporal)
+  participant A as Worker and agent
+  W->>A: Step 1: build
+  A-->>W: done, recorded
+  W->>A: Step 2: code check
+  Note over A: The backend or the machine restarts
+  W->>A: Step 2 again, from the record
+  A-->>W: pass, recorded
+  W->>A: Step 3: review
+```
+
+## What You Get
+
+- **Restarts cost one step.** A restart, a crashed worker or a model timeout costs the step it happened in, not the
+  task. Finished steps are never run again.
+- **Work waits instead of failing.** While the backend is down, new requests wait. They start when it is back.
+- **Nothing is forgotten.** The same record is the history: every step, its result and its cost. See
+  [Execution History](/features/history).
+- **Stop and cancel always work.** They can arrive at any moment, even while a step waits for a free agent.
+
+## What Runs as a Workflow
+
+| Workflow | One Of | What It Does |
+|---|---|---|
+| **Task** | Each task | Queues the task's jobs and runs one at a time, so two never write to the branch at once. It runs only while there is work; a follow-up opens it again |
+| **Job** | Each pipeline execution | Runs the [pipeline](/system-overview#pipeline) step by step: agents, code checks, merges and the outcome |
+| **Workstream** | Each [workstream](/use-cases/complex-work) | Builds the sub-issues one after another, reading them again before each step, so changes in the tracker are followed |
+| **Schedule run** | Each firing of a [schedule](/automations/recurring) | Starts the schedule's jobs. It is tried once, because trying again could start the same job twice |
+
+A workflow is not a pipeline: the pipeline is the plan, and the workflow is the record of one execution of it.
+
+## How a Step Runs
+
+Each step of a pipeline is an *activity*: a unit of work with its own limits. The workflow decides what happens next;
+the activity does the work.
+
+| Step | Time Limit | If It Fails |
+|---|---|---|
+| **An agent** | The agent's `timeout`, such as 2 hours for the builder. It must report progress at least every 45 seconds | Tried again up to 3 times, 10 seconds apart. Failures that trying again cannot fix, such as a missing agent configuration, are not tried again |
+| **The code check, pushing a branch, and updating the tracker** | 15 minutes | Tried again up to 3 times |
+| **A merge** | 2 hours, reporting progress at least every 3 minutes | Not tried again: the pull request says on its own whether it was merged |
+
+An agent that stops reporting is treated as lost, so a hung container does not hold a task for hours. Limits like
+budgets and rounds are the pipeline's, not the workflow's: see [Pipelines](/config/pipelines) and
+[Budgets](/config/budgets).
+
+## Stop, Cancel and Follow-Ups
+
+Stop, cancel and follow-up are messages sent to a running workflow, so they work whenever you send them:
+
+- **Stop** ends the job and keeps its work. **Cancel** ends it and drops what is queued.
+- **A follow-up** is queued on the task's workflow and runs when the current job ends. Each comment or request is
+  answered once, however many times it is read.
+- **Closing a task** clears what is queued.
+
+See [Review and Iterate](/use-cases/review).
+
+## Where Work Runs
+
+An agent's container lives on the Docker of the worker that started it, so a job's steps stay on that worker. If work
+waits 5 minutes without being picked up, the workflow asks whether that worker is still there. If it is not, another
+worker takes the job over and starts new containers from the saved work. See [Other Settings](/config/factory#scaling).
+
+## See It
+
+- **Dashboard:** every workflow with its timeline, retries and timings, in [Workflows](/dashboard/workflows). Open a
+  task's workflow from its [task details](/dashboard/task-details).
+- **Temporal's own interface:** [http://localhost:8233](http://localhost:8233) on your machine. It is part of the
+  Cloud Backend's [architecture](/backend/architecture).
+
+## Limits
+
+- **Upgrades:** a task started on an old version cannot continue on the new one, so let running tasks finish before you
+  [upgrade](/backend/docker#upgrade).
+- **How long it is kept:** finished workflows are kept in Temporal for 30 days. Task files are kept until you remove
+  them. A task is watched for comments and merges for 30 days after its last job.
+- **Long-lived tasks:** a task that has run many jobs keeps only its latest ones in its live history, so it stays fast.
+  The record of each job stays in its own workflow.
+- **One backend:** the workflows live in one database. Back it up with the rest. See
+  [Back Up](/backend/docker#back-up).

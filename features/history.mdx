@@ -4,7 +4,7 @@ description: "Every task is a durable workflow. Nothing is lost on a restart, an
 icon: clock-rotate-left
 ---
 
-Every task runs as a [Temporal](https://temporal.io) workflow. Each step is recorded as it finishes, so a crash, a
+Every task runs as a [durable workflow](/features/durable-workflows), kept by [Temporal](https://temporal.io). Each step is recorded as it finishes, so a crash, a
 model timeout or a server restart costs only the step it happened in, and the task carries on from there. The same
 record answers, for any change an agent made: who asked, which agent wrote it, what the checks and review found, and
 what it cost.

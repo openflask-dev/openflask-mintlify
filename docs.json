@@ -276,6 +276,7 @@
               "features/code-checks",
               "features/access",
               "features/issues",
+              "features/durable-workflows",
               "features/history"
             ]
           },
