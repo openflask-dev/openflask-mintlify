@@ -91,7 +91,8 @@ OpenFlask works only on repositories you have declared, one file each in your
     ```
 
     This writes `.flask/acme/repositories/acme.yaml`. The first `acme` names your configuration folder, the second
-    your GitHub organization. Then name the folder in `.env`:
+    your GitHub organization. Scanning needs a `GITHUB_TOKEN`, or the `gh` command signed in, on the server: the GitHub
+    App alone does not list your repositories. Then name the folder in `.env`:
 
     ```bash .env
     FACTORY_NAMESPACE=acme
@@ -123,6 +124,11 @@ OpenFlask works only on repositories you have declared, one file each in your
   </Tab>
 </Tabs>
 
+The `git@github.com:…` address only names the repository. The server fetches and pushes over HTTPS with the GitHub App's
+token, so it needs no SSH key.
+
+Check it: `npm run flask -- doctor` confirms the GitHub App can reach your repositories.
+
 ## Turn On Sign-In
 
 Until you do, OpenFlask has no sign-in at all: one user, listening only on its own machine. Choose Google or GitHub,
@@ -132,6 +138,8 @@ gets every permission on first sign-in:
 ```bash .env
 FACTORY_OWNER_EMAIL=you@acme.com
 ```
+
+Restart, then check it with `npm run flask -- doctor`: it reports whether sign-in is configured.
 
 ## Open It to Your Team
 
@@ -194,10 +202,18 @@ GOOGLE_CLIENT_SECRET=...
 FACTORY_ADMISSION_DOMAINS=acme.com
 FACTORY_OWNER_EMAIL=you@acme.com
 
-# Optional: let Google users link their GitHub account, and scan an organization
+# Instead of Google: sign in with GitHub (see Authentication)
+# FACTORY_IDENTITY_PROVIDER=github
+# GITHUB_LOGIN_CLIENT_ID=...
+# GITHUB_LOGIN_CLIENT_SECRET=...
+# FACTORY_ADMISSION_GITHUB_ORGS=acme
+
+# Optional: let Google users link their GitHub account
 # GITHUB_OAUTH_CLIENT_ID=...
 # GITHUB_OAUTH_CLIENT_SECRET=...
-# GITHUB_TOKEN=...
+
+# Needed to scan a whole organization's repositories (or sign the gh command in)
+GITHUB_TOKEN=...
 
 # Your configuration folder, and opening it to your team
 FACTORY_NAMESPACE=acme

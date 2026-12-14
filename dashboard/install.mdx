@@ -4,6 +4,28 @@ description: "Install, run, update or remove the Dashboard and the Cloud Backend
 icon: rocket
 ---
 
+## Before You Start
+
+You need:
+
+- [Docker](https://docs.docker.com/get-docker/), running
+- [Node.js](https://nodejs.org) 22 or later, and git
+- Linux or macOS. On Windows, use WSL
+- An API key for a model provider. The first start asks for the key your agents' configuration names: the
+  configuration that comes with OpenFlask names [DeepSeek's](https://platform.deepseek.com/api_keys). To use another
+  provider, see [Models](/config/models)
+
+The web chat needs [OpenCode](https://opencode.ai). If you don't have it, `npm start` downloads it into the `openflask`
+folder; nothing is installed elsewhere.
+
+Check that each tool is available and Docker is running:
+
+```bash
+docker info
+node --version
+git --version
+```
+
 ## Quick Start
 
 The Dashboard comes with the Cloud Backend. Install both on your machine and start them with one command:
@@ -35,28 +57,6 @@ There is no sign-in on your machine: you are the only user. If a step fails, see
 |---|---|---|
 | **On your machine** | You want to try OpenFlask or use it alone | Only you, at `http://127.0.0.1:4141` |
 | **[On a server, with Docker](/backend/docker)** | You run OpenFlask for your team | Everyone your sign-in admits, at your company's address |
-
-## Verify Prerequisites
-
-You need:
-
-- [Docker](https://docs.docker.com/get-docker/), running
-- [Node.js](https://nodejs.org) 22 or later, and git
-- Linux or macOS. On Windows, use WSL
-- An API key for a model provider. The first start asks for the key your agents' configuration names: the
-  configuration that comes with OpenFlask names [DeepSeek's](https://platform.deepseek.com/api_keys). To use another
-  provider, see [Models](/config/models)
-
-The web chat needs [OpenCode](https://opencode.ai). If you don't have it, `npm start` downloads it into the `openflask`
-folder; nothing is installed elsewhere.
-
-Check that each tool is available and Docker is running:
-
-```bash
-docker info
-node --version
-git --version
-```
 
 ## Run the Dashboard Again
 

@@ -77,8 +77,9 @@ npm run flask -- mirror web-app ~/code/web-app
 - The first two lines create your [configuration folder](/system-overview#your-configuration) (`me` is just its name) and a
   file declaring the repository. `checkCommand` is what the code check runs: your test command, or leave the line out
   to skip it.
-- The third tells OpenFlask to use that folder.
-- `mirror` copies your repository into the `openflask` folder. Agents work on that copy and never touch yours.
+- The third tells OpenFlask to use that folder. The practice repository `scratch` stays: your folder adds `web-app` beside
+  what ships.
+- [`mirror`](/cli/server/mirror) copies your repository into the `openflask` folder. Agents work on that copy and never touch yours.
 
 Restart with Ctrl+C and `npm start`, then ask in the chat: *"In web-app, …"*. When the task is ready, bring its branch
 into your repository:
