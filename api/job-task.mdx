@@ -8,7 +8,7 @@ description: "The whole task a job belongs to, across all its runs, and what can
 
 Returns the task as a person reads it: its state (running, a plan waiting for a go-ahead, ready to merge, needs a
 person, done, closed), its pull request as the repository says it is (so a merge made by hand shows), every job and how
-it ended, and what can be done next.
+it ended, the jobs waiting their turn (`queued`), and what can be done next.
 
 <RequestExample>
 ```bash
