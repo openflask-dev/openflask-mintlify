@@ -55,7 +55,7 @@ An administrator adds one file per automation to your company's triggers.
 | `pr.review-commented` | A person commented on the task's pull request |
 
 <Accordion title="Why it is safe">
-  - **Off unless written.** Only comments and CI fixes ship turned on; issue intake is on once `TRACKER_INTAKE=1` is set.
+  - **Off unless written.** Only comments and CI fixes ship turned on; issue intake is on once `SERVER_INTAKE=1` is set.
   - **Only new changes.** Turning a trigger on does not act on every task that is already ready, and a restart repeats
     nothing.
   - **Once per event**, and a trigger that merges must name its repositories.
