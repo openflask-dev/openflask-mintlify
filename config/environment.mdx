@@ -9,10 +9,9 @@ database), `IDENTITY_` (who may sign in), `REPOSITORY_` (the code host) and `TRA
 meaning sandboxes, workers and limits, starts with `FACTORY_`. Settings of other products keep their own names, such as `GITHUB_APP_ID`
 and `TEMPORAL_ADDRESS`.
 
-`npm start` creates `.env` on its first run, from a template, if it does not exist. To create it without starting anything (no
-Docker needed), run `npm run init`; an existing file is never changed. Add your model key and whatever else you need. To use another
-file, such as for a test instance, run `npm run init -- --env .env.test`, then set `SERVER_ENV_FILE` in the shell, or pass
-`--env <file>` to `npm start` and `npm run flask`.
+OpenFlask reads `.env` and the environment of your shell. Nothing creates the file for you: copy `.env.example` to `.env`, and set at
+least `SERVER_SECRET`, `DB_HOST` and your model key; `npm start` stops and names whatever is missing. To use another file, such as for a
+test instance, set `SERVER_ENV_FILE` in the shell, or pass `--env <file>` to `npm start` and `npm run flask`.
 
 <Warning>
   Keys and secrets go in `.env` only. Never paste them into an issue, a chat or a coding agent.

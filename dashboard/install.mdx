@@ -15,7 +15,7 @@ You need:
 - [Docker](https://docs.docker.com/get-docker/), running
 - [Node.js](https://nodejs.org) 22 or later, and git
 - Linux or macOS. On Windows, use WSL
-- An API key for a model provider. The first start asks for the key your agents' configuration names: the
+- An API key for a model provider, for the model your agents' configuration names: the
   configuration that comes with OpenFlask names [DeepSeek's](https://platform.deepseek.com/api_keys). To use another
   provider, see [Models](/config/models)
 
@@ -38,7 +38,9 @@ The Dashboard comes with the Cloud Backend. Install both on your machine and sta
 git clone https://github.com/embleo/openflask.git && cd openflask && npm start
 ```
 
-`npm start` asks for your model key and prepares everything it needs: a database, the Temporal workflow engine and the
+Before the first start, create your settings file with `cp .env.example .env`, and set `SERVER_SECRET` (any long random string, from
+`openssl rand -hex 24`), `DB_HOST=127.0.0.1` and your model key in it. `npm start` stops and names whatever is missing. Then it prepares
+everything it needs: a database, the Temporal workflow engine and the
 agents' container image, all in Docker. The first start takes a few minutes, mostly building that image. When it
 prints `Ready.`, it opens the Dashboard at [http://127.0.0.1:4141](http://127.0.0.1:4141). Then follow
 [First Time Setup](/dashboard/first-time-setup).

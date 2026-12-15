@@ -57,8 +57,9 @@ On the server:
 git clone https://github.com/embleo/openflask.git && cd openflask && BROWSER=none npm start
 ```
 
-It asks for your model key, prepares everything as in the Quick Start, and writes `.env` with a generated secret and
-the local database. When it prints `Ready.`, press Ctrl+C. Everything else on this page goes in the same `.env`.
+Create `.env` first (`cp .env.example .env`) and set `SERVER_SECRET`, `DB_HOST` and your model key in it; `npm start` stops and names
+whatever is missing. It prepares everything as in the Quick Start. When it prints `Ready.`, press Ctrl+C. Everything else on this
+page goes in the same `.env`.
 
 `npm start` runs every component and brings the database and the build up to date each time it starts, so restart it
 after each change to `.env`. Logs are in `.factory/logs/`. Until you turn on sign-in, it listens only on its own
