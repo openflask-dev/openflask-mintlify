@@ -7,6 +7,9 @@ description: "End a job and drop what is queued for it."
 Cancelled work is not pushed. To keep the work, [stop](/api/stop-job) it instead. With a token, needs `stop` in the
 `cli` trigger's `can`.
 
+On a task that has finished ready but has no pull request, such as one on the practice repository, this closes the task
+instead: it leaves Ready and is recorded as closed. Its status then reports `closable: true` until it is closed.
+
 <ParamField path="id" type="string" required>A job id.</ParamField>
 
 <RequestExample>

@@ -9,3 +9,6 @@ description: "Cancel a running job."
 
 Cancelled work is not pushed. To end it and keep the work, use [`stop`](/mcp/stop). Needs `stop` in the `cli`
 trigger's `can`.
+
+On a task that has finished ready but has no pull request, such as one on the practice repository, `cancel` closes the
+task instead: it leaves Ready and is recorded as closed.
