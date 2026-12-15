@@ -13,7 +13,7 @@ minutes.
 
     - **On your machine**, there is no sign-in: you are the only user, with every permission.
     - **On your company's backend**, sign in with Google or GitHub, as your administrator set up. The owner named by
-      `FACTORY_OWNER_EMAIL` gets every permission on first sign-in; everyone else starts as a member.
+      `OPENFLASK_OWNER_EMAIL` gets every permission on first sign-in; everyone else starts as a member.
 
     {/* Screenshot: the sign-in page with the "Sign in with Google" button. */}
   </Step>
@@ -74,7 +74,7 @@ in the `openflask` folder to see it.)
 ```bash
 mkdir -p .flask/me/repositories
 printf 'id: web-app\ntype: repo\ncheckCommand: npm test\nenvironment:\n  setup: npm ci\n' > .flask/me/repositories/web-app.yaml
-echo FACTORY_NAMESPACE=me >> .env
+echo OPENFLASK_NAMESPACE=me >> .env
 npm run flask -- mirror web-app ~/code/web-app
 ```
 

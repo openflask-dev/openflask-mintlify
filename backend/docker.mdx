@@ -72,8 +72,8 @@ from `none` to GitHub:
 ```bash .env
 GITHUB_APP_ID=123456
 GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem
-FACTORY_REPOSITORY_PROVIDER=github    # the new .env says none
-FACTORY_TRACKER_PROVIDER=github                # the new .env says none; leave it out only if you use Linear
+OPENFLASK_REPOSITORY_PROVIDER=github    # the new .env says none
+OPENFLASK_TRACKER_PROVIDER=github                # the new .env says none; leave it out only if you use Linear
 ```
 
 Using Linear instead? See [Linear](/integrations/linear).
@@ -81,7 +81,7 @@ Using Linear instead? See [Linear](/integrations/linear).
 To start work from issues labelled `flask`, turn on issue intake. It spends money, so it is off until you set it:
 
 ```bash .env
-FACTORY_INTAKE=1
+OPENFLASK_INTAKE=1
 ```
 
 ## Add Your Repositories
@@ -102,7 +102,7 @@ OpenFlask works only on repositories you have declared, one file each in your
     want. Then name the folder in `.env`:
 
     ```bash .env
-    FACTORY_NAMESPACE=acme
+    OPENFLASK_NAMESPACE=acme
     ```
 
     Each repository gets settings for its language. Give one its own test command or other settings with a
@@ -123,7 +123,7 @@ OpenFlask works only on repositories you have declared, one file each in your
     ```
 
     ```bash .env
-    FACTORY_NAMESPACE=acme
+    OPENFLASK_NAMESPACE=acme
     ```
 
     `checkCommand` is what the code check runs: your test command, or leave the line out to skip it. Every setting is
@@ -144,7 +144,7 @@ create the client it needs, and add it to `.env` as in [Authentication](/backend
 gets every permission on first sign-in:
 
 ```bash .env
-FACTORY_OWNER_EMAIL=you@acme.com
+OPENFLASK_OWNER_EMAIL=you@acme.com
 ```
 
 Restart, then check it with `npm run flask -- doctor`: it reports whether sign-in is configured.
@@ -154,14 +154,14 @@ Restart, then check it with `npm run flask -- doctor`: it reports whether sign-i
 Make the server reachable. You can only sign in once it is, so the sign-in test is at the end of this section.
 
 ```bash .env
-FACTORY_API_HOST=0.0.0.0
-FACTORY_MANAGER_PROXY_HOST=0.0.0.0
+OPENFLASK_API_HOST=0.0.0.0
+OPENFLASK_MANAGER_PROXY_HOST=0.0.0.0
 ```
 
 This listens on every network interface over plain HTTP, so only your proxy should reach ports 4141 and 4143: put them
 behind a firewall, or leave the host at `127.0.0.1` if the proxy runs on the same machine. Behind your TLS proxy, serve
 port 4141 (the Dashboard) and port 4143 (the web chat) under the same host name, and pass the `Host` header through
-unchanged. If the chat is reached at a different address, set it with `FACTORY_MANAGER_PROXY_URL`.
+unchanged. If the chat is reached at a different address, set it with `OPENFLASK_MANAGER_PROXY_URL`.
 
 Restart, and check it:
 
@@ -193,29 +193,29 @@ What a GitHub and Google deployment ends up with. `npm start` writes the secret 
 
 ```bash .env
 # written by npm start
-FACTORY_SECRET=...
-FACTORY_DB_HOST=127.0.0.1
+OPENFLASK_SECRET=...
+OPENFLASK_DB_HOST=127.0.0.1
 DEEPSEEK_API_KEY=...                  # the key your agents' model needs
 
 # GitHub
 GITHUB_APP_ID=123456
 GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem
-FACTORY_REPOSITORY_PROVIDER=github
-FACTORY_TRACKER_PROVIDER=github
-FACTORY_INTAKE=1
+OPENFLASK_REPOSITORY_PROVIDER=github
+OPENFLASK_TRACKER_PROVIDER=github
+OPENFLASK_INTAKE=1
 
 # Sign-in with Google
-FACTORY_IDENTITY_PROVIDER=google
+OPENFLASK_IDENTITY_PROVIDER=google
 GOOGLE_CLIENT_ID=...
 GOOGLE_CLIENT_SECRET=...
-FACTORY_ADMISSION_DOMAINS=acme.com
-FACTORY_OWNER_EMAIL=you@acme.com
+OPENFLASK_ADMISSION_DOMAINS=acme.com
+OPENFLASK_OWNER_EMAIL=you@acme.com
 
 # Instead of Google: sign in with GitHub (see Authentication)
-# FACTORY_IDENTITY_PROVIDER=github
+# OPENFLASK_IDENTITY_PROVIDER=github
 # GITHUB_LOGIN_CLIENT_ID=...
 # GITHUB_LOGIN_CLIENT_SECRET=...
-# FACTORY_ADMISSION_GITHUB_ORGS=acme
+# OPENFLASK_ADMISSION_GITHUB_ORGS=acme
 
 # Optional: let Google users link their GitHub account
 # GITHUB_OAUTH_CLIENT_ID=...
@@ -225,9 +225,9 @@ FACTORY_OWNER_EMAIL=you@acme.com
 # GITHUB_TOKEN=...
 
 # Your configuration folder, and opening it to your team
-FACTORY_NAMESPACE=acme
-FACTORY_API_HOST=0.0.0.0
-FACTORY_MANAGER_PROXY_HOST=0.0.0.0
+OPENFLASK_NAMESPACE=acme
+OPENFLASK_API_HOST=0.0.0.0
+OPENFLASK_MANAGER_PROXY_HOST=0.0.0.0
 ```
 
 Every setting is in [Environment Variables](/config/environment).
@@ -252,7 +252,7 @@ Developers update the CLI Client with `git pull && npm install` in its folder.
 ## The Database
 
 MySQL listens only on `127.0.0.1`, so it is not reachable from the network. Its default password is for local use. To
-change it, set `MYSQL_ROOT_PASSWORD` for Docker and `FACTORY_DB_PASSWORD` for OpenFlask.
+change it, set `MYSQL_ROOT_PASSWORD` for Docker and `OPENFLASK_DB_PASSWORD` for OpenFlask.
 
 ## Back Up
 

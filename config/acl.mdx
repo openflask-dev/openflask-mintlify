@@ -44,7 +44,7 @@ API, an issue label and a comment.
 
 ### 1. No Sign-In: Everything
 
-With `FACTORY_IDENTITY_PROVIDER=none` (what a new `.env` says), or the setting left out, there is one user, the operator, and nothing is checked. This is
+With `OPENFLASK_IDENTITY_PROVIDER=none` (what a new `.env` says), or the setting left out, there is one user, the operator, and nothing is checked. This is
 the backend on your machine from [Install Dashboard](/dashboard/install).
 
 [Server commands](/cli/server/overview), run as `npm run flask -- <command>` on the backend, always act as the operator
@@ -54,10 +54,10 @@ and are not checked against anyone.
 
 Owners and admins may run work on every repository and see the views that cross all repositories.
 
-- **The owner** is the person whose email is `FACTORY_OWNER_EMAIL`. The owner always stays admitted.
-- **Everyone else** gets `FACTORY_DEFAULT_ROLE` when they sign in: `member` by default.
+- **The owner** is the person whose email is `OPENFLASK_OWNER_EMAIL`. The owner always stays admitted.
+- **Everyone else** gets `OPENFLASK_DEFAULT_ROLE` when they sign in: `member` by default.
 
-A person's role is set again each time they sign in. Setting `FACTORY_DEFAULT_ROLE=admin` makes everyone who can sign
+A person's role is set again each time they sign in. Setting `OPENFLASK_DEFAULT_ROLE=admin` makes everyone who can sign
 in an admin, and the backend warns about it when it starts.
 
 ### 3. A GitHub Account: GitHub Decides
@@ -130,8 +130,8 @@ every 10 minutes whether each person is still admitted, so a sign-in or a token 
 
 | Sign-In | Still Admitted While |
 |---|---|
-| Google | Their address is in `FACTORY_ADMISSION_EMAILS`, or on a domain in `FACTORY_ADMISSION_DOMAINS` |
-| GitHub | Their username is in `FACTORY_ADMISSION_GITHUB_LOGINS`, or they are still a member of an organization in `FACTORY_ADMISSION_GITHUB_ORGS` |
+| Google | Their address is in `OPENFLASK_ADMISSION_EMAILS`, or on a domain in `OPENFLASK_ADMISSION_DOMAINS` |
+| GitHub | Their username is in `OPENFLASK_ADMISSION_GITHUB_LOGINS`, or they are still a member of an organization in `OPENFLASK_ADMISSION_GITHUB_ORGS` |
 
 When membership cannot be checked, what was decided at sign-in stands, and the backend warns about it. Give the
 [GitHub App](/integrations/github) the **Organization members: Read** permission, so removed members lose access, tokens
@@ -169,9 +169,9 @@ The Dashboard is not held to either list: it acts as the signed-in person. See
 
 | To | Set | Where |
 |---|---|---|
-| Turn on sign-in and decide who gets in | `FACTORY_IDENTITY_PROVIDER` and the `FACTORY_ADMISSION_*` settings | `.env`. See [Authentication](/backend/authentication) |
-| Name the owner | `FACTORY_OWNER_EMAIL` | `.env` |
-| Choose the role new people get | `FACTORY_DEFAULT_ROLE`: `member` or `admin` | `.env` |
+| Turn on sign-in and decide who gets in | `OPENFLASK_IDENTITY_PROVIDER` and the `OPENFLASK_ADMISSION_*` settings | `.env`. See [Authentication](/backend/authentication) |
+| Name the owner | `OPENFLASK_OWNER_EMAIL` | `.env` |
+| Choose the role new people get | `OPENFLASK_DEFAULT_ROLE`: `member` or `admin` | `.env` |
 | Decide what people with GitHub may do | Their role on each repository | GitHub |
 | Let people without GitHub in | `grants` | `access.yaml` in your configuration folder |
 | Let Google users link their GitHub account | `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` | `.env`. See [Link GitHub Accounts](/backend/authentication#link-github-accounts) |
