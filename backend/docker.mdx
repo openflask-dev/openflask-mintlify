@@ -66,12 +66,14 @@ machine.
 
 ## Connect GitHub
 
-Create the GitHub App as in [GitHub](/integrations/github), then add it to `.env` and use GitHub Issues:
+Create the GitHub App as in [GitHub](/integrations/github), then add it to `.env` and switch the repository provider and the tracker
+from `none` to GitHub:
 
 ```bash .env
 GITHUB_APP_ID=123456
 GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem
-FACTORY_TRACKER=github            # leave this out only if you use Linear
+FACTORY_REPOSITORY_PROVIDER=github    # the new .env says none
+FACTORY_TRACKER_PROVIDER=github                # the new .env says none; leave it out only if you use Linear
 ```
 
 Using Linear instead? See [Linear](/integrations/linear).
@@ -198,7 +200,8 @@ DEEPSEEK_API_KEY=...                  # the key your agents' model needs
 # GitHub
 GITHUB_APP_ID=123456
 GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem
-FACTORY_TRACKER=github
+FACTORY_REPOSITORY_PROVIDER=github
+FACTORY_TRACKER_PROVIDER=github
 FACTORY_INTAKE=1
 
 # Sign-in with Google

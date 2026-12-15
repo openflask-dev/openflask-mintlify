@@ -16,9 +16,11 @@ file, such as for a test instance, run `npm run init -- --env .env.test`, then s
 ## For a Team Deployment
 
 You do not need most of this page. A team deployment sets the GitHub App, the issue tracker, sign-in and the owner:
-see [the whole `.env`](/backend/docker#example-env). Two defaults to change on purpose: `FACTORY_IDENTITY_PROVIDER`
-is `env` (no sign-in, one user, local only) and `FACTORY_TRACKER` is Linear, so set it to `github` if you use GitHub
-Issues.
+see [the whole `.env`](/backend/docker#example-env). A new `.env` says on purpose that nothing is configured:
+`FACTORY_IDENTITY_PROVIDER=none` (no sign-in, one user, local only), `FACTORY_REPOSITORY_PROVIDER=none` (no code host,
+repositories are local mirrors) and `FACTORY_TRACKER_PROVIDER=none` (no issue tracker). Change those lines to `google` or `github`, `github`,
+and `github` or `linear`. If you add a line for one of them instead of changing it, the last one wins. `npm run flask -- doctor`
+reports each as `none` until you do.
 
 ## Required
 
@@ -32,6 +34,7 @@ Issues.
 
 | Variable | Meaning |
 |---|---|
+| `FACTORY_REPOSITORY_PROVIDER` | `none` (no code host: repositories are local mirrors and no pull requests are opened; in a new `.env`) or `github`. `github` when left out |
 | `GITHUB_APP_ID` | The [GitHub App](/integrations/github) |
 | `GITHUB_APP_PRIVATE_KEY` or `GITHUB_APP_PRIVATE_KEY_PATH` | Its key, itself or as a file |
 | `GITHUB_APP_INSTALLATION_ID` | Optional; found by itself |
@@ -42,7 +45,7 @@ Issues.
 
 | Variable | Meaning |
 |---|---|
-| `FACTORY_TRACKER` | `github` or `linear`. Linear when left out |
+| `FACTORY_TRACKER_PROVIDER` | `none` (no issue tracker; in a new `.env`), `github` or `linear`. Linear when left out. Its older name, `FACTORY_TRACKER`, still works |
 | `LINEAR_CLIENT_ID`, `LINEAR_CLIENT_SECRET` | The [Linear](/integrations/linear) application OpenFlask works as |
 | `LINEAR_API_KEY` | Only for creating Linear labels and states, once |
 | `LINEAR_OAUTH_CLIENT_ID`, `LINEAR_OAUTH_CLIENT_SECRET` | Letting people link their Linear account |
@@ -51,7 +54,7 @@ Issues.
 
 | Variable | Meaning |
 |---|---|
-| `FACTORY_IDENTITY_PROVIDER` | `env` (no sign-in, one user; the default), `google` or `github` |
+| `FACTORY_IDENTITY_PROVIDER` | `none` (no sign-in, one user; in a new `.env`), `env` (the same, when the variable is left out), `google` or `github` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | [Authentication](/backend/authentication) |
 | `GITHUB_LOGIN_CLIENT_ID`, `GITHUB_LOGIN_CLIENT_SECRET` | [Authentication](/backend/authentication) |
 | `FACTORY_ADMISSION_DOMAINS` | Google Workspace domains allowed in |
