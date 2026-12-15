@@ -39,6 +39,14 @@ folder, with `me` as the name of your [configuration folder](/system-overview#yo
     done
     ```
     Or change only some, and give each its own model.
+
+    The web chat has a model of its own. Until you set `manager.model` in `.flask/me/factory.yaml`, it uses the first model in the list,
+    which is DeepSeek, so `npm start` still needs `DEEPSEEK_API_KEY`:
+
+    ```yaml .flask/me/factory.yaml
+    manager:
+      model: anthropic/claude-sonnet-5-5
+    ```
   </Step>
   <Step title="Name the Namespace and Add the Key">
     ```bash .env
