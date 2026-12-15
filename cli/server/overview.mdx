@@ -19,8 +19,8 @@ Administrators run these on the server, in the OpenFlask checkout, as `npm run f
 Every command reads `.env`. To use another, such as for a test instance:
 
 ```bash
-OPENFLASK_ENV_FILE=.env.test npm run flask -- doctor
+SERVER_ENV_FILE=.env.test npm run flask -- doctor
 npm run flask -- --env .env.test doctor
 ```
 
-`--env` wins over `OPENFLASK_ENV_FILE`. A file that does not exist stops the command.
+`--env` wins over `SERVER_ENV_FILE`. A file that does not exist stops the command.

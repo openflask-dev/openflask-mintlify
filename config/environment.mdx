@@ -4,12 +4,14 @@ description: "Every setting a deployment reads from its .env file."
 icon: sliders
 ---
 
-Settings of OpenFlask as a whole start with `OPENFLASK_`. Tuning of the job engine, meaning sandboxes, workers and limits, starts with
-`FACTORY_`.
+A setting is named by the part of OpenFlask it configures: `SERVER_` (the cloud system), `DASHBOARD_` (the web dashboard), `DB_` (the
+database), `IDENTITY_` (who may sign in), `REPOSITORY_` (the code host) and `TRACKER_` (the issue tracker). Tuning of the job engine,
+meaning sandboxes, workers and limits, starts with `FACTORY_`. Settings of other products keep their own names, such as `GITHUB_APP_ID`
+and `TEMPORAL_ADDRESS`.
 
 `npm start` creates `.env` on its first run, from a template, if it does not exist. To create it without starting anything (no
 Docker needed), run `npm run init`; an existing file is never changed. Add your model key and whatever else you need. To use another
-file, such as for a test instance, run `npm run init -- --env .env.test`, then set `OPENFLASK_ENV_FILE` in the shell, or pass
+file, such as for a test instance, run `npm run init -- --env .env.test`, then set `SERVER_ENV_FILE` in the shell, or pass
 `--env <file>` to `npm start` and `npm run flask`.
 
 <Warning>
@@ -20,8 +22,8 @@ file, such as for a test instance, run `npm run init -- --env .env.test`, then s
 
 You do not need most of this page. A team deployment sets the GitHub App, the issue tracker, sign-in and the owner:
 see [the whole `.env`](/backend/docker#example-env). A new `.env` says on purpose that nothing is configured:
-`OPENFLASK_IDENTITY_PROVIDER=none` (no sign-in, one user, local only), `OPENFLASK_REPOSITORY_PROVIDER=none` (no code host,
-repositories are local mirrors) and `OPENFLASK_TRACKER_PROVIDER=none` (no issue tracker). Change those lines to `google` or `github`, `github`,
+`IDENTITY_PROVIDER=none` (no sign-in, one user, local only), `REPOSITORY_PROVIDER=none` (no code host,
+repositories are local mirrors) and `TRACKER_PROVIDER=none` (no issue tracker). Change those lines to `google` or `github`, `github`,
 and `github` or `linear`. If you add a line for one of them instead of changing it, the last one wins. `npm run flask -- doctor`
 reports each as `none` until you do.
 
@@ -29,15 +31,15 @@ reports each as `none` until you do.
 
 | Variable | Meaning |
 |---|---|
-| `OPENFLASK_SECRET` | Any long random string, used for cookies and sandbox passwords. `openssl rand -hex 24` |
+| `SERVER_SECRET` | Any long random string, used for cookies and sandbox passwords. `openssl rand -hex 24` |
 | A model key, such as `DEEPSEEK_API_KEY` | The `keyEnv` of each model in [`factory.yaml`](/config/factory) |
-| `OPENFLASK_NAMESPACE` | The name of your configuration folder in `.flask/`. Required once you have one |
+| `SERVER_CONFIG_NAMESPACE` | The name of your configuration folder in `.flask/`. Required once you have one |
 
 ## GitHub
 
 | Variable | Meaning |
 |---|---|
-| `OPENFLASK_REPOSITORY_PROVIDER` | `none` (no code host: repositories are local mirrors and no pull requests are opened; in a new `.env`) or `github`. `github` when left out |
+| `REPOSITORY_PROVIDER` | `none` (no code host: repositories are local mirrors and no pull requests are opened; in a new `.env`) or `github`. `github` when left out |
 | `GITHUB_APP_ID` | The [GitHub App](/integrations/github) |
 | `GITHUB_APP_PRIVATE_KEY` or `GITHUB_APP_PRIVATE_KEY_PATH` | Its key, itself or as a file |
 | `GITHUB_APP_INSTALLATION_ID` | Optional; found by itself |
@@ -48,7 +50,7 @@ reports each as `none` until you do.
 
 | Variable | Meaning |
 |---|---|
-| `OPENFLASK_TRACKER_PROVIDER` | `none` (no issue tracker; in a new `.env`), `github` or `linear`. Linear when left out |
+| `TRACKER_PROVIDER` | `none` (no issue tracker; in a new `.env`), `github` or `linear`. Linear when left out |
 | `LINEAR_CLIENT_ID`, `LINEAR_CLIENT_SECRET` | The [Linear](/integrations/linear) application OpenFlask works as |
 | `LINEAR_API_KEY` | Only for creating Linear labels and states, once |
 | `LINEAR_OAUTH_CLIENT_ID`, `LINEAR_OAUTH_CLIENT_SECRET` | Letting people link their Linear account |
@@ -57,23 +59,23 @@ reports each as `none` until you do.
 
 | Variable | Meaning |
 |---|---|
-| `OPENFLASK_IDENTITY_PROVIDER` | `none` (no sign-in, one user; in a new `.env`), `env` (the same, when the variable is left out), `google` or `github` |
+| `IDENTITY_PROVIDER` | `none` (no sign-in, one user; in a new `.env`), `env` (the same, when the variable is left out), `google` or `github` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | [Authentication](/backend/authentication) |
 | `GITHUB_LOGIN_CLIENT_ID`, `GITHUB_LOGIN_CLIENT_SECRET` | [Authentication](/backend/authentication) |
-| `OPENFLASK_ADMISSION_DOMAINS` | Google Workspace domains allowed in |
-| `OPENFLASK_ADMISSION_GITHUB_ORGS`, `OPENFLASK_ADMISSION_GITHUB_LOGINS` | GitHub organizations and usernames allowed in |
-| `OPENFLASK_ADMISSION_EMAILS` | Single addresses allowed in, with any provider |
-| `OPENFLASK_OWNER_EMAIL` | The owner, with every permission |
-| `OPENFLASK_DEFAULT_ROLE` | The role new people get. `member` |
+| `IDENTITY_ADMISSION_DOMAINS` | Google Workspace domains allowed in |
+| `IDENTITY_ADMISSION_GITHUB_ORGS`, `IDENTITY_ADMISSION_GITHUB_LOGINS` | GitHub organizations and usernames allowed in |
+| `IDENTITY_ADMISSION_EMAILS` | Single addresses allowed in, with any provider |
+| `IDENTITY_OWNER_EMAIL` | The owner, with every permission |
+| `IDENTITY_DEFAULT_ROLE` | The role new people get. `member` |
 
 ## Database and Temporal
 
 | Variable | Default |
 |---|---|
-| `OPENFLASK_DB_HOST` | Required for sign-in. `127.0.0.1` locally |
-| `OPENFLASK_DB_PORT` | `3307` |
-| `OPENFLASK_DB_USER`, `OPENFLASK_DB_PASSWORD` | `root`, `factory-local` |
-| `OPENFLASK_DB_NAME` | `factory` |
+| `DB_HOST` | Required for sign-in. `127.0.0.1` locally |
+| `DB_PORT` | `3307` |
+| `DB_USER`, `DB_PASSWORD` | `root`, `factory-local` |
+| `DB_NAME` | `factory` |
 | `TEMPORAL_ADDRESS` | `localhost:7233` |
 | `TEMPORAL_NAMESPACE` | `default`. Temporal's own grouping of workflows: not your configuration folder |
 
@@ -81,12 +83,12 @@ reports each as `none` until you do.
 
 | Variable | Meaning |
 |---|---|
-| `OPENFLASK_API_HOST`, `OPENFLASK_API_PORT` | Where the Dashboard, API and MCP listen. `127.0.0.1`, `4141` |
-| `OPENFLASK_API_TOKEN` | Without sign-in only: the token writes require |
-| `OPENFLASK_CHAT_PROXY_HOST`, `OPENFLASK_CHAT_PROXY_PORT` | Where the web chat is served. Port `4143` |
-| `OPENFLASK_CHAT_PROXY_URL` | The web chat's address, when it is not the Dashboard's host name |
-| `OPENFLASK_INTAKE` | `1` starts work from labelled issues |
-| `OPENFLASK_FOLLOWUP_SECONDS` | How often comments and checks are read. `30`; `0` never |
+| `SERVER_API_HOST`, `SERVER_API_PORT` | Where the Dashboard, API and MCP listen. `127.0.0.1`, `4141` |
+| `SERVER_API_TOKEN` | Without sign-in only: the token writes require |
+| `DASHBOARD_CHAT_PROXY_HOST`, `DASHBOARD_CHAT_PROXY_PORT` | Where the web chat is served. Port `4143` |
+| `DASHBOARD_CHAT_PROXY_URL` | The web chat's address, when it is not the Dashboard's host name |
+| `TRACKER_INTAKE` | `1` starts work from labelled issues |
+| `SERVER_FOLLOWUP_SECONDS` | How often comments and checks are read. `30`; `0` never |
 
 ## Agents' Containers
 
@@ -113,7 +115,7 @@ These override the agents' own settings for one deployment. See [Agents](/config
 
 | Variable | Meaning |
 |---|---|
-| `OPENFLASK_STORAGE` | Storage shared by several copies: `s3://bucket/prefix` or a mounted folder |
+| `SERVER_STORAGE` | Storage shared by several copies: `s3://bucket/prefix` or a mounted folder |
 | `FACTORY_SCALER` | `local` adds and removes workers on this machine |
 | `FACTORY_WORKER_JOBS` | Runs per worker |
 | `FACTORY_WORKERS_MIN`, `FACTORY_WORKERS_MAX` | `1` and `3` |

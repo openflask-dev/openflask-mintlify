@@ -133,11 +133,11 @@ By default, task files and unpushed work are folders on one machine. To run more
 them all the same storage:
 
 ```bash .env
-OPENFLASK_STORAGE=s3://bucket/prefix      # an S3 bucket, or a folder every copy mounts
+SERVER_STORAGE=s3://bucket/prefix      # an S3 bucket, or a folder every copy mounts
 ```
 
 For S3, credentials and region come from the usual AWS settings or the machine's role; `AWS_ENDPOINT_URL_S3` names a
-compatible server. To move an existing installation, stop the services, set `OPENFLASK_STORAGE` and run:
+compatible server. To move an existing installation, stop the services, set `SERVER_STORAGE` and run:
 
 ```bash
 npm run flask -- storage-migrate

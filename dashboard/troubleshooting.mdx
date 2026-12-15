@@ -54,7 +54,7 @@ free the port it names. `npm start` stops before changing anything when a port i
 ### The Server Does Not Start
 
 - **It names a file and a field**: a configuration file has a mistake or an unknown setting. Fix what it names.
-- **It says there is no namespace**: configuration folders exist and none is named. Set `OPENFLASK_NAMESPACE` in `.env`.
+- **It says there is no namespace**: configuration folders exist and none is named. Set `SERVER_CONFIG_NAMESPACE` in `.env`.
 
 ### The Worker Does Not Start
 
@@ -85,7 +85,7 @@ up. See [Login to Backend](/client/login).
 
 ### Labelled Issues Do Nothing
 
-Issue intake is off. Set `OPENFLASK_INTAKE=1` on the backend. See [Issue Intake](/features/issues#turn-it-on).
+Issue intake is off. Set `TRACKER_INTAKE=1` on the backend. See [Issue Intake](/features/issues#turn-it-on).
 
 ### Tasks Wait With No Agent
 

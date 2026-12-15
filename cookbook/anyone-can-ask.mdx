@@ -34,11 +34,11 @@ their email. Merging always needs Write on GitHub, so engineers keep the last wo
 ## Sign-In for Everyone
 
 ```bash .env
-OPENFLASK_IDENTITY_PROVIDER=google
+IDENTITY_PROVIDER=google
 GOOGLE_CLIENT_ID=...
 GOOGLE_CLIENT_SECRET=...
-OPENFLASK_ADMISSION_DOMAINS=acme.com        # everyone with a company Google account
-OPENFLASK_OWNER_EMAIL=cto@acme.com
+IDENTITY_ADMISSION_DOMAINS=acme.com        # everyone with a company Google account
+IDENTITY_OWNER_EMAIL=cto@acme.com
 ```
 
 With GitHub sign-in, everyone would need a GitHub account. See [Authentication](/backend/authentication).

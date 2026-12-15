@@ -20,7 +20,7 @@ and roles are the permissions. For people without a GitHub account, a small file
 | Who may sign in at all? | Your sign-in provider and its admission rules | [Authentication](/backend/authentication) |
 | What may someone do on a repository? | Their GitHub role | GitHub itself |
 | What may someone without a GitHub account do? | The access file | [ACL Configuration](/config/acl#4-no-github-account-the-access-file) |
-| Who is the owner, and what role do new people get? | `OPENFLASK_OWNER_EMAIL` and `OPENFLASK_DEFAULT_ROLE` | [ACL Configuration](/config/acl#2-owners-and-admins-everything) |
+| Who is the owner, and what role do new people get? | `IDENTITY_OWNER_EMAIL` and `IDENTITY_DEFAULT_ROLE` | [ACL Configuration](/config/acl#2-owners-and-admins-everything) |
 
 ## The Rules
 
@@ -29,7 +29,7 @@ or a comment:
 
 <Steps>
   <Step title="Owners and Admins May Do Everything">
-    The owner is named by `OPENFLASK_OWNER_EMAIL`. Everyone else starts as a member.
+    The owner is named by `IDENTITY_OWNER_EMAIL`. Everyone else starts as a member.
   </Step>
   <Step title="People With a GitHub Account Get What Their Role Allows">
     **Triage** or higher on a repository may start work there, follow up, retry, stop and cancel. **Read** may see

@@ -17,13 +17,13 @@ GitHub Issues works through the [GitHub App](/integrations/github): there is not
   </Step>
   <Step title="Choose GitHub as the Tracker">
     ```bash .env
-    OPENFLASK_TRACKER_PROVIDER=github
+    TRACKER_PROVIDER=github
     ```
     Without it, OpenFlask uses Linear, and labelled GitHub issues start nothing. Or pass `--tracker github` when you register a repository with `npm run flask -- setup`.
   </Step>
   <Step title="Turn On Work From Issues">
     ```bash .env
-    OPENFLASK_INTAKE=1
+    TRACKER_INTAKE=1
     ```
     Restart the server. It looks for labelled issues every 30 seconds.
   </Step>

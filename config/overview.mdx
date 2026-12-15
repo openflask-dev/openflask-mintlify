@@ -11,7 +11,7 @@ work differently.
 ## Where It Lives
 
 All configuration lives in the `.flask/` folder of the OpenFlask folder on the server. Your company's settings go in
-a folder of their own, your **configuration folder**, named by `OPENFLASK_NAMESPACE`:
+a folder of their own, your **configuration folder**, named by `SERVER_CONFIG_NAMESPACE`:
 
 ```text
 openflask/
@@ -37,8 +37,8 @@ After changing agents or skills, restart with `npm start`, which rebuilds what t
 <Accordion title="How overriding works, and one folder per instance">
   **One configuration folder per instance.**
 
-  `OPENFLASK_NAMESPACE` names the configuration folder an instance runs over `default/`. With no folder of your own, OpenFlask
-  runs the shipped defaults. With some and none named, it does not start; `OPENFLASK_NAMESPACE=default` runs the shipped
+  `SERVER_CONFIG_NAMESPACE` names the configuration folder an instance runs over `default/`. With no folder of your own, OpenFlask
+  runs the shipped defaults. With some and none named, it does not start; `SERVER_CONFIG_NAMESPACE=default` runs the shipped
   files alone.
 
   **How yours overrides the defaults.**

@@ -39,11 +39,11 @@ GitHub, everyone's account is known from the start, so their role on each reposi
       </Step>
       <Step title="Add It to the Backend">
         ```bash .env
-        OPENFLASK_IDENTITY_PROVIDER=google
+        IDENTITY_PROVIDER=google
         GOOGLE_CLIENT_ID=...
         GOOGLE_CLIENT_SECRET=...
-        OPENFLASK_ADMISSION_DOMAINS=acme.com          # your Workspace domains, comma-separated
-        OPENFLASK_OWNER_EMAIL=you@acme.com
+        IDENTITY_ADMISSION_DOMAINS=acme.com          # your Workspace domains, comma-separated
+        IDENTITY_OWNER_EMAIL=you@acme.com
         ```
         Restart OpenFlask.
       </Step>
@@ -64,11 +64,11 @@ GitHub, everyone's account is known from the start, so their role on each reposi
       </Step>
       <Step title="Add It to the Backend">
         ```bash .env
-        OPENFLASK_IDENTITY_PROVIDER=github
+        IDENTITY_PROVIDER=github
         GITHUB_LOGIN_CLIENT_ID=...
         GITHUB_LOGIN_CLIENT_SECRET=...
-        OPENFLASK_ADMISSION_GITHUB_ORGS=acme           # members of these organizations get in
-        OPENFLASK_OWNER_EMAIL=you@acme.com
+        IDENTITY_ADMISSION_GITHUB_ORGS=acme           # members of these organizations get in
+        IDENTITY_OWNER_EMAIL=you@acme.com
         ```
         Restart OpenFlask. GitHub asks each person to share their profile, email addresses and organization
         memberships.
@@ -86,13 +86,13 @@ your address. Open the Dashboard and sign in with the owner's account.
 
 | Setting | Who Gets In |
 |---|---|
-| `OPENFLASK_ADMISSION_DOMAINS` | Google accounts on these Workspace domains. Personal `@gmail.com` accounts have no Workspace domain |
-| `OPENFLASK_ADMISSION_GITHUB_ORGS` | Members of these GitHub organizations |
-| `OPENFLASK_ADMISSION_GITHUB_LOGINS` | These GitHub usernames, such as contractors outside the organization |
-| `OPENFLASK_ADMISSION_EMAILS` | These addresses, with either provider, such as your own for testing |
+| `IDENTITY_ADMISSION_DOMAINS` | Google accounts on these Workspace domains. Personal `@gmail.com` accounts have no Workspace domain |
+| `IDENTITY_ADMISSION_GITHUB_ORGS` | Members of these GitHub organizations |
+| `IDENTITY_ADMISSION_GITHUB_LOGINS` | These GitHub usernames, such as contractors outside the organization |
+| `IDENTITY_ADMISSION_EMAILS` | These addresses, with either provider, such as your own for testing |
 
-The owner, named by `OPENFLASK_OWNER_EMAIL`, gets every permission on first sign-in. Everyone else starts with the role
-in `OPENFLASK_DEFAULT_ROLE`, `member` by default. What a person may do on each repository comes from GitHub. See
+The owner, named by `IDENTITY_OWNER_EMAIL`, gets every permission on first sign-in. Everyone else starts with the role
+in `IDENTITY_DEFAULT_ROLE`, `member` by default. What a person may do on each repository comes from GitHub. See
 [Roles and Permissions](/features/access).
 
 There are no invitations: anyone these settings admit can sign in.
@@ -124,5 +124,5 @@ if the GitHub App can read organization members.
 | You See | Fix |
 |---|---|
 | `redirect_uri is not associated` | Add the exact address you opened, ending in `/auth/google/callback` or `/auth/github/callback`, to the OAuth client or app |
-| `email domain is not allowed` | The account is not on a Workspace domain you listed. Add the domain, or the address to `OPENFLASK_ADMISSION_EMAILS` |
-| No sign-in page at all | Set `OPENFLASK_DB_HOST` and run `npm run db:migrate` |
+| `email domain is not allowed` | The account is not on a Workspace domain you listed. Add the domain, or the address to `IDENTITY_ADMISSION_EMAILS` |
+| No sign-in page at all | Set `DB_HOST` and run `npm run db:migrate` |
