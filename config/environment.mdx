@@ -4,8 +4,10 @@ description: "Every setting a deployment reads from its .env file."
 icon: sliders
 ---
 
-`npm start` creates `.env`. Add what you need to it. To use another file, such as for a test instance, set
-`FACTORY_ENV_FILE` in the shell, or pass `--env <file>` to `npm run flask`.
+`npm start` creates `.env` on its first run, from a template, if it does not exist. To create it without starting anything (no
+Docker needed), run `npm run init`; an existing file is never changed. Add your model key and whatever else you need. To use another
+file, such as for a test instance, run `npm run init -- --env .env.test`, then set `FACTORY_ENV_FILE` in the shell, or pass
+`--env <file>` to `npm start` and `npm run flask`.
 
 <Warning>
   Keys and secrets go in `.env` only. Never paste them into an issue, a chat or a coding agent.
