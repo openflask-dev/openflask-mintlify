@@ -155,13 +155,13 @@ Make the server reachable. You can only sign in once it is, so the sign-in test 
 
 ```bash .env
 OPENFLASK_API_HOST=0.0.0.0
-OPENFLASK_MANAGER_PROXY_HOST=0.0.0.0
+OPENFLASK_CHAT_PROXY_HOST=0.0.0.0
 ```
 
 This listens on every network interface over plain HTTP, so only your proxy should reach ports 4141 and 4143: put them
 behind a firewall, or leave the host at `127.0.0.1` if the proxy runs on the same machine. Behind your TLS proxy, serve
 port 4141 (the Dashboard) and port 4143 (the web chat) under the same host name, and pass the `Host` header through
-unchanged. If the chat is reached at a different address, set it with `OPENFLASK_MANAGER_PROXY_URL`.
+unchanged. If the chat is reached at a different address, set it with `OPENFLASK_CHAT_PROXY_URL`.
 
 Restart, and check it:
 
@@ -227,7 +227,7 @@ OPENFLASK_OWNER_EMAIL=you@acme.com
 # Your configuration folder, and opening it to your team
 OPENFLASK_NAMESPACE=acme
 OPENFLASK_API_HOST=0.0.0.0
-OPENFLASK_MANAGER_PROXY_HOST=0.0.0.0
+OPENFLASK_CHAT_PROXY_HOST=0.0.0.0
 ```
 
 Every setting is in [Environment Variables](/config/environment).
