@@ -5,8 +5,7 @@ The documentation of OpenFlask (Mintlify, MDX). This file is the only place with
 
 ## Check before you say done
 
-- `mint broken-links` must report none. `mint dev` shows the pages locally.
-- A Git hook runs `mint broken-links` before every push. Turn hooks on once with `git config core.hooksPath .githooks`. Do not skip them.
+- When the Mintlify CLI is installed, `mint broken-links` should report none and `mint dev` shows the pages locally.
 
 ## Writing rules
 

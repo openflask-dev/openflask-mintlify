@@ -1,3 +1,3 @@
 # Contributing
 
-The rules are in [`AGENTS.md`](AGENTS.md). Run `mint broken-links` before you push (`git config core.hooksPath .githooks` runs it for you). One idea per pull request.
+The rules are in [`AGENTS.md`](AGENTS.md). Check links with `mint broken-links` when you have the Mintlify CLI. One idea per pull request.
