@@ -73,6 +73,9 @@ other than none asks only for what it needs:
 Before it writes, it shows what it will write and asks you to confirm. With sign-in, it then shows the callback address to
 register in your OAuth app. The file is readable only by you, as it holds secrets.
 
+Without sign-in, the setup also generates `SERVER_API_TOKEN`, which anything that starts or changes work must send. The
+Dashboard reads it from the file and sends it by itself. The [CLI Client](/client/login) and your own scripts need it too.
+
 The setup never changes a file that exists: if the settings file is there already, it stops and says so.
 
 | Option | Use It To |

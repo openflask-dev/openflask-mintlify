@@ -22,8 +22,13 @@ flask login http://127.0.0.1:4141
 
 Your browser opens, and you sign in as you do to the Dashboard. The CLI Client receives a token that nobody sees or
 copies, and saves it with the address in `~/.config/openflask/config.json`. The browser must be on the same computer
-as the command. A backend without sign-in, such as the one on your machine, needs none: the command only saves its
-address.
+as the command. A backend without sign-in, such as the one on your machine, has no browser sign-in: the command only saves
+its address. If that backend has a `SERVER_API_TOKEN`, as one set up with `npm run setup` does, give the client the same
+value as `OPENFLASK_TOKEN`, or it can read but not start or change anything:
+
+```bash
+export OPENFLASK_TOKEN=<the SERVER_API_TOKEN from the backend's settings file>
+```
 
 {/* Screenshot: the browser page after signing in, saying the terminal is now signed in and the tab can be closed. */}
 

@@ -89,7 +89,7 @@ reports each as `none` until you do.
 | `DASHBOARD_BACKEND_URL` | The Cloud Backend the Dashboard talks to. `http://127.0.0.1:4141`. On another host it must be `https://` |
 | `DASHBOARD_BACKEND_PLAIN_HTTP` | `1` allows `http://` to a backend on another host, where the network between them is private or encrypted, such as a service mesh |
 | `DASHBOARD_TRUST_PROXY` | `1` when a proxy or ingress in front of the Dashboard ends TLS and sets `X-Forwarded-For` and `X-Forwarded-Proto`. Otherwise the Dashboard ignores those headers from clients |
-| `SERVER_API_TOKEN` | Without sign-in only: the token writes require |
+| `SERVER_API_TOKEN` | Without sign-in only: the token writes require. `npm run setup` generates it, the Dashboard sends it by itself, and the CLI Client takes it as `OPENFLASK_TOKEN` |
 | `SERVER_ALLOWED_HOSTS` | Without sign-in only: further host names to answer, for a proxy that does the keeping out itself. Otherwise only names of this machine |
 | `DASHBOARD_WEBCHAT_PROXY_HOST`, `DASHBOARD_WEBCHAT_PROXY_PORT` | Where the web chat is served. Port `4143` |
 | `DASHBOARD_WEBCHAT_PROXY_URL` | The web chat's address, when it is not the Dashboard's host name |
