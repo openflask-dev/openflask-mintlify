@@ -37,6 +37,17 @@ pipeline that can be asked for from issues, such as `flask:plan` and `flask:bugf
 
 {/* Screenshot: a repository's labels page on GitHub showing flask, flask:plan and flask:bugfix. */}
 
+## Who Can Start Work
+
+Adding the `flask` label is how someone asks, and it takes write access to the repository, with sign-in or without. With
+sign-in the person must also be admitted to OpenFlask. A label added by anyone else is taken off again, with a comment
+saying why. This holds on a public repository too, including for a label that an issue template puts on. Pull requests
+never start work from a label.
+
+The agent reads the issue's title and description, and the comments of people who have write access. Comments by anyone
+else, and by bots, are left out. Read a stranger's description before you label their issue: the agent will follow what it
+says.
+
 ## Sub-Issues
 
 An issue with sub-issues labelled `flask` starts a [workstream](/use-cases/complex-work). Sub-issues must be in the
