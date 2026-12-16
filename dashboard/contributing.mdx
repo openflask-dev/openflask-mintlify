@@ -19,14 +19,15 @@ For the CLI Client, use [`embleo/openflask-client`](https://github.com/embleo/op
 
 The Dashboard and the Cloud Backend live in one repository:
 
-1. Clone the repository and install its dependencies:
+1. Clone the repository and install its dependencies, with Node.js 22 or later. This also installs the Git hooks:
     ```bash
     git clone https://github.com/embleo/openflask.git
     cd openflask
-    npm install
+    npm ci
     ```
-2. Run the tests:
+2. Run the checks and the tests:
     ```bash
+    npm run check
     npm test
     ```
 3. Run your checkout as a full local stack:
@@ -34,14 +35,28 @@ The Dashboard and the Cloud Backend live in one repository:
     npm start
     ```
 
-`npm run typecheck` checks the types without building. The repository's `AGENTS.md` describes its conventions for
-people and coding agents alike.
+The repository's `AGENTS.md` describes its conventions for people and coding agents alike, and `CONTRIBUTING.md` the short version.
+
+## What the Checks Enforce
+
+`npm run check` runs these, and a pull request is expected to pass all of them:
+
+| Check | What it enforces |
+|---|---|
+| Types | TypeScript `strict`, plus no unused variables or parameters, no missing returns and no switch fall-through |
+| Lint | oxlint with type information: no `any`, type-only imports, no unawaited or misused promises, no `[object Object]` in a message, and a limit on how complex one function can be |
+| Formatting | Prettier, so nothing is formatted by hand. `npm run format` fixes it |
+| Dead code | knip fails on code that nothing uses |
+| Agent files and settings | The agent instruction files point at `AGENTS.md` and do not copy it, and every setting the code reads is described in `.env.example` |
+
+Two Git hooks run them for you. Committing formats and lints the files you staged. Pushing runs `npm run check` and
+`npm test`. Please do not skip them with `--no-verify`: fix the cause instead.
 
 ## Propose a Change
 
 1. Fork the repository and create a branch.
 2. Make the change, with tests.
-3. Run `npm test`.
+3. Run `npm run check` and `npm test`.
 4. Open a pull request that says what the change does and why.
 
 You can use OpenFlask to make the change: point it at your fork as in
