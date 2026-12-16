@@ -101,6 +101,22 @@ sign-in on to the backend under the address people opened it with, so register t
 callback in your GitHub or Google sign-in app. A Dashboard that listens beyond your own machine refuses to start unless
 the backend has sign-in.
 
+### Keep the Link to the Backend Secure
+
+Everything the Dashboard passes on carries your session cookie or token, and the backend does the checking, so the
+Dashboard adds no login of its own. These rules protect the link:
+
+- **Encrypt it.** A backend on another host must be reached over `https://`. The Dashboard refuses to start with a plain
+  `http://` address, unless you set `DASHBOARD_BACKEND_PLAIN_HTTP=1` to say the network between them is private or
+  encrypted, such as a service mesh. In Kubernetes, point it at the backend's Service and set that only if the cluster
+  encrypts pod traffic.
+- **Sign-in on the backend.** A backend that other machines can reach refuses to run without sign-in, so a Dashboard
+  in another pod never reaches an open backend.
+- **Say who you trust.** Behind an ingress that ends TLS, set `DASHBOARD_TRUST_PROXY=1` so the Dashboard passes on the
+  client address and `https` that the ingress reports. Without it, the Dashboard ignores those headers from clients, so
+  nobody can claim to be someone else, and the backend sees the Dashboard's own connection.
+- **One host only.** The Dashboard only forwards to the backend address you set. A request can't send it elsewhere.
+
 ## Update the Dashboard
 
 Stop OpenFlask, then run:
