@@ -62,7 +62,7 @@ nodes:
   second-review:
     type: agent
     role: reviewer
-    model: anthropic/claude-sonnet-5-5
+    model: anthropic/claude-opus-5-5
     outcomes: [approve, changes]
     prompt: "Review .flask-job/second-review/{visit}/diff.patch against .flask-job/task.md, for security only."
   handoff:

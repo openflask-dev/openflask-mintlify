@@ -34,11 +34,11 @@ Your list replaces the shipped one, so list every model your agents use, the shi
 models:
   deepseek/deepseek-v4-pro:
     keyEnv: DEEPSEEK_API_KEY
-  anthropic/claude-sonnet-5-5:
+  anthropic/claude-opus-5-5:
     keyEnv: ANTHROPIC_API_KEY
 
 webchat:
-  model: anthropic/claude-sonnet-5-5     # the web chat
+  model: anthropic/claude-opus-5-5     # the web chat
 ```
 
 ```bash .env
@@ -56,7 +56,7 @@ Copy the shipped planner and change its model:
 ```bash
 mkdir -p .flask/acme/agents
 cp .flask/default/agents/planner.yaml .flask/acme/agents/planner.yaml
-echo 'model: anthropic/claude-sonnet-5-5' >> .flask/acme/agents/planner.yaml
+echo 'model: anthropic/claude-opus-5-5' >> .flask/acme/agents/planner.yaml
 ```
 
 Every plan is now written by the strong model. Builders, reviewers, triage and handoffs keep the first model you have a key for.
@@ -90,7 +90,7 @@ nodes:
   second-review:
     type: agent
     role: reviewer
-    model: anthropic/claude-sonnet-5-5     # this step only
+    model: anthropic/claude-opus-5-5     # this step only
     budgetUsd: 2                           # this step only
     outcomes: [approve, changes]
     prompt: "Review .flask-job/second-review/{visit}/diff.patch against .flask-job/task.md. Look for what a first review missed."

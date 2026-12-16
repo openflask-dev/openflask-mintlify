@@ -29,7 +29,7 @@ pipeline step or the web chat, needs its provider's key, and `npm start` says if
 Set it in your settings file, and restart:
 
 ```bash .env
-SERVER_DEFAULT_MODEL=anthropic/claude-sonnet-5-5
+SERVER_DEFAULT_MODEL=anthropic/claude-opus-5-5
 ```
 
 ## Give One Agent Another Model
@@ -44,13 +44,13 @@ To use another model for one agent, or for the web chat only, name it. From the 
     ```bash
     mkdir -p .flask/me/agents
     cp .flask/default/agents/planner.yaml .flask/me/agents/planner.yaml
-    echo 'model: anthropic/claude-sonnet-5-5' >> .flask/me/agents/planner.yaml
+    echo 'model: anthropic/claude-opus-5-5' >> .flask/me/agents/planner.yaml
     ```
     For the web chat, set it in your `factory.yaml`:
 
     ```yaml .flask/me/factory.yaml
     webchat:
-      model: anthropic/claude-sonnet-5-5
+      model: anthropic/claude-opus-5-5
     ```
   </Step>
   <Step title="Name the Namespace and Add the Key">
@@ -68,7 +68,7 @@ Add it to `factory.yaml` in your configuration folder. Your list replaces the sh
 
 ```yaml .flask/me/factory.yaml
 models:
-  anthropic/claude-sonnet-5-5:
+  anthropic/claude-opus-5-5:
     keyEnv: ANTHROPIC_API_KEY
   example/model-x:
     keyEnv: EXAMPLE_API_KEY

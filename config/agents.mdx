@@ -15,7 +15,7 @@ Five roles ship: `builder` (the only one that writes code), `reviewer`, `planner
 
 ```yaml .flask/default/agents/builder.yaml
 prototype: builder                 # the role this fulfils, and the prototype file name
-# model: anthropic/claude-sonnet-5-5   # optional: a model from factory.yaml; left out, the first one you have a key for
+# model: anthropic/claude-opus-5-5   # optional: a model from factory.yaml; left out, the first one you have a key for
 shell: true                        # whether it may use a shell
 skills: [tdd, diagnosing-bugs]     # skills it follows
 timeout: 2 hours                   # for one step
