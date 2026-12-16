@@ -62,7 +62,7 @@ whatever is missing. It prepares everything as in the Quick Start. When it print
 page goes in the same `.env`.
 
 `npm start` runs every component and brings the database and the build up to date each time it starts, so restart it
-after each change to `.env`. Logs are in `.factory/logs/`. Until you turn on sign-in, it listens only on its own
+after each change to `.env`. Logs are in `.flask-output/logs/`. Until you turn on sign-in, it listens only on its own
 machine.
 
 ## Connect GitHub
@@ -257,7 +257,7 @@ change it, set `MYSQL_ROOT_PASSWORD` for Docker and `DB_PASSWORD` for OpenFlask.
 
 ## Back Up
 
-Back up the Docker volume `factory_mysql-data` (the database and Temporal's history), the `.factory/` folder in the
+Back up the Docker volume `factory_mysql-data` (the database and Temporal's history), the `.flask-output/` folder in the
 `openflask` folder (task files and repository copies), your configuration folder `.flask/<namespace>/`, and the `.env`
 file. Test a restore on another machine before you need it.
 

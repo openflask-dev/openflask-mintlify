@@ -8,7 +8,7 @@ description: "Make a local mirror of a repository, for working without GitHub."
 npm run flask -- mirror <project> [path]
 ```
 
-With a path, makes a bare mirror of the repository at that path in `.factory/mirrors/<project>.git`, and installs a push
+With a path, makes a bare mirror of the repository at that path in `.flask-output/mirrors/<project>.git`, and installs a push
 hook that lets agents push only their own branches. Without a path, installs the hook on a mirror that already exists.
 
 ## Example
@@ -18,8 +18,8 @@ npm run flask -- mirror web-app ~/code/web-app
 ```
 
 ```text
-created .factory/mirrors/web-app.git
-installed the push hook in .factory/mirrors/web-app.git (only flask/* branches can be pushed)
+created .flask-output/mirrors/web-app.git
+installed the push hook in .flask-output/mirrors/web-app.git (only flask/* branches can be pushed)
 ```
 
 Work on a repository with only a local mirror stays on this machine. `SERVER_MIRRORS` moves the folder.

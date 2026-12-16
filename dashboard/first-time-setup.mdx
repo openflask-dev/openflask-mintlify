@@ -44,7 +44,7 @@ minutes.
     inside the `openflask` folder, so get your own copy to read (`~/openflask` stands for where you cloned it):
 
     ```bash
-    git clone ~/openflask/.factory/mirrors/scratch.git ~/scratch
+    git clone ~/openflask/.flask-output/mirrors/scratch.git ~/scratch
     cd ~/scratch
     git log -p --remotes --not origin/main
     ```
@@ -91,7 +91,7 @@ into your repository:
 
 ```bash
 cd ~/code/web-app
-git fetch ~/openflask/.factory/mirrors/web-app.git 'refs/heads/flask/*:refs/remotes/openflask/*'
+git fetch ~/openflask/.flask-output/mirrors/web-app.git 'refs/heads/flask/*:refs/remotes/openflask/*'
 git log -p --remotes=openflask --not main
 ```
 
@@ -100,7 +100,7 @@ These commands assume your repository's main branch is called `main`; use its na
 The copy does not follow your repository. To give agents your latest commits, update it from the `openflask` folder:
 
 ```bash
-git --git-dir .factory/mirrors/web-app.git fetch ~/code/web-app main:main     # your repository's main branch
+git --git-dir .flask-output/mirrors/web-app.git fetch ~/code/web-app main:main     # your repository's main branch
 ```
 
 `npm run flask -- …` is the administrator's tool, run inside the `openflask` folder on the Cloud Backend. The `flask`

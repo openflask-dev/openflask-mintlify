@@ -74,8 +74,8 @@ On the backend, agents run in [OpenCode](https://opencode.ai), with the model na
 | State | Where It Lives |
 |---|---|
 | Accounts, tokens, tasks, schedules, workflow history | MySQL, in the Docker volume `factory_mysql-data` |
-| Task files and work not yet pushed | `.factory/` in the `openflask` folder, or shared storage set by `SERVER_STORAGE` |
-| Copies of your repositories | `.factory/mirrors/` |
+| Task files and work not yet pushed | `.flask-output/` in the `openflask` folder, or shared storage set by `SERVER_STORAGE` |
+| Copies of your repositories | `.flask-output/mirrors/` |
 | Your configuration | `.flask/<your configuration folder>/` |
 | Settings and secrets | `.env` |
 
