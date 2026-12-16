@@ -13,7 +13,7 @@ can only take permission away. Use them together to make merging as strict as yo
 |---|---|
 | GitHub roles | Only people with Write, Maintain or Admin on the repository may merge |
 | `triggers/cli.yaml` | Your copy of the CLI trigger, without `merge`: no merging from terminals, agents or tokens |
-| `triggers/manager.yaml` | The web chat, which ships without `merge` |
+| `triggers/webchat.yaml` | The web chat, which ships without `merge` |
 | Read-only tokens | Tokens for CI and dashboards that cannot change anything |
 | `triggers/auto-merge.yaml` | Automatic merges, only on named repositories |
 
@@ -31,7 +31,7 @@ flowchart TD
 - **The person**: only GitHub's answer about their own account counts. No OpenFlask role and no access file grant
   stands in, so an owner without Write on GitHub cannot merge either. GitHub is asked every time.
 - **The way of asking**: the CLI Client, coding agents and tokens go through the `cli` trigger; the web chat through
-  `manager`. Each has a `can` list. The Dashboard acts as the signed-in person and is not held to either list.
+  `webchat`. Each has a `can` list. The Dashboard acts as the signed-in person and is not held to either list.
 - **The merge itself**: the merge pipeline waits for your CI, and can refuse repositories without CI.
 
 ## No Merging From Tools
@@ -55,7 +55,7 @@ People can still merge from a task's details in the Dashboard, where their GitHu
 ## Keep the Chat From Merging
 
 The shipped web chat may not merge. Keep it that way, or allow it deliberately by adding `merge` to the `can` list of
-your copy of `manager.yaml`.
+your copy of `webchat.yaml`.
 
 ## Read-Only Tokens for Machines
 

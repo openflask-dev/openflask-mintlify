@@ -152,9 +152,9 @@ A token can never create tokens, change its owner's profile or sign anyone in: t
 ## Ways of Asking
 
 Separately from people, each way of asking may be limited. The command line and coding agents (`cli`) and the web chat
-(`manager`) each have a `can` list in their trigger file. Starting work and reading are always allowed:
+(`webchat`) each have a `can` list in their trigger file. Starting work and reading are always allowed:
 
-| `can` | Allows | Shipped on `cli` | Shipped on `manager` |
+| `can` | Allows | Shipped on `cli` | Shipped on `webchat` |
 |---|---|---|---|
 | `followup` | Ask for more work on a job, or retry it | yes | yes |
 | `stop` | Stop or cancel a job | yes | yes |
@@ -176,7 +176,7 @@ The Dashboard is not held to either list: it acts as the signed-in person. See
 | Let people without GitHub in | `grants` | `access.yaml` in your configuration folder |
 | Let Google users link their GitHub account | `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` | `.env`. See [Link GitHub Accounts](/backend/authentication#link-github-accounts) |
 | End access quickly when someone leaves | **Organization members: Read** | The GitHub App's permissions |
-| Limit what a way of asking may do | `can` | The `cli` and `manager` trigger files |
+| Limit what a way of asking may do | `can` | The `cli` and `webchat` trigger files |
 
 ## Examples
 

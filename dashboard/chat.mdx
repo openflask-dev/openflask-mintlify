@@ -4,8 +4,8 @@ description: "Ask for a change in plain words. Anyone your company lets in can u
 icon: comments
 ---
 
-The `Chat` panel is the web chat. You talk to the **manager**, the agent that starts and steers tasks. Describe what
-you want; the manager picks the repository and pipeline, starts the task and tells you how it is going. It can only
+The `Chat` panel is the web chat. You talk to the **webchat**, the agent that starts and steers tasks. Describe what
+you want; the webchat picks the repository and pipeline, starts the task and tells you how it is going. It can only
 start and steer work: it has no shell and cannot change files itself.
 
 <Frame>
@@ -29,10 +29,10 @@ start and steer work: it has no shell and cannot change files itself.
     ```text
     On web-app, add a health endpoint that returns 200 when the database is reachable.
     ```
-    Name the repository, or let the manager ask which one you mean.
+    Name the repository, or let the webchat ask which one you mean.
   </Step>
   <Step title="Follow It">
-    The manager replies with the task's id. Ask it for an update at any time, or open [Live](/dashboard/live).
+    The webchat replies with the task's id. Ask it for an update at any time, or open [Live](/dashboard/live).
   </Step>
 </Steps>
 
@@ -58,7 +58,7 @@ account need a grant in your company's access file. See [Roles and Permissions](
 
 ## Settings
 
-- The manager's model is `manager.model` in your [settings](/config/factory); the first listed model if left out.
-- What the chat may do beyond starting tasks is the `manager` trigger's `can` list. See
+- The webchat's model is `webchat.model` in your [settings](/config/factory); the first listed model if left out.
+- What the chat may do beyond starting tasks is the `webchat` trigger's `can` list. See
   [Triggers](/config/triggers).
 - To serve the chat to your team, see [Open It to Your Team](/backend/docker#open-it-to-your-team).

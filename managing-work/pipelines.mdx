@@ -31,7 +31,7 @@ flowchart LR
 - An **agent** is a role OpenFlask gives to a model, with a budget, a time limit and instructions: **builder** (the only
   one that writes code), **reviewer**, **planner**, **triage** and **handoff**. Not to be confused with your own coding
   agent, such as Claude Code.
-- The **manager** is the agent behind the [web chat](/dashboard/chat). It only starts and steers tasks: it has no shell
+- The **webchat** is the agent behind the [web chat](/dashboard/chat). It only starts and steers tasks: it has no shell
   and cannot change files.
 - **Skills** are instructions agents follow, pinned to a version so every agent uses the same one.
 - The **code check** is a script, not an agent: after every build, in a fresh container, it confirms something changed,

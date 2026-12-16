@@ -12,7 +12,7 @@ models:
   anthropic/claude-sonnet-5-5:
     keyEnv: ANTHROPIC_API_KEY
 
-manager:
+webchat:
   model: anthropic/claude-sonnet-5-5     # the web chat's model
 
 limits:
@@ -30,7 +30,7 @@ repoDefaults:
 | Setting | Meaning | Shipped |
 |---|---|---|
 | `models` | The models agents may use, each with `keyEnv` and, for unknown providers, `hosts`. Your list replaces the shipped one | DeepSeek, Anthropic, OpenAI, Google and xAI models: see [Models](/config/models) |
-| `manager.model` | The web chat's model | The first listed model |
+| `webchat.model` | The web chat's model | The first listed model |
 | `limits.jobBudgetUsd` | The most one job may spend across all its agent steps | `10` |
 | `defaultBranch` | The branch tasks start from and pull requests go to, unless a repository says otherwise | GitHub's default, or `main` |
 | `board.columns` | The Live board's columns | See below |

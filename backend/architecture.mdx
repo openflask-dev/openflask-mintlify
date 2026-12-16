@@ -22,7 +22,7 @@ flowchart TB
   subgraph Backend["Cloud Backend"]
     direction TB
     Server["Server<br/><i>Dashboard, REST API, MCP server, sign-in</i>"]
-    Chat["Web chat<br/><i>the manager agent</i>"]
+    Chat["Web chat<br/><i>the webchat agent</i>"]
     Temporal["Temporal<br/><i>durable workflows</i>"]
     Worker["Worker<br/><i>runs the pipelines</i>"]
     DB[("MySQL<br/><i>accounts, tasks, workflow history</i>")]
@@ -53,7 +53,7 @@ flowchart TB
 |---|---|---|
 | **Server** | Serves the Dashboard, the REST API and the MCP server, signs people in, checks permissions, and reads issues, comments and CI results from GitHub and Linear every 30 seconds | `npm run control` |
 | **Worker** | Runs the pipelines: starts a container for each agent step and code check, pushes branches and opens pull requests | `npm run worker` |
-| **Web chat** | The manager agent behind the Dashboard's Chat panel. It starts and steers tasks, and cannot change files | `npm run manager` |
+| **Web chat** | The webchat agent behind the Dashboard's Chat panel. It starts and steers tasks, and cannot change files | `npm run webchat` |
 | **Temporal** | Keeps each job as a durable workflow, so it carries on from its last finished step after a restart | Docker Compose |
 | **MySQL** | Stores accounts, tokens, tasks, schedules and Temporal's history | Docker Compose |
 | **Agent containers** | Where agents and checks run, made from the sandbox image, each on a network of its own | The worker |

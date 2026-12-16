@@ -22,7 +22,7 @@ and a second review, and a cheaper one on building, without changing how your te
 |---|---|---|
 | A pipeline step | `model:` on the step | The role's model |
 | An agent role | `model:` in its wrapper | Nothing: every role names one |
-| The web chat | `manager.model` in `factory.yaml` | The first model listed |
+| The web chat | `webchat.model` in `factory.yaml` | The first model listed |
 
 Every model an agent uses must be listed in `factory.yaml`, with the environment variable that holds its key.
 
@@ -37,7 +37,7 @@ models:
   anthropic/claude-sonnet-5-5:
     keyEnv: ANTHROPIC_API_KEY
 
-manager:
+webchat:
   model: anthropic/claude-sonnet-5-5     # the web chat
 ```
 
