@@ -62,6 +62,25 @@ To use another model for one agent, or for the web chat only, name it. From the 
   </Step>
 </Steps>
 
+## Reasoning
+
+How deeply a model thinks before it answers: `none`, `low`, `medium`, `high`, `xhigh` or `max`. Higher takes longer and
+costs more. The first of these that is set wins:
+
+| Where | Applies To |
+|---|---|
+| `reasoning:` on a [pipeline step](/config/pipelines) | That step |
+| `reasoning:` in an [agent's](/config/agents) file | That agent |
+| `SERVER_DEFAULT_REASONING` in your settings file | Every other agent |
+
+With none set, each model uses its own default. Models do not all offer every level: a model without the one asked for gets
+the closest below it, or else the closest above, and the worker's log says so. The web chat is not affected.
+
+```yaml .flask/me/agents/reviewer.yaml
+# the rest of the shipped file, then:
+reasoning: high
+```
+
 ## A Model That Is Not Listed
 
 Add it to `factory.yaml` in your configuration folder. Your list replaces the shipped one, so name every model you use:
