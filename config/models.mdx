@@ -65,20 +65,30 @@ To use another model for one agent, or for the web chat only, name it. From the 
 ## Reasoning
 
 How deeply a model thinks before it answers: `none`, `low`, `medium`, `high`, `xhigh` or `max`. Higher takes longer and
-costs more. The first of these that is set wins:
+costs more. The shipped agents have their own levels:
 
-| Where | Applies To |
+| Agent | `reasoning` |
 |---|---|
-| `reasoning:` on a [pipeline step](/config/pipelines) | That step |
-| `reasoning:` in an [agent's](/config/agents) file | That agent |
-| `SERVER_DEFAULT_REASONING` in your settings file | Every other agent |
+| Planner, Reviewer | `high` |
+| Builder, Triage | `medium` |
+| Handoff | `low` |
 
-With none set, each model uses its own default. Models do not all offer every level: a model without the one asked for gets
-the closest below it, or else the closest above, and the worker's log says so. The web chat is not affected.
+A `reasoning:` on a [pipeline step](/config/pipelines) wins over the one in the [agent's](/config/agents) file. An agent or
+step that names no level and inherits none uses `SERVER_DEFAULT_REASONING`, and with that unset, the model's own default.
+
+Models do not all offer every level: a model without the one asked for gets the closest below it, or else the closest
+above, and the worker's log says so. The web chat is not affected.
+
+## Take the Value From Your Settings
+
+Write `default` where a model or a level is named, in an agent's file or on a pipeline step, to take it from your settings
+file: `model: default` takes `SERVER_DEFAULT_MODEL`, and `reasoning: default` takes `SERVER_DEFAULT_REASONING`. The
+shipped agents already say `model: default`. To have one think at your own level, copy its file into your
+[configuration folder](/config/overview#where-it-lives) and change one line:
 
 ```yaml .flask/me/agents/reviewer.yaml
-# the rest of the shipped file, then:
-reasoning: high
+# the rest of the shipped file, with:
+reasoning: default
 ```
 
 ## A Model That Is Not Listed
