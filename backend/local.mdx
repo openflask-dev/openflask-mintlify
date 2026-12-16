@@ -49,8 +49,8 @@ type for a secret or a key is hidden, and a generated secret is written to the f
 | Secret (`SERVER_SECRET`) | Generated for you. Type your own to use it |
 | The local database that `npm start` runs in Docker | Yes. Answer no to give a host, port, user, password and name |
 | The local Temporal that `npm start` runs in Docker | Yes. Answer no to give an address and namespace |
-| Which model providers you have a key for | No default: choose at least one of DeepSeek, Anthropic, OpenAI, Google and xAI |
-| The key of each provider you chose | No default |
+| A model provider you have a key for, then its key | No default: DeepSeek, Anthropic, OpenAI, Google or xAI |
+| Whether to add another provider | No. Say yes to add more, one at a time |
 
 Before it writes, it shows what it will write and asks you to confirm. Sign-in, the code host and the issue tracker are written
 as `none`: it works alone, with no GitHub, and you [connect them later](/integrations/overview). The file is readable only by
