@@ -125,101 +125,6 @@
         ]
       },
       {
-        "tab": "CLI Client",
-        "groups": [
-          {
-            "group": "Get Started",
-            "pages": [
-              "client/introduction",
-              "client/install"
-            ]
-          },
-          {
-            "group": "Using Client",
-            "pages": [
-              "client/login",
-              "client/account",
-              "client/prompting",
-              "client/delegate",
-              "client/pull",
-              "client/local-jobs",
-              "client/coding-with-openflask"
-            ]
-          },
-          {
-            "group": "Client API",
-            "pages": [
-              {
-                "group": "CLI Commands",
-                "icon": "terminal",
-                "pages": [
-                  "cli/overview",
-                  {
-                    "group": "Set Up",
-                    "pages": [
-                      "cli/login",
-                      "cli/logout",
-                      "cli/whoami",
-                      "cli/setup",
-                      "cli/doctor",
-                      "cli/projects",
-                      "cli/standards",
-                      "cli/reporting"
-                    ]
-                  },
-                  {
-                    "group": "Start Work",
-                    "pages": [
-                      "cli/start",
-                      "cli/finish",
-                      "cli/verify",
-                      "cli/stream"
-                    ]
-                  },
-                  {
-                    "group": "Follow Work",
-                    "pages": [
-                      "cli/list",
-                      "cli/status",
-                      "cli/wait",
-                      "cli/result",
-                      "cli/artifacts",
-                      "cli/checkout",
-                      "cli/watch",
-                      "cli/streams",
-                      "cli/queue",
-                      "cli/schedules"
-                    ]
-                  },
-                  {
-                    "group": "Change Work",
-                    "pages": [
-                      "cli/followup",
-                      "cli/say",
-                      "cli/stop",
-                      "cli/retry",
-                      "cli/cancel",
-                      "cli/merge",
-                      "cli/reschedule",
-                      "cli/unschedule",
-                      "cli/pull"
-                    ]
-                  },
-                  {
-                    "group": "Local Jobs",
-                    "pages": [
-                      "cli/run",
-                      "cli/next",
-                      "cli/done"
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
         "tab": "Cloud Backend",
         "groups": [
           {
@@ -457,6 +362,101 @@
                       "cli/server/storage-migrate",
                       "cli/server/backfill",
                       "cli/server/ask-chat"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "CLI Client",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "client/introduction",
+              "client/install"
+            ]
+          },
+          {
+            "group": "Using Client",
+            "pages": [
+              "client/login",
+              "client/account",
+              "client/prompting",
+              "client/delegate",
+              "client/pull",
+              "client/local-jobs",
+              "client/coding-with-openflask"
+            ]
+          },
+          {
+            "group": "Client API",
+            "pages": [
+              {
+                "group": "CLI Commands",
+                "icon": "terminal",
+                "pages": [
+                  "cli/overview",
+                  {
+                    "group": "Set Up",
+                    "pages": [
+                      "cli/login",
+                      "cli/logout",
+                      "cli/whoami",
+                      "cli/setup",
+                      "cli/doctor",
+                      "cli/projects",
+                      "cli/standards",
+                      "cli/reporting"
+                    ]
+                  },
+                  {
+                    "group": "Start Work",
+                    "pages": [
+                      "cli/start",
+                      "cli/finish",
+                      "cli/verify",
+                      "cli/stream"
+                    ]
+                  },
+                  {
+                    "group": "Follow Work",
+                    "pages": [
+                      "cli/list",
+                      "cli/status",
+                      "cli/wait",
+                      "cli/result",
+                      "cli/artifacts",
+                      "cli/checkout",
+                      "cli/watch",
+                      "cli/streams",
+                      "cli/queue",
+                      "cli/schedules"
+                    ]
+                  },
+                  {
+                    "group": "Change Work",
+                    "pages": [
+                      "cli/followup",
+                      "cli/say",
+                      "cli/stop",
+                      "cli/retry",
+                      "cli/cancel",
+                      "cli/merge",
+                      "cli/reschedule",
+                      "cli/unschedule",
+                      "cli/pull"
+                    ]
+                  },
+                  {
+                    "group": "Local Jobs",
+                    "pages": [
+                      "cli/run",
+                      "cli/next",
+                      "cli/done"
                     ]
                   }
                 ]
