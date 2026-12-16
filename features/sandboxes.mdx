@@ -12,8 +12,11 @@ Agents run code. OpenFlask keeps that code away from everything it does not need
   checked out.
 - **A sealed network.** Each container sits on a network of its own. It has no route to OpenFlask's database,
   Temporal, the host or other containers.
-- **A short list of destinations.** Through a small gateway, it reaches only the model provider, the package
-  registries (npm, PyPI, crates.io, Go) and the hosts your repository declares.
+- **A short list of destinations.** Through a small gateway, it reaches only the package registries (npm, PyPI,
+  crates.io, Go) and the hosts your repository declares.
+- **No model keys.** The agent's container holds a placeholder. The gateway beside it puts your key in as it passes the
+  request to the model provider, and passes on only calls to a model. An agent can use the model while it works, and
+  has no key to take away. With `FACTORY_SANDBOX_EGRESS=open` there is no gateway, and the container holds the keys.
 - **Its own repository only.** An agent sees nothing of your other repositories.
 - **Checks in a fresh container.** The code check never runs in the container the agent used.
 

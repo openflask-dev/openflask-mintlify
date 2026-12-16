@@ -118,11 +118,12 @@ models:
     keyEnv: ANTHROPIC_API_KEY
   example/model-x:
     keyEnv: EXAMPLE_API_KEY
-    hosts: [api.example.com]
+    baseUrl: https://api.example.com/v1
 ```
 
-Name `keyEnv` as OpenCode expects it for that provider. DeepSeek, Anthropic and OpenAI are known to the agents' network. For any
-other provider, add its API host with `hosts` so the containers can reach it, as the Google and xAI models above do.
+Name `keyEnv` as OpenCode expects it for that provider. The addresses of Anthropic, DeepSeek, Google, OpenAI and xAI are
+known. For any other provider, give the address of its API as `baseUrl`: the [gateway](/features/sandboxes) calls it with
+your key, which the agent's container is never given.
 
 The web chat uses `webchat.model` in `factory.yaml`, or the first listed model whose key is set. A pipeline step can also override its
 agent's model with `model`. See [Agents](/config/agents) and [Pipelines](/config/pipelines).

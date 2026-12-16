@@ -116,8 +116,8 @@ description: "Common questions about OpenFlask."
     on. See [Execution History](/features/history).
   </Accordion>
   <Accordion title="Can agents reach our other systems?">
-    No. Each agent works in its own container on a sealed network, and reaches only the model provider, package
-    registries and the hosts a repository declares. See [Sandboxes](/features/sandboxes).
+    No. Each agent works in its own container on a sealed network, and reaches only package registries and the
+    hosts a repository declares. It calls its model through a gateway, without holding your API key. See [Sandboxes](/features/sandboxes).
   </Accordion>
   <Accordion title="Who can start work?">
     Whoever GitHub says may: triage or higher on a repository may start work there. People without a GitHub account
