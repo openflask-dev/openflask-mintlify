@@ -17,7 +17,7 @@ Five roles ship: `builder` (the only one that writes code), `reviewer`, `planner
 prototype: builder                 # the role this fulfils, and the prototype file name
 model: default                     # a model from factory.yaml, or default: the one in your settings
 reasoning: medium                  # how deeply it thinks, or default. See Models
-shell: true                        # whether it may use a shell
+shell: true                        # whether it may use a shell. Without one, and where a step keeps no work, it runs apart
 skills: [tdd, diagnosing-bugs]     # skills it follows
 timeout: 2 hours                   # for one step
 budgetUsd: 3                       # ceiling per run

@@ -25,7 +25,7 @@ If a step fails, see [Troubleshooting](/dashboard/troubleshooting).
 
 | You Need | Notes |
 |---|---|
-| **A server** | Linux, with Docker, Node.js 22 and git 2.40 or later. Each agent works in its own container, so the server needs room for the agents you let run at once. See [Scaling](/config/factory#scaling) |
+| **A server** | Linux, with Docker, Node.js 22 and git 2.40 or later. A job uses up to two containers for its agents, so the server needs room for the jobs you let run at once. See [Scaling](/config/factory#scaling) |
 | **A host name and a TLS certificate** | Such as `openflask.your-company.com`. OpenFlask polls GitHub, so it needs no inbound webhooks |
 | **Admin rights on your GitHub organization** | To create and install a GitHub App. If you aren't an owner, ask one to create it and send you its App ID and private key. OpenFlask works on the repositories the App is installed on |
 | **Google Workspace or GitHub accounts** | For sign-in. For Google, a Google Cloud project and an admin who can create the OAuth client |
