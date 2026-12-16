@@ -64,7 +64,7 @@ To use another model for one agent, or for the web chat only, name it. From the 
 
 ## Reasoning
 
-How deeply a model thinks before it answers: `none`, `low`, `medium`, `high`, `xhigh` or `max`. Higher takes longer and
+How deeply a model thinks before it answers: `low`, `medium`, `high` or `very-high`. Higher takes longer and
 costs more. The shipped agents have their own levels:
 
 | Agent | `reasoning` |
@@ -76,8 +76,25 @@ costs more. The shipped agents have their own levels:
 A `reasoning:` on a [pipeline step](/config/pipelines) wins over the one in the [agent's](/config/agents) file. An agent or
 step that names no level and inherits none uses `SERVER_DEFAULT_REASONING`, and with that unset, the model's own default.
 
-Models do not all offer every level: a model without the one asked for gets the closest below it, or else the closest
-above, and the worker's log says so. The web chat is not affected.
+The web chat is not affected.
+
+## What a Level Means for Each Model
+
+Providers name their levels differently, so each model in `factory.yaml` says what OpenFlask's four mean for it:
+
+```yaml .flask/me/factory.yaml
+models:
+  deepseek/deepseek-v4-pro:
+    keyEnv: DEEPSEEK_API_KEY
+    reasoning: { low: low, medium: high, high: high, very-high: max }
+```
+
+The value on the right is the provider's own name, as OpenCode lists it for the model. A level a model does not
+translate is not guessed: the model keeps its own default, and the worker's log says so. The shipped models are
+translated, except `deepseek/deepseek-v4-flash`.
+
+Your own `models` list replaces the shipped one, so give each model in it its `reasoning` line, or levels have no effect
+on it.
 
 ## Take the Value From Your Settings
 
