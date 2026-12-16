@@ -8,10 +8,10 @@ Agents run code. OpenFlask keeps that code away from everything it does not need
 
 ## How Agents Are Isolated
 
-- **Writers and judges apart.** A job has up to two containers made from the sandbox image. Agents that write code or have
-  a shell work in one. Agents that only read, such as the planner and the reviewer, work in the other: it gets the work
-  only as it was committed, runs none of it, and ignores agent settings in the repository. The agent whose work is
-  judged cannot reach the one that judges it.
+- **Writers and judges apart.** In the shipped pipelines the agent that writes the code works in one container and its
+  reviewer in another, which gets the work only as it was committed and ignores agent settings in the repository. The
+  agent whose work is judged cannot reach the one that judges it. Your own pipelines say which steps share a container
+  with [`container`](/config/pipelines#containers).
 - **A sealed network.** Each container sits on a network of its own. It has no route to OpenFlask's database,
   Temporal, the host or other containers.
 - **A short list of destinations.** Through a small gateway, it reaches only the package registries (npm, PyPI,

@@ -5,13 +5,13 @@ icon: sitemap
 ---
 
 The Cloud Backend is a server, a worker and the web chat, with a MySQL database and the Temporal workflow engine.
-Agents and checks run in Docker containers that the worker starts, one for each step.
+Agents and checks run in Docker containers that the worker starts for each job.
 
 ## How It Works
 
 The Dashboard (which only passes your requests on), the CLI Client and your issue tracker talk to the **server**. The server starts a durable
-**workflow** in Temporal for each job. The **worker** runs the workflow's steps: it starts a container for each agent
-step and each code check, and pushes the result to GitHub.
+**workflow** in Temporal for each job. The **worker** runs the workflow's steps: it starts the containers for agents
+and code checks, and pushes the result to GitHub.
 
 ```mermaid
 flowchart TB
@@ -55,7 +55,7 @@ flowchart TB
 |---|---|---|
 | **Server** | Serves the REST API and the MCP server, signs people in, checks permissions, and reads issues, comments and CI results from GitHub and Linear every 30 seconds | `npm run control` |
 | **Dashboard** | Not part of the Cloud Backend. A separate program that shows the backend and asks it to act, and passes API and sign-in requests on to it. It holds no pipelines or schedules | `npm run dashboard` |
-| **Worker** | Runs the pipelines: starts a container for each agent step and code check, pushes branches and opens pull requests | `npm run worker` |
+| **Worker** | Runs the pipelines: starts the containers of a job's agent steps and code checks, pushes branches and opens pull requests | `npm run worker` |
 | **Web chat** | The webchat agent behind the Dashboard's Chat panel. It starts and steers tasks, and cannot change files | `npm run webchat` |
 | **Temporal** | Keeps each job as a durable workflow, so it carries on from its last finished step after a restart | Docker Compose |
 | **MySQL** | Stores accounts, tokens, tasks, schedules and Temporal's history | Docker Compose |
@@ -66,7 +66,8 @@ Dashboard. See [Install Dashboard](/dashboard/install).
 
 ## Execution and Isolation
 
-Each agent step runs in a fresh container with its own repository checked out. The container has no route to the
+A job's agents run in containers of its own, with only its repository checked out. Its pipeline says
+[which steps share one](/config/pipelines#containers). A container has no route to the
 database, Temporal, the host or other containers. Through a small gateway, it reaches only the model provider, the
 package registries and the hosts the repository declares. The code check never runs in the container the agent used.
 See [Sandboxes](/features/sandboxes).
