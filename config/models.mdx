@@ -10,7 +10,8 @@ your own keys; nothing goes through a third party. [Local Jobs](/client/local-jo
 ## What Comes With OpenFlask
 
 OpenFlask needs a key for one provider, whichever you choose. The agents that come with it and the web chat name no model: they
-use the first model in this list whose key you have set.
+use the default model. [The setup](/backend/local#set-it-up) asks which it is and writes it as `SERVER_DEFAULT_MODEL`;
+without that setting, it is the first model in this list whose key you have set.
 
 | Provider | Models | Key |
 |---|---|---|
@@ -23,9 +24,17 @@ use the first model in this list whose key you have set.
 [`npm run setup`](/backend/local#set-it-up) asks which providers you have a key for. A model you name yourself, on an agent, a
 pipeline step or the web chat, needs its provider's key, and `npm start` says if it is missing.
 
-## Choose a Particular Model
+## Change the Default Model
 
-To use a model other than the first one you have a key for, name it. From the OpenFlask folder, with `me` as the name of your
+Set it in your settings file, and restart:
+
+```bash .env
+SERVER_DEFAULT_MODEL=anthropic/claude-sonnet-5-5
+```
+
+## Give One Agent Another Model
+
+To use another model for one agent, or for the web chat only, name it. From the OpenFlask folder, with `me` as the name of your
 [configuration folder](/system-overview#your-configuration):
 
 <Steps>

@@ -34,6 +34,7 @@ reports each as `none` until you do.
 |---|---|
 | `SERVER_SECRET` | Any long random string, used for cookies and sandbox passwords. `openssl rand -hex 24` |
 | A model key, such as `DEEPSEEK_API_KEY` | The `keyEnv` of each model in [`factory.yaml`](/config/factory) |
+| `SERVER_DEFAULT_MODEL` | The model agents and the web chat use unless they name another, such as `anthropic/claude-sonnet-5-5`. See [Models](/config/models) |
 | `SERVER_CONFIG_NAMESPACE` | The name of your configuration folder in `.flask/`. Required once you have one |
 
 ## GitHub
