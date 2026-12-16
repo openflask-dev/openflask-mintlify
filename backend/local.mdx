@@ -1,0 +1,122 @@
+---
+title: "Run Locally"
+description: "Run the Cloud Backend on your own machine with npm, to try it, develop on it or run a test instance."
+icon: laptop
+---
+
+<Card title="OpenFlask on GitHub" icon="github" href="https://github.com/embleo/openflask" horizontal>
+  The Dashboard and the Cloud Backend come from one repository: source, releases and issues.
+</Card>
+
+Run the Cloud Backend on your own machine with npm to try OpenFlask, to work on it, or to run a test instance beside
+another. Only you can reach it, and there is no sign-in. For your team, run it on a server with [Docker](/backend/docker).
+
+If a step fails, see [Troubleshooting](/dashboard/troubleshooting).
+
+## Before You Start
+
+You need:
+
+- [Docker](https://docs.docker.com/get-docker/), running
+- [Node.js](https://nodejs.org) 22 or later, and git
+- Linux or macOS. On Windows, use WSL
+- An API key for a model provider, for the model your agents' configuration names: the
+  configuration that comes with OpenFlask names [DeepSeek's](https://platform.deepseek.com/api_keys). To use another
+  provider, see [Models](/config/models)
+
+The web chat needs [OpenCode](https://opencode.ai). If you don't have it, the start command downloads it into the `openflask`
+folder; nothing is installed elsewhere.
+
+Check that each tool is available and Docker is running:
+
+```bash
+docker info
+node --version
+git --version
+```
+
+## Start the Backend
+
+```bash
+git clone https://github.com/embleo/openflask.git && cd openflask
+cp .env.example .env
+```
+
+Set `SERVER_SECRET` (any long random string, from `openssl rand -hex 24`), `DB_HOST=127.0.0.1` and your model key in `.env`. Then:
+
+```bash
+npm run start:backend
+```
+
+The command stops and names whatever is missing. Then it prepares everything the backend needs: a database and the Temporal
+workflow engine in Docker, the build, the database tables, the agents' container image and a practice repository called
+`scratch`. The first start takes a few minutes, mostly building that image. It starts the server, the worker and the web chat,
+and when it prints `Ready.` it shows where the backend answers:
+
+```text
+Ready.
+
+  Backend    http://127.0.0.1:4141
+  Logs       .flask-output/logs/
+```
+
+{/* Screenshot: the terminal after npm run start:backend: Checking this machine, Settings, Database and Temporal, Building,
+Sandbox image, Practice repository and Web chat ticked off, ending in "Ready." with the Backend address. */}
+
+Check it from another terminal:
+
+```bash
+curl http://127.0.0.1:4141/v1/health
+npm run flask -- doctor
+```
+
+`doctor` checks every part live. See [flask doctor](/cli/doctor).
+
+## Connect to It
+
+The backend serves the [REST API](/api/overview), the [MCP server](/mcp/overview) and sign-in, and no page of its own. Use it
+through:
+
+- the [Dashboard](/dashboard/install#run-the-dashboard), which you run as its own program: `npm run dashboard` in a second
+  terminal opens it at `http://127.0.0.1:4140`
+- the [CLI Client](/client/install): `flask login http://127.0.0.1:4141`
+- any coding agent, through the [MCP server](/mcp/overview)
+
+## Choose a Command
+
+| Command | Runs | Use It When |
+|---|---|---|
+| `npm run start:backend` | The server, worker and web chat | You run the Dashboard apart from it, or only use the CLI Client and agents |
+| `npm run dashboard` | The Dashboard alone | A backend is already running, here or elsewhere |
+| `npm start` | Everything above, in one terminal | You try OpenFlask on your own machine. Not for a team's server |
+
+`npm start` is the shortest way to a working Dashboard. See
+[Try Everything on Your Machine](/dashboard/install#try-everything-on-your-machine).
+
+## Stop and Start Again
+
+Keep the terminal that runs the command open. Press Ctrl+C to stop it. To start again, run the same command in the `openflask`
+folder: your tasks are kept. Restart it after each change to `.env` or to your [configuration](/config/overview). The
+database and Temporal keep running in Docker until you run `docker compose down`.
+
+## Options
+
+- Logs are in `.flask-output/logs/`, one file for each part.
+- `BROWSER=none npm start` does not open the Dashboard.
+- `npm run start:backend -- --env .env.test` uses another settings file. See
+  [Run a Test Instance](/backend/docker#run-a-test-instance).
+- If a port is taken, the command says which one and stops before changing anything. Each port has a setting in
+  [Environment Variables](/config/environment).
+
+The addresses of every part are in [Ports](/backend/architecture#ports).
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Run the Dashboard" icon="table-columns" href="/dashboard/install#run-the-dashboard">
+    Open the Dashboard on this backend and run your first task.
+  </Card>
+  <Card title="Deploy With Docker" icon="docker" href="/backend/docker">
+    Run the Cloud Backend for your team on one server.
+  </Card>
+</CardGroup>

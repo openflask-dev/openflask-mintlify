@@ -70,27 +70,21 @@ Dashboard adds no login of its own. These rules protect the link:
 To use OpenFlask alone, or to try it, one command starts the Cloud Backend and the Dashboard together, with the database and
 the workflow engine in Docker. This is for your own machine: for a team, see [Docker](/backend/docker).
 
-You need:
-
-- [Docker](https://docs.docker.com/get-docker/), running
-- [Node.js](https://nodejs.org) 22 or later, and git
-- Linux or macOS. On Windows, use WSL
-- An API key for a model provider, for the model your agents' configuration names: the
-  configuration that comes with OpenFlask names [DeepSeek's](https://platform.deepseek.com/api_keys). To use another
-  provider, see [Models](/config/models)
-
-The web chat needs [OpenCode](https://opencode.ai). If you don't have it, `npm start` downloads it into the `openflask`
-folder; nothing is installed elsewhere.
+Check what you need first: [Run Locally](/backend/local#before-you-start) lists it, and says what the command prepares.
 
 ```bash
-docker info
-git clone https://github.com/embleo/openflask.git && cd openflask && npm start
+git clone https://github.com/embleo/openflask.git && cd openflask
+cp .env.example .env
 ```
 
-Before the first start, create your settings file with `cp .env.example .env`, and set `SERVER_SECRET` (any long random string, from
-`openssl rand -hex 24`), `DB_HOST=127.0.0.1` and your model key in it. `npm start` stops and names whatever is missing. Then it prepares
-everything it needs: a database, the Temporal workflow engine and the
-agents' container image, all in Docker. The first start takes a few minutes, mostly building that image. When it
+Set `SERVER_SECRET`, `DB_HOST=127.0.0.1` and your model key in `.env`, as in
+[Run Locally](/backend/local#start-the-backend). Then:
+
+```bash
+npm start
+```
+
+`npm start` stops and names whatever is missing. The first start takes a few minutes, mostly building the agents' image. When it
 prints `Ready.`, it opens the Dashboard at [http://127.0.0.1:4140](http://127.0.0.1:4140). Then follow
 [First Time Setup](/dashboard/first-time-setup).
 
@@ -108,25 +102,11 @@ There is no sign-in on your machine: you are the only user. If a step fails, see
 
 ### Run It Again
 
-Keep the terminal that runs `npm start` open while you use the Dashboard. Press Ctrl+C to stop it. To start again, run
-`npm start` in the `openflask` folder: your tasks are kept. The database and Temporal keep running in Docker until you
-run `docker compose down`.
-
-### Ports, Logs and Options
-
-| Part | Address |
-|---|---|
-| Dashboard | [http://127.0.0.1:4140](http://127.0.0.1:4140) |
-| Cloud Backend: REST API, MCP server and sign-in | [http://127.0.0.1:4141](http://127.0.0.1:4141) |
-| Web chat | Port 4143, shown inside the Dashboard's Chat panel |
-| Temporal UI, the workflow engine's own interface | [http://localhost:8233](http://localhost:8233) |
-| MySQL | `127.0.0.1:3307` |
-
-- Logs are in `.flask-output/logs/`.
-- `BROWSER=none npm start` does not open the Dashboard.
-- `npm start -- --env .env.test` uses another settings file.
-- `npm run start:backend` starts everything except the Dashboard. Start the Dashboard yourself with `npm run dashboard`.
-- If a port is taken, `npm start` says which and stops before changing anything.
+Keep the terminal that runs `npm start` open while you use the Dashboard. Press Ctrl+C to stop it, and run `npm start` in
+the `openflask` folder to start again: your tasks are kept. Logs, options and the other commands are in
+[Run Locally](/backend/local#stop-and-start-again). The Dashboard is at
+[http://127.0.0.1:4140](http://127.0.0.1:4140) and the backend at [http://127.0.0.1:4141](http://127.0.0.1:4141); every
+address is in [Ports](/backend/architecture#ports).
 
 ## Update the Dashboard
 

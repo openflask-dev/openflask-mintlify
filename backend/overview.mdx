@@ -12,7 +12,7 @@ from another machine. There is no hosted service. Your tasks, history and config
 
 | Best For | Deployment | Runs On |
 |---|---|---|
-| Trying it, or using it alone | [`npm start` on your machine](/dashboard/install#try-everything-on-your-machine) | Your laptop, with no sign-in |
+| Trying it, developing, or using it alone | [Run it locally with npm](/backend/local) | Your laptop, with no sign-in |
 | A team | [Docker](/backend/docker) | One Linux server for the backend, with sign-in and your GitHub organization, and the [Dashboard](/dashboard/install) run apart from it |
 
 We recommend trying OpenFlask on your machine first, then deploying it for your team with Docker. Kubernetes, AWS and
@@ -64,6 +64,9 @@ See [Cloud Backend Architecture](/backend/architecture) for every component and 
 ## Next Steps
 
 <CardGroup cols={2}>
+  <Card title="Run Locally" icon="laptop" href="/backend/local">
+    Start the Cloud Backend on your machine with npm.
+  </Card>
   <Card title="Deploy With Docker" icon="docker" href="/backend/docker">
     Run the Cloud Backend for your team on one server.
   </Card>

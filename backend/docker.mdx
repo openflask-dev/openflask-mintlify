@@ -57,18 +57,16 @@ On the server:
 git clone https://github.com/embleo/openflask.git && cd openflask && npm run start:backend
 ```
 
-Create `.env` first (`cp .env.example .env`) and set `SERVER_SECRET`, `DB_HOST` and your model key in it; the command stops and names
-whatever is missing. It prepares the database, the workflow engine and the agents' image, as in
-[Try Everything on Your Machine](/dashboard/install#try-everything-on-your-machine). When it prints `Ready.`, press Ctrl+C.
-Everything else on this page goes in the same `.env`.
+Create `.env` first (`cp .env.example .env`) and set `SERVER_SECRET`, `DB_HOST` and your model key in it, as in
+[Run Locally](/backend/local#start-the-backend), which also says what the command prepares. When it prints `Ready.`, press
+Ctrl+C. Everything else on this page goes in the same `.env`.
 
-`npm run start:backend` runs the Cloud Backend only: the server, the worker and the web chat, with no Dashboard. It brings the
-database and the build up to date each time it starts, so restart it after each change to `.env`. Logs are in
-`.flask-output/logs/`. Until you turn on sign-in, it listens only on its own machine. The Dashboard is a separate program: see
-[Run the Dashboard](#run-the-dashboard) below.
+The command runs the Cloud Backend only, with no Dashboard, and brings the database and the build up to date each time it
+starts, so restart it after each change to `.env`. Until you turn on sign-in, it listens only on its own machine. The Dashboard
+is a separate program: see [Run the Dashboard](#run-the-dashboard) below.
 
 <Tip>
-  `npm start` runs the Dashboard together with the backend. Use it to try OpenFlask on your own machine, not for a team's server.
+  `npm start` runs the Dashboard together with the backend. It is for your own machine, not for a team's server.
 </Tip>
 
 ## Connect GitHub
