@@ -51,10 +51,22 @@ type for a secret or a key is hidden, and a generated secret is written to the f
 | The local Temporal that `npm start` runs in Docker | Yes. Answer no to give an address and namespace |
 | A model provider you have a key for, then its key | No default: DeepSeek, Anthropic, OpenAI, Google or xAI |
 | Whether to add another provider | No. Say yes to add more, one at a time |
+| How people sign in | None. Or [Google or GitHub](/backend/authentication) |
+| Where your code is | None. Or [GitHub](/integrations/github) |
+| Where your issues are | None. Or GitHub Issues (with GitHub as the code host) or [Linear](/integrations/linear) |
 
-Before it writes, it shows what it will write and asks you to confirm. Sign-in, the code host and the issue tracker are written
-as `none`: it works alone, with no GitHub, and you [connect them later](/integrations/overview). The file is readable only by
-you, as it holds secrets.
+Press Enter on the last three to work alone, with no GitHub; you can [connect them later](/integrations/overview). A choice
+other than none asks only for what it needs:
+
+| Choice | It Asks For |
+|---|---|
+| Google sign-in | The OAuth client ID and secret, the domains or email addresses that may sign in, and your email as owner |
+| GitHub sign-in | The OAuth app's client ID and secret, the organizations or usernames that may sign in, and your email as owner |
+| GitHub as code host | A GitHub App's ID and the path of its private key, or a personal access token |
+| Linear | The OAuth app's client ID and secret |
+
+Before it writes, it shows what it will write and asks you to confirm. With sign-in, it then shows the callback address to
+register in your OAuth app. The file is readable only by you, as it holds secrets.
 
 The setup never changes a file that exists: if the settings file is there already, it stops and says so.
 
