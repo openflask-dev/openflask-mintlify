@@ -99,7 +99,9 @@ Back up all of these. See [Back Up](/backend/docker#back-up).
 
 | Pattern | What Changes |
 |---|---|
-| **All in one** | `npm start` runs every component on one machine. This is the [Docker](/backend/docker) deployment |
+| **One server** | `npm run start:backend` runs the server, worker and web chat on one machine. This is the [Docker](/backend/docker) deployment |
+| **Separate Dashboard** | `npm run dashboard` runs the Dashboard on its own, in another pod or on another machine, against the backend's address. See [Install Dashboard](/dashboard/install) |
+| **Everything together** | `npm start` runs the backend and the Dashboard in one terminal. For your own machine only |
 | **More workers** | Add workers on other machines; they take work from the same queues. See [Scaling](/config/factory#scaling) |
 | **Shared storage** | Point every copy at the same storage with `SERVER_STORAGE`, such as an S3 bucket |
 

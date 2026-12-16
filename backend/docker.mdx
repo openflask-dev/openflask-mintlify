@@ -54,16 +54,22 @@ git --version
 On the server:
 
 ```bash
-git clone https://github.com/embleo/openflask.git && cd openflask && BROWSER=none npm start
+git clone https://github.com/embleo/openflask.git && cd openflask && npm run start:backend
 ```
 
-Create `.env` first (`cp .env.example .env`) and set `SERVER_SECRET`, `DB_HOST` and your model key in it; `npm start` stops and names
-whatever is missing. It prepares everything as in the Quick Start. When it prints `Ready.`, press Ctrl+C. Everything else on this
-page goes in the same `.env`.
+Create `.env` first (`cp .env.example .env`) and set `SERVER_SECRET`, `DB_HOST` and your model key in it; the command stops and names
+whatever is missing. It prepares the database, the workflow engine and the agents' image, as in
+[Try Everything on Your Machine](/dashboard/install#try-everything-on-your-machine). When it prints `Ready.`, press Ctrl+C.
+Everything else on this page goes in the same `.env`.
 
-`npm start` runs every component and brings the database and the build up to date each time it starts, so restart it
-after each change to `.env`. Logs are in `.flask-output/logs/`. Until you turn on sign-in, it listens only on its own
-machine.
+`npm run start:backend` runs the Cloud Backend only: the server, the worker and the web chat, with no Dashboard. It brings the
+database and the build up to date each time it starts, so restart it after each change to `.env`. Logs are in
+`.flask-output/logs/`. Until you turn on sign-in, it listens only on its own machine. The Dashboard is a separate program: see
+[Run the Dashboard](#run-the-dashboard) below.
+
+<Tip>
+  `npm start` runs the Dashboard together with the backend. Use it to try OpenFlask on your own machine, not for a team's server.
+</Tip>
 
 ## Connect GitHub
 
@@ -152,34 +158,52 @@ Restart, then check it with `npm run flask -- doctor`: it reports whether sign-i
 
 ## Open It to Your Team
 
-Make the server reachable. You can only sign in once it is, so the sign-in test is at the end of this section.
+Make the backend reachable by the Dashboard and the CLI Client. You can only sign in once it is, so the sign-in test is at
+the end of the next section.
 
 ```bash .env
-DASHBOARD_HOST=0.0.0.0
+SERVER_API_HOST=0.0.0.0
 DASHBOARD_WEBCHAT_PROXY_HOST=0.0.0.0
 ```
 
-This listens on every network interface over plain HTTP, so only your proxy should reach ports 4140 and 4143: put them
+This listens on every network interface over plain HTTP, so only your proxy should reach ports 4141 and 4143: put them
 behind a firewall, or leave the hosts at `127.0.0.1` if the proxy runs on the same machine. Behind your TLS proxy, serve
-port 4140 (the Dashboard) and port 4143 (the web chat) under the same host name, and pass the `Host` header through
-unchanged. If the chat is reached at a different address, set it with `DASHBOARD_WEBCHAT_PROXY_URL`. Because your proxy
-ends TLS, also set `DASHBOARD_TRUST_PROXY=1`, so the Dashboard passes on that the client used `https`.
+port 4141 (the backend's address, such as `https://flask-api.acme.com`) and port 4143 (the web chat), and pass the `Host`
+header through unchanged. Restart the backend with `npm run start:backend`.
 
-The Dashboard reaches the Cloud Backend on port 4141 of the same machine, so that port can stay closed. Open it
-(`SERVER_API_HOST=0.0.0.0`, behind the same proxy) only for what talks to the backend directly, such as the CLI Client.
-To run the Dashboard on another machine, start the backend with `npm run start:backend` and the Dashboard there with
-`DASHBOARD_BACKEND_URL` set, over `https://` unless you set `DASHBOARD_BACKEND_PLAIN_HTTP=1`. See
-[Install Dashboard](/dashboard/install#run-the-dashboard-apart-from-the-backend).
+## Run the Dashboard
 
-Restart, and check it:
+The Dashboard is a separate program. Run it where people can reach it, on this server or on another machine, and point it at
+the backend:
+
+```bash .env
+DASHBOARD_BACKEND_URL=https://flask-api.acme.com
+DASHBOARD_HOST=0.0.0.0
+DASHBOARD_TRUST_PROXY=1
+```
+
+```bash
+npm run dashboard
+```
+
+On the same server as the backend, leave out `DASHBOARD_BACKEND_URL`: it finds the backend at `http://127.0.0.1:4141`. Behind
+your TLS proxy, serve port 4140 (the Dashboard) and the web chat's port 4143 under one host name, such as
+`openflask.acme.com`, and pass the `Host` header through. If the chat is reached at a different address, set it with
+`DASHBOARD_WEBCHAT_PROXY_URL`. `DASHBOARD_TRUST_PROXY=1` tells the Dashboard that your proxy ends TLS, so it passes on that the
+client used `https`. Register the Dashboard's address, not the backend's, as the callback in your sign-in apps.
+
+A Dashboard on another machine reaches the backend over `https://`. It refuses a plain `http://` address unless you set
+`DASHBOARD_BACKEND_PLAIN_HTTP=1`. See [Keep the Link to the Backend Secure](/dashboard/install#keep-the-link-to-the-backend-secure).
+
+Check everything:
 
 ```bash
 npm run flask -- doctor
 npm run flask -- start <repository id> "Add a health endpoint"
 ```
 
-`doctor` checks every part live. The task should push a `flask/…` branch and open a pull request. Then open your
-address in a browser and sign in with the owner's account. To check work from issues too, label one `flask`.
+`doctor` checks every part live. The task should push a `flask/…` branch and open a pull request. Then open the
+Dashboard's address in a browser and sign in with the owner's account. To check work from issues too, label one `flask`.
 
 {/* Screenshot: the sign-in page at the company's address, with the "Sign in with Google" button. */}
 
@@ -197,10 +221,10 @@ backend: those use the backend's. Jobs they run on their own machine use their o
 
 ## Example .env
 
-What a GitHub and Google deployment ends up with. `npm start` writes the secret and the database line itself:
+What a GitHub and Google deployment ends up with:
 
 ```bash .env
-# written by npm start
+# required
 SERVER_SECRET=...
 DB_HOST=127.0.0.1
 DEEPSEEK_API_KEY=...                  # the key your agents' model needs
@@ -232,10 +256,15 @@ IDENTITY_OWNER_EMAIL=you@acme.com
 # Only without a GitHub App, for local development: a personal access token instead
 # GITHUB_TOKEN=...
 
-# Your configuration folder, and opening it to your team
+# Your configuration folder, and opening the backend to your team
 SERVER_CONFIG_NAMESPACE=acme
-DASHBOARD_HOST=0.0.0.0
+SERVER_API_HOST=0.0.0.0
 DASHBOARD_WEBCHAT_PROXY_HOST=0.0.0.0
+
+# The Dashboard, a separate program that reads the same file where it runs
+DASHBOARD_BACKEND_URL=https://flask-api.acme.com
+DASHBOARD_HOST=0.0.0.0
+DASHBOARD_TRUST_PROXY=1
 ```
 
 Every setting is in [Environment Variables](/config/environment).
@@ -245,11 +274,11 @@ Every setting is in [Environment Variables](/config/environment).
 Pick a quiet moment and let running tasks finish first. A task started on the old version cannot continue on the new
 one, and new tasks wait while OpenFlask restarts.
 
-Stop OpenFlask, run `git pull`, and start it again with `npm start`. Then open the Dashboard and run
-`npm run flask -- doctor`.
+Stop OpenFlask, run `git pull`, start the backend again with `npm run start:backend`, and start the Dashboard again with
+`npm run dashboard`. Then open the Dashboard and run `npm run flask -- doctor`.
 
-`npm start` installs, builds, updates the database, and rebuilds the agents' images when what they are made from has
-changed. If a repository uses the Rust image, rebuild it yourself:
+`npm run start:backend` installs, builds, updates the database, and rebuilds the agents' images when what they are made from
+has changed. The Dashboard builds itself when it starts. If a repository uses the Rust image, rebuild it yourself:
 
 ```bash
 docker build -f src/sandbox/Dockerfile -t factory-sandbox-rust:dev --build-arg BASE=rust:slim-bookworm .
@@ -274,5 +303,6 @@ An instance is set apart by its settings file and its configuration folder. From
 
 ```bash
 cp .env .env.test               # then change the database name, tracker, configuration folder and ports
-npm start -- --env .env.test
+npm run start:backend -- --env .env.test
+npm run dashboard -- --env .env.test
 ```

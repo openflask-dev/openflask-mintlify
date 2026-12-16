@@ -1,6 +1,6 @@
 ---
 title: "Install Dashboard"
-description: "Install, run, update or remove the Dashboard and the Cloud Backend that serves it, on your own machine."
+description: "Run the Dashboard against a Cloud Backend, or try both together on your own machine, and update or remove them."
 icon: rocket
 ---
 
@@ -8,7 +8,67 @@ icon: rocket
   The Dashboard and the Cloud Backend come from one repository: source, releases and issues.
 </Card>
 
+The Dashboard is a program of its own. It shows what a Cloud Backend holds and asks it to act, and every pipeline and
+schedule runs on the backend. You run the Dashboard against a backend that is already running: your company's, or one you
+[start yourself](/backend/docker).
+
 ## Before You Start
+
+You need [Node.js](https://nodejs.org) 22 or later and git, and the address of a running Cloud Backend. To try
+everything on your own machine instead, see [Try Everything on Your Machine](#try-everything-on-your-machine).
+
+```bash
+node --version
+git --version
+```
+
+## Run the Dashboard
+
+```bash
+git clone https://github.com/embleo/openflask.git && cd openflask && npm install
+DASHBOARD_BACKEND_URL=https://flask.acme.com npm run dashboard
+```
+
+Open [http://127.0.0.1:4140](http://127.0.0.1:4140) and sign in. Without `DASHBOARD_BACKEND_URL`, it looks for a backend on your
+own machine at `http://127.0.0.1:4141`. Put the setting in a settings file to keep it: the Dashboard reads `.env`, or the file
+you name with `npm run dashboard -- --env .env.acme`.
+
+| Setting | Meaning |
+|---|---|
+| `DASHBOARD_BACKEND_URL` | The Cloud Backend to show. `http://127.0.0.1:4141` |
+| `DASHBOARD_HOST`, `DASHBOARD_PORT` | Where the Dashboard listens. `127.0.0.1`, `4140` |
+| `DASHBOARD_WEBCHAT_PROXY_PORT`, `DASHBOARD_WEBCHAT_PROXY_URL` | Where the web chat is, if not port `4143` of the backend's host name |
+
+The Dashboard passes the API and sign-in on to the backend under the address people opened it with, so register that
+address, not the backend's, as the callback in your GitHub or Google sign-in app. A Dashboard that listens beyond your own
+machine refuses to start unless the backend has sign-in. Press Ctrl+C to stop it; stopping it does not affect the backend.
+
+<Tip>
+  To try OpenFlask on your own machine, `npm start` runs the Dashboard and the Cloud Backend together. That is for local use
+  only. For your team, run the backend on a [server](/backend/docker) and the Dashboard apart from it. See
+  [Try Everything on Your Machine](#try-everything-on-your-machine).
+</Tip>
+
+### Keep the Link to the Backend Secure
+
+Everything the Dashboard passes on carries your session cookie or token, and the backend does the checking, so the
+Dashboard adds no login of its own. These rules protect the link:
+
+- **Encrypt it.** A backend on another host must be reached over `https://`. The Dashboard refuses to start with a plain
+  `http://` address, unless you set `DASHBOARD_BACKEND_PLAIN_HTTP=1` to say the network between them is private or
+  encrypted, such as a service mesh. In Kubernetes, point it at the backend's Service and set that only if the cluster
+  encrypts pod traffic.
+- **Sign-in on the backend.** A backend that other machines can reach refuses to run without sign-in, so a Dashboard
+  in another pod never reaches an open backend.
+- **Say who you trust.** Behind an ingress that ends TLS, set `DASHBOARD_TRUST_PROXY=1` so the Dashboard passes on the
+  client address and `https` that the ingress reports. Without it, the Dashboard ignores those headers from clients, so
+  nobody can claim to be someone else, and the backend sees the Dashboard's own connection.
+- **One host only.** The Dashboard only forwards to the backend address you set. A request can't send it elsewhere.
+
+## Try Everything on Your Machine
+
+To use OpenFlask alone, or to try it, one command starts the Cloud Backend and the Dashboard together, with the database and
+the workflow engine in Docker. This is for your own machine: for a team, see [Docker](/backend/docker).
 
 You need:
 
@@ -22,19 +82,8 @@ You need:
 The web chat needs [OpenCode](https://opencode.ai). If you don't have it, `npm start` downloads it into the `openflask`
 folder; nothing is installed elsewhere.
 
-Check that each tool is available and Docker is running:
-
 ```bash
 docker info
-node --version
-git --version
-```
-
-## Quick Start
-
-The Dashboard comes with the Cloud Backend. Install both on your machine and start them with one command:
-
-```bash
 git clone https://github.com/embleo/openflask.git && cd openflask && npm start
 ```
 
@@ -57,20 +106,13 @@ There is no sign-in on your machine: you are the only user. If a step fails, see
   the same steps. You paste the key yourself.
 </Tip>
 
-## Choose How to Install
-
-| Method | Use It When | Who Can Reach It |
-|---|---|---|
-| **On your machine** | You want to try OpenFlask or use it alone | Only you, at `http://127.0.0.1:4140` |
-| **[On a server, with Docker](/backend/docker)** | You run OpenFlask for your team | Everyone your sign-in admits, at your company's address |
-
-## Run the Dashboard Again
+### Run It Again
 
 Keep the terminal that runs `npm start` open while you use the Dashboard. Press Ctrl+C to stop it. To start again, run
 `npm start` in the `openflask` folder: your tasks are kept. The database and Temporal keep running in Docker until you
 run `docker compose down`.
 
-## Ports, Logs and Options
+### Ports, Logs and Options
 
 | Part | Address |
 |---|---|
@@ -81,41 +123,10 @@ run `docker compose down`.
 | MySQL | `127.0.0.1:3307` |
 
 - Logs are in `.flask-output/logs/`.
-- `BROWSER=none npm start` does not open the Dashboard, such as on a server.
+- `BROWSER=none npm start` does not open the Dashboard.
 - `npm start -- --env .env.test` uses another settings file.
-- `npm run start:backend` starts the Cloud Backend alone, without the Dashboard.
+- `npm run start:backend` starts everything except the Dashboard. Start the Dashboard yourself with `npm run dashboard`.
 - If a port is taken, `npm start` says which and stops before changing anything.
-
-## Run the Dashboard Apart From the Backend
-
-The Dashboard is a program of its own. It shows what the Cloud Backend holds and asks it to act, and every pipeline and
-schedule runs on the backend, so the backend works without it. To run the Dashboard on another machine, or in another
-terminal, point it at the backend:
-
-```bash
-DASHBOARD_BACKEND_URL=https://flask.acme.com npm run dashboard
-```
-
-It listens on `http://127.0.0.1:4140` (set `DASHBOARD_HOST` and `DASHBOARD_PORT` to change that). It passes the API and
-sign-in on to the backend under the address people opened it with, so register that address, not the backend's, as the
-callback in your GitHub or Google sign-in app. A Dashboard that listens beyond your own machine refuses to start unless
-the backend has sign-in.
-
-### Keep the Link to the Backend Secure
-
-Everything the Dashboard passes on carries your session cookie or token, and the backend does the checking, so the
-Dashboard adds no login of its own. These rules protect the link:
-
-- **Encrypt it.** A backend on another host must be reached over `https://`. The Dashboard refuses to start with a plain
-  `http://` address, unless you set `DASHBOARD_BACKEND_PLAIN_HTTP=1` to say the network between them is private or
-  encrypted, such as a service mesh. In Kubernetes, point it at the backend's Service and set that only if the cluster
-  encrypts pod traffic.
-- **Sign-in on the backend.** A backend that other machines can reach refuses to run without sign-in, so a Dashboard
-  in another pod never reaches an open backend.
-- **Say who you trust.** Behind an ingress that ends TLS, set `DASHBOARD_TRUST_PROXY=1` so the Dashboard passes on the
-  client address and `https` that the ingress reports. Without it, the Dashboard ignores those headers from clients, so
-  nobody can claim to be someone else, and the backend sees the Dashboard's own connection.
-- **One host only.** The Dashboard only forwards to the backend address you set. A request can't send it elsewhere.
 
 ## Update the Dashboard
 
@@ -127,7 +138,7 @@ npm start
 ```
 
 `npm start` installs, builds, updates the database, and rebuilds the agents' images when what they are made from has
-changed.
+changed. If you run the Dashboard on its own, `git pull` and `npm run dashboard` are enough: it builds itself before it starts.
 
 ## Uninstall the Dashboard
 
