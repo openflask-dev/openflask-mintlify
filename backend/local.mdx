@@ -35,17 +35,46 @@ node --version
 git --version
 ```
 
-## Start the Backend
+## Set It Up
 
 ```bash
 git clone https://github.com/embleo/openflask.git && cd openflask
-cp .env.example .env
+npm run setup
 ```
 
-Set `SERVER_SECRET` (any long random string, from `openssl rand -hex 24`), `DB_HOST=127.0.0.1` and your model key in `.env`. Then:
+The setup asks what a settings file needs, one question at a time. Each shows its default in brackets: press Enter to take it,
+or type something else.
+
+| Question | Default |
+|---|---|
+| Settings file | `.env` |
+| Secret (`SERVER_SECRET`) | A random one, generated for you. Paste your own to use it |
+| The local database that `npm start` runs in Docker | Yes. Answer no to give a host, port, user, password and name |
+| The local Temporal that `npm start` runs in Docker | Yes. Answer no to give an address and namespace |
+| Your model key | `DEEPSEEK_API_KEY`, for the agents that come with OpenFlask. Enter adds it later. [Use another provider](/config/models) |
+| A key for another provider | No. Anthropic, OpenAI, Google and xAI can be added |
+
+Before it writes, it shows what it will write and asks you to confirm. Sign-in, the code host and the issue tracker are written
+as `none`: it works alone, with no GitHub, and you [connect them later](/integrations/overview). The file is readable only by
+you, as it holds secrets.
+
+The setup never changes a file that exists: if the settings file is there already, it stops and says so.
+
+| Option | Use It To |
+|---|---|
+| `--namespace acme` | Write `.env.acme` instead, with the database and the Temporal namespace `flask-acme`, and create the configuration folder `.flask/acme/`. For [a test instance](/backend/docker#run-a-test-instance) or a setup of its own |
+| `--env .env.test` | Name the file yourself |
+| `--yes` | Take every default and ask nothing. Model keys come from your shell's environment |
+
+Options go after `--`, as in `npm run setup -- --namespace acme`.
+
+## Start the Backend
+
+Start it with the settings file you wrote:
 
 ```bash
-npm run start:backend
+npm run start:backend                          # reads .env
+npm run start:backend -- --env .env.acme       # reads another file
 ```
 
 The command stops and names whatever is missing. Then it prepares everything the backend needs: a database and the Temporal

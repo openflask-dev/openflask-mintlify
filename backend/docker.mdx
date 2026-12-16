@@ -57,9 +57,9 @@ On the server:
 git clone https://github.com/embleo/openflask.git && cd openflask && npm run start:backend
 ```
 
-Create `.env` first (`cp .env.example .env`) and set `SERVER_SECRET`, `DB_HOST` and your model key in it, as in
-[Run Locally](/backend/local#start-the-backend), which also says what the command prepares. When it prints `Ready.`, press
-Ctrl+C. Everything else on this page goes in the same `.env`.
+Write the settings file first with `npm run setup`, which asks for the secret, the database and your model key, as in
+[Set It Up](/backend/local#set-it-up). The start command also says what it prepares. When it prints `Ready.`, press Ctrl+C.
+Everything else on this page goes in the same `.env`.
 
 The command runs the Cloud Backend only, with no Dashboard, and brings the database and the build up to date each time it
 starts, so restart it after each change to `.env`. Until you turn on sign-in, it listens only on its own machine. The Dashboard
@@ -297,10 +297,14 @@ file. Test a restore on another machine before you need it.
 
 ## Run a Test Instance
 
-An instance is set apart by its settings file and its configuration folder. From the same folder:
+An instance is set apart by its settings file and its configuration folder. From the same folder, a namespace gives it both,
+and a database and a Temporal namespace of its own:
 
 ```bash
-cp .env .env.test               # then change the database name, tracker, configuration folder and ports
+npm run setup -- --namespace test       # writes .env.test and creates .flask/test/
 npm run start:backend -- --env .env.test
 npm run dashboard -- --env .env.test
 ```
+
+If it runs beside another instance on one machine, change its ports in `.env.test`: see
+[Environment Variables](/config/environment).
