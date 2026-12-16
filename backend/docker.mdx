@@ -155,14 +155,19 @@ Restart, then check it with `npm run flask -- doctor`: it reports whether sign-i
 Make the server reachable. You can only sign in once it is, so the sign-in test is at the end of this section.
 
 ```bash .env
-SERVER_API_HOST=0.0.0.0
+DASHBOARD_HOST=0.0.0.0
 DASHBOARD_WEBCHAT_PROXY_HOST=0.0.0.0
 ```
 
-This listens on every network interface over plain HTTP, so only your proxy should reach ports 4141 and 4143: put them
-behind a firewall, or leave the host at `127.0.0.1` if the proxy runs on the same machine. Behind your TLS proxy, serve
-port 4141 (the Dashboard) and port 4143 (the web chat) under the same host name, and pass the `Host` header through
+This listens on every network interface over plain HTTP, so only your proxy should reach ports 4140 and 4143: put them
+behind a firewall, or leave the hosts at `127.0.0.1` if the proxy runs on the same machine. Behind your TLS proxy, serve
+port 4140 (the Dashboard) and port 4143 (the web chat) under the same host name, and pass the `Host` header through
 unchanged. If the chat is reached at a different address, set it with `DASHBOARD_WEBCHAT_PROXY_URL`.
+
+The Dashboard reaches the Cloud Backend on port 4141 of the same machine, so that port can stay closed. Open it
+(`SERVER_API_HOST=0.0.0.0`, behind the same proxy) only for what talks to the backend directly, such as the CLI Client.
+To run the Dashboard on another machine, start the backend with `npm run start:backend` and the Dashboard there with
+`DASHBOARD_BACKEND_URL` set. See [Install Dashboard](/dashboard/install#run-the-dashboard-apart-from-the-backend).
 
 Restart, and check it:
 
@@ -227,7 +232,7 @@ IDENTITY_OWNER_EMAIL=you@acme.com
 
 # Your configuration folder, and opening it to your team
 SERVER_CONFIG_NAMESPACE=acme
-SERVER_API_HOST=0.0.0.0
+DASHBOARD_HOST=0.0.0.0
 DASHBOARD_WEBCHAT_PROXY_HOST=0.0.0.0
 ```
 

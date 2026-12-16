@@ -82,7 +82,9 @@ reports each as `none` until you do.
 
 | Variable | Meaning |
 |---|---|
-| `SERVER_API_HOST`, `SERVER_API_PORT` | Where the Dashboard, API and MCP listen. `127.0.0.1`, `4141` |
+| `SERVER_API_HOST`, `SERVER_API_PORT` | Where the API, MCP and sign-in listen. `127.0.0.1`, `4141` |
+| `DASHBOARD_HOST`, `DASHBOARD_PORT` | Where the Dashboard listens. `127.0.0.1`, `4140`. Beyond this machine needs sign-in |
+| `DASHBOARD_BACKEND_URL` | The Cloud Backend the Dashboard talks to. `http://127.0.0.1:4141` |
 | `SERVER_API_TOKEN` | Without sign-in only: the token writes require |
 | `DASHBOARD_WEBCHAT_PROXY_HOST`, `DASHBOARD_WEBCHAT_PROXY_PORT` | Where the web chat is served. Port `4143` |
 | `DASHBOARD_WEBCHAT_PROXY_URL` | The web chat's address, when it is not the Dashboard's host name |

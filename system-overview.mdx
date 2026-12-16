@@ -17,7 +17,7 @@ flowchart LR
     Issue["GitHub or Linear issue"]
   end
   subgraph Backend["Cloud Backend"]
-    Server["Server: REST API, MCP server, web chat"]
+    Server["Server: REST API, MCP server, sign-in"]
     Worker["Worker: runs the pipelines"]
   end
   Agent --> Client
