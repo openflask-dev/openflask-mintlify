@@ -19,6 +19,9 @@ Agents run code. OpenFlask keeps that code away from everything it does not need
 - **No model keys.** The agent's container holds a placeholder. The gateway beside it puts your key in as it passes the
   request to the model provider, and passes on only calls to a model. An agent can use the model while it works, and
   has no key to take away. With `FACTORY_SANDBOX_EGRESS=open` there is no gateway, and the container holds the keys.
+- **Nothing done from the provider's side.** A model is called only with tools the agent runs itself, and with files sent
+  as data. A provider's own web search, code execution or connections to other servers would get around the sealed
+  network, so the gateway refuses them.
 - **Its own repository only.** An agent sees nothing of your other repositories.
 - **Checks in a fresh container.** The code check never runs in the container the agent used.
 

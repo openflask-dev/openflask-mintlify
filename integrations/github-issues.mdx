@@ -41,6 +41,9 @@ sign-in the person must also be admitted to OpenFlask. A label added by anyone e
 saying why. This holds on a public repository too, including for a label that an issue template puts on. Pull requests
 never start work from a label.
 
+A `project-<id>` label on the issue starts the work on another repository, such as from a planning repository. The person
+then needs write access to both. The same goes for a `/flask` comment.
+
 The agent reads the issue's title and description, and the comments of people who have write access. Comments by anyone
 else, and by bots, are left out. Read a stranger's description before you label their issue: the agent will follow what it
 says.
