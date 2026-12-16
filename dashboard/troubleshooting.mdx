@@ -85,7 +85,8 @@ up. See [Login to Backend](/client/login).
 
 ### Labelled Issues Do Nothing
 
-Issue intake is off. Set `SERVER_INTAKE=1` on the backend. See [Issue Intake](/features/issues#turn-it-on).
+Check that the backend uses the tracker the issue is in (`TRACKER_PROVIDER`), and run `npm run flask -- doctor`. See
+[Issue Intake](/features/issues).
 
 ### Tasks Wait With No Agent
 

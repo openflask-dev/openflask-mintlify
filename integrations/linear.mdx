@@ -40,11 +40,8 @@ OpenFlask works in Linear as an **OAuth application**, never as a person.
 
     The key is not used at any other time.
   </Step>
-  <Step title="Turn On Work From Issues">
-    ```bash .env
-    SERVER_INTAKE=1
-    ```
-    Restart the server, then check with `npm run flask -- doctor`.
+  <Step title="Restart the Server">
+    Then check with `npm run flask -- doctor`. It looks for labelled issues every 30 seconds.
   </Step>
 </Steps>
 

@@ -83,11 +83,7 @@ TRACKER_PROVIDER=github                # the new .env says none; leave it out on
 
 Using Linear instead? See [Linear](/integrations/linear).
 
-To start work from issues labelled `flask`, turn on issue intake. It spends money, so it is off until you set it:
-
-```bash .env
-SERVER_INTAKE=1
-```
+With a tracker set, an issue labelled `flask` starts a job. See [Issue Intake](/features/issues).
 
 ## Add Your Repositories
 
@@ -232,7 +228,6 @@ GITHUB_APP_ID=123456
 GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem
 REPOSITORY_PROVIDER=github
 TRACKER_PROVIDER=github
-SERVER_INTAKE=1
 
 # Sign-in with Google
 IDENTITY_PROVIDER=google
