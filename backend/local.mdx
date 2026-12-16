@@ -59,6 +59,7 @@ type for a secret or a key is hidden, and a generated secret is written to the f
 | How people sign in | None. Or [Google or GitHub](/backend/authentication) |
 | Where your code is | None. Or [GitHub](/integrations/github) |
 | Where your issues are | None. Or GitHub Issues or [Linear](/integrations/linear). GitHub Issues also makes GitHub your code host |
+| Which repositories to work on, asked with GitHub in a named setup | None. `owner/name`, or an owner alone for all of theirs |
 
 Press Enter on the last three to work alone, with no GitHub; you can [connect them later](/integrations/overview). A choice
 other than none asks only for what it needs:
@@ -94,7 +95,8 @@ If you would rather fill in a form, run this instead:
 npm run setup:web
 ```
 
-It opens a page on your machine that asks the same things and writes the same file. Use the address the terminal prints:
+It opens a page on your machine that asks the same things, one step at a time, and writes the same file. It shows where
+to find each key and ID on GitHub, Linear and Google. Use the address the terminal prints:
 it works once, and only on this computer. Like the terminal setup, it never changes a file that exists.
 
 ## Start the Backend
