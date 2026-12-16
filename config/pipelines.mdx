@@ -50,6 +50,7 @@ nodes:
     session: continue            # one conversation across visits; fresh (the default) starts a new one
     outcomes: [done, blocked]
     commit: true                 # commit and push the work afterwards
+    container: default           # the container steps share; the same as leaving it out
     tracker: { state: In Progress }
     prompt: "Do the task in .flask-job/task.md."
   check-code:
@@ -58,7 +59,7 @@ nodes:
     type: agent
     role: reviewer
     outcomes: [approve, changes]
-    container: review            # apart from the step that writes; left out, steps share one
+    container: review            # another container, apart from the step that writes
     prompt: "Review .flask-job/review/{visit}/diff.patch against .flask-job/task.md."
   second-review:
     type: agent
@@ -102,7 +103,7 @@ To offer it, add it to a trigger's `choices`. See [Triggers](/config/triggers#wh
 | `prompt` | yes | What it is told. May use `{task}`, `{node}`, `{visit}`, `{branch}`, `{baseBranch}`, `{checkCommand}`, `{protectedNote}` |
 | `session` | | `fresh` (default) or `continue` |
 | `commit` | | Commit and push the work afterwards |
-| `container` | | The name of the container the step runs in. Left out: the default one. See [Containers](#containers) |
+| `container` | | The name of the container the step runs in. `default`, or left out: the one steps share. See [Containers](#containers) |
 | `tracker` | | The issue state to set, such as `{ state: In Progress }` |
 | `by` | | `[flask, person]` lets the person who starts a job run this step with their own agent. Not for steps that judge committed work, such as reviews |
 | `budgetUsd`, `timeout`, `model` | | Override the agent's own for this step |
@@ -112,7 +113,7 @@ To offer it, add it to a trigger's `choices`. See [Triggers](/config/triggers#wh
 
 `container` decides which steps share a container:
 
-- **No name:** the step runs in the job's default container, with every other step that has no name.
+- **`default`, or left out:** the step runs in the job's default container, with every other such step.
 - **The same name:** the steps share that container. Each carries on with the files and installed packages the one
   before it left.
 - **Another name:** another container. Only committed work gets from one to the other, and each step starts from the
