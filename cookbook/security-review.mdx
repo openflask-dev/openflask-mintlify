@@ -38,7 +38,7 @@ worker starts a queue for it, with its own concurrency limit.
 
 ```yaml .flask/acme/agents/security.yaml
 prototype: security                # the role's name, and its instructions' file name
-model: deepseek/deepseek-v4-pro    # any model listed in factory.yaml
+# model: anthropic/claude-sonnet-5-5   # optional: any model listed in factory.yaml
 shell: false                       # it reads; it never runs commands
 skills: [code-review]
 timeout: 1 hour

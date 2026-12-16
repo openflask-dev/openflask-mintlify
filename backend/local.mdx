@@ -20,9 +20,7 @@ You need:
 - [Docker](https://docs.docker.com/get-docker/), running
 - [Node.js](https://nodejs.org) 22 or later, and git
 - Linux or macOS. On Windows, use WSL
-- An API key for a model provider, for the model your agents' configuration names: the
-  configuration that comes with OpenFlask names [DeepSeek's](https://platform.deepseek.com/api_keys). To use another
-  provider, see [Models](/config/models)
+- An API key for at least one model provider: DeepSeek, Anthropic, OpenAI, Google or xAI. See [Models](/config/models)
 
 The web chat needs [OpenCode](https://opencode.ai). If you don't have it, the start command downloads it into the `openflask`
 folder; nothing is installed elsewhere.
@@ -42,17 +40,17 @@ git clone https://github.com/embleo/openflask.git && cd openflask
 npm run setup
 ```
 
-The setup asks what a settings file needs, one question at a time. Each shows its default in brackets: press Enter to take it,
-or type something else.
+The setup asks what a settings file needs, one question at a time. Where there is a default, press Enter to take it. What you
+type for a secret or a key is hidden, and a generated secret is written to the file without being shown.
 
 | Question | Default |
 |---|---|
-| Settings file | `.env` |
-| Secret (`SERVER_SECRET`) | A random one, generated for you. Paste your own to use it |
+| Name for this setup | None, which writes `.env`. A name such as `acme` writes `.env.acme` |
+| Secret (`SERVER_SECRET`) | Generated for you. Type your own to use it |
 | The local database that `npm start` runs in Docker | Yes. Answer no to give a host, port, user, password and name |
 | The local Temporal that `npm start` runs in Docker | Yes. Answer no to give an address and namespace |
-| Your model key | `DEEPSEEK_API_KEY`, for the agents that come with OpenFlask. Enter adds it later. [Use another provider](/config/models) |
-| A key for another provider | No. Anthropic, OpenAI, Google and xAI can be added |
+| Which model providers you have a key for | No default: choose at least one of DeepSeek, Anthropic, OpenAI, Google and xAI |
+| The key of each provider you chose | No default |
 
 Before it writes, it shows what it will write and asks you to confirm. Sign-in, the code host and the issue tracker are written
 as `none`: it works alone, with no GitHub, and you [connect them later](/integrations/overview). The file is readable only by
@@ -62,7 +60,7 @@ The setup never changes a file that exists: if the settings file is there alread
 
 | Option | Use It To |
 |---|---|
-| `--namespace acme` | Write `.env.acme` instead, with the database and the Temporal namespace `flask-acme`, and create the configuration folder `.flask/acme/`. For [a test instance](/backend/docker#run-a-test-instance) or a setup of its own |
+| `--namespace acme` | The same as typing the name: write `.env.acme`, with the database and the Temporal namespace `flask-acme`, and create the configuration folder `.flask/acme/`. For [a test instance](/backend/docker#run-a-test-instance) or a setup of its own |
 | `--env .env.test` | Name the file yourself |
 | `--yes` | Take every default and ask nothing. Model keys come from your shell's environment |
 

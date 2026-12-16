@@ -9,8 +9,8 @@ your own keys; nothing goes through a third party. [Local Jobs](/client/local-jo
 
 ## What Comes With OpenFlask
 
-The agents that come with OpenFlask use `deepseek/deepseek-v4-pro`, so the first run of [`npm start`](/dashboard/install) asks for
-`DEEPSEEK_API_KEY`. The shipped list also names models from other providers, ready to point an agent at:
+OpenFlask needs a key for one provider, whichever you choose. The agents that come with it and the web chat name no model: they
+use the first model in this list whose key you have set.
 
 | Provider | Models | Key |
 |---|---|---|
@@ -20,28 +20,24 @@ The agents that come with OpenFlask use `deepseek/deepseek-v4-pro`, so the first
 | Google | `google/gemini-4-neon`, `google/gemini-3.8-flash` | `GEMINI_API_KEY` |
 | xAI | `xai/grok-4.7` | `XAI_API_KEY` |
 
-A key is needed only for the models your agents use, so listing a model costs nothing. `npm start` requires the keys of the models
-in use and no others.
+[`npm run setup`](/backend/local#set-it-up) asks which providers you have a key for. A model you name yourself, on an agent, a
+pipeline step or the web chat, needs its provider's key, and `npm start` says if it is missing.
 
-## Use Another Provider
+## Choose a Particular Model
 
-Each agent names its model, so switching means pointing the agents at a model from the list and adding its key. From the OpenFlask
-folder, with `me` as the name of your [configuration folder](/system-overview#your-configuration) and Anthropic as the example:
+To use a model other than the first one you have a key for, name it. From the OpenFlask folder, with `me` as the name of your
+[configuration folder](/system-overview#your-configuration):
 
 <Steps>
-  <Step title="Point the Agents at It">
-    Copy the five shipped agents into your configuration folder with the model changed:
+  <Step title="Name It for the Agents">
+    Copy an agent into your configuration folder and add its model. Here, the planner:
 
     ```bash
     mkdir -p .flask/me/agents
-    for a in builder reviewer planner triage handoff; do
-      sed 's#deepseek/deepseek-v4-pro#anthropic/claude-sonnet-5-5#' .flask/default/agents/$a.yaml > .flask/me/agents/$a.yaml
-    done
+    cp .flask/default/agents/planner.yaml .flask/me/agents/planner.yaml
+    echo 'model: anthropic/claude-sonnet-5-5' >> .flask/me/agents/planner.yaml
     ```
-    Or change only some, and give each its own model.
-
-    The web chat has a model of its own. Until you set `webchat.model` in `.flask/me/factory.yaml`, it uses the first model in the list,
-    which is DeepSeek, so `npm start` still needs `DEEPSEEK_API_KEY`:
+    For the web chat, set it in your `factory.yaml`:
 
     ```yaml .flask/me/factory.yaml
     webchat:
@@ -73,5 +69,5 @@ models:
 Name `keyEnv` as OpenCode expects it for that provider. DeepSeek, Anthropic and OpenAI are known to the agents' network. For any
 other provider, add its API host with `hosts` so the containers can reach it, as the Google and xAI models above do.
 
-The web chat uses `webchat.model` in `factory.yaml`, or the first model listed. A pipeline step can also override its
+The web chat uses `webchat.model` in `factory.yaml`, or the first listed model whose key is set. A pipeline step can also override its
 agent's model with `model`. See [Agents](/config/agents) and [Pipelines](/config/pipelines).
