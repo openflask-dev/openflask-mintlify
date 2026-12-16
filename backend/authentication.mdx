@@ -7,6 +7,14 @@ icon: shield-check
 Until you turn on sign-in, the Cloud Backend has no sign-in at all: one user, with every permission, listening only on
 its own machine. Turn it on before you open the backend to your team.
 
+<Warning>
+  Without sign-in, OpenFlask works only on your own machine. Whoever reaches it is its one user and may start, stop and merge.
+  The backend and the Dashboard refuse to listen for other machines, and the backend answers only to names of this machine
+  (`127.0.0.1`, `localhost`) and refuses writes sent by other websites. If you put a proxy in front to open it up, keeping
+  others out is the proxy's job alone, and you take that risk yourself. A proxy that passes its own host name on must also
+  have it listed in `SERVER_ALLOWED_HOSTS`.
+</Warning>
+
 ## Choose a Sign-In Provider
 
 | Provider | Use It When | Who Gets In |
