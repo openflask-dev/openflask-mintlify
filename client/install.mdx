@@ -20,7 +20,8 @@ Set up OpenFlask from https://github.com/embleo/openflask-client for http://127.
 ```
 
 It installs the CLI Client, connects itself and checks the result. The one thing you do yourself is sign in, in the
-browser it opens.
+browser it opens. A backend without sign-in, such as the one on your machine, needs its
+[token](/client/login#sign-in-with-your-browser) instead.
 
 <Tip>
   These examples use the Cloud Backend on your machine, `http://127.0.0.1:4141`. When you work with your organization's
@@ -52,7 +53,8 @@ Install [Node.js](https://nodejs.org) 22 or later and git, on Linux or macOS.
     flask login http://127.0.0.1:4141
     ```
     Your browser opens and you sign in as you do to the Dashboard. A backend without sign-in, such as the one on your
-    machine at `http://127.0.0.1:4141`, just saves its address. See [Login to Backend](/client/login).
+    machine at `http://127.0.0.1:4141`, only saves its address: give the client that backend's token too. See
+    [Login to Backend](/client/login#sign-in-with-your-browser).
   </Step>
   <Step title="Take Your Team's Pipelines">
     ```bash
