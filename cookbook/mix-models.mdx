@@ -1,13 +1,13 @@
 ---
 title: "Mix Models Across Steps"
-description: "Use a strong model where judgment matters and a cheaper one for the rest: per role, per pipeline step, and for the web chat."
 icon: brain
 ---
 
-Every agent role names its model, and every pipeline step can override it. Use that to put a strong model on planning
-and a second review, and a cheaper one on building, without changing how your team asks for work.
+Each agent role names its model, and each pipeline step can override that choice. This recipe uses that to give
+planning and a second review to a strong model, and building to a cheaper one. Your team asks for work in the same way
+as before.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -24,11 +24,11 @@ and a second review, and a cheaper one on building, without changing how your te
 | An agent role | `model:` in its wrapper | The first listed model whose key is set |
 | The web chat | `webchat.model` in `factory.yaml` | The first listed model whose key is set |
 
-Every model an agent uses must be listed in `factory.yaml`, with the environment variable that holds its key.
+`factory.yaml` must list each model that an agent uses, with the environment variable of its key.
 
-## The Models
+## Model List
 
-Your list replaces the shipped one, so list every model your agents use, the shipped one included:
+Your list replaces the default list. List all models that your agents use, also the default ones:
 
 ```yaml .flask/acme/factory.yaml
 models:
@@ -46,12 +46,12 @@ DEEPSEEK_API_KEY=...
 ANTHROPIC_API_KEY=...
 ```
 
-DeepSeek, Anthropic and OpenAI are known to the agents' network. For another provider, add its API host to
-the model with `baseUrl: https://api.example.com/v1`, the address of its API. See [Models](/config/models).
+The network of the agents knows DeepSeek, Anthropic and OpenAI. For another provider, add the address of its API to
+the model: `baseUrl: https://api.example.com/v1`. See [Models](/config/models).
 
-## A Strong Planner
+## Planner Model
 
-Copy the shipped planner and change its model:
+Copy the default planner and change its model:
 
 ```bash
 mkdir -p .flask/acme/agents
@@ -59,11 +59,12 @@ cp .flask/default/agents/planner.yaml .flask/acme/agents/planner.yaml
 echo 'model: anthropic/claude-opus-5-5' >> .flask/acme/agents/planner.yaml
 ```
 
-Every plan is now written by the strong model. Builders, reviewers, triage and handoffs keep the first model you have a key for.
+The strong model now writes each plan. Builders, reviewers, triage and handoffs keep the first model for which you
+have a key.
 
-## A Second Opinion From Another Model
+## Second Review With Another Model
 
-Two reviews by the same model tend to miss the same things. In a pipeline, give the second review another model:
+Two reviews by the same model can miss the same problems. In a pipeline, give the second review another model:
 
 ```yaml .flask/acme/pipelines/careful.yaml
 entry: build
@@ -116,30 +117,30 @@ transitions:
   - { from: handoff, on: done, to: taken-over }
 ```
 
-Offer it by adding `careful` to the `choices` of the triggers that should offer it, then ask for it by name:
+Add `careful` to the `choices` of the triggers that must offer it. Then ask for it by name:
 `flask start billing "..." --pipeline careful`, or the `flask:careful` label on an issue.
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Restart">
-    Run `npm start`. Changing an agent rebuilds your configuration folder's image.
+    Run `npm start`. Because you changed an agent, it rebuilds the image of your configuration folder.
   </Step>
   <Step title="Check the Agents">
-    [Agents](/dashboard/agents) shows each role's model and what it has spent, and the priciest run against its budget.
+    [Agents](/dashboard/agents) shows the model and cost of each role, and its most expensive run against the budget.
   </Step>
   <Step title="Compare">
-    After a week, compare spending per role on [Agents](/dashboard/agents), and how often the second review sends work
-    back, in the task details.
+    After one week, compare the cost of each role on [Agents](/dashboard/agents). In the task details, see how often
+    the second review returns work.
   </Step>
 </Steps>
 
-## Extend It
+## Extensions
 
 - **Per deployment**: set budgets without editing files, such as `FACTORY_BUDGET_BUILDER_USD`. See
   [Budgets](/config/budgets).
-- **A cheaper builder for routine work**: give a maintenance pipeline's build step a cheaper `model`, and leave the
-  standard pipeline on the strong one.
+- **A cheaper builder for routine work**: give the build step of a maintenance pipeline a cheaper `model`. Keep the
+  strong model in the standard pipeline.
 
 ## Related
 

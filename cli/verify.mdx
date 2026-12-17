@@ -1,15 +1,14 @@
 ---
 title: "flask verify"
 sidebarTitle: "verify"
-description: "Have a branch you pushed checked and reviewed, changing nothing."
 ---
 
 ```bash
 flask verify <project> <branch> "<what it does>" [options]
 ```
 
-Runs the checks and an independent review on your branch. Passing opens a pull request from it; otherwise the
-findings come back to you. Push the branch first.
+This command runs the checks and an independent review on your branch. If the branch passes, OpenFlask opens a pull
+request from it. If not, you get the findings. Push the branch first.
 
 | Argument or option | Meaning |
 |---|---|
@@ -30,5 +29,5 @@ checking rate-limits of web-app as job job-5c21e0a9 (verify)
   flask wait job-5c21e0a9
 ```
 
-After fixing and pushing, [`flask retry`](/cli/retry) checks it again. See
+After you correct and push the code, [`flask retry`](/cli/retry) checks it again. See
 [Verify Your Work](/use-cases/verify).

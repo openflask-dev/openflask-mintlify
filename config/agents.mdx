@@ -1,6 +1,5 @@
 ---
 title: "Agents"
-description: "The roles that do the work: a YAML wrapper for model, budget and skills, and a Markdown file of instructions."
 icon: robot
 ---
 
@@ -9,9 +8,9 @@ An agent is two files:
 - **The wrapper**, `.flask/<namespace>/agents/<id>.yaml`: model, shell, skills, budget, concurrency and timeout.
 - **The prototype**, `.flask/<namespace>/agents/prototypes/<role>.md`: the role's instructions.
 
-Five roles ship: `builder` (the only one that writes code), `reviewer`, `planner`, `triage` and `handoff`.
+OpenFlask includes five roles: `builder`, `reviewer`, `planner`, `triage` and `handoff`. Only the builder writes code.
 
-## The Wrapper
+## Wrapper File
 
 ```yaml .flask/default/agents/builder.yaml
 prototype: builder                 # the role this fulfils, and the prototype file name
@@ -34,7 +33,7 @@ color: "#1a7f37"
 
 `prototype`, `timeout`, `budgetUsd`, `maxConcurrent`, `maxIterations` and `env` are required.
 
-## The Instructions
+## Instruction File
 
 ```markdown .flask/default/agents/prototypes/reviewer.md
 ---
@@ -53,13 +52,13 @@ prompt.
 
 ## Replace or Remove an Agent
 
-One agent serves each role, so `acme/agents/my-builder.yaml` with `prototype: builder` takes over from the shipped
-builder; put its instructions in `acme/agents/prototypes/builder.md`. A file holding `enabled: false` removes an
-agent, and OpenFlask then starts only if no active pipeline uses its role.
+Only one agent can serve each role. For example, the file `acme/agents/my-builder.yaml` with `prototype: builder`
+replaces the default builder, and its instructions go into `acme/agents/prototypes/builder.md`. To remove an agent,
+add a file with `enabled: false`; OpenFlask then starts only if no active pipeline uses that role.
 
-<Accordion title="Instructions are baked into the agents' image">
-  A namespace with agents or skills of its own runs agents in an image of its own, `factory-sandbox:dev-<namespace>`.
-  `npm start` builds and rebuilds it when its agents or skills change. To build it by hand:
+<Accordion title="Agent Image Builds">
+  A namespace with its own agents or skills runs them in its own image, `factory-sandbox:dev-<namespace>`. `npm start`
+  rebuilds this image when those agents or skills change. To build it by hand:
 
   ```bash
   docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev-acme --build-arg NAMESPACE=acme .

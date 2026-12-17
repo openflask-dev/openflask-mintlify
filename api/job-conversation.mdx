@@ -1,8 +1,9 @@
 ---
 title: "Get a Job's Conversations"
 api: "GET /jobs/{id}/conversation"
-description: "What the agents said and did, step by step."
 ---
+
+This request returns what the agents said and did, step by step.
 
 <ParamField path="id" type="string" required>A job id.</ParamField>
 <ParamField query="exact" type="string">Any value: this job, rather than the latest job of its task.</ParamField>

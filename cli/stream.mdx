@@ -1,14 +1,13 @@
 ---
 title: "flask stream"
 sidebarTitle: "stream"
-description: "Build a parent issue's sub-issues one by one, into one pull request."
 ---
 
 ```bash
 flask stream <project> <issue>
 ```
 
-Starts a [workstream](/use-cases/complex-work) for a parent issue.
+This command starts a [workstream](/use-cases/complex-work) for a parent issue.
 
 | Argument | Meaning |
 |---|---|
@@ -26,4 +25,5 @@ stream wst-1a2b3c4d: 5 sub-issues, into flask/wst-1a2b3c4d-settings-page
   flask streams
 ```
 
-When the stream cannot start, such as with more than 20 sub-issues, it prints why and exits with code 2.
+If the stream cannot start, for example with more than 20 sub-issues, the command prints the reason and ends with code
+2.

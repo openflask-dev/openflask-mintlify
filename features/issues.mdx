@@ -1,62 +1,61 @@
 ---
 title: "Issue Intake"
-description: "Label an issue and OpenFlask works on it, keeping the issue up to date until the pull request is merged."
 icon: tag
 ---
 
-Add the `flask` label to a GitHub or Linear issue, and OpenFlask starts a task for it. The issue's title and text
-are the task. The issue then follows the work: its state moves along, one status comment is kept up to date, and it is
-closed when the pull request is merged.
+When you add the `flask` label to a GitHub or Linear issue, OpenFlask starts a task. The title and text of the issue
+are the request. As the work progresses, OpenFlask updates the state of the issue and a single status comment. It
+closes the issue when the pull request is merged.
 
-## When to Use It
+## When to Use
 
-- Your team already plans work as issues, and you want agents to pick up some of them.
-- Someone triaging a backlog decides which issues an agent should take, by labelling them.
+- Your team plans work as issues, and you want agents to do some of them.
+- Someone who triages a backlog decides with a label which issues agents should take.
 - You want a record of the request, the discussion and the pull request in one place.
 
-For something you have not written down yet, [the web chat](/dashboard/chat) or
-[your terminal](/client/introduction) is quicker.
+For work that is not in an issue, use [the web chat](/dashboard/chat) or [your terminal](/client/introduction).
 
-## How to Use It
+## Usage
 
 <Steps>
-  <Step title="Write the Issue so It Stands on Its Own">
-    Say what should change, how you will know it is right, and anything the agent must not touch. The agent reads
-    the issue, not your mind.
+  <Step title="Write a Complete Issue">
+    Say what must change, how you know that the result is correct, and what the agent must not change. The agent reads
+    only the issue and the repository.
   </Step>
   <Step title="Add the Label">
-    Add `flask` to the issue. Within about 30 seconds a task starts, and OpenFlask adds a status comment to the issue.
+    Add `flask` to the issue. A task starts within approximately 30 seconds, and OpenFlask adds a status comment to
+    the issue.
 
     {/* Screenshot: a GitHub issue with the flask label, and OpenFlask's status comment below it showing the task
     in Build. */}
   </Step>
-  <Step title="Follow It on the Issue or the Dashboard">
-    The status comment is edited in place as the task moves: building, checking, reviewing, ready. When the task is
+  <Step title="Monitor the Task">
+    OpenFlask updates the status comment as the task moves: building, checking, reviewing, ready. When the task is
     ready, the comment links the pull request.
 
     {/* Screenshot: the same status comment once the task is Ready: rounds, review approved, cost and the pull
     request link. */}
   </Step>
   <Step title="Merge the Pull Request">
-    Review it as you would any other, then merge it yourself or [ask OpenFlask to](/use-cases/codebase). The issue is
-    marked done.
+    Review the pull request. Then merge it yourself or [ask OpenFlask to merge it](/use-cases/codebase). OpenFlask
+    marks the issue done.
   </Step>
 </Steps>
 
-## Choose the Pipeline With a Label
+## Pipeline Labels
 
 | Labels on the issue | What runs |
 |---|---|
 | `flask` | The [standard](/managing-work/pipelines) pipeline: build, check, review |
-| `flask` and `bug` | [When It's a Bug Report](/use-cases/task#when-its-a-bug-report): reproduce it first |
+| `flask` and `bug` | [Fix a Bug](/use-cases/bugfix): reproduce it first |
 | `flask:plan` | [Ask for a Plan](/use-cases/plan-first), then wait for your go-ahead |
 | `flask:bugfix` | Fix a reported bug |
 | `flask` on an issue with sub-issues | A [workstream](/use-cases/complex-work): every sub-issue, into one pull request |
 
-OpenFlask creates the labels it accepts in the GitHub repositories it watches. For Linear, see
+OpenFlask creates its labels in the GitHub repositories that it watches. For Linear, see
 [Linear](/integrations/linear).
 
-## What the Issue Shows
+## Issue Status
 
 | Task | GitHub issue | Linear issue |
 |---|---|---|
@@ -68,7 +67,7 @@ OpenFlask creates the labels it accepts in the GitHub repositories it watches. F
 The pull request says `Closes owner/repo#n` on GitHub, or `Fixes ENG-12` for Linear, so the issue is linked both
 ways.
 
-## Talk to It From the Issue
+## Follow-Ups From an Issue
 
 A comment that starts with `/flask` asks for a [follow-up](/use-cases/review) on the same branch and pull request:
 
@@ -76,16 +75,16 @@ A comment that starts with `/flask` asks for a [follow-up](/use-cases/review) on
 /flask also return 503 while the database is starting
 ```
 
-## Who May Start Work
+## Permission to Start Work
 
-The person who added the label is checked like anyone else: by their role on the repository on GitHub, or by what
-your company grants them. People who label issues before ever signing in are recognized by their GitHub account or
-Linear email, and the work is credited to them. See [Roles and Permissions](/features/access).
+OpenFlask checks the person who adds the label like any other requester. It uses their GitHub role on the repository
+or the access that your company grants them. It recognizes people who have never signed in by their GitHub account or
+Linear email, and it credits the work to them. See [Roles and Permissions](/features/access).
 
-## It Is On by Default
+## Default Behaviour
 
-With an issue tracker connected, the backend looks for labelled issues by itself. Each one starts a job, which spends
-money on your model provider.
+As soon as an issue tracker is connected, the backend looks for labelled issues on its own. Keep in mind that each
+labelled issue starts a job, which costs money at your model provider.
 
 ## Related
 

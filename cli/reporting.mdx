@@ -1,7 +1,6 @@
 ---
 title: "flask reporting"
 sidebarTitle: "reporting"
-description: "Whether local jobs show on the team's board."
 ---
 
 ```bash
@@ -10,6 +9,6 @@ flask reporting on
 flask reporting off
 ```
 
-Without an argument, says which it is. On, the default, each [local job](/cli/run) shows on the team's board, marked
-local; what happens while the server cannot be reached waits on this machine and is sent later. Off, local jobs send
-nothing.
+Without an argument, this command shows the current setting. With reporting on, which is the default, each
+[local job](/cli/run) shows on the board of the team with the mark local. Data from a time without a connection stays
+on this computer and is sent later. With reporting off, local jobs send nothing.

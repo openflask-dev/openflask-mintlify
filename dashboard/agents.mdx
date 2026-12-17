@@ -1,30 +1,30 @@
 ---
 title: "Agents"
-description: "See each agent role's model, limits, permissions and spending, next to its recent work."
 icon: robot
 ---
 
-The `Agents` panel shows each agent role, such as the builder or the reviewer, with its settings next to its work and
-spending.
+The `Agents` panel shows every agent role, such as the builder or the reviewer, together with its settings, its work
+and what it has spent.
 
 <Frame>
   <img src="/images/dashboard/agents.png" alt="The Agents panel: the builder's spending, limits, model and where it runs." />
 </Frame>
 
-## Use It To
+## Purpose
 
-- See how much each role spends, and its most expensive run against its budget.
+- See how much each role spends, and compare its most expensive run with its budget.
 - Check a role's model, limits and permissions after a change.
 - Find where each role works: which pipelines and steps.
 
-## What You See
+## Displayed Information
 
-- **At a glance**: how many are running now against the limit, how many runs, what they spent, the average per run,
-  and the priciest run against the budget per run.
-- **Limits**: the budget per run, the most at once, the time limit for one step, and how many iterations it may take.
+- **At a glance**: the running agents compared with the limit, and the number of runs. It also shows total and average
+  cost, and the most expensive run against its budget.
+- **Limits**: the budget per run, how many agents may work at the same time, the time limit for one step and the
+  maximum number of iterations.
 - **Model**: the model, its provider and the key it reads.
-- **What it may do**: whether it can run commands, its rules, and the skills it follows.
+- **Permissions**: whether it can run commands, its rules and its skills.
 - **Where it runs**: each pipeline and step that uses it.
-- **Recent runs**: its latest work, each linked to its task.
+- **Recent runs**: its latest work, with a link to each task.
 
 To change a role, an administrator edits its file. See [Agents](/config/agents) and [Budgets](/config/budgets).

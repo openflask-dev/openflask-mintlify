@@ -1,14 +1,14 @@
 ---
-title: "Let Anyone Ask for a Change"
-description: "Open the web chat to product managers and designers without GitHub accounts: Google sign-in, grants in the access file, the chat's model and what it may do."
+title: "Change Requests From Non-Developers"
 icon: comments
 ---
 
-Product managers, designers and support leads see small things that need changing: a label, a default, a message.
-Let them ask in the web chat, in plain words. The change goes through the same checks and review as an engineer's, and
-an engineer only looks at a finished pull request.
+Product managers, designers and support leads often notice small things that should change, such as a label, a default
+value or a message. With this recipe, they ask for the change in the web chat in plain language. The change goes
+through the same checks and review as an engineer's work, and an engineer only needs to look at the finished pull
+request.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -27,9 +27,9 @@ flowchart LR
   pr --> eng["Engineer with Write merges"]
 ```
 
-People with a GitHub account get what their GitHub role allows. People without one get what the access file grants
-their email. Merging always needs Write on GitHub, so engineers keep the last word. See
-[ACL Configuration](/config/acl).
+People with a GitHub account get the access that their GitHub role allows. People without one get the access that the
+access file grants to their email address. A merge always requires Write access on GitHub, so engineers keep the final
+decision. See [Access Control List](/config/acl).
 
 ## Sign-In for Everyone
 
@@ -41,9 +41,9 @@ IDENTITY_ADMISSION_DOMAINS=acme.com        # everyone with a company Google acco
 IDENTITY_OWNER_EMAIL=cto@acme.com
 ```
 
-With GitHub sign-in, everyone would need a GitHub account. See [Authentication](/backend/authentication).
+With GitHub sign-in, each person needs a GitHub account. See [Authentication](/backend/authentication).
 
-## Grant Repositories
+## Grant Repository Access
 
 ```yaml .flask/acme/access.yaml
 grants:
@@ -58,20 +58,20 @@ grants:
     role: view                            # see every task, start none
 ```
 
-The file is read again whenever it changes, with no restart. Anyone in it who has a GitHub account gets their GitHub
-role instead.
+OpenFlask reads the file again whenever it changes, so no restart is needed. If someone in the file has a GitHub
+account, their GitHub role applies instead.
 
-## The Chat's Model and Abilities
+## Web Chat Model and Permissions
 
-The web chat's agent, the webchat, only starts and steers work: it has no shell and cannot change files. Give it a
-model that is good at conversation:
+The agent behind the web chat, the webchat, only starts and steers work, because it has no shell and cannot change
+files. Choose a model for it that is good at conversation:
 
 ```yaml .flask/acme/factory.yaml
 webchat:
   model: anthropic/claude-opus-5-5      # listed under models, with its key
 ```
 
-The shipped web chat may follow up, stop work and create Linear issues, but not merge:
+The default web chat can follow up, stop work and create Linear issues, but it cannot merge:
 
 ```yaml .flask/default/triggers/webchat.yaml
 on: asked
@@ -81,9 +81,9 @@ choices: [plan, bugfix]
 can: [followup, stop, issues]
 ```
 
-Keep it that way for people outside engineering. See [Lock Down Merging](/cookbook/lock-down-merging).
+Keep this setting for people outside engineering. See [Restrict Merging](/cookbook/lock-down-merging).
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Restart">
@@ -105,5 +105,5 @@ its pull request a few minutes later. */}
 
 <CardGroup cols={2}>
   <Card title="Chat" icon="comments" href="/dashboard/chat">What people can ask for.</Card>
-  <Card title="ACL Configuration" icon="user-lock" href="/config/acl">How access is decided.</Card>
+  <Card title="Access Control List" icon="user-lock" href="/config/acl">How access is decided.</Card>
 </CardGroup>

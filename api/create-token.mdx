@@ -1,11 +1,10 @@
 ---
 title: "Create a Token"
 api: "POST /tokens"
-description: "A personal access token that acts as you."
 ---
 
-The answer is the only time the token itself is shown: keep it. Tokens cannot create tokens, so this needs a signed-in
-browser session; the Dashboard's **Configure account** does the same.
+This request creates a token. The answer shows the token only one time, so keep it. A token cannot create tokens. This
+request needs a signed-in browser session. **Configure account** in the Dashboard does the same.
 
 <ParamField body="name" type="string" required>What it is for, up to 128 characters.</ParamField>
 <ParamField body="scopes" type="string[]">`jobs:read`, `jobs:write`, or both. Left out, both.</ParamField>

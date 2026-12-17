@@ -1,14 +1,13 @@
 ---
 title: "Offer More Ways to Merge"
-description: "Add a squash merge beside the shipped one, as its own button, command and agent option, by writing a request instead of a new pipeline."
 icon: code-merge
 ---
 
-The shipped merge brings a branch up to date, resolves conflicts, waits for CI and rebases the commits onto the base.
-Some repositories want one squashed commit instead. Add a second way to merge without copying the pipeline: a short
-request file that runs the same `merge` pipeline with different variables.
+By default, a merge updates the branch, resolves conflicts, waits for CI and rebases the commits onto the base branch.
+Some repositories prefer a single squashed commit instead. You can offer that as a second way to merge without copying
+the pipeline. Add a short request file that runs the same `merge` pipeline with different variables.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -17,8 +16,8 @@ request file that runs the same `merge` pipeline with different variables.
 ## How It Works
 
 The `merge` pipeline declares variables: `method`, `withoutCi`, `waitFor`, `startWithin`, `ifCiNeverStarts`,
-`attempts` and `deleteBranch`. A **request** names the pipeline and sets them with `with:`. Any request with
-`takes: job` whose pipeline has a merge step is a **way to merge**, and each one is offered on its own:
+`attempts` and `deleteBranch`. A **request** names the pipeline and sets the variables with `with:`. Any request with
+`takes: job` whose pipeline has a merge step is a **way to merge**, and OpenFlask offers each one separately:
 
 | Where | How It Appears |
 |---|---|
@@ -26,7 +25,7 @@ The `merge` pipeline declares variables: `method`, `withoutCi`, `waitFor`, `star
 | The CLI Client | `flask merge <job> --how squash-merge` |
 | Coding agents | The `how` option of the [`merge`](/mcp/merge) tool |
 
-## The Request
+## Request Definition
 
 ```yaml .flask/acme/triggers/squash-merge.yaml
 on: asked
@@ -55,7 +54,7 @@ display:
 | `attempts` | How often to try again when the base moves | `6` |
 | `deleteBranch` | Delete the branch once merged | `true` |
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Restart">
@@ -70,14 +69,15 @@ display:
   </Step>
 </Steps>
 
-Merging always needs Write on the repository on GitHub, and the way of asking must allow `merge`. See
-[ACL Configuration](/config/acl#merging).
+A merge always needs Write access to the repository on GitHub. The way of asking must also allow `merge`. See
+[Access Control List](/config/acl#merging).
 
-## Extend It
+## Extensions
 
-- **Merge by itself** with the same variables: see
+- **Merge automatically** with the same variables: see
   [Merge Trusted Repositories Automatically](/cookbook/auto-merge).
-- **Strict repositories**: `ifCiNeverStarts: stop` and `withoutCi: refuse` make sure nothing lands untested.
+- **Strict repositories**: `ifCiNeverStarts: stop` and `withoutCi: refuse` make sure that OpenFlask does not merge
+  untested work.
 
 ## Related
 

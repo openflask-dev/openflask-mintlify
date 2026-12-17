@@ -1,9 +1,9 @@
 ---
 title: "Run a Schedule Now"
 api: "POST /schedules/{id}/run"
-description: "Run a schedule now, with the same checks and limits."
 ---
 
-Running spends money, so it is a person's decision in the signed-in Dashboard. A token is refused with `403`.
+This request runs a schedule now. A run costs money, so only a person in the signed-in Dashboard can do it. A token
+gets the answer `403`.
 
 <ParamField path="id" type="string" required>A schedule's id.</ParamField>

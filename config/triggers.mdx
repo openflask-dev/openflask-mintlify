@@ -1,11 +1,10 @@
 ---
 title: "Triggers"
-description: "What starts work, which pipeline it runs, and what each way of asking is allowed to do."
 icon: bolt
 ---
 
-One YAML file per way work is asked for, in `.flask/<namespace>/triggers/`. A trigger says: *when this happens, start
-this pipeline, with these variables.*
+Each way to ask for work is one YAML file in `.flask/<namespace>/triggers/`. A trigger says: *when this happens, start
+this pipeline with these variables.*
 
 ## Common Changes
 
@@ -16,8 +15,8 @@ this pipeline, with these variables.*
 | Stop tokens from merging | Copy `cli.yaml` into your namespace and remove `merge` from its `can` list |
 | Switch off CI fixes | Add `ci.yaml` to your namespace holding only `enabled: false` |
 
-Copy shipped files from `.flask/default/triggers/` into `.flask/<namespace>/triggers/`; your file replaces the shipped
-one whole.
+Copy default files from `.flask/default/triggers/` into `.flask/<namespace>/triggers/`. Your file replaces the full
+default file.
 
 ## Shipped Triggers
 
@@ -33,7 +32,7 @@ one whole.
 | `maintenance` | A schedule | `standard`, allowed to end with nothing to change |
 | `merge` | **Merge**, `flask merge`, the MCP `merge` tool | `merge` |
 
-## What fires a trigger (`on`)
+## Trigger Events (`on`)
 
 | `on` | Fires when |
 |---|---|
@@ -47,10 +46,10 @@ one whole.
 | `task.needs-person` | A task ended taken over or blocked |
 | `pr.merged`, `pr.closed`, `pr.review-commented` | Something happened on the task's pull request |
 
-## Chain Work Together
+## Chained Triggers
 
-Triggers that fire on a task's events let you build longer flows without a person in between. For example, build a
-plan as soon as it is proposed:
+Triggers that react to task events let you build longer flows without a person between the steps. For example, you can
+build a plan as soon as it is proposed:
 
 ```yaml .flask/acme/triggers/build-approved-plan.yaml
 on: task.plan-proposed
@@ -60,7 +59,7 @@ pipeline: standard
 instructions: The plan is approved as written: build it.
 ```
 
-Or merge by itself, for a repository that trusts its checks:
+Or merge automatically, in a repository where you trust the checks:
 
 ```yaml .flask/acme/triggers/auto-merge.yaml
 on: task.ready
@@ -69,9 +68,9 @@ takes: job
 pipeline: merge
 ```
 
-## What a way of asking may do (`can`)
+## Trigger Permissions (`can`)
 
-Starting the pipeline and reading are always allowed. Anything more is listed under `can`:
+Starting the pipeline and reading are always allowed. Any other action must be listed under `can`:
 
 | `can` | Allows | Shipped on `cli` | Shipped on `webchat` |
 |---|---|---|---|
@@ -81,14 +80,14 @@ Starting the pipeline and reading are always allowed. Anything more is listed un
 | `steer` | Send a running agent a message (`flask say`) | yes | no |
 | `issues` | Create and label Linear issues | no | yes |
 
-`cli` covers the command line and your own agent over MCP; `webchat` is the web chat. The Dashboard is not held to
-either list: it acts as the signed-in person, with their repository access. The other triggers each do one thing and
-take no `can`.
+The `cli` trigger covers the command line and your own agent over MCP, and `webchat` covers the web chat. Neither list
+limits the Dashboard, which acts as the signed-in person with their repository access. The other triggers each do only
+one thing, so they have no `can` list.
 
-## Which Pipelines Can Be Asked For
+## Requestable Pipelines
 
-A trigger runs its `pipeline` when none is named. `choices` lists the others it may be asked for by name, and nothing
-else is accepted:
+When a request names no pipeline, the trigger runs its `pipeline`. The `choices` list contains the other pipelines
+that a request may name, and the trigger refuses any other name:
 
 ```yaml .flask/default/triggers/issue-tracker.yaml
 on: issue.labeled
@@ -98,15 +97,15 @@ byLabel: { bug: bugfix }         # an issue also labelled "bug" runs bugfix
 ```
 
 - On an issue, `flask:<name>` asks for one by name, and wins over `byLabel`.
-- From the terminal, `--pipeline <name>`; from the chat or an agent, by asking.
+- From the terminal, use `--pipeline <name>`. From the chat or an agent, ask for it.
 - A new pipeline must be listed in `choices` before it can be asked for.
-- `from:` on a request lists where it can be called from (`cli`, `chat`, `dashboard`, `comment`), so it is offered
-  there without being listed again.
+- `from:` on a request lists the places that can use it (`cli`, `chat`, `dashboard`, `comment`). These places then
+  offer it, and you do not list it again.
 
 ## Requests
 
-A trigger with `takes` is a **request**: a named kind of work, which says what it starts from and what agents are
-told. Its name can be used wherever a pipeline's can.
+A trigger with `takes` is a **request**, a named type of work. It defines what the work starts from and what the
+agents are told. You can use the name of a request wherever you can use a pipeline name.
 
 ```yaml .flask/default/triggers/finish.yaml
 on: asked
@@ -126,21 +125,21 @@ instructions: |                  # added in front of every agent step's prompt
 | `bug-confirmed` | a task known to be a bug | `bugfix` |
 | `merge` | an earlier job | `merge` |
 
-`with: { name: value }` sets the variables the pipeline declares; `maintenance` sets `mayEndUnchanged: true`. See
-[Pipelines](/config/pipelines#variables). To run a pipeline differently, write a request with its own `with`, not a
-copy of the pipeline.
+`with: { name: value }` sets the variables that the pipeline declares; for example, `maintenance` sets
+`mayEndUnchanged: true` (see [Pipelines](/config/pipelines#variables)). To run a pipeline differently, write a request
+with its own `with` values instead of copying the pipeline.
 
-A **way to merge** is any request with `takes: job` whose pipeline has a `merge` step. Add your own beside the shipped
-one, such as a squash variant, and each is offered as its own button and as `flask merge <job> --how <name>`.
+A **way to merge** is a request with `takes: job` whose pipeline has a `merge` step. You can add your own, such as a
+squash merge. Each one then gets its own button and works with `flask merge <job> --how <name>`.
 
-## How It Is Shown
+## Display Settings
 
 Under `display:`, `name`, `description` and `behavior` are required; `subtitle`, `useWhen`, `commands`, `edgeLabel`
 and `edgeWhen` are optional. Nothing under `display:` changes what runs.
 
-## Switch One Off
+## Disable a Trigger
 
-A file holding `enabled: false` removes a trigger and switches that way of asking off:
+A file with `enabled: false` removes a trigger and turns off that way to ask:
 
 | Switched off | Effect |
 |---|---|

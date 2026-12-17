@@ -1,13 +1,12 @@
 ---
 title: "Code Checks"
-description: "After every build, a script checks the work in a fresh container: something changed, no protected path was touched, no secret was added, and the tests pass."
 icon: list-check
 ---
 
-The code check is a script, not an agent. It runs after every build, in a fresh container, on the committed work. A
-change reaches review only when it passes, so the reviewer and you never spend time on work that fails the basics.
+The code check is a script, not an agent. After every build, it checks the committed work in a new container. A change
+goes to review only when it passes, so neither the reviewer nor you spend time on work that fails the basic checks.
 
-## What It Checks
+## Checks
 
 In this order:
 
@@ -18,11 +17,11 @@ In this order:
 | **Secret scan** | The change adds something that looks like a secret | **Rejected**, and nothing is pushed |
 | **The repository's check command** | The command fails, such as `npm test` | Back to the builder with the output, up to 3 times |
 
-A builder sent back gets the check's output, so it fixes what failed instead of guessing.
+When work goes back to the builder, the builder receives the output of the check, so it can fix the actual failure.
 
 {/* Screenshot: a task's details with a failed code check: the test output, and the next build round passing. */}
 
-## Set It Up for a Repository
+## Repository Configuration
 
 In the repository's file:
 
@@ -35,29 +34,29 @@ protectedTestPaths:               # paths agents may not change
   - tests/acceptance/**
 ```
 
-Repositories found by scanning a GitHub organization get a check command for their language. See
+Repositories of a GitHub organization entry get a check command for their language. See
 [Repositories](/config/repositories) and [Other Settings](/config/factory#repository-defaults).
 
-The [Repos](/dashboard/repos) panel shows each repository's check command, whether the secret scan is on, and its
-protected paths.
+The [Repos](/dashboard/repos) panel shows the check command of each repository, its protected paths and the state of
+the secret scan.
 
 ## Protect Acceptance Tests
 
-Protect the tests that define what done means, so no agent can change a test to make it pass. An agent that changes a
-protected path is rejected.
+Protect the tests that define when a task is done, so that no agent can change a test to make it pass. OpenFlask
+rejects the work of any agent that changes a protected path.
 
-On a branch a person pushed and asked to [verify](/use-cases/verify), protected paths are checked last. When only a
-protected path changed, the task ends asking a person to approve it, instead of being rejected.
+For a branch that a person asked OpenFlask to [verify](/use-cases/verify), protected paths are checked last. If only a
+protected path changed, OpenFlask does not reject the task, but asks a person to approve the change.
 
-## What the Check Can Reach
+## Check Network Access
 
-The check runs in a container on a sealed network, like the agents. Tests that call an outside service need its host
-on the repository's `egress` list. Tests that need databases or credentials belong in your own CI. See
+Like the agents, the check runs in a container on a closed network. If a test calls an external service, add the host
+of that service to the repository's `egress` list. Tests that need databases or credentials belong in your own CI. See
 [Sandboxes](/features/sandboxes).
 
-## Where It Runs in a Pipeline
+## Pipeline Steps
 
-The check is the `check-code` step, or `check-branch` for a person's branch. Your pipeline decides where each outcome
-leads. See [Pipelines](/config/pipelines#code-check-steps).
+The check is the `check-code` step, or `check-branch` for the branch of a person. Your pipeline sets the next step for
+each outcome. See [Pipelines](/config/pipelines#code-check-steps).
 
 On a [local job](/client/local-jobs), the same checks run in your clone, and you see their output.

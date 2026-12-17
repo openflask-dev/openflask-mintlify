@@ -1,14 +1,13 @@
 ---
-title: "Your Team's Standards as a Skill"
-description: "Write your team's conventions once as a skill, give it to the builder and the reviewer, and pin shared skill packages to a commit."
+title: "Team Standards as a Skill"
 icon: book
 ---
 
-If you find yourself writing the same instruction in every task, such as how your team names things or handles
-errors, it belongs in a skill. A skill is a `SKILL.md` file that agents follow. Give it to the builder so the code
-follows it, and to the reviewer so the review checks it.
+If you write the same instruction in every task, for example how your team names things or handles errors, it belongs
+in a skill. A skill is a `SKILL.md` file that agents follow. In this recipe, you give it to the builder, so that the
+code follows the rule. You also give it to the reviewer, so that the review checks it.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -26,11 +25,11 @@ flowchart LR
   image --> reviewer[Reviewer]
 ```
 
-Skills are built into the agents' image, so every agent uses the same version, on the backend and in
-[local jobs](/client/local-jobs). An agent names the skills it follows in its wrapper, and OpenFlask does not start if
-an agent names a skill that is not installed.
+Skills are built into the agent image, so every agent uses the same version, both on the backend and in
+[local jobs](/client/local-jobs). Each agent lists its skills in its wrapper file, and OpenFlask does not start if an
+agent lists a skill that is not installed.
 
-## The Skill
+## Skill Definition
 
 ```markdown .flask/acme/skills/house-style/SKILL.md
 ---
@@ -47,11 +46,11 @@ description: How the Acme web team writes TypeScript, names things and handles e
 - Never log request bodies: they hold personal data.
 ```
 
-The folder's name, `house-style`, is the skill's id. `name` and `description` are what the Dashboard shows.
+The name of the folder, `house-style`, is the id of the skill. The Dashboard shows `name` and `description`.
 
-## Give It to the Agents
+## Assign the Skill to Agents
 
-Copy the shipped builder and reviewer, and add the skill to each:
+Copy the default builder and reviewer, and add the skill to each:
 
 ```bash
 mkdir -p .flask/acme/agents
@@ -67,13 +66,13 @@ skills:
 # ...the rest as shipped
 ```
 
-Do the same in `builder.yaml`. Your copies replace the shipped files whole, so compare them with the shipped ones after
-each upgrade.
+Do the same in `builder.yaml`. Your copies replace the full default files. After each upgrade, compare them with the
+default files.
 
 ## Pin a Shared Skill Package
 
-Skills shared across teams live in a repository. Pin it to a full commit, so every agent works from the same version
-until you change it:
+Skills that several teams share are kept in a repository. Pin that repository to a full commit, so that every agent
+uses the same version until you change it:
 
 ```yaml .flask/acme/skills/acme-shared.yaml
 repo: acme/engineering-skills
@@ -81,21 +80,21 @@ ref: 5863806dd4e15c63174bee4e7515a4256792ecfa    # a full commit sha, not a bran
 paths: [typescript, testing]                     # folders under its skills/ tree
 ```
 
-Every folder under those paths that holds a `SKILL.md` is one skill. A skill of your own with the same id replaces a
-downloaded one. Give the file a name of its own: a file named like a shipped one, such as `engineering.yaml`, replaces
-the shipped package and the skills it brings.
+Each folder under those paths with a `SKILL.md` is one skill. Your own skill with the same id replaces a downloaded
+one. Give the package file its own name. A file with the name of a default file, such as `engineering.yaml`, replaces
+the default package and its skills.
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Restart">
-    Run `npm start`. It rebuilds your folder's sandbox image, `factory-sandbox:dev-acme`, with the skills in it.
+    Run `npm start`. This builds the sandbox image of your folder again, `factory-sandbox:dev-acme`, with the skills.
   </Step>
-  <Step title="Check It">
+  <Step title="Verify the Skill">
     Open [Skills](/dashboard/skills): **House style** is listed, used by the builder and the reviewer.
   </Step>
-  <Step title="Share It With Developers">
-    Developers run `flask standards refresh` and `flask setup`, so local jobs follow it too.
+  <Step title="Share the Skill With Developers">
+    Developers run `flask standards refresh` and `flask setup`. Local jobs then also follow the skill.
   </Step>
 </Steps>
 

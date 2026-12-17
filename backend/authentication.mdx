@@ -1,18 +1,18 @@
 ---
 title: "Authentication"
-description: "Let people sign in with Google or GitHub, decide who gets in, and link the accounts that decide their permissions."
+sidebarTitle: "Overview"
 icon: shield-check
 ---
 
-Until you turn on sign-in, the Cloud Backend has no sign-in at all: one user, with every permission, listening only on
-its own machine. Turn it on before you open the backend to your team.
+Without sign-in, the Cloud Backend has a single user with all permissions and accepts connections only from the
+computer that it runs on. Turn on sign-in before you give your team access to the backend.
 
 <Warning>
-  Without sign-in, OpenFlask works only on your own machine. Whoever reaches it is its one user and may start, stop and merge.
-  The backend and the Dashboard refuse to listen for other machines, and the backend answers only to names of this machine
-  (`127.0.0.1`, `localhost`) and refuses writes sent by other websites. If you put a proxy in front to open it up, keeping
-  others out is the proxy's job alone, and you take that risk yourself. A proxy that passes its own host name on must also
-  have it listed in `SERVER_ALLOWED_HOSTS`.
+  Without sign-in, use OpenFlask only on your own computer, because anyone who can reach it can start, stop and merge
+  work. For this reason, the backend and the Dashboard do not accept connections from other computers. The backend
+  also answers only to the local names `127.0.0.1` and `localhost`, and it refuses changes that other websites send.
+  If you put a proxy in front of the backend to give access, the proxy alone must keep other people out. You accept
+  that risk. If the proxy sends its own host name to the backend, add that name to `SERVER_ALLOWED_HOSTS`.
 </Warning>
 
 ## Choose a Sign-In Provider
@@ -22,75 +22,22 @@ its own machine. Turn it on before you open the backend to your team.
 | **Google** | Your company is on Google Workspace, and people outside engineering ask for work too | Accounts on your Workspace domains, and addresses you list |
 | **GitHub** | Everyone who uses OpenFlask has a GitHub account | Members of your GitHub organizations, and usernames or addresses you list |
 
-We recommend Google when product managers, designers or others without a GitHub account will use the web chat. With
-GitHub, everyone's account is known from the start, so their role on each repository applies straight away.
+Choose Google if people without a GitHub account, such as product managers or designers, will use the web chat. With
+GitHub sign-in, OpenFlask already knows the GitHub account of each person, so their repository roles apply
+immediately.
 
 ## Set Up Sign-In
 
-<Tabs>
-  <Tab title="Google">
-    <Steps>
-      <Step title="Set the Consent Screen to Internal">
-        In Google Cloud, set the **OAuth consent screen** to user type **Internal**, with the scopes `openid`, `email`
-        and `profile`. Google asks for this before it lets you create a client.
-      </Step>
-      <Step title="Create an OAuth Client">
-        Go to **APIs & Services → Credentials → Create credentials → OAuth client ID**, of type **Web application**.
-        Under **Authorized redirect URIs**, add every address people open the Dashboard with, ending in
-        `/auth/google/callback`:
+<CardGroup cols={2}>
+  <Card title="Google Sign-In" icon="google" href="/integrations/google-sign-in">
+    Sign in with Google Workspace accounts.
+  </Card>
+  <Card title="GitHub Sign-In" icon="github" href="/integrations/github-sign-in">
+    Sign in with GitHub accounts through an OAuth app.
+  </Card>
+</CardGroup>
 
-        ```text
-        https://your-host/auth/google/callback
-        ```
-
-        {/* Screenshot: Google Cloud's OAuth client form with the type Web application and the redirect URI filled in. */}
-      </Step>
-      <Step title="Add It to the Backend">
-        ```bash .env
-        IDENTITY_PROVIDER=google
-        GOOGLE_CLIENT_ID=...
-        GOOGLE_CLIENT_SECRET=...
-        IDENTITY_ADMISSION_DOMAINS=acme.com          # your Workspace domains, comma-separated
-        IDENTITY_OWNER_EMAIL=you@acme.com
-        ```
-        Restart OpenFlask.
-      </Step>
-    </Steps>
-  </Tab>
-  <Tab title="GitHub">
-    <Steps>
-      <Step title="Create an OAuth App">
-        In your organization's settings on GitHub, go to **Developer settings → OAuth Apps → New OAuth App**. This is
-        separate from the [GitHub App](/integrations/github) OpenFlask works as.
-
-        - **Homepage URL**: your Dashboard's address.
-        - **Authorization callback URL**: `https://your-host/auth/github/callback`.
-
-        Create it, note the **Client ID**, and select **Generate a new client secret**.
-
-        {/* Screenshot: GitHub's Register a new OAuth application form with the homepage and callback URLs filled in. */}
-      </Step>
-      <Step title="Add It to the Backend">
-        ```bash .env
-        IDENTITY_PROVIDER=github
-        GITHUB_LOGIN_CLIENT_ID=...
-        GITHUB_LOGIN_CLIENT_SECRET=...
-        IDENTITY_ADMISSION_GITHUB_ORGS=acme           # members of these organizations get in
-        IDENTITY_OWNER_EMAIL=you@acme.com
-        ```
-        Restart OpenFlask. GitHub asks each person to share their profile, email addresses and organization
-        memberships.
-      </Step>
-    </Steps>
-  </Tab>
-</Tabs>
-
-Sign in last, after [Open It to Your Team](/backend/docker#open-it-to-your-team) has made the backend reachable at
-your address. Open the Dashboard and sign in with the owner's account.
-
-{/* Screenshot: OpenFlask's sign-in page with the "Sign in with Google" button. */}
-
-## Decide Who Gets In
+## Admission Settings
 
 | Setting | Who Gets In |
 |---|---|
@@ -99,16 +46,16 @@ your address. Open the Dashboard and sign in with the owner's account.
 | `IDENTITY_ADMISSION_GITHUB_LOGINS` | These GitHub usernames, such as contractors outside the organization |
 | `IDENTITY_ADMISSION_EMAILS` | These addresses, with either provider, such as your own for testing |
 
-The owner, named by `IDENTITY_OWNER_EMAIL`, gets every permission on first sign-in. Everyone else starts with the role
-in `IDENTITY_DEFAULT_ROLE`, `member` by default. What a person may do on each repository comes from GitHub. See
-[Roles and Permissions](/features/access).
+The owner, whom you set in `IDENTITY_OWNER_EMAIL`, gets all permissions at the first sign-in. Everyone else gets the
+role in `IDENTITY_DEFAULT_ROLE`, which is `member` by default. For each repository, the person's GitHub role decides
+what they can do. See [Roles and Permissions](/features/access).
 
 There are no invitations: anyone these settings admit can sign in.
 
 ## Link GitHub Accounts
 
-People who sign in with Google can link their GitHub account in their [account](/client/account), so their role on
-each repository applies to them. Without a link, OpenFlask finds their GitHub account by their company email.
+People who sign in with Google can link their GitHub account in their [account](/client/account), so that their
+repository roles apply to them. Without a link, OpenFlask looks for the GitHub account that uses their company email.
 
 To offer the link, create a second OAuth app on GitHub with the callback URL
 `https://your-host/profile/github/callback`, then add it:
@@ -122,12 +69,12 @@ To let people link their Linear account, see [Linear](/integrations/linear).
 
 ## Tokens
 
-People create personal access tokens in their [account](/client/account), for the CLI Client without a browser, for
-CI, or for an agent that connects over remote MCP. A token acts as the person who made it, until it expires or is
-revoked. When someone is removed from your GitHub organization, their access, tokens included, ends within 10 minutes,
-if the GitHub App can read organization members.
+People create personal access tokens in their [account](/client/account) and use them where a browser sign-in does not
+work: for the CLI Client without a browser, for CI, or for an agent that connects with remote MCP. A token acts as the
+person who created it until it expires or is revoked. When you remove a person from your GitHub organization, their
+access and their tokens stop within 10 minutes. This requires that the GitHub App can read the organization members.
 
-## If Something Goes Wrong
+## Sign-In Errors
 
 | You See | Fix |
 |---|---|

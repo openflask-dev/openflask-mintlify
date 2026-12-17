@@ -1,13 +1,12 @@
 ---
 title: "Durable Workflows"
-description: "Every task, job and workstream is a durable workflow: each step is recorded as it finishes, so a restart, a crash or a timeout never loses the work."
 icon: arrows-rotate
 ---
 
-A task can take an hour, spend money, and touch a pull request. If the backend restarts in the middle, you don't want it
-to start over, or forget what it did. OpenFlask runs everything as a durable workflow, kept by
-[Temporal](https://temporal.io): each step is recorded as it finishes, and after any interruption the work carries on
-from the last finished step.
+A task can take an hour, cost money and change a pull request. A restart of the backend must therefore not make it
+start over or forget its work. For this reason, OpenFlask runs all work as durable workflows with
+[Temporal](https://temporal.io). Temporal records each step when it completes, and after any interruption the work
+continues from the last completed step.
 
 ```mermaid
 sequenceDiagram
@@ -22,72 +21,74 @@ sequenceDiagram
   W->>A: Step 3: review
 ```
 
-## What You Get
+## Benefits
 
-- **Restarts cost one step.** A restart, a crashed worker or a model timeout costs the step it happened in, not the
-  task. Finished steps are never run again.
-- **Work waits instead of failing.** While the backend is down, new requests wait. They start when it is back.
-- **Nothing is forgotten.** The same record is the history: every step, its result and its cost. See
+- **A restart costs one step.** After a restart, a crashed worker or a model timeout, only the step that was running
+  is repeated. Completed steps never run again.
+- **Work waits instead of failing.** While the backend is down, new requests wait, and they start when it is running
+  again.
+- **A full history.** The same record contains each step, its result and its cost. See
   [Execution History](/features/history).
-- **Stop and cancel always work.** They can arrive at any moment, even while a step waits for a free agent.
+- **Stop and cancel always work.** You can send them at any time, also while a step waits for a free agent.
 
-## What Runs as a Workflow
+## Workflow Types
 
 | Workflow | One Of | What It Does |
 |---|---|---|
-| **Task** | Each task | Queues the task's jobs and runs one at a time, so two never write to the branch at once. It runs only while there is work; a follow-up opens it again |
+| **Task** | Each task | Runs the jobs of the task one at a time, so two jobs do not write to the branch together. It runs only while there is work. A follow-up starts it again |
 | **Job** | Each pipeline execution | Runs the [pipeline](/managing-work/pipelines) step by step: agents, code checks, merges and the outcome |
-| **Workstream** | Each [workstream](/use-cases/complex-work) | Builds the sub-issues one after another, reading them again before each step, so changes in the tracker are followed |
-| **Schedule run** | Each firing of a [schedule](/automations/recurring) | Starts the schedule's jobs. It is tried once, because trying again could start the same job twice |
+| **Workstream** | Each [workstream](/use-cases/complex-work) | Builds the sub-issues one after another. It reads them again before each step, so it sees changes in the tracker |
+| **Schedule run** | Each run of a [schedule](/automations/recurring) | Starts the jobs of the schedule. It runs one time, because a second attempt can start a job two times |
 
-A workflow is not a pipeline: the pipeline is the plan, and the workflow is the record of one execution of it.
+A workflow is different from a pipeline. A pipeline is the procedure. A workflow is the record of one execution of it.
 
-## How a Step Runs
+## Step Execution
 
-Each step of a pipeline is an *activity*: a unit of work with its own limits. The workflow decides what happens next;
-the activity does the work.
+Each step of a pipeline runs as an *activity*, a unit of work with its own limits. The workflow decides what happens
+next, and the activity does the work.
 
 | Step | Time Limit | If It Fails |
 |---|---|---|
-| **An agent** | The agent's `timeout`, such as 2 hours for the builder. It must report progress at least every 45 seconds | Tried again up to 3 times, 10 seconds apart. Failures that trying again cannot fix, such as a missing agent configuration, are not tried again |
+| **An agent** | The `timeout` of the agent, such as 2 hours for the builder. It must report progress each 45 seconds or more often | Up to 3 more attempts, 10 seconds apart. No new attempt for a failure that it cannot correct, such as a missing agent configuration |
 | **The code check, pushing a branch, and updating the tracker** | 15 minutes | Tried again up to 3 times |
-| **A merge** | 2 hours, reporting progress at least every 3 minutes | Not tried again: the pull request says on its own whether it was merged |
+| **A merge** | 2 hours, with a progress report each 3 minutes or more often | No new attempt. The pull request shows if it was merged |
 
-An agent that stops reporting is treated as lost, so a hung container does not hold a task for hours. Limits like
-budgets and rounds are the pipeline's, not the workflow's: see [Pipelines](/config/pipelines) and
+If an agent stops reporting progress, OpenFlask treats it as lost, so a hung container cannot block a task for hours.
+Budgets and round limits come from the pipeline, not from the workflow. See [Pipelines](/config/pipelines) and
 [Budgets](/config/budgets).
 
 ## Stop, Cancel and Follow-Ups
 
-Stop, cancel and follow-up are messages sent to a running workflow, so they work whenever you send them:
+Stop, cancel and follow-up are messages to a running workflow, so you can send them at any time:
 
-- **Stop** ends the job and keeps its work. **Cancel** ends it and drops what is queued.
-- **A follow-up** is queued on the task's workflow and runs when the current job ends. Each comment or request is
-  answered once, however many times it is read.
-- **Closing a task** clears what is queued.
+- **Stop** ends the job and keeps its work. **Cancel** ends the job and removes queued work.
+- **A follow-up** waits in the workflow of the task and runs after the current job. OpenFlask answers each comment or
+  request one time.
+- **When you close a task**, OpenFlask removes its queued work.
 
 See [Review and Iterate](/use-cases/review).
 
-## Where Work Runs
+## Worker Assignment
 
-An agent's container lives on the Docker of the worker that started it, so a job's steps stay on that worker. If work
-waits 5 minutes without being picked up, the workflow asks whether that worker is still there. If it is not, another
-worker takes the job over and starts new containers from the saved work. See [Other Settings](/config/factory#scaling).
+An agent container exists in the Docker of the worker that started it, so all steps of a job stay on that worker. If
+work waits for 5 minutes without being picked up, the workflow checks whether that worker is still running. If it is
+not, another worker takes over the job and starts new containers from the saved work. See
+[Other Settings](/config/factory#scaling).
 
-## See It
+## Monitoring
 
-- **Dashboard:** every workflow with its timeline, retries and timings, in [Workflows](/dashboard/workflows). Open a
-  task's workflow from its [task details](/dashboard/task-details).
-- **Temporal's own interface:** [http://localhost:8233](http://localhost:8233) on your machine. It is part of the
-  Cloud Backend's [architecture](/backend/architecture).
+- **Dashboard:** [Workflows](/dashboard/workflows) shows each workflow with its timeline, retries and times. Open the
+  workflow of a task from its [task details](/dashboard/task-details).
+- **The interface of Temporal:** [http://localhost:8233](http://localhost:8233) on your computer. It is part of the
+  [architecture](/backend/architecture) of the Cloud Backend.
 
 ## Limits
 
-- **Upgrades:** a task started on an old version cannot continue on the new one, so let running tasks finish before you
-  [upgrade](/backend/docker#upgrade).
-- **How long it is kept:** finished workflows are kept in Temporal for 30 days. Task files are kept until you remove
-  them. A task is watched for comments and merges for 30 days after its last job.
-- **Long-lived tasks:** a task that has run many jobs keeps only its latest ones in its live history, so it stays fast.
-  The record of each job stays in its own workflow.
-- **One backend:** the workflows live in one database. Back it up with the rest. See
-  [Back Up](/backend/docker#back-up).
+- **Upgrades:** a task that started on an old version cannot continue on the new one. Let running tasks finish before
+  you [upgrade](/backend/docker#upgrade).
+- **Storage time:** Temporal keeps completed workflows for 30 days. OpenFlask keeps task files until you remove them.
+  It watches a task for comments and merges for 30 days after its last job.
+- **Long tasks:** a task with many jobs keeps only the latest jobs in its active history, so it stays fast. The record
+  of each job stays in its own workflow.
+- **One backend:** the workflows are in one database. Back it up with the other data. See
+  [Backup](/backend/docker#backup).

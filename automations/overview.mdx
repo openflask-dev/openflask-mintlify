@@ -1,64 +1,67 @@
 ---
 title: "Automations Overview"
 sidebarTitle: "Overview"
-description: "Start work without asking each time: at a later time, on a timetable, or when something happens to a task."
 ---
 
-An automation starts work for you. It can start a task at 4pm, update dependencies every Monday, or merge a pull
-request as soon as its checks and review pass. Every task an automation starts runs through the usual pipeline, with
-the same checks, review and budget as a task a person starts.
+An automation starts work for you without a request each time. For example, it can start a task at 4 PM, update
+dependencies each Monday or merge a pull request after its checks and review pass.
 
-## How Automations Work
+## Problem
 
-Every automation has a trigger and an action.
+Some work repeats, and some work must follow another step. If a person must start it each time, it is late or it is not
+done. An automation starts it at the correct time.
 
-- **Trigger**: what starts it. A **time** starts it once or on a timetable. An **event** on a task, such as the task
-  becoming ready, starts the next step.
-- **Action**: a task on a pipeline. The pipeline decides which agents build and review it and what happens on every
-  outcome. Any kind of task can be automated, including a [workstream](/use-cases/complex-work). See
-  [Pipelines](/managing-work/pipelines).
+## Types of Automations
 
-## Kinds of Automations
-
-| Automation | Starts | Set Up By |
+| Type | Starts | Set Up By |
 |---|---|---|
-| [One-Time Automation](/automations/one-time) | One task at a time you choose: in 15 minutes, at 4pm, tomorrow | Anyone who may start work |
-| [Recurring Automation](/automations/recurring) | The same task on a timetable, on one or many repositories, within a budget | An administrator, with a file in your configuration |
-| [Event-Based Automation](/automations/events) | The next step when a task becomes ready, a plan is proposed or a pull request is merged | An administrator, with a file in your configuration |
+| [One-Time Automation](/automations/one-time) | One task at a time that you select | A person who can start work |
+| [Recurring Automation](/automations/recurring) | The same task on a timetable, on one or more repositories, with a budget | An administrator, with a configuration file |
+| [Event-Based Automation](/automations/events) | The next step after an event, such as a task that becomes ready | An administrator, with a configuration file |
 
-See [Create an Automation](/automations/create) for how to set up each one.
+## How to Use It
 
-## Where Automations Run
+[Create an Automation](/automations/create) shows how to set up each type.
 
-Automations run on the [Cloud Backend](/backend/overview), so they keep running when your laptop is off. If the
-backend was down when one was due, it runs once the backend is back: a one-time automation straight away, and a
-recurring one within a day.
+## How It Works
 
-[Local jobs](/client/local-jobs) run in your own coding agent and are not automations.
+Each automation has a trigger and an action.
+
+- **Trigger**: a time or an event on a task.
+- **Action**: a task on a [pipeline](/managing-work/pipelines). You can automate each type of task, including a
+  [workstream](/use-cases/complex-work).
+
+Automations run on the [Cloud Backend](/backend/overview), so they run when your computer is off. If the backend was off
+at the planned time, a one-time automation runs when the backend starts again. A recurring automation also runs, if the
+backend starts again within one day. [Local jobs](/client/local-jobs) are not automations.
+
+## Result
+
+Each automation starts a normal task, with the same pipeline, checks, review and budget as a task from a person. The
+task shows which automation asked for it, such as `automatic: Merge when ready`.
 
 ## Manage Automations
 
-| Automation | Dashboard | CLI Client |
+| Type | Dashboard | CLI Client |
 |---|---|---|
 | One-time | [Queue](/dashboard/queue) | `flask queue`, `flask reschedule`, `flask unschedule` |
 | Recurring | [Schedule](/dashboard/schedule) | `flask schedules` |
-| Event-based | [Pipelines](/dashboard/pipelines) draws each trigger | |
+| Event-based | [Pipelines](/dashboard/pipelines) shows each trigger | |
 
-## Keep Them Safe
+## More Information
 
-- Event-based automations are off until an administrator writes them. Only comments, CI fixes and issue intake
-  ship turned on.
-- Every recurring automation has an owner and a budget per run and per month.
-- A one-time automation checks your access when you ask for it.
-- Work an automation starts names it as who asked, such as `automatic: Merge when ready`.
+- An event-based automation is off until an administrator writes it. Only comments, CI fixes and issue intake are on by
+  default.
+- Each recurring automation has an owner and a budget for each run and each month.
+- For a one-time automation, OpenFlask checks your access when you ask.
 
 ## Next Steps
 
 <CardGroup cols={2}>
   <Card title="Create an Automation" icon="plus" href="/automations/create">
-    Set up each kind, step by step.
+    Set up each type, step by step.
   </Card>
   <Card title="Cookbook" icon="book-open" href="/cookbook/overview">
-    Working automations to copy, such as automatic merges and weekly upgrades.
+    Copy complete automations.
   </Card>
 </CardGroup>

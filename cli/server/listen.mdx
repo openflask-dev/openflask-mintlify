@@ -1,19 +1,17 @@
 ---
 title: "npm run flask -- listen"
 sidebarTitle: "listen"
-description: "Start jobs for labelled issues, checking on an interval."
 ---
 
 ```bash
 npm run flask -- listen [seconds]
 ```
 
-Checks the issue tracker for issues labelled `flask` every so many seconds (30 if left out, at least 5), and starts a
-job for each new one. Runs until stopped.
+This command looks for issues with the `flask` label at an interval in seconds. The default is 30 and the minimum is
+5. It starts a job for each new issue and runs until you stop it.
 
 ```text
 [listen] polling github for `flask`-labelled issues every 30s
 ```
 
-A running server does the same without this command. See
-[Issue Intake](/features/issues).
+A running server does this without the command. See [Issue Intake](/features/issues).

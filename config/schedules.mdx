@@ -1,11 +1,10 @@
 ---
 title: "Schedules"
-description: "Every setting of a schedule file, and what to do after changing one."
 icon: calendar
 ---
 
-One file per schedule, in `.flask/<namespace>/schedules/<id>.yaml`. None ship. For how people use them, see
-[Recurring Automation](/automations/recurring).
+Each schedule is one file, `.flask/<namespace>/schedules/<id>.yaml`. OpenFlask includes no schedules. To learn how
+people use them, see [Recurring Automation](/automations/recurring).
 
 ```yaml .flask/acme/schedules/dependency-update.yaml
 name: Weekday dependency update
@@ -34,15 +33,15 @@ monthlyBudgetUsd: 40
 | `monthlyBudgetUsd` | yes | The most all its runs may spend in a calendar month, in UTC. A running job counts for all it may spend |
 | `enabled` | | `false` switches it off |
 
-## After a Change
+## Apply Changes
 
-- A new prompt, owner or limit needs nothing: runs and the Dashboard read the files as they are.
-- **Restart the worker** after adding or removing a schedule, or changing its `schedule` or `timezone`. The timetable
-  is set when the worker starts.
+- A new prompt, owner or limit needs no action, because runs and the Dashboard read the current files.
+- **Restart the worker** after you add or remove a schedule, or change its `schedule` or `timezone`. The worker sets
+  the timetable when it starts.
 
 Schedules need the database.
 
 ## Follow-Ups
 
-Follow-ups on a scheduled job's pull request, such as a `/flask` comment or a CI fix, are separate jobs with the usual job
-budget. What they spend counts towards the month, but they are not stopped by it.
+A follow-up on the pull request of a scheduled job, such as a `/flask` comment or a CI fix, runs as a separate job
+with the normal job budget. Its cost counts towards the month, but the monthly limit does not stop it.

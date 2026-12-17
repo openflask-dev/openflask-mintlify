@@ -1,14 +1,13 @@
 ---
 title: "Start Tasks From a Script"
-description: "Start one task per line of a file through the REST API, spread their starts over the night, and collect every result in a table."
 icon: list
 ---
 
-Some work comes as a list: rename a deprecated call in twelve services, add a health endpoint everywhere, fix the
-findings of an audit. This script starts one task per line of a file, spreads the starts out so they don't all run at
-once, and prints a table of results when they finish.
+Some work arrives as a list, such as renaming a deprecated call in twelve services or fixing the findings of an audit.
+The script in this recipe starts one task for each line of a file and spreads out the start times. This way, the tasks
+do not all run at once. When the tasks have finished, it prints a table of their results.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -29,9 +28,9 @@ sequenceDiagram
   S->>API: results.sh: GET /v1/jobs/{id}/result for each
 ```
 
-With `startIn`, a task waits in the [Queue](/dashboard/queue) until its time, and nothing is spent until then.
+With `startIn`, a task waits in the [Queue](/dashboard/queue) until its start time, and it costs nothing until then.
 
-## The Task List
+## Task List
 
 ```text tasks.txt
 web-app	Replace every call to legacyFetch with fetchJson from src/http. Keep the behaviour the same.
@@ -83,19 +82,19 @@ job-5c21e0a9  billing  ready      https://github.com/acme/billing/pull/88   $0.0
 job-a91f03c2  api      running
 ```
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Create a Token">
     Create one in your account. See [Configure Your Account](/client/account#create-an-access-token).
   </Step>
-  <Step title="Start Them">
+  <Step title="Start the Tasks">
     ```bash
     export OPENFLASK_URL=http://127.0.0.1:4141 OPENFLASK_TOKEN=...
     ./start-tasks.sh tasks.txt
     ```
   </Step>
-  <Step title="Check In the Morning">
+  <Step title="Check the Results">
     Run `./results.sh`, or watch them on [Live](/dashboard/live) and [Queue](/dashboard/queue).
   </Step>
 </Steps>
@@ -105,13 +104,12 @@ job-a91f03c2  api      running
   setup, change the address to the one your administrator gave you.
 </Tip>
 
-## Extend It
+## Extensions
 
-- **Change your mind**: a waiting start can be moved or taken back with `flask reschedule` and `flask unschedule`, or
-  in the Queue.
-- **Limits**: a person may have up to 20 waiting starts, at most 30 days ahead.
-- **Cap the batch's spending**: lower `FACTORY_MAX_BUILDERS` for the night, so the tasks queue for builders instead of
-  running all at once. See [Budgets](/config/budgets).
+- **Change a start**: move or remove a waiting start with `flask reschedule` and `flask unschedule`, or in the Queue.
+- **Limits**: a person can have a maximum of 20 waiting starts, each at most 30 days later.
+- **Limit the cost of the batch**: lower `FACTORY_MAX_BUILDERS` for the night, so that tasks wait for a free builder
+  instead of all running at once. See [Budgets](/config/budgets).
 
 ## Related
 

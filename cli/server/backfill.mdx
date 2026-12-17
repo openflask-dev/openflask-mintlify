@@ -1,15 +1,15 @@
 ---
 title: "npm run flask -- backfill"
 sidebarTitle: "backfill"
-description: "Rebuild the board's records from Temporal."
 ---
 
 ```bash
 npm run flask -- backfill
 ```
 
-Rebuilds the database's record of jobs from what Temporal kept: each job's step, repository, title, cost, state and
-times. It only adds what is missing, so records written since are never overwritten. Needs `DB_HOST`.
+This command builds the job records of the database again from the data in Temporal. A record has the step,
+repository, title, cost, state and times of a job. It adds only missing records and does not overwrite existing ones.
+It needs `DB_HOST`.
 
 ```text
 backfilled 128 jobs into the read model

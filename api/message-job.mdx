@@ -1,10 +1,10 @@
 ---
 title: "Message a Job's Agent"
 api: "POST /jobs/{id}/message"
-description: "Send the agent working on a job a message, without stopping it."
 ---
 
-Review steps take no messages. With a token, needs `steer` in the `cli` trigger's `can`.
+This request sends a message to the agent of a job. Review steps do not accept messages. A token needs `steer` in the
+`can` list of the `cli` trigger.
 
 <ParamField path="id" type="string" required>A job id.</ParamField>
 <ParamField body="text" type="string" required>The message.</ParamField>

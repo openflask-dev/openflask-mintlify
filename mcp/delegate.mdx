@@ -1,11 +1,14 @@
 ---
 title: "delegate"
-description: "Give work to OpenFlask. Returns the job id."
 ---
 
-Starts a task. Through `flask mcp`, it looks at the person's clone first: with work of theirs committed beyond the base
-branch, it hands that work over to be finished on a branch of its own; with none, it starts a new task from the base
-branch; uncommitted changes are refused. It says which it did.
+This tool starts a task. With `flask mcp`, it examines the clone of the person first:
+
+- If the clone has commits that are not on the base branch, OpenFlask finishes that work on its own branch.
+- If the clone has no such commits, OpenFlask starts a new task from the base branch.
+- If the clone has uncommitted changes, the tool refuses.
+
+The answer says what the tool did.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
@@ -19,10 +22,10 @@ branch; uncommitted changes are refused. It says which it did.
 | `startIn` | string | | Start after a while: `15m`, `2h`, `1h30m` or `1d`, up to 30 days |
 | `fresh` | boolean | `flask mcp` only | Ignore the work in the clone. Only when the person said so |
 
-Use `startAt` or `startIn`, not both. A start for later waits in the [queue](/mcp/queue).
+Use `startAt` or `startIn`, not both. A later start waits in the [queue](/mcp/queue).
 
 ## Example
 
 > Send this to OpenFlask: add a health endpoint that returns 200 when the database answers.
 
-The CLI equivalent is [`flask start`](/cli/start); the API, [`POST /jobs`](/api/start-job).
+The CLI command is [`flask start`](/cli/start). The API request is [`POST /jobs`](/api/start-job).

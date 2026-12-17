@@ -1,14 +1,13 @@
 ---
 title: "flask logout"
 sidebarTitle: "logout"
-description: "Sign out, here and on the server."
 ---
 
 ```bash
 flask logout
 ```
 
-Ends a browser sign-in on the server too, and removes the saved sign-in from this computer. If the server cannot be
-reached, it is told nothing and the sign-in lasts until it lapses.
+This command ends a browser sign-in on the server and removes the saved sign-in from this computer. If there is no
+connection to the server, the sign-in stays valid on the server until it expires.
 
-A personal access token is not revoked by this: revoke it in the Dashboard under **Configure account**.
+This command does not revoke a personal access token. Revoke it in the Dashboard under **Configure account**.

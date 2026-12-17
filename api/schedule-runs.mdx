@@ -1,8 +1,9 @@
 ---
 title: "List a Schedule's Runs"
 api: "GET /schedules/{id}/runs"
-description: "What a schedule has run, 25 at a time."
 ---
+
+This request lists the runs of a schedule, 25 at a time.
 
 <ParamField path="id" type="string" required>A schedule's id.</ParamField>
 <ParamField query="page" type="integer">The page, from 1.</ParamField>

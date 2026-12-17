@@ -1,25 +1,22 @@
 ---
 title: "Delegate Your Work"
-description: "Start a change yourself and hand the rest to OpenFlask, or move work between your machine and the server."
 ---
 
-You wrote the hard part. What's left is the tedious part, or the clock says it's time to go. Hand the rest over and
-leave, or take a task back when the server is heading the wrong way. Work moves between you and OpenFlask in both
-directions, even when it is unfinished.
+This page shows how to move unfinished work between your computer and the Cloud Backend.
 
-```mermaid
-flowchart LR
-  you["Your machine"] -->|"flask finish: your commits, or a local job"| srv["The server carries on"]
-  srv -->|"flask pull: stop it here, continue there"| you
-```
+## Problem
 
-Pick the situation:
+Sometimes you write the difficult part of a change and the remaining work is routine. Sometimes you must leave before you
+finish. Sometimes a task on the Cloud Backend goes in the wrong direction. In each case, you want to move the work
+without starting again.
+
+## How to Use It
+
+Select your situation.
 
 <Tabs>
   <Tab title="I Wrote Part of It">
-    **You know how the change should go, and the rest is clear but tedious: the tests, the edge cases, the docs.**
-
-    Commit what you have, then hand over the rest:
+    Commit your work. Then give the rest to OpenFlask. Say what the goal is, what is done and what remains.
 
     <Tabs>
       <Tab title="Your Coding Agent">
@@ -34,50 +31,57 @@ Pick the situation:
       </Tab>
     </Tabs>
 
-    Say what the goal is, what is done and what is left. OpenFlask pushes your commits and continues from them on a
-    branch of its own, through the usual checks and review. **Your branch is never written.** When it is ready,
-    `flask checkout <job>` brings the result into your clone.
-
     {/* Screenshot: the task's panel showing the person's commits listed first, then the builder's round and the
     review. */}
 
-    | Your clone has | What happens |
+    | Your Clone Has | What Happens |
     |---|---|
-    | Commits beyond the base branch | They are pushed, and OpenFlask continues from them |
-    | Nothing of yours | `flask start` starts a new task; `flask finish` refuses |
-    | Uncommitted changes | Refused: commit first |
-
-    If you changed a protected path, such as acceptance tests, the task ends asking a person to approve it; if
-    OpenFlask's agent changed one, it is rejected. See [Repositories](/config/repositories).
+    | Commits that are not on the base branch | OpenFlask pushes them and continues from them |
+    | No commits of yours | `flask finish` stops. Use `flask start` for a new task |
+    | Uncommitted changes | The command stops. Commit first |
   </Tab>
-  <Tab title="I'm Leaving Mid-Change">
-    **You are running the team's pipeline on your own machine and have to go.** The server can carry on at the step you
-    reached, with its context and round counts.
-
-    In your clone, with a [local job](/client/local-jobs):
+  <Tab title="I Must Leave">
+    You run the pipeline of your team on your computer as a [local job](/client/local-jobs). The Cloud Backend can
+    continue from the current step. In your clone:
 
     ```bash
     flask finish web-app "Finish the tests and the docs"
     ```
 
-    Your branch is pushed, and the server carries the job on at its step. Tomorrow, pick it up with
-    `flask checkout <job>`, with every step recorded.
+    Later, get the result with `flask checkout <job>`.
 
     {/* Screenshot: the Live board with a task marked as moved from a local job: its first round marked local, the next
     ones on the server. */}
   </Tab>
-  <Tab title="The Server Is Going the Wrong Way">
-    **A task on the server is heading the wrong way, and it is quicker to take it yourself.**
+  <Tab title="Take a Task Back">
+    A task on the Cloud Backend goes in the wrong direction and you want to do it yourself:
 
     ```bash
     flask pull job-77d2e410
     ```
-
-    Stops the task on the server and carries it on in your clone, at its step, as a [local job](/client/local-jobs).
   </Tab>
 </Tabs>
 
-<Note>
-  `flask finish` always means *hand what I have to the server*: your commits, or the local job in progress. While the
-  server works, you can [follow along and send it a message](/use-cases/review#look-over-its-shoulder).
-</Note>
+## How It Works
+
+```mermaid
+flowchart LR
+  you["Your machine"] -->|"flask finish: your commits, or a local job"| srv["The server carries on"]
+  srv -->|"flask pull: stop it here, continue there"| you
+```
+
+`flask finish` sends your work to the Cloud Backend: your commits or the current local job. OpenFlask continues on its
+own branch, with the usual checks and review. It does not write to your branch. `flask pull` stops the task on the Cloud
+Backend and continues it in your clone, at the same step, as a local job.
+
+## Result
+
+After `flask finish`, you get a pull request. `flask checkout <job>` adds the result to your clone. After `flask pull`,
+the work is on your computer.
+
+## More Information
+
+- If you changed a protected path, such as acceptance tests, the task asks a person to approve it. If the agent of
+  OpenFlask changes a protected path, the task is rejected. See [Repositories](/config/repositories).
+- While the Cloud Backend works, you can
+  [send a message to the agent](/use-cases/review#watch-an-agent-and-send-it-messages).

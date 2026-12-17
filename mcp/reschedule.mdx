@@ -1,7 +1,8 @@
 ---
 title: "reschedule"
-description: "Change when a waiting start begins, only when the person asks."
 ---
+
+This tool changes when a waiting task starts. Use it only when the person asks.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
@@ -9,4 +10,4 @@ description: "Change when a waiting start begins, only when the person asks."
 | `startAt` | string or number | | A time: ISO 8601 with its zone, or epoch milliseconds |
 | `startIn` | string | | A length of time from now: `15m`, `2h`, `1h30m`, `1d` |
 
-Give one of `startAt` or `startIn`. Returns when it now starts.
+Give `startAt` or `startIn`. The tool returns the new start time.

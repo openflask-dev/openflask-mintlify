@@ -1,8 +1,9 @@
 ---
 title: "Get a Job"
 api: "GET /jobs/{id}"
-description: "A job's step, cost, branch and the steps so far."
 ---
+
+This request returns the current step, cost, branch and earlier steps of a job.
 
 <ParamField path="id" type="string" required>A job id.</ParamField>
 <ParamField query="exact" type="string">Any value: this job, rather than the latest job of its task.</ParamField>

@@ -44,24 +44,26 @@
             "group": "Get Started",
             "pages": [
               "introduction",
-              "quickstart",
-              "system-overview"
+              "quickstart"
             ]
           },
           {
-            "group": "Managing Work",
+            "group": "Concepts",
             "pages": [
+              "system-overview",
               "managing-work/tasks-and-jobs",
               "managing-work/pipelines",
               "managing-work/outcomes",
               "managing-work/workstreams",
-              "managing-work/workflows"
+              "managing-work/workflows",
+              "managing-work/putting-it-together"
             ]
           },
           {
             "group": "Use Cases",
             "pages": [
               "use-cases/task",
+              "use-cases/bugfix",
               "use-cases/review",
               "use-cases/plan-first",
               "use-cases/complex-work",
@@ -89,42 +91,6 @@
         ]
       },
       {
-        "tab": "Dashboard",
-        "groups": [
-          {
-            "group": "Get Started",
-            "pages": [
-              "dashboard/overview",
-              "dashboard/install",
-              "dashboard/first-time-setup"
-            ]
-          },
-          {
-            "group": "Use Dashboard",
-            "pages": [
-              "dashboard/chat",
-              "dashboard/live",
-              "dashboard/task-details",
-              "dashboard/streams",
-              "dashboard/workflows",
-              "dashboard/schedule",
-              "dashboard/queue",
-              "dashboard/pipelines",
-              "dashboard/skills",
-              "dashboard/agents",
-              "dashboard/repos"
-            ]
-          },
-          {
-            "group": "Community",
-            "pages": [
-              "dashboard/contributing",
-              "dashboard/troubleshooting"
-            ]
-          }
-        ]
-      },
-      {
         "tab": "Cloud Backend",
         "groups": [
           {
@@ -145,7 +111,6 @@
             "group": "Configuration",
             "pages": [
               "config/environment",
-              "backend/authentication",
               "config/acl",
               "config/models",
               "config/budgets",
@@ -175,9 +140,30 @@
             "pages": [
               "integrations/overview",
               "integrations/harnesses",
-              "integrations/github",
-              "integrations/github-issues",
-              "integrations/linear"
+              {
+                "group": "Authentication",
+                "icon": "shield-check",
+                "pages": [
+                  "backend/authentication",
+                  "integrations/google-sign-in",
+                  "integrations/github-sign-in"
+                ]
+              },
+              {
+                "group": "Repositories",
+                "icon": "code-branch",
+                "pages": [
+                  "integrations/github"
+                ]
+              },
+              {
+                "group": "Issue Trackers",
+                "icon": "circle-dot",
+                "pages": [
+                  "integrations/github-issues",
+                  "integrations/linear"
+                ]
+              }
             ]
           },
           {
@@ -292,7 +278,7 @@
                     ]
                   },
                   {
-                    "group": "Find Out",
+                    "group": "Information",
                     "pages": [
                       "mcp/projects",
                       "mcp/pipelines",
@@ -307,7 +293,7 @@
                     ]
                   },
                   {
-                    "group": "Change Work",
+                    "group": "Work Control",
                     "pages": [
                       "mcp/followup",
                       "mcp/send-message",
@@ -355,7 +341,7 @@
                     ]
                   },
                   {
-                    "group": "Running It",
+                    "group": "Operations",
                     "pages": [
                       "cli/server/schedules",
                       "cli/server/prebuild",
@@ -371,6 +357,42 @@
         ]
       },
       {
+        "tab": "Dashboard",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "dashboard/overview",
+              "dashboard/install",
+              "dashboard/first-time-setup"
+            ]
+          },
+          {
+            "group": "Use Dashboard",
+            "pages": [
+              "dashboard/chat",
+              "dashboard/live",
+              "dashboard/task-details",
+              "dashboard/streams",
+              "dashboard/workflows",
+              "dashboard/schedule",
+              "dashboard/queue",
+              "dashboard/pipelines",
+              "dashboard/skills",
+              "dashboard/agents",
+              "dashboard/repos"
+            ]
+          },
+          {
+            "group": "Community",
+            "pages": [
+              "dashboard/contributing",
+              "dashboard/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "CLI Client",
         "groups": [
           {
@@ -381,7 +403,7 @@
             ]
           },
           {
-            "group": "Using Client",
+            "group": "Use the CLI Client",
             "pages": [
               "client/login",
               "client/account",
@@ -423,7 +445,7 @@
                     ]
                   },
                   {
-                    "group": "Follow Work",
+                    "group": "Work Status",
                     "pages": [
                       "cli/list",
                       "cli/status",
@@ -438,7 +460,7 @@
                     ]
                   },
                   {
-                    "group": "Change Work",
+                    "group": "Work Control",
                     "pages": [
                       "cli/followup",
                       "cli/say",
@@ -519,7 +541,7 @@
             ]
           },
           {
-            "group": "Putting It Together",
+            "group": "Complete Configuration",
             "pages": [
               "cookbook/software-factory"
             ]
@@ -536,7 +558,7 @@
   "redirects": [
     {
       "source": "/features/bugfix",
-      "destination": "/use-cases/task#when-its-a-bug-report"
+      "destination": "/use-cases/bugfix"
     },
     {
       "source": "/features/start-later",
@@ -548,15 +570,15 @@
     },
     {
       "source": "/features/watch",
-      "destination": "/use-cases/review#look-over-its-shoulder"
+      "destination": "/use-cases/review#watch-an-agent-and-send-it-messages"
     },
     {
       "source": "/features/handoffs",
-      "destination": "/use-cases/review#when-the-task-comes-back-to-you"
+      "destination": "/use-cases/review#when-a-task-needs-a-person"
     },
     {
       "source": "/features/ci-fixes",
-      "destination": "/use-cases/codebase#red-checks-get-fixed-for-you"
+      "destination": "/use-cases/codebase#automatic-fixes-for-failed-checks"
     },
     {
       "source": "/features/merge",
@@ -777,14 +799,6 @@
     {
       "source": "/features/budgets",
       "destination": "/config/budgets"
-    },
-    {
-      "source": "/integrations/google-sign-in",
-      "destination": "/backend/authentication"
-    },
-    {
-      "source": "/integrations/github-sign-in",
-      "destination": "/backend/authentication"
     },
     {
       "source": "/config/access",

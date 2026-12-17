@@ -1,12 +1,11 @@
 ---
 title: "CLI Commands"
 sidebarTitle: "Overview"
-description: "Every flask command: hand over work, follow it, change it, and run the team's pipelines on your own machine."
 icon: terminal
 ---
 
-Install the CLI Client with [Install CLI Client](/client/install). Every command talks to your Cloud Backend, and what
-you may do follows your role on each repository.
+To install the client, see [Install CLI Client](/client/install). Each command connects to your Cloud Backend. Your
+role on each repository sets what you can do.
 
 ```bash
 flask <command> [arguments] [options]
@@ -25,12 +24,12 @@ flask --help
 
 ## Job IDs
 
-Commands that take a `<job>` take a job's id, such as `job-77d2e410`. Any job of a task will do: it stands for the
-task's latest job. See [Tasks and Jobs](/managing-work/tasks-and-jobs).
+Commands with `<job>` need a job id, such as `job-77d2e410`. The id of any job of a task refers to the latest job of
+the task. See [Tasks and Jobs](/managing-work/tasks-and-jobs).
 
 ## Settings
 
-Your sign-in is saved in `~/.config/openflask/config.json`.
+The client saves your sign-in in `~/.config/openflask/config.json`.
 
 | Variable | Does |
 |---|---|

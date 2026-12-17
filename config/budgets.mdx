@@ -1,13 +1,12 @@
 ---
 title: "Budgets"
-description: "Cap what each task, agent step and schedule may spend, and how many agents work at once."
 icon: wallet
 ---
 
-Agents spend money on model calls. OpenFlask limits it at every level, and every task shows what it cost. The cost
-comes from your model provider's pricing: see their price list.
+Agents cost money each time they call a model. OpenFlask limits this cost at several levels and shows the cost of
+every task, calculated from the prices of your model provider.
 
-## The Limits
+## Limit Types
 
 | Limit | Applies to | Default | Set in |
 |---|---|---|---|
@@ -19,19 +18,20 @@ comes from your model provider's pricing: see their price list.
 
 Each [follow-up](/use-cases/review) is a new job, with its own task budget.
 
-## When a Budget Runs Out
+## Budget Exhaustion
 
-A job that reaches its budget stops building and goes where its pipeline says, usually to the handoff: you get the
-work so far and a summary. See [When a Task Comes Back to You](/use-cases/review#when-the-task-comes-back-to-you).
+When a job reaches its budget, it stops building and moves to the step that the pipeline names for this case, usually
+the handoff. You then get the work done so far and a summary. See
+[When a Task Comes Back to You](/use-cases/review#when-a-task-needs-a-person).
 
-## See What Was Spent
+## Cost Reporting
 
-Every card on the [Live board](/dashboard/live) shows its cost, and the task's panel shows the cost of every step.
-The [Agents](/dashboard/agents) panel shows each agent's spending and its most expensive runs.
+Each card on the [Live board](/dashboard/live) shows the cost of its task, and the task panel breaks the cost down by
+step. The [Agents](/dashboard/agents) panel shows how much each agent has spent and its most expensive runs.
 
 {/* Screenshot: a task's panel with the cost of each step listed, and the total against the task budget. */}
 
 ## Per Deployment
 
-Agent limits can be changed per deployment, without editing files, through environment variables such as
+You can also change agent limits for one deployment without editing any file, with environment variables such as
 `FACTORY_MAX_BUILDERS` and `FACTORY_BUDGET_BUILDER_USD`. See [Environment Variables](/config/environment).

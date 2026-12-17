@@ -1,10 +1,11 @@
 ---
 title: "unschedule"
-description: "Take back a start waiting in the Queue, only when the person asks."
 ---
+
+This tool removes a task that waits in the Queue. Use it only when the person asks.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
 | `id` | string | yes | The id from [`queue`](/mcp/queue), which is also the job id it would have had |
 
-Too late once it has started: use [`cancel`](/mcp/cancel) then.
+After the job starts, use [`cancel`](/mcp/cancel).

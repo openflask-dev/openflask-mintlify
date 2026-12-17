@@ -1,14 +1,13 @@
 ---
 title: "Plan Before Building"
-description: "Send large issues to a planner first, approve or correct the plan with a comment, and build approved plans automatically where you trust them."
 icon: map
 ---
 
-For large or vague work, a plan is cheaper to correct than code. Route issues with a label to the `plan` pipeline, let
-a person approve or correct the plan with one comment, and, for repositories where you trust the planner, build every
-plan as soon as it is proposed.
+For large or unclear work, correcting a plan is much cheaper than correcting code. In this recipe, a label sends an
+issue to the `plan` pipeline, and a person approves or corrects the plan with a single comment. In repositories where
+you trust the planner, you can also have every plan built immediately.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -27,13 +26,13 @@ flowchart LR
   build --> ready([Ready])
 ```
 
-The `plan` pipeline never changes the repository. The planner posts the plan on the issue, with the goal, the steps,
-the files they touch and how to tell it is done, and the task waits. A `/flask` comment answers it: the plan is built
-as a follow-up, with your corrections.
+The `plan` pipeline never changes the repository. The planner posts a plan on the issue that states the goal, the
+steps, the files that they touch and how to tell that the work is done. Then the task waits for you. When you answer
+with a `/flask` comment, OpenFlask builds the plan as a follow-up and includes your corrections.
 
 ## Route Issues by Label
 
-Copy the shipped issue trigger and add a label that picks the plan:
+Copy the default issue trigger and add a label that selects the plan:
 
 ```yaml .flask/acme/triggers/issue-tracker.yaml
 on: issue.labeled
@@ -46,8 +45,8 @@ display:
   behavior: "Starts one task for the labelled issue. An issue also labelled epic is planned first."
 ```
 
-Your file replaces the shipped one whole, so keep its `choices`. The `flask:plan` label asks for the plan pipeline by
-name too, without the change.
+Your file replaces the full default file, so keep its `choices`. The label `flask:plan` also asks for the plan
+pipeline, without this change.
 
 ## Approve or Correct the Plan
 
@@ -65,7 +64,8 @@ The plan is built on the same branch and pull request, through the usual checks 
 
 ## Build Plans Automatically
 
-Where you trust the planner, skip the wait. This trigger builds every proposed plan on the repositories it names:
+Where you trust the planner, you can remove the wait. This trigger builds each proposed plan in the repositories that
+it names:
 
 ```yaml .flask/acme/triggers/build-plan.yaml
 on: task.plan-proposed
@@ -79,30 +79,29 @@ display:
   behavior: Starts a follow-up that builds the plan.
 ```
 
-You still get the plan step: the builder starts from an agreed approach, and the plan is on the issue for anyone to
-read later.
+The plan step still runs. The builder starts from an agreed approach, and the plan stays on the issue.
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Restart">
     Run `npm start`, then open [Pipelines](/dashboard/pipelines) to see the new label and trigger drawn.
   </Step>
   <Step title="Label an Issue">
-    Write an issue for a large change and add `flask` and `epic`. Within about 30 seconds the planner starts, and the
-    plan appears on the issue.
+    Write an issue for a large change and add `flask` and `epic`. The planner starts within approximately 30 seconds,
+    and the plan appears on the issue.
   </Step>
-  <Step title="Answer It">
+  <Step title="Answer the Plan">
     Comment `/flask go ahead`, and follow the build on [Live](/dashboard/live).
   </Step>
 </Steps>
 
-## Extend It
+## Extensions
 
 - **From the terminal**: `flask start web-app "..." --pipeline plan`.
 - **From the chat**: ask *"plan it first"*.
-- **Split instead of plan**: for work that breaks into steps, a [workstream](/cookbook/feature-overnight) builds each
-  sub-issue into one pull request.
+- **Divide the work instead**: when work breaks into clear steps, a [workstream](/cookbook/feature-overnight) builds
+  all sub-issues into one pull request.
 
 ## Related
 

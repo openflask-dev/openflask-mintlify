@@ -1,53 +1,50 @@
 ---
 title: "Introduction"
-description: "Learn what OpenFlask is, how its pieces fit together, and where to start."
 ---
 
-OpenFlask is an open-source platform that runs your team's coding agents through your team's pipelines. Give it a
-coding task from an issue, the web chat, your terminal or your own coding agent. An agent builds the change in an
-isolated container, a fresh container runs your checks, another agent reviews the result, and you get a pull request
-that has already passed.
+Coding agents are good at writing code. But an agent alone does not give a team a controlled process. Each person uses
+different instructions. Some people run the tests and some do not. Code can reach a reviewer before anything checked it.
+Afterwards, there is no record of what the agent did.
 
-Coding agents are good at writing code. What they lack is the environment around them: the same instructions for
-everyone, checks that always run, a review before anything reaches a person, and a record of what happened. OpenFlask
-is that environment.
+## What OpenFlask Is
+
+OpenFlask is an open-source platform that solves this problem. It runs your team's coding agents through your team's
+pipelines. You give it a coding task from an issue, the web chat, your terminal or your own coding agent. Then:
+
+1. An agent writes the code in an isolated container.
+2. A new container runs your checks.
+3. A second agent reviews the code.
+4. You get a finished piece of software: a pull request that passed the checks and the review.
 
 {/* Screenshot: the Live board with tasks in its columns, from Plan to Ready, one card open showing its rounds, cost
 and pull request link. */}
 
-## Choose Where to Start
+## Components
 
-OpenFlask has three pieces. The Dashboard and the Cloud Backend are installed together; the CLI Client goes on each
-developer's machine.
+OpenFlask has three components.
 
-| Piece | Use It When | Where It Runs |
+| Component | What It Does | When You Need It |
 |---|---|---|
-| [Dashboard](/dashboard/overview) | You want to ask for work in plain words, see every task, and steer it | Your browser, served by the Cloud Backend |
-| [Cloud Backend](/backend/overview) | You run OpenFlask for yourself or for your team | Your machine, or a server of your own |
-| [CLI Client](/client/introduction) | You work in a terminal or in Claude Code, Codex, OpenCode or Cursor | Your machine, connected to a Cloud Backend |
+| [Cloud Backend](/backend/overview) | Runs the pipelines, the agents and the checks. Keeps the record of each task | Always |
+| [Dashboard](/dashboard/overview) | Shows all tasks in your browser. You can ask for work and control it there | When you want to see and control work in a browser |
+| [CLI Client](/client/introduction) | Connects your terminal or your coding agent to the Cloud Backend | When you work in a terminal, Claude Code, Codex, OpenCode or Cursor |
 
-We recommend starting with the Dashboard on your machine (see the [Quick Start](/quickstart)): one command runs the
-Cloud Backend and the Dashboard on your machine. The practice task ends as a branch you read; pull requests need GitHub.
+You install each component separately. To try all of them on one computer, follow the [Quick Start](/quickstart).
 
-See [System Overview](/system-overview) for how a task moves through the pieces, and the concepts the rest of the
-documentation builds on.
+## Managed Agents, Skills and Pipelines
 
-## Works Out of the Box, Yours to Change
+OpenFlask gives you an environment that runs managed agents. It comes configured as a software factory: it takes a task
+and delivers a reviewed pull request.
 
-OpenFlask ships with a working, autonomous software factory: agents that build, check and review, skills (the
-instructions they follow), pipelines that tie them together, and ways to start work from an issue, a chat or a
-schedule. You can use it as it is.
+- **Agents** do the work. For example, one agent writes code and another agent reviews it.
+- **Skills** are instructions that agents follow.
+- **Pipelines** set the steps of a task and their order.
+- **Automations** start work without a request each time: on a timetable or after an event.
 
-When you want it to work differently, change it. Everything shipped by default is a plain file, and you can:
+The default configuration is ready to use. You can change it, remove parts of it and add your own parts. Your changes
+are in your own folder, so you do not edit the default files. See [Extend OpenFlask](/config/overview).
 
-- **adjust** any agent, skill, pipeline or trigger (what starts work): another model, more review rounds, an extra step;
-- **remove** what you don't need, or **replace** it with your own;
-- **add** your own agents, skills, pipelines, triggers and schedules.
-
-Your changes live in a folder of your own, beside the defaults, so you never edit what ships. See
-[Extend OpenFlask](/config/overview).
-
-## What Makes It Different
+## What Makes OpenFlask Different
 
 <CardGroup cols={3}>
   <Card title="Define Once, Reuse Everywhere" icon="layer-group">
@@ -57,7 +54,7 @@ Your changes live in a folder of your own, beside the defaults, so you never edi
     Decide which steps need a person, or none at all. Hand work between people and agents at any point.
   </Card>
   <Card title="Nothing Lost" icon="clock-rotate-left">
-    Every task survives a restart, and every step, prompt, result and cost is kept.
+    Durable workflows keep every task through a restart, with every step, prompt, result and cost.
   </Card>
 </CardGroup>
 
@@ -73,12 +70,25 @@ your own servers. See the [FAQ](/faq) for more.
 
 ## Where to Go Next
 
-- [Use Cases](/use-cases/task): perform a coding task, review and iterate, ask for a plan, merge, verify and delegate.
-- [Automations](/automations/overview): start work on a timetable, at a later time, or when something happens.
-- [Cookbook](/cookbook/overview): recipes for common situations, such as clearing a bug backlog overnight.
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Install OpenFlask on your computer and run your first task.
+  </Card>
+  <Card title="Overview" icon="book-open" href="/system-overview">
+    Learn how a task moves through the components.
+  </Card>
+  <Card title="Use Cases" icon="list-check" href="/use-cases/task">
+    See what you can do with a task.
+  </Card>
+  <Card title="Automations" icon="bolt" href="/automations/overview">
+    Start work on a timetable or after an event.
+  </Card>
+  <Card title="Cookbook" icon="utensils" href="/cookbook/overview">
+    Copy complete solutions for common situations.
+  </Card>
+</CardGroup>
 
 ## Community
 
-OpenFlask is free and open source under the MIT licence. It runs on your machine or your own servers; one deployment
-serves one company. [View the source](https://github.com/embleo/openflask) or see
-[Contributing](/dashboard/contributing).
+OpenFlask is free and open source under the MIT licence. One deployment serves one company.
+[View the source](https://github.com/embleo/openflask) or see [Contributing](/dashboard/contributing).

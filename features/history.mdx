@@ -1,26 +1,25 @@
 ---
 title: "Execution History"
-description: "Every task is a durable workflow. Nothing is lost on a restart, and every step is on record."
 icon: clock-rotate-left
 ---
 
-Every task runs as a [durable workflow](/features/durable-workflows), kept by [Temporal](https://temporal.io). Each step is recorded as it finishes, so a crash, a
-model timeout or a server restart costs only the step it happened in, and the task carries on from there. The same
-record answers, for any change an agent made: who asked, which agent wrote it, what the checks and review found, and
-what it cost.
+Every task runs as a [durable workflow](/features/durable-workflows) in [Temporal](https://temporal.io), which records
+each step when it completes. A crash, a model timeout or a server restart therefore costs only the step that was
+running. The same record also answers questions about any change that an agent made: who asked for it, which agent
+wrote it, what the checks and the review found, and what it cost.
 
-## When to Use It
+## When to Use
 
-- Someone asks why a line of code changed, and an agent wrote it.
-- You are reviewing how agents are doing: where they get stuck, what reviews keep finding, what things cost.
-- Something went wrong and you want to see exactly what an agent was told and what it did.
+- Someone asks why an agent changed a line of code.
+- You want to see how the agents perform: where they get stuck, what reviews keep finding and what tasks cost.
+- Something went wrong, and you want to see exactly what an agent was told and what it did.
 
-## Where to Find It
+## Location
 
 | You want | Look at |
 |---|---|
-| A task's story, step by step | Its panel on the [Live board](/dashboard/live) |
-| Every piece of work, newest first | [Streams](/dashboard/streams) |
+| The history of a task, step by step | Its panel on the [Live board](/dashboard/live) |
+| All work, newest first | [Streams](/dashboard/streams) |
 | Every workflow, with its timeline and events | [Workflows](/dashboard/workflows) |
 | An agent's record: runs, spending, recent work | [Agents](/dashboard/agents) |
 | The files an agent was given and produced | `flask artifacts <job>` |
@@ -28,16 +27,16 @@ what it cost.
 {/* Screenshot: a task's panel showing its full trail: who asked, build round 1 with a failed code check, round 2
 passing, the review with one finding and its answer, and the cost of each step. */}
 
-## What Is Kept for Each Task
+## Stored Data
 
 - The task as asked, and who asked.
-- For every step: the agent and model, its output, the diff, the code check's report, the review's findings and the
-  answers to them.
+- For each step: the agent and model, its output, the diff, the report of the code check, and the review findings with
+  their answers.
 - The agents' conversations.
 - The cost of every step.
 
 `flask artifacts <job>` lists the files, and `flask artifacts <job> <path>` prints one.
 
-## How Long It Is Kept
+## Retention
 
-Finished workflows are kept in Temporal for 30 days. Task files are kept until you remove them.
+Temporal keeps completed workflows for 30 days. OpenFlask keeps task files until you remove them.

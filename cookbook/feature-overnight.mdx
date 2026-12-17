@@ -1,14 +1,14 @@
 ---
-title: "Ship a Feature Overnight"
-description: "Turn a parent issue and its sub-issues into one pull request built overnight: the streams settings, the merge into the stream branch, and what pauses a stream."
+title: "Build a Feature With a Workstream"
 icon: moon
 ---
 
-A feature too large for one task but clear enough to describe, such as a settings page with its API, storage and
-tests, can be built while you are away. Write a parent issue, split it into sub-issues, and label the parent. Each
-sub-issue is built as an ordinary task, merged into a stream branch, and one pull request waits in the morning.
+A feature that is too large for one task, but that you can describe clearly, can be built while you are away. An
+example is a settings page with its API, storage and tests. You write a parent issue, divide it into sub-issues and
+add the label to the parent. OpenFlask builds each sub-issue as a normal task, merges it into a stream branch, and has
+one pull request waiting for you in the morning.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -29,12 +29,12 @@ flowchart TB
 ```
 
 - Sub-issues are built in order. "Blocked by" relations between them set the order.
-- Each sub-task sees the parent issue as background, and starts from the stream branch, so it builds on the ones
-  before it.
-- A stream is a durable workflow: if the backend restarts during the night, it carries on from the sub-issue it was on.
-- The last pull request is yours to review and merge.
+- Each task gets the parent issue as context and starts from the stream branch, so it uses the work of the earlier
+  tasks.
+- A stream is a durable workflow. After a restart of the backend, it continues from the current sub-issue.
+- You review and merge the last pull request.
 
-## The Settings
+## Workstream Settings
 
 ```yaml .flask/acme/factory.yaml
 streams:
@@ -42,12 +42,12 @@ streams:
   maxSubIssues: 20                # a parent with more is refused
 ```
 
-Remove the `streams` block to switch workstreams off: a parent issue then starts as an ordinary task.
+To turn workstreams off, remove the `streams` block. A parent issue then starts as a normal task.
 
-The shipped `stream-merge` pipeline merges with `method: rebase`, and counts a stream branch without CI as passed,
-since CI usually never starts there.
+The default `stream-merge` pipeline uses `method: rebase`. It counts a stream branch without CI as passed, because CI
+usually does not run on such a branch.
 
-## What Stops a Stream
+## Stream Stop Conditions
 
 | What Happened | What OpenFlask Does |
 |---|---|
@@ -55,33 +55,33 @@ since CI usually never starts there.
 | A sub-task did not end ready or unchanged | Pauses, with a comment on the parent. Fix it with a follow-up or by hand, and the stream continues |
 | A merge into the stream branch did not go through | Pauses the same way |
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Describe the Feature on a Parent Issue">
     The goal, the constraints, and what done looks like.
   </Step>
   <Step title="Split It Into Sub-Issues">
-    One per step, each written to make sense on its own: *"Add the settings table"*, *"Add the settings API"*, *"Add
-    the settings page"*. Not sure how to split it? [Plan it first](/cookbook/plan-then-build) and turn the plan's steps
-    into sub-issues.
+    Write one sub-issue for each step. Each must be clear without the others: *"Add the settings table"*, *"Add the
+    settings API"*, *"Add the settings page"*. If you are not sure how to divide the feature,
+    [ask for a plan first](/cookbook/plan-then-build) and turn the steps of the plan into sub-issues.
   </Step>
   <Step title="Start the Stream">
     Add `flask` to the parent issue, or run `flask stream web-app 412` with the parent's number.
   </Step>
-  <Step title="Review in the Morning">
+  <Step title="Review the Pull Request">
     Follow it on [Streams](/dashboard/streams) or with `flask streams`. Each sub-issue links the task that built it.
   </Step>
 </Steps>
 
 {/* Screenshot: the Streams panel in the morning: a stream with all five sub-issues merged and its pull request open. */}
 
-## Extend It
+## Extensions
 
-- **Work through it yourself**: `flask run --stream 412` runs the same stream as [local jobs](/client/local-jobs) in
-  your own coding agent.
-- **A careful pipeline for each part**: sub-tasks run the usual pipeline, so a
-  [security review](/cookbook/security-review) in your `standard` applies to each of them.
+- **Do the work yourself**: `flask run --stream 412` runs the same stream as [local jobs](/client/local-jobs) in your
+  own coding agent.
+- **A careful pipeline for each part**: each task runs the usual pipeline. A
+  [security review](/cookbook/security-review) in your `standard` pipeline then applies to each task.
 
 ## Related
 

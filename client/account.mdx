@@ -1,41 +1,40 @@
 ---
 title: "Configure Your Account"
-description: "Connect your accounts, check what you can work on, keep the team's standards current, and choose what local jobs report."
 icon: user-gear
 ---
 
-Your account decides what the CLI Client may do for you. Most of it comes from your company's sign-in and your GitHub
-role; a few settings are yours to choose.
+Your account decides what the CLI Client may do for you. Most of this comes from your company's sign-in and your
+GitHub role, and a few settings are yours to choose.
 
 ## Connect Your Accounts
 
 In the Dashboard, open the account menu, then `Configure account`. Under `Connections`, select `Connect` next to:
 
-- **GitHub**, so your role on each repository applies to you. Without it, OpenFlask looks for your GitHub account by
-  your company email.
+- **GitHub**, so that your role on each repository applies to you. Without this connection, OpenFlask looks for the
+  GitHub account that uses your company email.
 - **Linear**, if your company uses Linear.
 
 `Disconnect` removes a link. A connection your administrator has not set up shows `Not configured`.
 
 ## Create an Access Token
 
-Use a token to sign in without a browser, such as over SSH or in CI, or for a coding agent that connects over remote
-MCP. In `Configure account`, under `Access tokens`:
+Use a token to sign in where there is no browser, for example over SSH or in CI. You also need one for a coding agent
+that connects over remote MCP. In `Configure account`, under `Access tokens`:
 
 <Steps>
   <Step title="Name the Token">
     Give it a name you will recognize, such as `my laptop` or `ci`.
   </Step>
-  <Step title="Choose When It Expires">
+  <Step title="Set the Expiration">
     After 30 days, 90 days or 1 year. Tick `read only` for a token that may only follow work.
   </Step>
-  <Step title="Create and Copy It">
-    Select `Create token` and copy the token straight away: it is not shown again. The Dashboard also shows how to use
-    it from a terminal and from an agent that supports remote MCP, at your backend's address followed by `/v1/mcp`.
+  <Step title="Create and Copy the Token">
+    Select `Create token` and copy the token immediately. The Dashboard does not show it again. It shows how to use
+    the token in a terminal and in an agent with remote MCP, at the address of your backend plus `/v1/mcp`.
   </Step>
 </Steps>
 
-A token acts as you, until it expires or you select `Revoke`. See [Login to Backend](/client/login) to use it.
+A token acts as you, until it expires or you select `Revoke`. See [Sign In to the Backend](/client/login) to use it.
 
 {/* Screenshot: Configure account with the Connections and Access tokens sections. */}
 
@@ -46,12 +45,13 @@ flask whoami        # your account, role and what your sign-in may do
 flask projects      # the repositories you can work on, by id
 ```
 
-Commands take the repository's id, such as `web-app`, as `<project>`. If a repository is missing, you may not have
-access to it on GitHub, or it is not added to OpenFlask yet. See [Roles and Permissions](/features/access).
+Commands expect the id of a repository, such as `web-app`, where they show `<project>`. If a repository is missing
+from the list, you may not have access to it on GitHub, or nobody has added it to OpenFlask yet. See
+[Roles and Permissions](/features/access).
 
-## Keep Your Team's Standards Current
+## Update Team Standards
 
-The CLI Client keeps a copy of the team's pipelines, agent instructions, skills and check rules, so
+The CLI Client keeps a copy of your team's pipelines, agent instructions, skills and check rules. With this copy,
 [local jobs](/client/local-jobs) work even when the backend cannot be reached. When your team changes them, refresh
 the copy and update your agents:
 
@@ -60,20 +60,20 @@ flask standards refresh
 flask setup
 ```
 
-`flask standards` shows the copy you have and when it was fetched.
+`flask standards` shows your copy and its download time.
 
-## Choose What Local Jobs Report
+## Configure Local Job Reporting
 
 ```bash
 flask reporting on      # the default: local jobs show on the team's board, marked local
 flask reporting off     # local jobs send nothing
 ```
 
-With reporting on, what happens while the backend cannot be reached waits on your machine and is sent later.
+With reporting on, anything that happens while the backend cannot be reached is kept on your computer and sent later.
 
 ## Settings
 
-Your sign-in is saved in `~/.config/openflask/config.json`. These environment variables take its place:
+The client saves your sign-in in `~/.config/openflask/config.json`. These environment variables replace it:
 
 | Variable | Does |
 |---|---|

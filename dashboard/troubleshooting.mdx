@@ -1,13 +1,12 @@
 ---
 title: "Troubleshooting"
-description: "Fix common problems with starting OpenFlask, signing in, the CLI Client, and tasks that do not start or finish."
 icon: life-ring
 ---
 
-Use this page when the Dashboard does not start, you cannot sign in, the CLI Client cannot reach the backend, or a task
-does not start or finish.
+Use this page when the Dashboard does not start, you cannot sign in, the CLI Client cannot reach the backend, or a
+task does not start or finish.
 
-## Choose Your Situation
+## Problem Categories
 
 <CardGroup cols={2}>
   <Card title="OpenFlask Does Not Start" icon="circle-exclamation">
@@ -15,12 +14,12 @@ does not start or finish.
     - [The Server Does Not Start](#the-server-does-not-start)
     - [The Worker Does Not Start](#the-worker-does-not-start)
   </Card>
-  <Card title="You Cannot Sign In" icon="right-to-bracket">
-    - [Sign-In Errors](/backend/authentication#if-something-goes-wrong)
-    - [The CLI Client's Sign-In Lapsed](#the-cli-clients-sign-in-lapsed)
+  <Card title="Sign-In Problems" icon="right-to-bracket">
+    - [Sign-In Errors](/backend/authentication#sign-in-errors)
+    - [Expired CLI Client Sign-In](#expired-cli-client-sign-in)
   </Card>
   <Card title="Tasks Do Not Start" icon="hourglass-half">
-    - [Labelled Issues Do Nothing](#labelled-issues-do-nothing)
+    - [Labelled Issues Do Not Start Tasks](#labelled-issues-do-not-start-tasks)
     - [Tasks Wait With No Agent](#tasks-wait-with-no-agent)
     - [Linear Labels or States Fail](#linear-labels-or-states-fail)
   </Card>
@@ -35,7 +34,7 @@ does not start or finish.
 
 ## Start With These Checks
 
-Run the doctor. It checks every part live and says what is wrong:
+Start with the `doctor` command, which checks every part of the installation and reports what is wrong:
 
 ```bash
 npm run flask -- doctor     # on the Cloud Backend
@@ -48,17 +47,19 @@ Logs are in `.flask-output/logs/` in the `openflask` folder.
 
 ### `npm start` Stops at the First Step
 
-Docker is not running, Node.js is older than 22, or a port is taken. Start Docker, install Node.js 22 or later, or
-free the port it names. `npm start` stops before changing anything when a port is taken.
+Usually Docker is not running, Node.js is older than version 22, or a port is already in use. Start Docker, install
+Node.js 22 or later, or free the port that the message names. When a port is in use, `npm start` stops before it
+changes anything.
 
 ### The Server Does Not Start
 
-- **It names a file and a field**: a configuration file has a mistake or an unknown setting. Fix what it names.
-- **It says there is no namespace**: configuration folders exist and none is named. Set `SERVER_CONFIG_NAMESPACE` in `.env`.
+- **It names a file and a field**: a configuration file has an error or an unknown setting. Correct that field.
+- **It shows that there is no namespace**: configuration folders exist, but none is selected. Set
+  `SERVER_CONFIG_NAMESPACE` in `.env`.
 
 ### The Worker Does Not Start
 
-The agents' image is missing. Run `npm start` again, which builds it, or build it yourself:
+The agent image is missing. Run `npm start` again, which builds it, or build it yourself:
 
 ```bash
 docker build -f src/sandbox/Dockerfile -t factory-sandbox:dev .
@@ -68,57 +69,57 @@ If an agent names a skill that is not installed, a skill source changed or the i
 
 ### New Containers Fail With an Address Error
 
-Docker has run out of network subnets. Add `default-address-pools` to Docker's `daemon.json`. See
+Docker has no free network subnets. Add `default-address-pools` to the `daemon.json` file of Docker. See
 [Other Settings](/config/factory#scaling).
 
-## You Cannot Sign In
+## Sign-In Problems
 
-For Google and GitHub sign-in errors, such as `redirect_uri is not associated`, `email domain is not allowed` or a
-missing sign-in page, see [Authentication](/backend/authentication#if-something-goes-wrong).
+For errors of Google or GitHub sign-in, such as `redirect_uri is not associated`, `email domain is not allowed` or no
+sign-in page, see [Authentication](/backend/authentication#sign-in-errors).
 
-### The CLI Client's Sign-In Lapsed
+### Expired CLI Client Sign-In
 
-A sign-in lapses after 3 days without use and after 30 days at most. Run `flask login` again; a running agent picks it
-up. See [Login to Backend](/client/login).
+A sign-in ends after 3 days without use, and after 30 days at the latest. Run `flask login` again. A running agent
+then uses the new sign-in. See [Sign In to the Backend](/client/login).
 
 ## Tasks Do Not Start
 
-### Labelled Issues Do Nothing
+### Labelled Issues Do Not Start Tasks
 
-Check that the backend uses the tracker the issue is in (`TRACKER_PROVIDER`), and run `npm run flask -- doctor`. See
+Make sure that `TRACKER_PROVIDER` names the tracker of the issue. Then run `npm run flask -- doctor`. See
 [Issue Intake](/features/issues).
 
 ### Tasks Wait With No Agent
 
-Every agent of that role is busy, or no worker runs. Raise `maxConcurrent`, or start a worker. See
+All agents of that role are busy, or no worker runs. Increase `maxConcurrent`, or start a worker. See
 [Other Settings](/config/factory#scaling).
 
 ### Linear Labels or States Fail
 
-Linear answers 403 when the application may not create labels or states. Run `npm run flask -- linear-labels` and
+Linear answers 403 if the application cannot create labels or states. Run `npm run flask -- linear-labels` and
 `npm run flask -- linear-states` with `LINEAR_API_KEY` set. See [Linear](/integrations/linear).
 
 ## Tasks Fail or Stop
 
 ### Agents Fail on Every Call
 
-The model key is missing or wrong. Check the key in `.env`, and that it belongs to the model your agents name. See
-[Models](/config/models).
+The model key is missing or wrong. Check the key in `.env`, and check that it belongs to the model that your agents
+use. See [Models](/config/models).
 
 ### A Task Was Rejected
 
-A protected path was changed, or a secret was found. Read the code check's report in the
+The work changed a protected path or contained a secret. Read the report of the code check in the
 [Task Details](/dashboard/task-details). See [Code Checks](/features/code-checks).
 
 ### The Code Check Cannot Reach a Host
 
-The host is not on the allow list. Add it to the repository's `egress`, and see the task's `egress-blocked.log` for
-what was refused. See [Sandboxes](/features/sandboxes).
+The host is not on the allow list. Add it to the `egress` list of the repository. The `egress-blocked.log` file of the
+task shows the refused hosts. See [Sandboxes](/features/sandboxes).
 
 ### A Follow-Up Fails
 
-People and OpenFlask both changed the branch. Bring the branch together by hand, then ask again.
+A person and OpenFlask both changed the branch. Merge the two changes by hand, then ask again.
 
 ### A Merge Stops
 
-CI did not start within 3 minutes, for example because GitHub Actions was down. Ask again later.
+CI did not start within 3 minutes, for example because GitHub Actions was not available. Ask again later.

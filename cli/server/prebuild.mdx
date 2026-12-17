@@ -1,14 +1,14 @@
 ---
 title: "npm run flask -- prebuild"
 sidebarTitle: "prebuild"
-description: "Rebuild repositories' prebuilt images now."
 ---
 
 ```bash
 npm run flask -- prebuild [repository...]
 ```
 
-Builds the [prebuilt images](/config/repositories#what-building-the-code-needs) now, instead of waiting for the worker's next pass.
-Name repositories to build only theirs; left out, every repository with a `setup` command.
+This command builds the [prebuilt images](/config/repositories#build-environment) now, before the next pass
+of the worker. Name repositories to build only their images. Without names, it builds each repository that has a
+`setup` command.
 
 Logs are in `.flask-output/prebuilds/<id>.log`.

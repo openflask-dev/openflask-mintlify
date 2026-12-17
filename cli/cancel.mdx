@@ -1,18 +1,17 @@
 ---
 title: "flask cancel"
 sidebarTitle: "cancel"
-description: "Cancel a job."
 ---
 
 ```bash
 flask cancel <job>
 ```
 
-Ends the job and drops anything queued for it. Cancelled work is not pushed. To end it and keep the work, use
-[`flask stop`](/cli/stop).
+This command ends the job and removes its queued work. OpenFlask does not push cancelled work. To end a job and keep
+the work, use [`flask stop`](/cli/stop).
 
-On a task that has finished ready but has no pull request, such as one on the practice repository, there is nothing to
-merge: `cancel` closes the task, which leaves Ready and is recorded as closed.
+A finished task can be ready but have no pull request, for example on the practice repository. For such a task,
+`cancel` closes the task. It leaves Ready, and OpenFlask records it as closed.
 
 ```text
 cancel sent to job job-77d2e410

@@ -1,15 +1,20 @@
 ---
 title: "npm run flask -- doctor"
 sidebarTitle: "doctor"
-description: "Check every part of the setup, live."
 ---
 
 ```bash
 npm run flask -- doctor
 ```
 
-Checks each part of the installation for real, and prints a list of what passes and what fails: the repositories can
-be reached, the tracker's credentials work, the database answers, sign-in is configured, and Linear's labels and states
-exist. Fix every failure before going on.
+This command checks each part of the installation and prints what passes and what fails:
+
+- it can reach the repositories;
+- the credentials of the tracker work;
+- the database answers;
+- sign-in is configured;
+- the labels and states of Linear exist.
+
+Correct each failure before you continue.
 
 Run it after each step of [Docker](/backend/docker).

@@ -1,6 +1,5 @@
 ---
 title: "Install CLI Client"
-description: "Install the CLI Client, sign in, and connect your coding agents, with your agent's help or by hand."
 icon: rocket
 ---
 
@@ -8,19 +7,19 @@ icon: rocket
   The `flask` command and its MCP server: source, releases and issues.
 </Card>
 
-The CLI Client talks to a running Cloud Backend: your company's, or the one on your machine from
-[Install Dashboard](/dashboard/install). Start one first, and have its address ready.
+The CLI Client needs a running Cloud Backend, either your company's or the one on your own computer from
+[Install Dashboard](/dashboard/install). Start the backend first and have its address ready.
 
 ## Quick Start
 
-Give your coding agent this sentence, with your backend's address:
+Give your coding agent this sentence, with the address of your backend:
 
 ```text
 Set up OpenFlask from https://github.com/embleo/openflask-client for http://127.0.0.1:4141
 ```
 
-It installs the CLI Client, connects itself and checks the result. The one thing you do yourself is sign in, in the
-browser it opens. A backend without sign-in, such as the one on your machine, needs its
+The agent installs the CLI Client, connects itself and checks the result. The only thing you do yourself is sign in,
+in the browser that it opens. A backend without sign-in, such as the one on your own computer, needs its
 [token](/client/login#sign-in-with-your-browser) instead.
 
 <Tip>
@@ -28,7 +27,7 @@ browser it opens. A backend without sign-in, such as the one on your machine, ne
   setup, change the address to the one your administrator gave you.
 </Tip>
 
-## Set It Up by Hand
+## Manual Installation
 
 Install [Node.js](https://nodejs.org) 22 or later and git, on Linux or macOS.
 
@@ -40,27 +39,28 @@ Install [Node.js](https://nodejs.org) 22 or later and git, on Linux or macOS.
     npm install
     npm link            # makes flask a command
     ```
-    If `npm link` fails with a permissions error, keep your commands in your home folder:
-    `npm config set prefix ~/.local`, make sure `~/.local/bin` is on your `PATH`, and run it again.
+    If `npm link` shows a permission error, put your commands in your home folder. Run
+    `npm config set prefix ~/.local`, make sure that `~/.local/bin` is in your `PATH`, and run `npm link` again.
 
     <Warning>
-      Python's Flask framework also installs a command called `flask`. If you have it, whichever comes first on your
-      `PATH` wins. `flask doctor` tells you when the `flask` it finds is not the CLI Client.
+      The Flask framework of Python also installs a command named `flask`. If you have it, the first one in your
+      `PATH` runs. `flask doctor` tells you if the `flask` command is not the CLI Client.
     </Warning>
   </Step>
   <Step title="Sign In">
     ```bash
     flask login http://127.0.0.1:4141
     ```
-    Your browser opens and you sign in as you do to the Dashboard. A backend without sign-in, such as the one on your
-    machine at `http://127.0.0.1:4141`, only saves its address: give the client that backend's token too. See
-    [Login to Backend](/client/login#sign-in-with-your-browser).
+    Your browser opens. Sign in as you do in the Dashboard. For a backend without sign-in, such as the one on your
+    computer at `http://127.0.0.1:4141`, the command only saves the address. Also give the client the token of that
+    backend. See [Sign In to the Backend](/client/login#sign-in-with-your-browser).
   </Step>
-  <Step title="Take Your Team's Pipelines">
+  <Step title="Download Team Pipelines">
     ```bash
     flask standards refresh
     ```
-    Downloads the pipelines, agent instructions, skills and check rules, which the next step uses to set up your agent.
+    This command downloads the pipelines, agent instructions, skills and check rules. The next step uses them to set
+    up your agent.
   </Step>
   <Step title="Connect Your Coding Agents">
     ```bash
@@ -74,7 +74,8 @@ Install [Node.js](https://nodejs.org) 22 or later and git, on Linux or macOS.
     flask doctor
     flask projects
     ```
-    You should see the repositories you can work on. Restart your coding agent so it loads the new server and skill.
+    The list shows the repositories that you can work on. Restart your coding agent so that it loads the new server
+    and skill.
   </Step>
 </Steps>
 
@@ -95,8 +96,8 @@ git pull && npm install
 flask logout && npm unlink -g openflask-client
 ```
 
-To remove it from your agents too, delete the `flask` MCP server from each and the `flask` skill link from
-`~/.claude/skills` and `~/.agents/skills`. Then revoke any token you made in your [account](/client/account).
+To remove it from your agents as well, delete the `flask` MCP server from each agent and the `flask` skill link from
+`~/.claude/skills` and `~/.agents/skills`. Then revoke any token that you created in your [account](/client/account).
 
 ## Next Steps
 

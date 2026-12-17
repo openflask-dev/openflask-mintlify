@@ -1,6 +1,5 @@
 ---
 title: "Run Locally"
-description: "Run the Cloud Backend on your own machine with npm, to try it, develop on it or run a test instance."
 icon: laptop
 ---
 
@@ -8,12 +7,12 @@ icon: laptop
   The Dashboard and the Cloud Backend come from one repository: source, releases and issues.
 </Card>
 
-Run the Cloud Backend on your own machine with npm to try OpenFlask, to work on it, or to run a test instance beside
-another. For your team, run it on a server with [Docker](/backend/docker).
+You can run the Cloud Backend on your own computer with npm. This is useful to try OpenFlask, to develop it, or to run
+a test instance next to another one. For a team, run it on a server with [Docker](/backend/docker).
 
 <Warning>
-  Without sign-in, this setup works only on your own machine: whoever reaches it is its one user and may start, stop and
-  merge. The setup asks you to confirm that you want it. See [Authentication](/backend/authentication).
+  Without sign-in, use this setup only on your own computer, because anyone who can reach the backend can start, stop
+  and merge work. The setup asks you to confirm that you want this. See [Authentication](/backend/authentication).
 </Warning>
 
 If a step fails, see [Troubleshooting](/dashboard/troubleshooting).
@@ -27,10 +26,10 @@ You need:
 - Linux or macOS. On Windows, use WSL
 - An API key for at least one model provider: DeepSeek, Anthropic, OpenAI, Google or xAI. See [Models](/config/models)
 
-The web chat needs [OpenCode](https://opencode.ai). If you don't have it, the start command downloads it into the `openflask`
-folder; nothing is installed elsewhere.
+The web chat needs [OpenCode](https://opencode.ai). If it is not installed, the start command downloads it into the
+`openflask` folder and installs nothing anywhere else.
 
-Check that each tool is available and Docker is running:
+Make sure that each tool is available and that Docker runs:
 
 ```bash
 docker info
@@ -38,15 +37,15 @@ node --version
 git --version
 ```
 
-## Set It Up
+## Configuration
 
 ```bash
 git clone https://github.com/embleo/openflask.git && cd openflask
 npm run setup
 ```
 
-The setup asks what a settings file needs, one question at a time. Where there is a default, press Enter to take it. What you
-type for a secret or a key is hidden, and a generated secret is written to the file without being shown.
+The setup asks for each setting in turn. To accept a default value, press Enter. Secrets and keys that you type stay
+hidden, and a generated secret goes into the file without appearing on the screen.
 
 | Question | Default |
 |---|---|
@@ -63,8 +62,9 @@ type for a secret or a key is hidden, and a generated secret is written to the f
 | Where your issues are | None. Or GitHub Issues or [Linear](/integrations/linear). GitHub Issues also makes GitHub your code host |
 | Which repositories to work on, asked with GitHub in a named setup | None. `owner/name`, or an owner alone for all of theirs |
 
-Press Enter on the last three to work alone, with no GitHub; you can [connect them later](/integrations/overview). A choice
-other than none asks only for what it needs:
+To work alone without GitHub, press Enter for the last three questions; you can
+[connect those services later](/integrations/overview). When you choose a service, the setup asks only for the values
+that the service needs:
 
 | Choice | It Asks For |
 |---|---|
@@ -73,13 +73,14 @@ other than none asks only for what it needs:
 | GitHub as code host | A GitHub App's ID and the path of its private key, or a personal access token |
 | Linear | The OAuth app's client ID and secret |
 
-Before it writes, it shows what it will write and asks you to confirm. With sign-in, it then shows the callback address to
-register in your OAuth app. The file is readable only by you, as it holds secrets.
+Before the setup writes the file, it shows the settings and asks you to confirm them. If you chose sign-in, it then
+shows the callback address to register in your OAuth app. Because the file contains secrets, only you can read it.
 
-Without sign-in, the setup also generates `SERVER_API_TOKEN`, which anything that starts or changes work must send. The
-Dashboard reads it from the file and sends it by itself. The [CLI Client](/client/login) and your own scripts need it too.
+Without sign-in, the setup also generates `SERVER_API_TOKEN`, which every request that starts or changes work must
+include. The Dashboard reads it from the settings file and sends it automatically. However, you must give it to the
+[CLI Client](/client/login) and to your own scripts.
 
-The setup never changes a file that exists: if the settings file is there already, it stops and says so.
+The setup never overwrites a file: if the settings file already exists, the setup stops and says so.
 
 | Option | Use It To |
 |---|---|
@@ -89,17 +90,18 @@ The setup never changes a file that exists: if the settings file is there alread
 
 Options go after `--`, as in `npm run setup -- --namespace acme`.
 
-### Set It Up in Your Browser
+### Browser Setup
 
-If you would rather fill in a form, run this instead:
+To use a form instead, run:
 
 ```bash
 npm run setup:web
 ```
 
-It opens a page on your machine that asks the same things, in sections you can fill in any order, and writes the same file. It shows where
-to find each key and ID on GitHub, Linear and Google. Use the address the terminal prints:
-it works once, and only on this computer. Like the terminal setup, it never changes a file that exists.
+This opens a page on your computer with the same questions, grouped into sections that you can complete in any order.
+It writes the same file. The page also shows where to find each key and ID on GitHub, Linear and Google. Open the
+address that the terminal shows; it works only once, and only on this computer. Like the terminal setup, the page
+never overwrites a file.
 
 ## Start the Backend
 
@@ -110,10 +112,15 @@ npm run start:backend                          # reads .env
 npm run start:backend -- --env .env.acme       # reads another file
 ```
 
-The command stops and names whatever is missing. Then it prepares everything the backend needs: a database and the Temporal
-workflow engine in Docker, the build, the database tables, the agents' container image and a practice repository called
-`scratch`. The first start takes a few minutes, mostly building that image. It starts the server, the worker and the web chat,
-and when it prints `Ready.` it shows where the backend answers:
+If a setting is missing, the command stops and names it. Otherwise it prepares everything that the backend needs:
+
+- a database and the Temporal workflow engine in Docker;
+- the build and the database tables;
+- the container image of the agents;
+- a practice repository named `scratch`.
+
+The first start takes a few minutes, mostly to build the agent image. The command then starts the server, the worker
+and the web chat, and prints `Ready.` with the address of the backend:
 
 ```text
 Ready.
@@ -132,15 +139,15 @@ curl http://127.0.0.1:4141/v1/health
 npm run flask -- doctor
 ```
 
-`doctor` checks every part live. See [flask doctor](/cli/doctor).
+`doctor` checks every part live. See [`npm run flask -- doctor`](/cli/server/doctor).
 
-## Connect to It
+## Connect to the Backend
 
-The backend serves the [REST API](/api/overview), the [MCP server](/mcp/overview) and sign-in, and no page of its own. Use it
-through:
+The backend serves the [REST API](/api/overview), the [MCP server](/mcp/overview) and sign-in. It has no web page. Use
+it through:
 
-- the [Dashboard](/dashboard/install#run-the-dashboard), which you run as its own program: `npm run dashboard` in a second
-  terminal opens it at `http://127.0.0.1:4140`
+- the [Dashboard](/dashboard/install#run-the-dashboard), a separate program. Run `npm run dashboard` in a second
+  terminal to open it at `http://127.0.0.1:4140`
 - the [CLI Client](/client/install): `flask login http://127.0.0.1:4141`
 - any coding agent, through the [MCP server](/mcp/overview)
 
@@ -153,13 +160,14 @@ through:
 | `npm start` | Everything above, in one terminal | You try OpenFlask on your own machine. Not for a team's server |
 
 `npm start` is the shortest way to a working Dashboard. See
-[Try Everything on Your Machine](/dashboard/install#try-everything-on-your-machine).
+[Local Installation](/dashboard/install#local-installation).
 
-## Stop and Start Again
+## Stop and Restart
 
-Keep the terminal that runs the command open. Press Ctrl+C to stop it. To start again, run the same command in the `openflask`
-folder: your tasks are kept. Restart it after each change to `.env` or to your [configuration](/config/overview). The
-database and Temporal keep running in Docker until you run `docker compose down`.
+Keep the terminal open while the backend runs, and press Ctrl+C to stop it. To start it again, run the same command in
+the `openflask` folder; your tasks are still there. Restart the backend after you change `.env` or your
+[configuration](/config/overview). The database and Temporal keep running in Docker until you run
+`docker compose down`.
 
 ## Options
 
@@ -167,7 +175,7 @@ database and Temporal keep running in Docker until you run `docker compose down`
 - `BROWSER=none npm start` does not open the Dashboard.
 - `npm run start:backend -- --env .env.test` uses another settings file. See
   [Run a Test Instance](/backend/docker#run-a-test-instance).
-- If a port is taken, the command says which one and stops before changing anything. Each port has a setting in
+- If a port is in use, the command shows which one and stops before it changes anything. Each port has a setting in
   [Environment Variables](/config/environment).
 
 The addresses of every part are in [Ports](/backend/architecture#ports).

@@ -1,11 +1,10 @@
 ---
 title: "Stop a Job"
 api: "POST /jobs/{id}/stop"
-description: "End a job, keeping its work on its branch."
 ---
 
-To carry on from there, [retry](/api/retry-job) it or [follow up](/api/followup). With a token, needs `stop` in the
-`cli` trigger's `can`.
+This request stops a running job and keeps its work. To continue, [retry](/api/retry-job) the job or
+[follow up](/api/followup). A token needs `stop` in the `can` list of the `cli` trigger.
 
 <ParamField path="id" type="string" required>A job id.</ParamField>
 

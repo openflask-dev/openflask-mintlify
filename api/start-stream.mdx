@@ -1,8 +1,9 @@
 ---
 title: "Start a Workstream"
 api: "POST /streams"
-description: "Build a parent issue's sub-issues one by one, into one pull request."
 ---
+
+This request starts a workstream. OpenFlask builds the sub-issues of a parent issue one after another, into one pull request.
 
 <ParamField body="project" type="string" required>A repository id.</ParamField>
 <ParamField body="issue" type="string" required>The parent issue.</ParamField>

@@ -1,6 +1,5 @@
 ---
 title: "Workflows"
-description: "Look inside every workflow that ran: its timeline, retries, timings, input and result."
 icon: timeline
 ---
 
@@ -11,20 +10,20 @@ workflow that ran, and opens each one as a timeline.
   <img src="/images/dashboard/workflows.png" alt="The Workflows panel: every workflow with its status, type, repository, phase, duration, events and cost." />
 </Frame>
 
-## Use It To
+## Purpose
 
-- Understand a task that behaved unexpectedly: which step ran, how long it took, and what it was retried for.
-- See exactly what a workflow was given and what it returned.
+- Understand a task that behaved unexpectedly: which steps ran, how long each took and why a step was retried.
+- See exactly what a workflow received and what it returned.
 
 ## Find a Workflow
 
-Search by workflow ID, title or project, and narrow the list by workflow type. Open a task's workflow straight from its
-[Task Details](/dashboard/task-details).
+Search by workflow ID, title or project, and filter the list by workflow type. You can also open the workflow of a
+task from its [Task Details](/dashboard/task-details).
 
-## What You See
+## Displayed Information
 
 - **The timeline**: each step, retry and timer, and the signals the workflow received, such as a follow-up.
-- **Its facts**: the workflow ID, run ID, task queue, status and the number of history events.
+- **Its data**: the workflow ID, run ID, task queue, status and number of history events.
 - **Its input and result**, and the full list of events.
 
-Finished workflows are kept for 30 days. See [Execution History](/features/history).
+OpenFlask keeps completed workflows for 30 days. See [Execution History](/features/history).

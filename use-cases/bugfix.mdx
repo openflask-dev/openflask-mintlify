@@ -1,0 +1,50 @@
+---
+title: "Fix a Bug"
+---
+
+This page shows how to ask OpenFlask to fix a reported bug. OpenFlask first tries to reproduce the bug. It fixes the bug
+only after that.
+
+## Problem
+
+A report such as "login fails sometimes" does not prove that there is a bug. The software can work as intended. A fix
+without a reproduction can change the wrong code.
+
+## How to Use It
+
+Ask for the fix in the tool that you use.
+
+<Tabs>
+  <Tab title="Issue">Add the labels `flask` and `bug`, or the label `flask:bugfix`.</Tab>
+  <Tab title="Terminal">`flask start web-app "Login fails when the email contains a +" --pipeline bugfix`</Tab>
+  <Tab title="Chat or Agent">*"This is a bug on web-app: login fails when the email contains a +."*</Tab>
+</Tabs>
+
+In the report, include:
+
+- what you did;
+- what you expected;
+- what happened;
+- each error message.
+
+## How It Works
+
+A **triage** agent tries to reproduce the bug. It does not change files.
+
+| Result of Triage | What Happens Next |
+|---|---|
+| It is a bug | The agent writes how to reproduce it and where the cause is. The builder writes a test and fixes the bug |
+| The software works as intended | The task ends as **Unchanged**, with an explanation |
+| The agent cannot decide | The task goes to a person |
+
+After the fix, the code check and the review run as for a normal task.
+
+## Result
+
+For a confirmed bug, you get a pull request with a fix and a test. Otherwise, you get an explanation of what triage
+found.
+
+## More Information
+
+If you already know that the report is a bug, say so. Triage then does not question it. It still tries to reproduce the
+bug and writes how, for the builder.

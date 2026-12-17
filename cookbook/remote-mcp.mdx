@@ -1,14 +1,13 @@
 ---
 title: "Connect an Agent Over Remote MCP"
-description: "Point any agent that supports remote MCP at your backend with a token, with no CLI Client to install, and give observers a read-only token."
 icon: plug
 ---
 
-The Cloud Backend serves an MCP server at `/v1/mcp`. Any coding agent that supports remote MCP can start, follow and
-change work through it with a personal access token, without installing the CLI Client. It suits machines where you
-can't install software, shared agents, and people who only follow work.
+The Cloud Backend provides an MCP server at `/v1/mcp`. Any coding agent that supports remote MCP can start, follow and
+change work with a personal access token and without the CLI Client. This is useful on computers where you cannot
+install software, for shared agents, and for people who only follow work.
 
-## What's in the Box
+## Included Files
 
 | Item | What It Does |
 |---|---|
@@ -51,7 +50,7 @@ flowchart LR
     }
     ```
   </Tab>
-  <Tab title="Any Other Agent">
+  <Tab title="Other Agents">
     | Setting | Value |
     |---|---|
     | URL | `http://127.0.0.1:4141/v1/mcp` |
@@ -66,24 +65,24 @@ Create the token in your account. See [Configure Your Account](/client/account#c
   setup, change the address to the one your administrator gave you.
 </Tip>
 
-## Give Observers a Read-Only Token
+## Read-Only Tokens for Observers
 
-A token with `read only` ticked can list, follow and read work, but not start or change it: a lead who wants to ask
-their agent *"what finished on web-app this week?"*, or a dashboard of your own.
+A `read only` token can list, follow and read work, but cannot start or change it. Use it for a lead who asks their
+agent *"what finished on web-app this week?"*, or for your own dashboard.
 
 | Token | Tools It May Use |
 |---|---|
 | Full | Every tool, within what your role and the `cli` trigger's `can` list allow |
 | Read only | `projects`, `pipelines`, `list`, `status`, `task`, `wait`, `result`, `artifacts`, `queue` |
 
-## Run It
+## Run the Recipe
 
-Ask your agent: *"List my OpenFlask tasks that are ready."* It calls `list` and answers with the tasks and their pull
+Ask your agent: *"List my OpenFlask tasks that are ready."* The agent calls `list` and shows the tasks and their pull
 requests.
 
 ## Related
 
 <CardGroup cols={2}>
   <Card title="MCP Reference" icon="plug" href="/mcp/overview">Every tool.</Card>
-  <Card title="ACL Configuration" icon="user-lock" href="/config/acl#tokens">What tokens may do.</Card>
+  <Card title="Access Control List" icon="user-lock" href="/config/acl#tokens">What tokens may do.</Card>
 </CardGroup>

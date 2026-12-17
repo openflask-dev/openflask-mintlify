@@ -1,11 +1,12 @@
 ---
 title: "stop"
-description: "Pause a running job. Its work is kept on its branch."
 ---
+
+This tool stops a running job. The work stays on its branch.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
 | `jobId` | string | yes | A job id |
 
-To carry on from there, use [`retry`](/mcp/retry) with the same request, or [`followup`](/mcp/followup) with new
-instructions. Needs `stop` in the `cli` trigger's `can`.
+To continue, use [`retry`](/mcp/retry) for the same request, or [`followup`](/mcp/followup) for new instructions. The
+tool needs `stop` in the `can` list of the `cli` trigger.

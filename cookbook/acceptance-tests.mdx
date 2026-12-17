@@ -1,14 +1,13 @@
 ---
 title: "Protect Acceptance Tests"
-description: "Write the tests that define done, protect their paths so no agent can change them, and let the code check reject any change that tries."
 icon: lock
 ---
 
-The surest way to tell an agent what done means is a test it cannot change. Write acceptance tests first, protect
-their paths in the repository's settings, and the code check rejects any change that touches them. The agent has to
-make the tests pass by changing the code.
+The most reliable way to tell an agent when it is done is a test that it cannot change. In this recipe, you write
+acceptance tests first and protect their paths in the repository settings. The code check then rejects any change to
+those files, so the agent has to make the tests pass by changing the code.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -25,14 +24,14 @@ flowchart LR
   check -->|"tests pass"| review[Review] --> ready([Ready])
 ```
 
-The code check runs in a fresh container after every build, in this order: something changed, protected paths, the
-secret scan, then the repository's check command. A change to a protected path ends the task **Rejected**, and nothing
-is pushed.
+After every build, the code check runs in a new container and checks four things in order: something changed, no
+protected path was touched, no secret was added, and the repository's check command passes. A change to a protected
+path ends the task as **Rejected**, and nothing is pushed.
 
-On a branch a person pushed and asked to [verify](/use-cases/verify), protected paths are checked last. When only a
-protected path changed, the task ends asking a person to approve it, instead of being rejected.
+For a branch that a person asked OpenFlask to [verify](/use-cases/verify), protected paths are checked last. If only a
+protected path changed, the task is not rejected; instead, it asks a person to approve the change.
 
-## The Repository
+## Repository Configuration
 
 ```yaml .flask/acme/repositories/web-app.yaml
 id: web-app
@@ -46,10 +45,10 @@ environment:
   setup: npm ci
 ```
 
-The [Repos](/dashboard/repos) panel shows the repository's protected paths, and the paths protected in every
-repository.
+The [Repos](/dashboard/repos) panel shows the protected paths of the repository and the paths protected in all
+repositories.
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Write the Test First">
@@ -60,16 +59,16 @@ repository.
     flask start web-app "Add CSV export of orders. tests/acceptance/export.test.ts defines what it must do: make it pass without changing it."
     ```
   </Step>
-  <Step title="Watch the Check">
-    In the task's details, each code check shows the test output. The builder is sent back up to 3 times before a
-    person is asked.
+  <Step title="Examine the Check">
+    The task details show the test output of each code check. The work goes back to the builder at most 3 times, and
+    after that OpenFlask asks a person.
   </Step>
 </Steps>
 
-## Extend It
+## Extensions
 
 - **Tell the agent in every prompt**: pipeline prompts can use `{protectedNote}`, which names the protected paths. The
-  shipped prompts already do. See [Pipelines](/config/pipelines#agent-steps).
+  default prompts already use it. See [Pipelines](/config/pipelines#agent-steps).
 - **Issues as specifications**: push the acceptance test first, then write an issue that points to it and label it
   `flask`. See [Software Factory](/cookbook/software-factory).
 

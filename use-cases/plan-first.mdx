@@ -1,26 +1,18 @@
 ---
 title: "Ask for a Plan"
-description: "For large or vague work, get a plan first and approve it before a line of code is written."
 ---
 
-"Rework the billing module" can mean five different things, and finding out after the code is written is the expensive
-way. Ask for a plan first. An agent reads the repository and your request, writes a short plan, and stops. Nothing is
-built until you answer: approve it as written, or correct it.
+This page shows how to get a plan for a task and approve it before an agent writes code.
 
-```mermaid
-flowchart LR
-  ask["You ask for a plan"] --> plan["Planner reads the repository"]
-  plan --> post["Plan posted, task waits for you"]
-  post -->|"/flask go ahead"| build["Built as a follow-up: checks and review"]
-  post -->|"/flask go ahead, but ..."| build
-```
+## Problem
 
-## When It Pays Off
+A request such as "rework the billing module" can have several meanings. If you find the wrong meaning after the code is
+written, you lose time and money. A plan lets you correct the approach first.
 
-Use it when the task is large (several files, a new module, a migration), vague, or has several possible approaches
-and you want to choose. For a clear, contained change, just [perform the task](/use-cases/task).
+Use a plan when the task is large (several files, a new module or a migration), unclear, or has several possible
+approaches. For a clear and small change, [perform the task](/use-cases/task) directly.
 
-## How It Works
+## How to Use It
 
 <Steps>
   <Step title="Ask for a Plan">
@@ -31,25 +23,41 @@ and you want to choose. For a clear, contained change, just [perform the task](/
     </Tabs>
   </Step>
   <Step title="Read the Plan">
-    The plan is posted on the issue and in the task's panel on the Dashboard. The task ends **Taken over**: it is
-    waiting for you.
+    OpenFlask posts the plan on the issue and shows it in the panel of the task. The task ends as **Taken over**,
+    because it waits for you.
 
     {/* Screenshot: an issue with the planner's plan as a comment: the approach, the files it will change, the risks
     and open questions. */}
   </Step>
-  <Step title="Answer It">
-    To build it as written:
+  <Step title="Answer the Plan">
+    To approve it:
 
     ```text
     /flask go ahead
     ```
 
-    Or correct it: *"/flask go ahead, but keep the old endpoint for one release"*. The plan is built as a follow-up,
-    on the same branch and pull request, through the usual checks and review.
+    To correct it: *"/flask go ahead, but keep the old endpoint for one release"*.
   </Step>
 </Steps>
 
-## Skip the Wait
+## How It Works
 
-To skip the wait for a repository, write a trigger that builds a plan as soon as it is proposed. See
+```mermaid
+flowchart LR
+  ask["You ask for a plan"] --> plan["Planner reads the repository"]
+  plan --> post["Plan posted, task waits for you"]
+  post -->|"/flask go ahead"| build["Built as a follow-up: checks and review"]
+  post -->|"/flask go ahead, but ..."| build
+```
+
+The planner agent reads the repository and your request. It writes a short plan and stops. It does not change files.
+
+## Result
+
+After you approve the plan, a follow-up builds it on the same branch, with the normal checks and review. You get a pull
+request.
+
+## More Information
+
+To build each plan of a repository without your approval, write a trigger. See
 [Event-Based Automation](/automations/events).

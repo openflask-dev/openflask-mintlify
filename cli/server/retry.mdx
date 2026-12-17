@@ -1,7 +1,6 @@
 ---
 title: "npm run flask -- retry"
 sidebarTitle: "retry"
-description: "Run a job again, from the server."
 ---
 
 ```bash
@@ -13,4 +12,5 @@ retried job job-77d2e410 as job-1f3e9c02 (standard)
   status:  npm run flask -- status job-1f3e9c02
 ```
 
-The same as [`flask retry`](/cli/retry).
+This command runs a job again with the same request, as a new job. A stopped job continues from its saved work on the
+same branch, and any other finished job starts again from the base branch.

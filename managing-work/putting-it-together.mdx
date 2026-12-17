@@ -1,0 +1,58 @@
+---
+title: "Putting It All Together"
+---
+
+You now know all the concepts. This page uses them to summarize how everything works in OpenFlask, from your request to
+the outcome.
+
+```mermaid
+flowchart TB
+  ask["Your request"] --> task["Task"]
+  task --> stream
+  subgraph stream["Workstream"]
+    direction TB
+    job["Job"] --> workflow["Workflow"]
+    workflow --> pipeline["Pipeline is executed"]
+    pipeline --> outcome(["Outcome"])
+    outcome -.->|"the same or next task"| job
+  end
+  style stream fill:none,stroke:#7c8cff,stroke-width:2px,stroke-dasharray:6 4
+```
+
+<Steps>
+  <Step title="OpenFlask Creates a Task">
+    Your request becomes a [task](/managing-work/tasks-and-jobs) on a repository. A task has one branch and one pull
+    request.
+  </Step>
+  <Step title="The Task Gets a Job">
+    A top-level task without sub-tasks runs directly as a [job](/managing-work/tasks-and-jobs). A task with sub-tasks
+    runs as a [workstream](/managing-work/workstreams), in which each sub-task runs as a separate job, one after another.
+  </Step>
+  <Step title="The Job Runs as a Workflow">
+    A job is one execution of a [workflow](/managing-work/workflows). The workflow executes the pipeline and records
+    each step. If the Cloud Backend restarts, the job continues from the last completed step.
+  </Step>
+  <Step title="The Pipeline Is Executed">
+    The pipeline can have several [agents](/managing-work/pipelines#agents) with their
+    [skills](/managing-work/pipelines#skills). They can work in loops and pass the work to each other.
+  </Step>
+  <Step title="The Job Ends With an Outcome">
+    The pipeline reaches an end step, and the job gets an [outcome](/managing-work/outcomes). The outcome tells you the
+    state of the work and if you must do something.
+  </Step>
+  <Step title="The Work Continues">
+    A new request on the same task, such as a change or a merge, starts a new job. In a workstream, OpenFlask then starts
+    the next sub-task, and it opens one pull request after the last one.
+  </Step>
+</Steps>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Use Cases" icon="list-check" href="/use-cases/task">
+    See what you can do with a task.
+  </Card>
+  <Card title="Automations" icon="bolt" href="/automations/overview">
+    Start work on a timetable or after an event.
+  </Card>
+</CardGroup>

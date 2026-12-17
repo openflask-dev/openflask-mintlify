@@ -1,20 +1,21 @@
 ---
 title: "Recurring Automation"
-description: "Run the same task on a timetable, on one or many repositories, within a budget."
 ---
 
-A schedule starts a task on a timetable: every weekday at 3am, every Monday, the first of the month. Use it for
-dependency updates across many repositories, routine checks such as documentation that drifted from the code, and
-anything you would otherwise put on a calendar reminder. Each schedule has an owner who is accountable for it, and
-limits on what it may spend, per run and per month.
+A recurring automation starts the same task on a timetable. OpenFlask calls it a **schedule**.
 
-For a single task at a later time, [schedule it](/automations/one-time) instead.
+## Problem
 
-## Set It Up
+Some work repeats, such as dependency updates in many repositories or a check that the documentation agrees with the
+code. People forget such work. A schedule starts it for you, with an owner and a cost limit.
+
+For one task at a later time, use a [one-time automation](/automations/one-time).
+
+## How to Use It
 
 <Steps>
   <Step title="Write the Schedule">
-    An administrator adds one file per schedule to your company's configuration:
+    An administrator adds one file for each schedule:
 
     ```yaml .flask/acme/schedules/dependency-update.yaml
     name: Weekday dependency update
@@ -28,28 +29,38 @@ For a single task at a later time, [schedule it](/automations/one-time) instead.
     monthlyBudgetUsd: 40             # all its runs this month
     ```
 
-    The `maintenance` pipeline lets a run that finds nothing to change end **Unchanged**, with no pull request. Every
-    option is in [Schedules configuration](/config/schedules).
+    All settings are in [Schedules](/config/schedules).
   </Step>
   <Step title="Restart OpenFlask">
-    Run `npm start` again: the timetable is set when OpenFlask starts.
+    Run `npm start` again. OpenFlask sets the timetable when it starts.
   </Step>
-  <Step title="Follow and Steer It">
-    The Dashboard's [Schedule](/dashboard/schedule) panel shows each schedule, its next run, what it spent this month
-    and its history, with **Run now**, **Pause** and **Resume**. Tasks it starts are marked **scheduled** on the board.
-    From a terminal, `flask schedules` lists them and `flask schedules pause <id>` stops one; running and resuming
-    spend money, so they are done in the signed-in Dashboard only.
+  <Step title="Control the Schedule">
+    The [Schedule](/dashboard/schedule) panel shows the next run, the cost this month and the history. It has
+    **Run now**, **Pause** and **Resume**. In a terminal, `flask schedules` lists the schedules and
+    `flask schedules pause <id>` pauses one. You can run or resume a schedule only in the Dashboard, after you sign in,
+    because these actions cost money.
 
     {/* Screenshot: the Schedule panel with the dependency update schedule open: next run, the month's spending against
     its limit, and the last five runs per repository. */}
   </Step>
 </Steps>
 
-<Accordion title="When a run is skipped">
-  - The previous run on that repository is still working, or its pull request is still open.
-  - The owner has never signed in, is no longer admitted, or may not run work on the repository.
-  - The month's budget is spent.
-  - Three failed runs in a row on a repository pause it until someone resumes it.
+## How It Works
 
-  If the server was off at the time, the run happens once it is back, within a day.
-</Accordion>
+At each planned time, OpenFlask starts one task for each repository in `projects`. The `maintenance` pipeline lets a run
+that finds nothing to change end as **Unchanged**, without a pull request.
+
+## Result
+
+Each run that changes something gives a pull request. The board marks these tasks as **scheduled**.
+
+## More Information
+
+OpenFlask skips a run when:
+
+- the previous run on the repository still works, or its pull request is still open;
+- the owner never signed in, has no access now, or cannot run work on the repository;
+- the budget of the month is used;
+- three runs in a row failed on a repository. The schedule then pauses until a person resumes it.
+
+If the Cloud Backend was off at the planned time, the run happens when it is on again, within one day.

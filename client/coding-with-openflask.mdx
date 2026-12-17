@@ -1,19 +1,17 @@
 ---
 title: "Coding With OpenFlask"
-description: "Use OpenFlask at every phase of your software development lifecycle, from planning to merge and upkeep."
 icon: route
 ---
 
-OpenFlask can take part in every phase of your software development lifecycle, from planning to merge. This guide
-shows which feature fits each phase, with example tasks you can send from your terminal, your coding agent or the web
-chat.
+You can use OpenFlask in each phase of software development, from planning to merge. This guide shows the feature for
+each phase, with example tasks for your terminal, your coding agent or the web chat.
 
 ## Integration With Development Workflows
 
 ### Planning Phase
 
-Ask for a plan when a change is large or vague. The planner proposes an approach, and nothing is built until you give
-the go-ahead:
+Ask for a plan when a change is large or unclear. The planner proposes an approach, and OpenFlask builds nothing until
+you approve it:
 
 ```bash
 flask start web-app "Add full-text search over products and articles.
@@ -32,33 +30,33 @@ To split a feature into steps, write a parent issue with sub-issues. A
 
 ### Development Phase
 
-Send clear tasks to the backend and keep working on something else:
+Send clear tasks to the backend and continue with other work:
 
 - **Features** with a clear goal and a way to check them. See [Perform a Coding Task](/use-cases/task).
-- **Bug fixes** on the `bugfix` pipeline: the agent reproduces the bug first, then fixes it with a test.
-- **Work you started**: commit it and hand over the rest with `flask finish`. See
+- **Bug fixes** with the `bugfix` pipeline, in which the agent reproduces the bug before it fixes it and adds a test.
+- **Work that you started**: commit it and give the remaining work to OpenFlask with `flask finish`. See
   [Delegate to the Backend](/client/delegate).
 
-When the change needs your machine, such as local services or data, run the same pipeline as a
+If the change needs your computer, for example local services or data, run the same pipeline as a
 [local job](/client/local-jobs) in your own coding agent.
 
 ### Testing Phase
 
-Every build is followed by the code check, in a fresh container: it runs your repository's test command and scans for
-secrets. Ask for the tests you want as part of the task:
+After every build, the code check runs in a new container, where it runs your repository's test command and scans for
+secrets. If you want new tests, ask for them in the task:
 
 ```text
 On billing, add tests for the invoice rounding in src/invoices/total.ts. Cover amounts that end in 5 at the third
 decimal place, negative credits, and totals in currencies without cents. Fix the code if a test shows a bug.
 ```
 
-Protect acceptance tests your team writes, so no agent can change them to make them pass. See
+Protect the acceptance tests of your team. No agent can then change them to make them pass. See
 [Code Checks](/features/code-checks).
 
 ### Review Phase
 
-A second agent reviews every change before you see it. For a branch you wrote yourself, ask for the same checks and
-review before you open a pull request:
+A second agent reviews each change before you see it. For your own branch, ask for the same checks and review before
+you open a pull request:
 
 ```bash
 flask verify web-app rate-limits "Adds rate limiting to the public API"
@@ -69,19 +67,20 @@ On a pull request OpenFlask opened, comment `/flask` followed by what you want c
 
 ### Merge Phase
 
-Merge from the Dashboard, your agent or `flask merge`, and from the chat where your administrator allows it. The merge pipeline resolves conflicts with the base
-branch and waits for your CI. When a check fails on a pull request OpenFlask opened, an agent reads the log and pushes
-a fix to the same branch. See [Manage Your Codebase](/use-cases/codebase).
+You can merge from the Dashboard, from your agent or with `flask merge`, and also from the chat if your administrator
+allows it. The merge pipeline resolves conflicts with the base branch and waits for your CI. When a check fails on a
+pull request that OpenFlask opened, an agent reads the log and pushes a fix to the same branch. See
+[Manage Your Codebase](/use-cases/codebase).
 
 ### Upkeep Phase
 
-Put routine work on a timetable: dependency updates across your repositories, documentation that drifted from the code,
-and other checks you would otherwise put in a calendar reminder. See
-[Recurring Automation](/automations/recurring) and [Dependency Upgrades](/cookbook/dependency-upgrades).
+Put routine work on a timetable, such as dependency updates in your repositories or checks that the documentation
+agrees with the code. See [Recurring Automation](/automations/recurring) and
+[Dependency Upgrades](/cookbook/dependency-upgrades).
 
 ## CI/CD Integration
 
-- **Failing checks are fixed for you** on pull requests OpenFlask opened. It is on by default for GitHub Actions.
+- **OpenFlask fixes failed checks** on its own pull requests. This is on by default for GitHub Actions.
 - **Start work from CI** with the CLI Client or the [REST API](/api/overview). Create a token in your
   [account](/client/account#create-an-access-token) and set `OPENFLASK_URL` and `OPENFLASK_TOKEN` in your CI's secrets:
 
@@ -89,7 +88,7 @@ and other checks you would otherwise put in a calendar reminder. See
 flask start web-app "Update the changelog for the release tagged $TAG" --fresh
 ```
 
-- **Follow up automatically** when a task becomes ready, a plan is proposed or a pull request is merged. See
+- **Follow up automatically** when a task is ready, a plan is proposed or a pull request is merged. See
   [Event-Based Automation](/automations/events).
 
 ## Team Workflows
@@ -97,9 +96,9 @@ flask start web-app "Update the changelog for the release tagged $TAG" --fresh
 ### Solo Developer Workflows
 
 1. **Morning**: read what finished overnight on the [Live](/dashboard/live) board, and merge what passed.
-2. **During the day**: send well-defined tasks to the backend, and work on the hard part yourself, as a local job.
-3. **Before you push**: have your own branch checked with `flask verify`.
-4. **End of the day**: start long tasks later with `--at`, or hand over what you started with `flask finish`.
+2. **During the day**: send well-defined tasks to the backend, and work on the difficult part yourself as a local job.
+3. **Before you push**: check your own branch with `flask verify`.
+4. **End of the day**: start long tasks later with `--at`, or give your started work to OpenFlask with `flask finish`.
 
 ### Small Team Workflows
 
@@ -111,21 +110,21 @@ OpenFlask:   makes the changes on the same branch
 Team:        merges after a person's review
 ```
 
-Anyone on the team can pick up a task that comes back for a person, with the handoff summary.
+Each team member can take over a task that needs a person, with the handoff summary.
 
 ### Larger Teams
 
-- **Permissions** follow your GitHub roles, so no separate user list is kept. See
+- **Permissions** come from your GitHub roles, so you keep no separate user list. See
   [Roles and Permissions](/features/access).
-- **One standard**: shared skills, agents and pipelines live in your configuration repository and change by pull
-  request. See [Extend OpenFlask](/config/overview).
+- **One standard**: shared skills, agents and pipelines are in your configuration repository. You change them with
+  pull requests. See [Extend OpenFlask](/config/overview).
 - **Budgets** cap each job, each agent step and each schedule. See [Budgets](/config/budgets).
-- **A record of everything**: who asked, what each agent did, what the checks found and what it cost. See
+- **A full record**: who asked, what each agent did, the findings of the checks and the cost. See
   [Execution History](/features/history).
 
 ## Best Practices
 
-- Write tasks that stand on their own. See [Prompting Best Practices](/client/prompting).
-- Keep your repository's test command fast and reliable: it runs after every build.
-- Start small: one repository, a few tasks a day, then widen as you trust the checks.
-- Move repeated instructions into [Skills](/config/skills) instead of repeating them in every task.
+- Write tasks that are clear without other information. See [Prompting Best Practices](/client/prompting).
+- Keep the test command of your repository fast and reliable, because it runs after each build.
+- Start small, with one repository and a few tasks a day, and add more as you come to trust the checks.
+- Put instructions that you repeat into [skills](/config/skills).

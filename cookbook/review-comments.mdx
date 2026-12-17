@@ -1,14 +1,13 @@
 ---
 title: "Answer Review Comments Automatically"
-description: "Turn every comment a person leaves on an OpenFlask pull request into a follow-up, without the /flask prefix."
 icon: comments
 ---
 
-By default, a pull request comment becomes work only when it starts with `/flask`. With this trigger, every comment a
-person leaves on a task's pull request becomes a follow-up on the same branch: review the pull request the way you
-always do, and the changes arrive.
+By default, a pull request comment starts work only when it begins with `/flask`. With the trigger in this recipe,
+every comment that a person writes on a task's pull request starts a follow-up on the same branch. You review the pull
+request as you normally do, and the changes arrive.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -28,12 +27,12 @@ sequenceDiagram
   O->>G: pushes the change to the same branch
 ```
 
-- Only comments from people who may run work on the repository count. See [ACL Configuration](/config/acl).
-- Each comment is answered once, and comments written before the task started are ignored.
-- OpenFlask's own comments never start work.
-- A comment that starts with `/flask` is still an ordinary follow-up.
+- Only comments from people with access to run work on the repository count. See [Access Control List](/config/acl).
+- OpenFlask answers each comment one time. It ignores comments from before the start of the task.
+- The comments of OpenFlask do not start work.
+- A comment that starts with `/flask` is still a normal follow-up.
 
-## The Trigger
+## Trigger Definition
 
 ```yaml .flask/acme/triggers/review-comments.yaml
 on: pr.review-commented
@@ -50,27 +49,27 @@ display:
   behavior: Starts a follow-up for each new comment from a person who may run work on the repository.
 ```
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Restart">
     Run `npm start`.
   </Step>
   <Step title="Comment on a Pull Request">
-    On a pull request OpenFlask opened on `web-app`, write a normal review comment. Within about 30 seconds, OpenFlask
-    replies with the follow-up's job id.
+    On a pull request OpenFlask opened on `web-app`, write a normal review comment. Within approximately 30 seconds,
+    OpenFlask replies with the job id of the follow-up.
   </Step>
   <Step title="Read the Change">
     The follow-up goes through the code check and the review, and pushes to the same branch.
   </Step>
 </Steps>
 
-## Extend It
+## Extensions
 
-- **Questions are comments too**: a reviewer asking *"why this approach?"* starts a follow-up that answers and changes
-  nothing. If your team discusses a lot on pull requests, keep the `/flask` prefix instead.
-- **Fix CI as well**: failing checks are fixed by the shipped `ci` trigger. See
-  [Fix the Build Before Anyone Is Paged](/cookbook/fix-the-build).
+- **Questions are also comments**: a question such as *"why this approach?"* starts a follow-up that answers and
+  changes nothing. If your team has many discussions on pull requests, keep the `/flask` prefix.
+- **Also fix CI**: the default `ci` trigger fixes failed checks. See
+  [Automatic CI Fixes](/cookbook/fix-the-build).
 
 ## Related
 

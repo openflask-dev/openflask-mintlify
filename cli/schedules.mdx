@@ -1,7 +1,6 @@
 ---
 title: "flask schedules"
 sidebarTitle: "schedules"
-description: "List the schedules you can see, or pause one."
 ---
 
 ```bash
@@ -9,8 +8,13 @@ flask schedules
 flask schedules pause <id>
 ```
 
-Without an action, lists each [schedule](/automations/recurring): its id and name, timetable and time zone, its next run
-or why it is paused, what it spent this month against its limit, and its repositories.
+Without an action, this command lists each [schedule](/automations/recurring):
+
+- its id and name;
+- its timetable and time zone;
+- its next run, or why it is paused;
+- its cost in this month against the limit;
+- its repositories.
 
 ```text
 dependency-update            Weekday dependency update
@@ -18,5 +22,5 @@ dependency-update            Weekday dependency update
   $12.40 of $40 this month, on web-app, billing
 ```
 
-`pause` stops one until someone resumes it. Running and resuming spend money, so they are done in the signed-in
-Dashboard: `flask schedules run <id>` and `resume <id>` print the Dashboard's address instead.
+`pause` stops a schedule until a person resumes it. A run and a resume cost money, so you do them in the signed-in
+Dashboard. `flask schedules run <id>` and `resume <id>` print the address of the Dashboard.

@@ -1,6 +1,5 @@
 ---
 title: "Docker"
-description: "Deploy the Cloud Backend for your team on one server with Docker: GitHub, your repositories, sign-in and your developers."
 icon: docker
 ---
 
@@ -8,26 +7,27 @@ icon: docker
   The Dashboard and the Cloud Backend come from one repository: source, releases and issues.
 </Card>
 
-Use Docker to run the Cloud Backend for your team on one server. It is the same OpenFlask as the
-[Dashboard on your machine](/dashboard/install), on a server that is always on, with sign-in and your GitHub organization connected. Most of
-the time goes on creating the GitHub App and the sign-in client in their consoles; everything else is a few lines in
-one settings file.
+Use Docker to run the Cloud Backend for your team on one server. This is the same OpenFlask that you can run
+[on your own computer](/dashboard/install), with one difference: the server is always on and connects to sign-in and
+your GitHub organization. Most of your time goes into creating the GitHub App and the sign-in client. Everything else
+is a change to one settings file.
 
 If a step fails, see [Troubleshooting](/dashboard/troubleshooting).
 
 <Tip>
-  Let your coding agent guide you. On the server, give Claude Code, Codex, OpenCode or Cursor this sentence:
-  *"Set up OpenFlask for our team from https://github.com/embleo/openflask, following its guided install."* It walks
-  through the steps below with you and checks each one. You add every key and secret yourself.
+  Your coding agent can guide you through the installation. On the server, give Claude Code, Codex, OpenCode or Cursor
+  this sentence: *"Set up OpenFlask for our team from https://github.com/embleo/openflask, following its guided
+  install."* The agent follows the steps on this page with you and checks each result. You add the keys and secrets
+  yourself.
 </Tip>
 
 ## Before You Start
 
 | You Need | Notes |
 |---|---|
-| **A server** | Linux, with Docker, Node.js 22 and git 2.40 or later. A job of the shipped pipelines uses up to two containers for its agents, so the server needs room for the jobs you let run at once. See [Scaling](/config/factory#scaling) |
+| **A server** | Linux, with Docker, Node.js 22 and git 2.40 or later. With the default pipelines, each job uses up to two agent containers, so choose a server size for the number of jobs that run at the same time. See [Scaling](/config/factory#scaling) |
 | **A host name and a TLS certificate** | Such as `openflask.your-company.com`. OpenFlask polls GitHub, so it needs no inbound webhooks |
-| **Admin rights on your GitHub organization** | To create and install a GitHub App. If you aren't an owner, ask one to create it and send you its App ID and private key. OpenFlask works on the repositories the App is installed on |
+| **Admin rights on your GitHub organization** | To create and install a GitHub App. If you are not an owner, ask an owner to create it and to send you its App ID and private key. OpenFlask works on the repositories where the App is installed |
 | **Google Workspace or GitHub accounts** | For sign-in. For Google, a Google Cloud project and an admin who can create the OAuth client |
 | **A model provider key** | The key for the model your agents use. See [Models](/config/models) |
 
@@ -39,11 +39,11 @@ node --version       # 22 or later
 git --version
 ```
 
-### What You Will Create
+### Required Applications
 
 | Where | What | When |
 |---|---|---|
-| GitHub | A **GitHub App**: OpenFlask works on your repositories as it. Keep its private key (a `.pem` file) on the server, outside any git repository | Always |
+| GitHub | A **GitHub App**: OpenFlask works on your repositories as it. Keep its private key (a `.pem` file) on the server, outside of git repositories | Always |
 | Google Cloud | An **OAuth client** for sign-in | If people sign in with Google |
 | GitHub | An **OAuth app** for sign-in | If people sign in with GitHub |
 | GitHub | A second **OAuth app**, so people who sign in with Google can link their GitHub account | Optional. Without it, OpenFlask finds each person's GitHub account by their company email |
@@ -57,118 +57,55 @@ On the server:
 git clone https://github.com/embleo/openflask.git && cd openflask && npm run start:backend
 ```
 
-Write the settings file first with `npm run setup`, which asks for the secret, the database and your model key, as in
-[Set It Up](/backend/local#set-it-up). The start command also says what it prepares. When it prints `Ready.`, press Ctrl+C.
-Everything else on this page goes in the same `.env`.
+Write the settings file first with `npm run setup`, which asks for the secret, the database and your model key (see
+[Configuration](/backend/local#configuration)). Then run the start command above. When it prints `Ready.`, press Ctrl+C. All
+other settings on this page go into the same `.env` file.
 
-The command runs the Cloud Backend only, with no Dashboard, and brings the database and the build up to date each time it
-starts, so restart it after each change to `.env`. Until you turn on sign-in, it listens only on its own machine. The Dashboard
-is a separate program: see [Run the Dashboard](#run-the-dashboard) below.
+The start command runs only the Cloud Backend, and it updates the database and the build each time. Restart it after
+every change to `.env`. Until you turn on sign-in, the backend accepts connections only from the server itself. The
+Dashboard is a separate program; see [Run the Dashboard](#run-the-dashboard) below.
 
 <Tip>
-  `npm start` runs the Dashboard together with the backend. It is for your own machine, not for a team's server.
+  `npm start` runs the Dashboard and the backend together. Use it only on your own computer, not on a team server.
 </Tip>
 
-## Connect GitHub
+## Configure Integrations
 
-Create the GitHub App as in [GitHub](/integrations/github), then add it to `.env` and switch the repository provider and the tracker
-from `none` to GitHub:
+Before you give your team access, configure authentication, repositories and issue trackers. Each guide contains the
+steps and the settings.
 
-```bash .env
-GITHUB_APP_ID=123456
-GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem
-REPOSITORY_PROVIDER=github    # the new .env says none
-TRACKER_PROVIDER=github                # the new .env says none; leave it out only if you use Linear
+| Configure | Purpose | Guide |
+|---|---|---|
+| **Authentication** | Who can sign in, and who is the owner | [Authentication](/backend/authentication) |
+| **Repositories** | The code host, and the repositories that OpenFlask works on | [GitHub](/integrations/github), then [Repositories](/config/repositories) |
+| **Issue trackers** | Start work from issues. This is optional | [GitHub Issues](/integrations/github-issues) or [Linear](/integrations/linear) |
+
+Then restart the backend and check the configuration:
+
+```bash
+npm run flask -- doctor
 ```
 
-Using Linear instead? See [Linear](/integrations/linear).
+## Network Access for Your Team
 
-With a tracker set, an issue labelled `flask` starts a job. See [Issue Intake](/features/issues).
-
-## Add Your Repositories
-
-OpenFlask works only on repositories you have declared, one file each in your
-[configuration folder](/config/overview#where-it-lives).
-
-<Tabs>
-  <Tab title="A Whole GitHub Organization">
-    Every repository of your organization, with real branches and pull requests. Connect GitHub first, then:
-
-    ```bash
-    npm run flask -- setup acme --namespace acme --tracker github
-    ```
-
-    This writes `.flask/acme/repositories/acme.yaml`. The first `acme` names your configuration folder, the second
-    your GitHub organization. Scanning lists the repositories your GitHub App is installed on, so install it on the ones you
-    want. Then name the folder in `.env`:
-
-    ```bash .env
-    SERVER_CONFIG_NAMESPACE=acme
-    ```
-
-    Each repository gets settings for its language. Give one its own test command or other settings with a
-    [repository file](/config/repositories).
-  </Tab>
-  <Tab title="One Repository">
-    One repository, declared by hand:
-
-    ```bash
-    mkdir -p .flask/acme/repositories
-    ```
-
-    ```yaml .flask/acme/repositories/web-app.yaml
-    id: web-app
-    type: repo
-    repoUrl: git@github.com:acme/web-app.git
-    checkCommand: npm test
-    ```
-
-    ```bash .env
-    SERVER_CONFIG_NAMESPACE=acme
-    ```
-
-    `checkCommand` is what the code check runs: your test command, or leave the line out to skip it. Every setting is
-    in [Repositories](/config/repositories).
-  </Tab>
-</Tabs>
-
-The `git@github.com:…` address only names the repository. The server fetches and pushes over HTTPS with the GitHub App's
-token, so it needs no SSH key.
-
-Check it: `npm run flask -- doctor` confirms the GitHub App can reach your repositories. If it does not, see
-[Troubleshooting](/dashboard/troubleshooting).
-
-## Turn On Sign-In
-
-Until you do, OpenFlask has no sign-in at all: one user, listening only on its own machine. Choose Google or GitHub,
-create the client it needs, and add it to `.env` as in [Authentication](/backend/authentication). Set the owner, who
-gets every permission on first sign-in:
-
-```bash .env
-IDENTITY_OWNER_EMAIL=you@acme.com
-```
-
-Restart, then check it with `npm run flask -- doctor`: it reports whether sign-in is configured.
-
-## Open It to Your Team
-
-Make the backend reachable by the Dashboard and the CLI Client. You can only sign in once it is, so the sign-in test is at
-the end of the next section.
+Now make the backend reachable for the Dashboard and the CLI Client. Sign-in works only after this step, so you test
+it at the end of the next section.
 
 ```bash .env
 SERVER_API_HOST=0.0.0.0
 DASHBOARD_WEBCHAT_PROXY_HOST=0.0.0.0
 ```
 
-This listens on every network interface over plain HTTP, so only your proxy should reach ports 4141 and 4143: put them
-behind a firewall, or leave the hosts at `127.0.0.1` if the proxy runs on the same machine. Behind your TLS proxy, serve
-port 4141 (the backend's address, such as `https://flask-api.acme.com`) and port 4143 (the web chat), and pass the `Host`
-header through unchanged. Restart the backend with `npm run start:backend`.
+With these settings, the backend accepts plain HTTP on every network interface. Use a firewall so that only your TLS
+proxy can reach ports 4141 and 4143. If the proxy runs on the same server, you can keep both hosts at `127.0.0.1`
+instead. Configure the proxy to serve port 4141 (the backend, at an address such as `https://flask-api.acme.com`) and
+port 4143 (the web chat). The proxy must pass the `Host` header through unchanged. Then restart the backend with
+`npm run start:backend`.
 
 ## Run the Dashboard
 
-The Dashboard is a separate program. Run it where people can reach it, on this server or on another machine, and point it at
-the backend:
+The Dashboard is a separate program. Run it where your team can reach it, either on this server or on another
+computer, and set the address of the backend:
 
 ```bash .env
 DASHBOARD_BACKEND_URL=https://flask-api.acme.com
@@ -180,14 +117,16 @@ DASHBOARD_TRUST_PROXY=1
 npm run dashboard
 ```
 
-On the same server as the backend, leave out `DASHBOARD_BACKEND_URL`: it finds the backend at `http://127.0.0.1:4141`. Behind
-your TLS proxy, serve port 4140 (the Dashboard) and the web chat's port 4143 under one host name, such as
-`openflask.acme.com`, and pass the `Host` header through. If the chat is reached at a different address, set it with
-`DASHBOARD_WEBCHAT_PROXY_URL`. `DASHBOARD_TRUST_PROXY=1` tells the Dashboard that your proxy ends TLS, so it passes on that the
-client used `https`. Register the Dashboard's address, not the backend's, as the callback in your sign-in apps.
+If the Dashboard runs on the same server as the backend, leave out `DASHBOARD_BACKEND_URL`, and the Dashboard uses
+`http://127.0.0.1:4141`. Configure your TLS proxy to serve port 4140 (the Dashboard) and port 4143 (the web chat)
+under one host name, such as `openflask.acme.com`. The proxy must pass the `Host` header through. If the web chat has
+a different address, set it in `DASHBOARD_WEBCHAT_PROXY_URL`. The setting `DASHBOARD_TRUST_PROXY=1` tells the
+Dashboard that your proxy handles TLS. In your sign-in apps, register the address of the Dashboard as the callback
+address, not the address of the backend.
 
-A Dashboard on another machine reaches the backend over `https://`. It refuses a plain `http://` address unless you set
-`DASHBOARD_BACKEND_PLAIN_HTTP=1`. See [Keep the Link to the Backend Secure](/dashboard/install#keep-the-link-to-the-backend-secure).
+A Dashboard on another computer must use an `https://` address for the backend. It accepts a plain `http://` address
+only if you set `DASHBOARD_BACKEND_PLAIN_HTTP=1`. See
+[Secure Connection to the Backend](/dashboard/install#secure-connection-to-the-backend).
 
 Check everything:
 
@@ -196,82 +135,44 @@ npm run flask -- doctor
 npm run flask -- start <repository id> "Add a health endpoint"
 ```
 
-`doctor` checks every part live. The task should push a `flask/…` branch and open a pull request. Then open the
-Dashboard's address in a browser and sign in with the owner's account. To check work from issues too, label one `flask`.
+The `doctor` command checks every part of the installation. The test task should push a `flask/…` branch and open a
+pull request. Then open the Dashboard in a browser and sign in with the owner's account. To test work from issues, add
+the `flask` label to an issue.
 
 {/* Screenshot: the sign-in page at the company's address, with the "Sign in with Google" button. */}
 
-## Roll It Out to Your Developers
+## Developer Onboarding
 
-There are no invitations: anyone your sign-in settings admit can sign in. Send each developer one sentence to give
-their coding agent, with your address:
+You do not send invitations: anyone whom your sign-in settings admit can sign in. Send each developer this sentence to
+give to their coding agent, with your address:
 
 ```text
 Set up OpenFlask from https://github.com/embleo/openflask-client for https://your-host
 ```
 
-Or the steps in [Install CLI Client](/client/install). Developers don't need a model key for tasks that run on the
-backend: those use the backend's. Jobs they run on their own machine use their own agent's model.
+Alternatively, send them to [Install CLI Client](/client/install). Developers do not need a model key for tasks that
+run on the backend, because those tasks use the backend's key. Jobs that run on their own computer use the model of
+their own agent.
 
-## Example .env
+## Settings File
 
-What a GitHub and Google deployment ends up with:
-
-```bash .env
-# required
-SERVER_SECRET=...
-DB_HOST=127.0.0.1
-ANTHROPIC_API_KEY=...                 # a key for at least one model provider
-
-# GitHub
-GITHUB_APP_ID=123456
-GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem
-REPOSITORY_PROVIDER=github
-TRACKER_PROVIDER=github
-
-# Sign-in with Google
-IDENTITY_PROVIDER=google
-GOOGLE_CLIENT_ID=...
-GOOGLE_CLIENT_SECRET=...
-IDENTITY_ADMISSION_DOMAINS=acme.com
-IDENTITY_OWNER_EMAIL=you@acme.com
-
-# Instead of Google: sign in with GitHub (see Authentication)
-# IDENTITY_PROVIDER=github
-# GITHUB_LOGIN_CLIENT_ID=...
-# GITHUB_LOGIN_CLIENT_SECRET=...
-# IDENTITY_ADMISSION_GITHUB_ORGS=acme
-
-# Optional: let Google users link their GitHub account
-# GITHUB_OAUTH_CLIENT_ID=...
-# GITHUB_OAUTH_CLIENT_SECRET=...
-
-# Only without a GitHub App, for local development: a personal access token instead
-# GITHUB_TOKEN=...
-
-# Your configuration folder, and opening the backend to your team
-SERVER_CONFIG_NAMESPACE=acme
-SERVER_API_HOST=0.0.0.0
-DASHBOARD_WEBCHAT_PROXY_HOST=0.0.0.0
-
-# The Dashboard, a separate program that reads the same file where it runs
-DASHBOARD_BACKEND_URL=https://flask-api.acme.com
-DASHBOARD_HOST=0.0.0.0
-DASHBOARD_TRUST_PROXY=1
-```
-
-Every setting is in [Environment Variables](/config/environment).
+The settings of this page go into one `.env` file. For a complete file of a team deployment, see the
+[example](/config/environment#example-env). All variables are in [Environment Variables](/config/environment).
 
 ## Upgrade
 
-Pick a quiet moment and let running tasks finish first. A task started on the old version cannot continue on the new
-one, and new tasks wait while OpenFlask restarts.
+Upgrade at a quiet time and let running tasks finish first. The reason is that a task that started on the old version
+cannot continue on the new one. New tasks wait while OpenFlask restarts.
 
-Stop OpenFlask, run `git pull`, start the backend again with `npm run start:backend`, and start the Dashboard again with
-`npm run dashboard`. Then open the Dashboard and run `npm run flask -- doctor`.
+1. Stop OpenFlask.
+2. Run `git pull`.
+3. Start the backend with `npm run start:backend`.
+4. Start the Dashboard with `npm run dashboard`.
+5. Open the Dashboard and run `npm run flask -- doctor`.
 
-`npm run start:backend` installs, builds, updates the database, and rebuilds the agents' images when what they are made from
-has changed. The Dashboard builds itself when it starts. If a repository uses the Rust image, rebuild it yourself:
+`npm run start:backend` installs the packages, builds the code and updates the database. It also rebuilds the agent
+images if their sources changed. The Dashboard builds itself when it starts. Only the Rust image, if a repository uses
+it, needs a manual rebuild:
 
 ```bash
 docker build -f src/sandbox/Dockerfile -t factory-sandbox-rust:dev --build-arg BASE=rust:slim-bookworm .
@@ -279,21 +180,26 @@ docker build -f src/sandbox/Dockerfile -t factory-sandbox-rust:dev --build-arg B
 
 Developers update the CLI Client with `git pull && npm install` in its folder.
 
-## The Database
+## Database
 
-MySQL listens only on `127.0.0.1`, so it is not reachable from the network. Its default password is for local use. To
-change it, set `MYSQL_ROOT_PASSWORD` for Docker and `DB_PASSWORD` for OpenFlask.
+MySQL accepts connections only on `127.0.0.1`, so other computers cannot reach it. Its default password is intended
+for local use. To change the password, set `MYSQL_ROOT_PASSWORD` for Docker and `DB_PASSWORD` for OpenFlask.
 
-## Back Up
+## Backup
 
-Back up the Docker volume `factory_mysql-data` (the database and Temporal's history), the `.flask-output/` folder in the
-`openflask` folder (task files and repository copies), your configuration folder `.flask/<namespace>/`, and the `.env`
-file. Test a restore on another machine before you need it.
+Back up these items:
+
+- the Docker volume `factory_mysql-data` (the database and the history of Temporal);
+- the `.flask-output/` folder in the `openflask` folder (task files and repository copies);
+- your configuration folder `.flask/<namespace>/`;
+- the settings file: `.env`, or `.env.<namespace>` for a named setup.
+
+Test a restore on another computer before you need it.
 
 ## Run a Test Instance
 
-An instance is set apart by its settings file and its configuration folder. From the same folder, a namespace gives it both,
-and a database and a Temporal namespace of its own:
+Each instance has its own settings file and configuration folder. When you create a test instance with a namespace, it
+gets both, together with its own database and Temporal namespace:
 
 ```bash
 npm run setup -- --namespace test       # writes .env.test and creates .flask/test/
@@ -301,5 +207,5 @@ npm run start:backend -- --env .env.test
 npm run dashboard -- --env .env.test
 ```
 
-If it runs beside another instance on one machine, change its ports in `.env.test`: see
+If the test instance runs on the same computer as another instance, change its ports in `.env.test`. See
 [Environment Variables](/config/environment).

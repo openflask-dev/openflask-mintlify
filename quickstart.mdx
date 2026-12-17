@@ -1,102 +1,246 @@
 ---
 title: "Quick Start"
-description: "Set up all of OpenFlask on your machine, run your first task and connect your coding agent. Then find the guides for a team's server."
 ---
 
-This sets up everything on your own machine: the Cloud Backend, the Dashboard and the CLI Client. For your team, on a
-server, go to [Set Up for Your Team](#set-up-for-your-team).
+This tutorial shows you how to try the full OpenFlask stack on your own computer. You install the Cloud Backend, the
+Dashboard and the CLI Client on one computer. Then you run your first task.
 
-You need:
+This setup is for one person. To deploy OpenFlask for a team, complete this tutorial and then go to
+[Set Up for Your Team](#set-up-for-your-team).
 
-- [Docker](https://docs.docker.com/get-docker/), running
-- [Node.js](https://nodejs.org) 22 or later, and git 2.40 or later
+## Before You Start
+
+Make sure that you have:
+
+- [Docker](https://docs.docker.com/get-docker/), and that it is running
+- [Node.js](https://nodejs.org) 22 or later
+- git 2.40 or later
 - Linux or macOS. On Windows, use WSL
 - An API key for one model provider: DeepSeek, Anthropic, OpenAI, Google or xAI
 
 <Tip>
-  Prefer to be guided? Give your coding agent this sentence: *"Install OpenFlask on this machine from
-  https://github.com/embleo/openflask, following its guided install."* It checks your machine and walks you through
-  the setup. You type the key yourself.
+  You can ask your coding agent to guide you. Give it this sentence: *"Install OpenFlask on this machine from
+  https://github.com/embleo/openflask, following its guided install."* You type the API key yourself.
 </Tip>
 
-## Set Up on Your Machine
+## Run OpenFlask on Your Computer
 
 <Steps>
-  <Step title="Get OpenFlask and Set It Up">
+  <Step title="Get the Code">
+    Clone the repository and install its packages:
+
     ```bash
-    git clone https://github.com/embleo/openflask.git && cd openflask
-    npm run setup
+    git clone https://github.com/embleo/openflask.git
+    cd openflask
+    npm install
     ```
-    The setup asks one question at a time and writes your settings file, `.env`. To try it alone, press Enter to take the
-    defaults, pick a model provider and paste its key. To fill in a form in your browser instead, run
-    `npm run setup:web`. Every question is listed in [Set It Up](/backend/local#set-it-up).
   </Step>
-  <Step title="Start It">
+  <Step title="Configure OpenFlask">
+    OpenFlask reads its settings from a file named `.env`. Choose one method to create this file. We recommend the setup
+    in the browser.
+
+    <Tabs>
+      <Tab title="Browser (Recommended)">
+        1. Run:
+
+           ```bash
+           npm run setup:web
+           ```
+        2. Your browser opens the setup page. If it does not, open the address that the terminal shows.
+        3. Select your model provider and paste your API key.
+        4. For this tutorial, keep the default values in all other sections.
+        5. Open **Review and save** and save the file.
+
+        The setup page guides you through each section. It also shows where to find each key.
+
+        ![The setup page in the browser. A list of sections is on the left. The AI model section is open, with a checkbox for each model provider.](/images/setup-web.png)
+      </Tab>
+      <Tab title="Terminal">
+        Run:
+
+        ```bash
+        npm run setup
+        ```
+
+        The command asks you questions one at a time. Press Enter to keep a default value. See
+        [Configuration](/backend/local#configuration) for all questions.
+      </Tab>
+      <Tab title="By Hand">
+        1. Copy the template:
+
+           ```bash
+           cp .env.example .env
+           ```
+        2. Open `.env` in an editor.
+        3. Set `SERVER_SECRET` to a long random value. You can make one with `openssl rand -hex 24`.
+        4. Remove the `#` before the key of your model provider, then add your key.
+
+        The template describes every setting. See also [Environment Variables](/config/environment).
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Start OpenFlask">
     ```bash
     npm start
     ```
-    The first start takes a few minutes, mostly building the agents' image. When it prints `Ready.`, the Dashboard opens
-    at [http://127.0.0.1:4140](http://127.0.0.1:4140). Keep this terminal open: Ctrl+C stops OpenFlask.
+
+    The first start takes some minutes, because OpenFlask builds the container image for the agents. When the terminal
+    shows `Ready.`, the Dashboard opens at [http://127.0.0.1:4140](http://127.0.0.1:4140).
+
+    Keep this terminal open. To stop OpenFlask, press Ctrl+C.
   </Step>
   <Step title="Run Your First Task">
-    Open `Chat` in the Dashboard and ask:
+    1. Open `Chat` in the Dashboard.
+    2. Send this request:
 
-    ```text
-    In scratch, add a function that returns the greatest common divisor of two numbers, with tests.
-    ```
+       ```text
+       In scratch, add a function that returns the greatest common divisor of two numbers, with tests.
+       ```
+    3. Open `Live` to follow the task.
 
-    `scratch` is a practice repository created for you. Watch the task in `Live`: it is built, checked and reviewed, and
-    ends in **Ready**. [First Time Setup](/dashboard/first-time-setup) shows how to read the code it wrote and how to use
-    your own repository.
+    `scratch` is a practice repository that OpenFlask creates for you. The task goes through build, check and review.
+    It ends as **Ready**. To read the code, see [First Time Setup](/dashboard/first-time-setup).
   </Step>
   <Step title="Connect Your Coding Agent">
-    This lets Claude Code, Codex, OpenCode or Cursor send work to OpenFlask. Since your local backend has no sign-in,
-    the setup gave it a token, `SERVER_API_TOKEN`, in your `.env`. In a second terminal, give the CLI Client that value:
+    The CLI Client lets Claude Code, Codex, OpenCode or Cursor send work to OpenFlask.
 
-    ```bash
-    export OPENFLASK_TOKEN=<the SERVER_API_TOKEN from .env>
-    ```
+    1. Open a second terminal. Go to a folder outside `openflask`.
+    2. Install the CLI Client:
 
-    Then, from a folder outside `openflask`, install the client:
+       ```bash
+       git clone https://github.com/embleo/openflask-client.git
+       cd openflask-client
+       npm install
+       npm link
+       ```
+    3. Sign the client in to your Cloud Backend:
 
-    ```bash
-    git clone https://github.com/embleo/openflask-client.git && cd openflask-client
-    npm install && npm link                  # makes flask a command
-    flask login http://127.0.0.1:4141
-    flask standards refresh                  # your pipelines, skills and check rules
-    flask setup                              # adds the MCP server and skill to every agent it finds
-    flask doctor
-    ```
+       ```bash
+       flask login http://127.0.0.1:4141 --token
+       ```
+       The command asks for a token. Paste the value of `SERVER_API_TOKEN` from your `.env` file. The client saves it,
+       so you do this only one time. If your `.env` file has no `SERVER_API_TOKEN`, run the command without `--token`.
+    4. Connect your coding agents and check the result:
 
-    Restart your coding agent from a terminal that has `OPENFLASK_TOKEN`, and ask it: *"Delegate to OpenFlask: in
-    scratch, add a function that reverses a string, with tests."* Add the `export` line to your shell profile to keep it.
-    If a step fails, see [Install CLI Client](/client/install).
+       ```bash
+       flask standards refresh
+       flask setup
+       flask doctor
+       ```
+    5. Restart your coding agent. Then ask it: *"Delegate to OpenFlask: in scratch, add a function that reverses a
+       string, with tests."*
+
+    If a command fails, see [Install CLI Client](/client/install).
   </Step>
 </Steps>
 
-If something does not start, see [Troubleshooting](/dashboard/troubleshooting).
+If OpenFlask does not start, see [Troubleshooting](/dashboard/troubleshooting).
+
+## Use Your Own Repositories
+
+To work on your repositories, connect GitHub. GitHub then does three jobs: it signs people in, it holds your issues and
+it holds your code.
+
+<Steps>
+  <Step title="Create a GitHub App">
+    OpenFlask uses the App to read issues, push branches and open pull requests. Follow [GitHub](/integrations/github).
+    Install the App on the repositories that you want to use.
+  </Step>
+  <Step title="Create a GitHub OAuth App for Sign-In">
+    Set the callback URL to `http://127.0.0.1:4140/auth/github/callback`. See
+    [GitHub Sign-In](/integrations/github-sign-in).
+  </Step>
+  <Step title="Add the Settings">
+    Add these settings to your `.env` file. If a setting is already there, change its value.
+
+    ```bash .env
+    REPOSITORY_PROVIDER=github
+    TRACKER_PROVIDER=github
+    GITHUB_APP_ID=123456
+    GITHUB_APP_PRIVATE_KEY_PATH=/path/to/private-key.pem
+
+    IDENTITY_PROVIDER=github
+    GITHUB_LOGIN_CLIENT_ID=...
+    GITHUB_LOGIN_CLIENT_SECRET=...
+    IDENTITY_ADMISSION_GITHUB_LOGINS=your-github-username
+    IDENTITY_OWNER_EMAIL=you@acme.com
+
+    SERVER_CONFIG_NAMESPACE=acme
+    ```
+
+    `acme` is the name of your configuration folder. Use your own name.
+  </Step>
+  <Step title="Declare a Repository">
+    Make one YAML file for each repository:
+
+    ```yaml .flask/acme/repositories/web-app.yaml
+    id: web-app
+    type: repo
+    repoUrl: git@github.com:acme/web-app.git
+    checkCommand: npm test
+    ```
+
+    `checkCommand` is the command that the code check runs. To add all repositories of a GitHub organization, see
+    [Repositories](/config/repositories#github-organization).
+  </Step>
+  <Step title="Set Who Has Access">
+    The role of a person on GitHub sets their access to a repository. A person without a GitHub account needs an entry
+    in your access file:
+
+    ```yaml .flask/acme/access.yaml
+    grants:
+      - person: maria@acme.com
+        repos: [web-app]
+        role: run            # run: start and follow work. view: only see it
+    ```
+
+    See [Access Control List](/config/acl).
+  </Step>
+  <Step title="Restart and Check">
+    Stop OpenFlask with Ctrl+C. Then run:
+
+    ```bash
+    npm start
+    npm run flask -- doctor
+    ```
+
+    Sign in to the Dashboard with GitHub. Run `flask login http://127.0.0.1:4141` again to sign the CLI Client in.
+  </Step>
+</Steps>
 
 ## Set Up for Your Team
 
-The setup above is for one person on one machine. A team's OpenFlask runs on a server, with sign-in, HTTPS and GitHub,
-and each piece has its own guide. Start with the Cloud Backend: the other two connect to it.
+You now have a basic configuration on one computer. A team deployment runs on a server, with HTTPS and sign-in. You can
+also connect other tools, such as [Linear](/integrations/linear). For all available and planned tools, see
+[Integrations](/integrations/overview).
+
+For the advanced configuration, go to the guide of each component. Start with the Cloud Backend, because the other two
+components connect to it.
 
 <CardGroup cols={3}>
   <Card title="Cloud Backend" icon="server" href="/backend/docker">
-    Deploy it on a server with Docker, with sign-in and your repositories.
+    Deploy it on a server with Docker. Set up sign-in and your repositories.
   </Card>
   <Card title="Dashboard" icon="table-columns" href="/dashboard/install#run-the-dashboard">
-    Run the Dashboard against your backend, and keep the link between them secure.
+    Connect the Dashboard to your server.
   </Card>
   <Card title="CLI Client" icon="terminal" href="/client/install">
-    Each developer installs the `flask` command and connects their coding agent.
+    Each developer installs the client and connects their coding agent.
   </Card>
 </CardGroup>
 
-Before you deploy, read [Is It Right for Your Team?](/backend/overview#is-it-right-for-your-team) and choose how people
-[sign in](/backend/authentication).
+Before you deploy, read [Requirements and Limitations](/backend/overview#requirements-and-limitations).
 
 ## Next Steps
 
-After your first task, read [Prompting Best Practices](/client/prompting) and
-[Perform a Coding Task](/use-cases/task), then [set up an automation](/automations/overview).
+<CardGroup cols={3}>
+  <Card title="Overview" icon="book-open" href="/system-overview">
+    Learn how a task moves through the components.
+  </Card>
+  <Card title="Perform a Coding Task" icon="list-check" href="/use-cases/task">
+    Learn how to ask for work and what you get.
+  </Card>
+  <Card title="Set Up an Automation" icon="bolt" href="/automations/overview">
+    Start work on a timetable or after an event.
+  </Card>
+</CardGroup>

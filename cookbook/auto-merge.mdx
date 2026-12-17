@@ -1,14 +1,13 @@
 ---
 title: "Merge Trusted Repositories Automatically"
-description: "Merge a pull request as soon as its checks and review pass, on the repositories you name, with strict CI rules."
 icon: bolt
 ---
 
-On repositories whose tests you trust, a person approving every green pull request adds a wait and little else. This
-trigger merges a task as soon as it becomes **Ready**, on the repositories you name, and refuses to merge anything
-CI has not passed.
+In repositories whose tests you trust, waiting for a person to approve every successful pull request mostly adds
+delay. This recipe adds a trigger that merges a task as soon as it is **Ready**, only in the repositories that you
+name. It never merges work that has not passed CI.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -29,10 +28,10 @@ sequenceDiagram
   M->>G: merge, delete the branch
 ```
 
-A trigger on a task event fires once per event. Turning it on does not touch tasks that were ready before, and a
-restart repeats nothing.
+A trigger on a task event runs once for each event. Turning it on does not affect tasks that were already ready, and a
+restart does not repeat any event.
 
-## The Trigger
+## Trigger Definition
 
 ```yaml .flask/acme/triggers/auto-merge.yaml
 on: task.ready
@@ -49,10 +48,9 @@ display:
   behavior: Starts the merge pipeline for every task that ends ready on these repositories.
 ```
 
-The merge job names the trigger as who asked, `automatic: Merge when ready`, on the pull request and in the
-Dashboard.
+The pull request and the Dashboard show the trigger as the requester of the merge job: `automatic: Merge when ready`.
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Restart">
@@ -63,17 +61,18 @@ Dashboard.
     flask start web-app "Fix the typo in the README's install section"
     ```
   </Step>
-  <Step title="Watch It Land">
-    On [Live](/dashboard/live), the task reaches **Ready**, a merge job starts, and the task leaves the board when its
+  <Step title="Monitor the Merge">
+    On [Live](/dashboard/live), the task reaches **Ready** and a merge job starts. The task leaves the board when its
     pull request is merged.
   </Step>
 </Steps>
 
-## Extend It
+## Extensions
 
-- **Every task on the repository**: the trigger does not look at where a task came from, so name only repositories
-  where every task may merge by itself.
-- **Undo a bad merge**: revert it as any other commit; the task's details show who asked and what was checked.
+- **All tasks of the repository**: the trigger does not check the source of a task. Name only repositories where each
+  task can merge automatically.
+- **Undo a bad merge**: revert it as you revert other commits. The details of the task show who asked and what was
+  checked.
 - **Pause it**: replace the file with `enabled: false` and restart.
 
 ## Related

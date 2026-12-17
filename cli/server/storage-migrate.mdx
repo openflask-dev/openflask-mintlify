@@ -1,14 +1,13 @@
 ---
 title: "npm run flask -- storage-migrate"
 sidebarTitle: "storage-migrate"
-description: "Move an installation to shared storage."
 ---
 
 ```bash
 npm run flask -- storage-migrate
 ```
 
-Copies the job files, each repository's unpushed branches and the web chat's history into the storage named by
-`SERVER_STORAGE`. Stop the services and set `SERVER_STORAGE` first. It can be run again.
+This command copies the job files, the unpushed branches of each repository and the history of the web chat to the
+storage in `SERVER_STORAGE`. First, stop the services and set `SERVER_STORAGE`. You can run the command again.
 
 See [Shared Storage](/config/factory#shared-storage).

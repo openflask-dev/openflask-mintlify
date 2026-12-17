@@ -1,17 +1,16 @@
 ---
 title: "Extend OpenFlask"
-description: "Everything OpenFlask does is configured in plain files: agents, skills, pipelines, triggers, schedules and repositories."
 sidebarTitle: "Overview"
 icon: puzzle-piece
 ---
 
-You don't need any of this to start: OpenFlask runs on its shipped defaults. Change a file when you want agents to
-work differently.
+You do not need to change anything to start, because OpenFlask works with its default files. Change a file when you
+want the agents to work differently.
 
-## Where It Lives
+## Configuration Location
 
-All configuration lives in the `.flask/` folder of the OpenFlask folder on the server. Your company's settings go in
-a folder of their own, your **configuration folder**, named by `SERVER_CONFIG_NAMESPACE`:
+All configuration is in the `.flask/` folder inside the OpenFlask folder on the server. Your company's settings go
+into a separate folder there, called your **configuration folder**, and `SERVER_CONFIG_NAMESPACE` sets its name:
 
 ```text
 openflask/
@@ -25,40 +24,40 @@ openflask/
       agents/  …  repositories/
 ```
 
-**Keep your configuration folder in a repository of your own**, cloned into place, and change it with pull requests like any
-other code:
+**Keep your configuration folder in your own repository.** Clone the repository into this location, and change the
+files with pull requests, as you do for other code:
 
 ```bash
 git clone git@github.com:acme/openflask-config.git .flask/acme
 ```
 
-After changing agents or skills, restart with `npm start`, which rebuilds what they need.
+After you change agents or skills, restart with `npm start`, which rebuilds the images that they need.
 
-<Accordion title="How overriding works, and one folder per instance">
+<Accordion title="Override Rules">
   **One configuration folder per instance.**
 
-  `SERVER_CONFIG_NAMESPACE` names the configuration folder an instance runs over `default/`. With no folder of your own, OpenFlask
-  runs the shipped defaults. With some and none named, it does not start; `SERVER_CONFIG_NAMESPACE=default` runs the shipped
-  files alone.
+  `SERVER_CONFIG_NAMESPACE` selects the configuration folder that an instance uses in addition to `default/`. If you
+  have no folder of your own, OpenFlask uses only the default files. If you have one or more folders but select none,
+  OpenFlask does not start. To use only the default files, set `SERVER_CONFIG_NAMESPACE=default`.
 
   **How yours overrides the defaults.**
 
-  - **`factory.yaml`** is merged setting by setting, and yours wins. One exception: if you list any `models`, your list
-    replaces the shipped one, so agents never use a provider you did not name.
+  - **`factory.yaml`** is merged setting by setting, and yours wins. One exception: if you list `models`, your list
+    replaces the default list. Agents then use only the providers that you name.
   - **`access.yaml`** is read from your configuration folder only. Nothing shipped grants anyone anything.
   - **Every other file** replaces the shipped file of the same name, whole.
   - A file holding just `enabled: false` removes that name.
 
   <Warning>
-    A file that replaces a shipped one replaces it whole. If you copy a shipped agent or pipeline and change one line, you
-    stop receiving changes to that file when you upgrade OpenFlask: compare your copy with the shipped one after each
-    upgrade.
+    Your file replaces the whole default file. So if you copy a default agent or pipeline to change one line, you no
+    longer receive updates to that file when you upgrade OpenFlask. After each upgrade, compare your copy with the
+    default file.
   </Warning>
 </Accordion>
 
 Every file refuses a setting it does not know, and says which.
 
-## The Kinds
+## Configuration Types
 
 <CardGroup cols={2}>
   <Card title="Agents" icon="robot" href="/config/agents">Roles, models, budgets and instructions.</Card>
@@ -68,12 +67,12 @@ Every file refuses a setting it does not know, and says which.
   <Card title="Schedules" icon="calendar" href="/config/schedules">Work on a timetable.</Card>
   <Card title="Repositories" icon="code-branch" href="/config/repositories">What OpenFlask works on, and how to build it.</Card>
   <Card title="Other Settings" icon="gear" href="/config/factory">Models, budgets, the board, defaults and scaling.</Card>
-  <Card title="ACL Configuration" icon="user-lock" href="/config/acl">Who may see, run and merge work, and the access file.</Card>
+  <Card title="Access Control List" icon="user-lock" href="/config/acl">Who may see, run and merge work, and the access file.</Card>
 </CardGroup>
 
-## Check a Change Before It Runs
+## Validate Changes
 
-- Every file refuses a setting it does not know, and the server refuses to start, naming the file and the field.
+- If a file contains an unknown setting, the server does not start, and the error names the file and the field.
 - The Dashboard's [Pipelines](/dashboard/pipelines), [Skills](/dashboard/skills), [Agents](/dashboard/agents) and
   [Repos](/dashboard/repos) panels draw what the files say.
 - `npm run flask -- doctor` checks the whole setup.

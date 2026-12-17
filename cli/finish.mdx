@@ -1,16 +1,15 @@
 ---
 title: "flask finish"
 sidebarTitle: "finish"
-description: "Hand over the rest of work you started. Never starts anything new."
 ---
 
 ```bash
 flask finish <project> "<what is left>" [options]
 ```
 
-The same as [`flask start`](/cli/start), except that it only finishes: with no commits of yours in the clone, it
-refuses instead of starting a new task. In a clone with a [local job](/cli/run), it hands that run to the server,
-which carries it on at its step.
+This command is like [`flask start`](/cli/start), but it only finishes existing work. Without your commits in the
+clone, it stops and starts no task. In a clone with a [local job](/cli/run), it gives the job to the server, which
+continues from the current step.
 
 Takes the same options as `flask start`: `--pipeline`, `--base`, `--issue`, `--in` and `--at`.
 

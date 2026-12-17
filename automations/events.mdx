@@ -1,16 +1,17 @@
 ---
 title: "Event-Based Automation"
-description: "Start the next step by itself when a task becomes ready, a plan is proposed, or a pull request is merged."
 ---
 
-Every task moves through events: a plan is proposed, a task becomes ready, a pull request is merged. A **trigger** can
-start a pipeline on any of them, so longer flows run without a person in between. For example: merge automatically in
-repositories that trust their checks, build plans as soon as they are proposed, or start a follow-up whenever someone
-comments on a pull request. Nothing like this is on until you write it.
+An event-based automation starts a pipeline when something happens to a task. You write it as a **trigger**.
 
-## Set It Up
+## Problem
 
-An administrator adds one file per automation to your company's triggers.
+Some steps always follow other steps. For example, you merge each ready pull request in a repository where you trust the
+checks, or you build each plan without a wait. A trigger does the next step without a person.
+
+## How to Use It
+
+An administrator adds one file for each automation.
 
 <Tabs>
   <Tab title="Merge When Ready">
@@ -42,24 +43,28 @@ An administrator adds one file per automation to your company's triggers.
 
 {/* Screenshot: the Pipelines panel showing the "Merge when ready" trigger drawn from task.ready to the merge pipeline. */}
 
-## Events You Can Use
+## How It Works
 
-| `on` | Fires when |
+OpenFlask watches the events of tasks. When an event occurs, it starts the pipeline that the trigger names.
+
+| `on` | Occurs When |
 |---|---|
-| `task.ready` | A task became ready to merge |
-| `task.plan-proposed` | A plan is waiting for a go-ahead |
-| `task.needs-person` | A task ended taken over or blocked |
-| `task.done` | A task was merged |
-| `task.closed` | A task's pull request was closed without merging |
-| `pr.merged`, `pr.closed` | The task's pull request was merged or closed, by anyone |
-| `pr.review-commented` | A person commented on the task's pull request |
+| `task.ready` | A task is ready to merge |
+| `task.plan-proposed` | A plan waits for approval |
+| `task.needs-person` | A task ends as taken over or blocked |
+| `task.done` | A task is merged |
+| `task.closed` | The pull request of a task is closed without a merge |
+| `pr.merged`, `pr.closed` | A person or OpenFlask merges or closes the pull request |
+| `pr.review-commented` | A person comments on the pull request |
 
-<Accordion title="Why it is safe">
-  - **Off unless written.** Only comments, CI fixes and issue intake ship turned on.
-  - **Only new changes.** Turning a trigger on does not act on every task that is already ready, and a restart repeats
-    nothing.
-  - **Once per event**, and a trigger that merges must name its repositories.
-  - **It signs its work.** The job names the trigger as who asked: `automatic: Merge when ready`.
-</Accordion>
+## Result
 
-Every trigger option is in [Triggers](/config/triggers).
+Each event starts one job. The job shows the trigger as the requester, such as `automatic: Merge when ready`.
+
+## More Information
+
+- A trigger is off until you write it. Only comments, CI fixes and issue intake are on by default.
+- A new trigger acts only on new events. It does not act on tasks that are already ready, and a restart does not repeat
+  events.
+- A trigger runs one time for each event. A trigger that merges must name its repositories.
+- All trigger options are in [Triggers](/config/triggers).

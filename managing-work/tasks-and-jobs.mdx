@@ -1,13 +1,13 @@
 ---
 title: "Tasks and Jobs"
-description: "A task is one change to one repository. A job is one run of a pipeline on it. Everything you do in OpenFlask starts with a task."
 ---
 
-Everything in OpenFlask starts with a **task**: a request to change one repository, such as *add a health endpoint* or
-*fix issue #412*. A task has one branch and one pull request.
+A **task** is a request to change one repository. Examples are *add a health endpoint* or *fix issue #412*. A task has
+one branch and one pull request.
 
-A **job** is one execution of a pipeline to accomplish a task. The first job builds it. [Follow-ups](/use-cases/review),
-merges and CI fixes are more jobs on the same branch and pull request. Each job has its own budget and record.
+A **job** is one execution of a workflow for a task. The first job writes the code. A [follow-up](/use-cases/review), a
+merge or a fix for a failed check is one more job. All jobs of a task use the same branch and pull request. Each job has
+its own budget and its own record.
 
 ```mermaid
 flowchart LR
@@ -18,20 +18,17 @@ flowchart LR
 
 ## Ids
 
-| Id | Names | Example |
+| Id | Identifies | Example |
 |---|---|---|
-| `task-…` | A task. Its branch is `flask/<task id>-<what it does>` | `tas-3f9a01bc`, on `flask/tas-3f9a01bc-add-dark-mode` |
-| `job-…` | A job. Commands that take `<job>`, such as `flask status`, take this one | `job-77d2e410` |
+| `tas-…` | A task. Its branch is `flask/<task id>-<short description>` | `tas-3f9a01bc`, on branch `flask/tas-3f9a01bc-add-dark-mode` |
+| `job-…` | A job. Use it in commands that take `<job>`, such as `flask status` | `job-77d2e410` |
 
-Any job id of a task stands for the task's latest job.
+You can use the id of any job of a task to refer to the latest job of that task.
 
 ## Next Steps
 
 <CardGroup cols={2}>
-  <Card title="Pipelines" icon="diagram-project" href="/managing-work/pipelines">
-    How a job is done: which agent builds, what is checked, who reviews.
-  </Card>
-  <Card title="Perform a Coding Task" icon="wand-magic-sparkles" href="/use-cases/task">
-    Ask for your first task.
+  <Card title="Agents and Pipelines" icon="diagram-project" href="/managing-work/pipelines">
+    Learn who does the work, and in which steps.
   </Card>
 </CardGroup>

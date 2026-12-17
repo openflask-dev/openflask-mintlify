@@ -1,11 +1,10 @@
 ---
 title: "Take Back a Waiting Start"
 api: "POST /jobs/scheduled/{id}/cancel"
-description: "Remove a job from the Queue before it starts."
 ---
 
-The person who asked for it, or an administrator, may. Too late once it has started: [cancel the job](/api/cancel-job)
-then.
+This request removes a waiting start. Only the person who asked for it or an administrator can use it. After the job
+starts, [cancel the job](/api/cancel-job).
 
 <ParamField path="id" type="string" required>The id from [`GET /jobs/queue`](/api/queue).</ParamField>
 

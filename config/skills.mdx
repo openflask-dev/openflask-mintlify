@@ -1,12 +1,15 @@
 ---
 title: "Skills"
-description: "Instructions your agents follow, from git at a pinned commit, or written by your team."
 icon: book
 ---
 
-## A Skill Package
+A skill is a set of instructions that your agents follow. It either comes from a git repository at a fixed commit or
+is written by your team.
 
-One YAML file per source: a repository, a pinned commit, and the folders under its `skills/` tree to install.
+## Skill Packages
+
+Each source is one YAML file. It names a repository, a fixed commit, and the folders under its `skills/` tree to
+install.
 
 ```yaml .flask/default/skills/engineering.yaml
 repo: owner/repository
@@ -14,27 +17,26 @@ ref: 5863806dd4e15c63174bee4e7515a4256792ecfa    # a full commit sha
 paths: [engineering, productivity]
 ```
 
-`ref` must be a full commit sha, not a branch or a tag, so every agent works from the same version until you change
-it. Every folder under those paths that holds a `SKILL.md` is one skill.
+`ref` must be a full commit sha rather than a branch or a tag. All agents then use the same version until you change
+it. Every folder under those paths that contains a `SKILL.md` is one skill.
 
-## A Skill of Your Own
+## Custom Skills
 
-A folder with a `SKILL.md` in your namespace, for example `.flask/acme/skills/house-style/SKILL.md`. The folder's name
-is the skill's id; `name` and `description` in its frontmatter are what the Dashboard shows. It replaces a downloaded
-skill of the same id.
+To write your own skill, create a folder with a `SKILL.md` in your namespace, for example
+`.flask/acme/skills/house-style/SKILL.md`. The folder name is the id of the skill, and the Dashboard shows the `name`
+and `description` from the frontmatter. Your skill replaces a downloaded skill with the same id.
 
-## How Skills Reach Agents and the Dashboard
+## Skill Distribution
 
-- Skills are fetched into the sandbox image when it is built, so agents get them from the image.
-- For the Dashboard, OpenFlask fetches each pinned version it has not seen when it starts, and keeps the list in its
-  storage. That first start needs access to GitHub.
+- The build of the sandbox image downloads the skills, so agents get them from the image.
+- For the Dashboard, OpenFlask downloads each new fixed version when it starts, and keeps the list in its storage.
+  This first start needs access to GitHub.
 
-## Give a Skill to an Agent
+## Assign a Skill to an Agent
 
-Name it in the agent's wrapper: `skills: [house-style, tdd]`. OpenFlask does not start if an agent names a skill that
-is not installed.
+Name the skill in the wrapper of the agent: `skills: [house-style, tdd]`. OpenFlask does not start if an agent names a
+skill that is not installed.
 
 <Note>
-  Skills are fetched into the sandbox image when it is built. After changing a source or a skill, rebuild the image
-  and restart.
+  After you change a source or a skill, build the sandbox image again and restart.
 </Note>

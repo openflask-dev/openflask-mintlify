@@ -1,14 +1,13 @@
 ---
 title: "Build a Custom Sandbox Image"
-description: "Give agents and the code check the tools a repository needs, such as another language's toolchain, with a sandbox image built on another base."
 icon: box
 ---
 
-Agents and the code check run in containers made from the sandbox image, `factory-sandbox:dev`, built on Node.js 22.
-For a repository in another language, or one that needs a tool the image lacks, build an image on another base and
-point the repository at it.
+Agents and code checks run in containers created from the sandbox image, `factory-sandbox:dev`, which is based on
+Node.js 22. If a repository uses another language or needs a tool that this image lacks, build an image on another
+base. This recipe shows how, and how to point the repository at it.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -18,10 +17,9 @@ point the repository at it.
 
 ## How It Works
 
-The sandbox image's Dockerfile takes its base image as a build argument, `BASE`. On top of a Debian-based image, it
-installs what agents need: git, common command-line tools, the coding agent and the skills. A repository names
-the image its agents work in, `sandboxImage`, and the image its code check runs in, `gateImage`, which defaults to the
-same.
+The Dockerfile of the sandbox image takes its base image from the build argument `BASE`. On top of a Debian-based
+image, it installs git, common command-line tools, the coding agent and the skills. A repository names the image for
+its agents in `sandboxImage` and the image for its code check in `gateImage`. By default, both are the same image.
 
 | Image | Used For |
 |---|---|
@@ -36,21 +34,21 @@ From the `openflask` folder:
 docker build -f src/sandbox/Dockerfile -t factory-sandbox-python:dev --build-arg BASE=python:3.12-slim-bookworm .
 ```
 
-OpenFlask ships the same pattern for Rust:
+OpenFlask includes the same method for Rust:
 
 ```bash
 docker build -f src/sandbox/Dockerfile -t factory-sandbox-rust:dev --build-arg BASE=rust:slim-bookworm .
 ```
 
-If your configuration folder has agents or skills of its own, OpenFlask runs a `factory-sandbox…:dev` image as your
-folder's build of it, such as `factory-sandbox-python:dev-acme`. Build that one too:
+If your configuration folder has its own agents or skills, OpenFlask uses a version of the image that is built for
+that folder, such as `factory-sandbox-python:dev-acme`. Build that one too:
 
 ```bash
 docker build -f src/sandbox/Dockerfile -t factory-sandbox-python:dev-acme \
   --build-arg BASE=python:3.12-slim-bookworm --build-arg NAMESPACE=acme .
 ```
 
-## Use It in a Repository
+## Repository Configuration
 
 ```yaml .flask/acme/repositories/data-pipeline.yaml
 id: data-pipeline
@@ -63,10 +61,11 @@ environment:
   env: { PYTHONDONTWRITEBYTECODE: "1" }
 ```
 
-A repository with a `setup` command also gets a prebuilt image: your image with the checkout and setup done, rebuilt
-every 15 minutes when the base branch, the setup command or the image changed. Jobs start from it, so `setup` is quick.
+A repository with a `setup` command also gets a prebuilt image, which is your image with the checkout and setup
+already done. Every 15 minutes, OpenFlask rebuilds it if the base branch, the setup command or your image changed.
+Because jobs start from this image, `setup` runs quickly.
 
-## Use It for Every Repository in a Language
+## Language Defaults
 
 Repositories found by scanning a GitHub organization get settings by their language:
 
@@ -77,7 +76,7 @@ repoDefaults:
     sandboxImage: factory-sandbox-python:dev
 ```
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Build the Image and Restart">
@@ -93,12 +92,13 @@ repoDefaults:
   </Step>
 </Steps>
 
-`npm start` rebuilds only the shipped image. After upgrading OpenFlask, rebuild your own images with the same commands.
+`npm start` builds only the default image again. After you upgrade OpenFlask, build your own images again with the
+same commands.
 
-## Extend It
+## Extensions
 
-- **A tool on top of the default image**: build a base image of your own, `FROM node:22-bookworm-slim` with the tool
-  installed, then pass it as `BASE` and name the result in `sandboxImage`.
+- **A tool on top of the default image**: build your own base image, `FROM node:22-bookworm-slim` with the tool. Pass
+  it as `BASE` and set the result in `sandboxImage`.
 - **Hosts the tests call**: add them to the repository's `egress`. See [Sandboxes](/features/sandboxes).
 
 ## Related

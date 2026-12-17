@@ -1,7 +1,6 @@
 ---
 title: "flask standards"
 sidebarTitle: "standards"
-description: "The pipelines, roles and checks kept on this machine for local jobs."
 ---
 
 ```bash
@@ -9,8 +8,8 @@ flask standards
 flask standards refresh
 ```
 
-Without `refresh`, shows the copy kept on this machine, fetching it if there is none. `refresh` fetches the latest
-from the server.
+Without `refresh`, this command shows the copy on this computer, and downloads it if there is none. `refresh`
+downloads the latest version from the server.
 
 ```text
 fetched 12/11/2026, 3:18:05 PM from http://127.0.0.1:4141 (version …)
@@ -20,4 +19,4 @@ roles: builder, reviewer, planner, triage, handoff
 repositories: web-app, billing
 ```
 
-After a refresh, run [`flask setup`](/cli/setup) to bring your agent's subagents up to date with the roles.
+After a refresh, run [`flask setup`](/cli/setup) to update the subagents of your agent.

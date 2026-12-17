@@ -1,13 +1,13 @@
 ---
 title: "Start Tasks From GitHub Actions"
-description: "Call the REST API from a workflow: start a task when a release is published, wait for it, and print its pull request."
 icon: github
 ---
 
-Any CI system can start work through the REST API with a personal access token. This recipe uses GitHub Actions: when
-a release is published, a task updates the changelog, and the workflow waits for it and prints the pull request.
+Any CI system can start work through the REST API with a personal access token. This recipe uses GitHub Actions as the
+example: when you publish a release, a task updates the changelog. The workflow waits for the task and prints the pull
+request.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -31,7 +31,7 @@ sequenceDiagram
   API-->>GH: status, prUrl, costUsd
 ```
 
-The token acts as the person who created it, with their role on the repository. The work goes through the same
+The token acts as the person who created it, with that person's role on the repository. The work goes through the same
 checks and review as any other task.
 
 ## Set Up the Secrets
@@ -47,14 +47,14 @@ checks and review as any other task.
   </Step>
 </Steps>
 
-The runner must reach your backend's address, so on a team setup use the address your administrator gave you.
+The runner must reach the address of your backend. For a team setup, use the address from your administrator.
 
 <Tip>
   These examples use the Cloud Backend on your machine, `http://127.0.0.1:4141`. When you work with your organization's
   setup, change the address to the one your administrator gave you.
 </Tip>
 
-## The Workflow
+## Workflow File
 
 ```yaml .github/workflows/changelog.yml
 name: Changelog
@@ -89,19 +89,19 @@ jobs:
             | jq -r '"\(.status): \(.prUrl // "no pull request")  ($\(.costUsd))"'
 ```
 
-## Run It
+## Run the Recipe
 
 Publish a release. The workflow's log shows the job id, then the outcome and the pull request. The task also appears
-on [Live](/dashboard/live), with the token's owner as who asked.
+on [Live](/dashboard/live), with the owner of the token as the requester.
 
-## Extend It
+## Extensions
 
-- **Don't wait**: drop the loop, and the workflow ends as soon as the task starts. The pull request arrives anyway.
+- **Do not wait**: remove the loop. The workflow then ends when the task starts, and you still get the pull request.
 - **Start later**: add `"startIn": "2h"` to the body to start outside working hours. See
   [Start a Job](/api/start-job).
 - **Another pipeline**: add `"pipeline": "plan"` or the id of a [request](/config/triggers#requests) of your own.
-- **The CLI Client instead of curl**: with `OPENFLASK_URL` and `OPENFLASK_TOKEN` set, `flask start web-app "..." --fresh`
-  works in CI. See [Login to Backend](/client/login#sign-in-without-a-browser).
+- **The CLI Client and not curl**: set `OPENFLASK_URL` and `OPENFLASK_TOKEN`. Then `flask start web-app "..." --fresh`
+  works in CI. See [Sign In to the Backend](/client/login#sign-in-without-a-browser).
 
 ## Related
 

@@ -1,19 +1,19 @@
 ---
 title: "Prompting Best Practices"
-description: "Write tasks that agents get right the first time: concrete, self-contained, scoped to one change, and checkable."
 icon: lightbulb
 ---
 
-The agents that work on a task never see your screen, your conversation or your folder. They see the task you wrote,
-the repository as it is pushed, and the team's skills. A clear task is the biggest single thing you control.
+The agents that work on a task never see your screen, your conversation or your folder. They see only the task that
+you wrote, the repository as it was pushed and your team's skills. Writing a clear task is the most important thing
+that you control.
 
 ## Characteristics of Good Tasks
 
 Good tasks are:
 
 - **Concrete**: say what should change, or what error should go away.
-- **Self-contained**: the task makes sense without your earlier conversation, because the agent reads only the task.
-- **Checkable**: say how to know it is done, such as a test that should pass or a response the endpoint should give.
+- **Complete**: the task is clear without your earlier conversation, because the agent reads only the task.
+- **Checkable**: say how to know that it is done, such as a test that must pass or a response of the endpoint.
 - **Located**: name the repository, and the files or modules, if you know them.
 - **Scoped to one change**: one task is one branch and one pull request in one repository.
 
@@ -34,9 +34,9 @@ On web-app, validate the email field in the registration form before it is sent.
 field. Don't change the API.
 ```
 
-### Tasks That Go Wrong
+### Poor Tasks
 
-- *"Make the code better."* Too vague: nothing says what better means or how to check it.
+- *"Make the code better."* Too unclear: it does not say what better means or how to check it.
 - *"Rewrite the backend in another framework."* Too large for one task. Ask for a plan, or split it.
 - *"There's a bug in sign-in somewhere, find it."* No steps, no error and no place to start.
 - *"Do what we discussed."* The agent never saw the discussion.
@@ -45,20 +45,20 @@ field. Don't change the API.
 
 - **Paste the error.** Include the message, the stack trace or the failing test's output.
 - **Say it is a bug.** Choose the `bugfix` pipeline, or tell the chat *"this is a bug"*. The agent reproduces it first,
-  then fixes it with a test. See [When It's a Bug Report](/use-cases/task#when-its-a-bug-report).
-- **Say what not to touch.** Name files, APIs or behaviour that must stay as they are. For tests that must never
-  change, ask your administrator to protect their paths. See [Code Checks](/features/code-checks).
-- **Ask for a plan when it is big or vague.** The `plan` pipeline proposes an approach and waits for your go-ahead.
-  See [Ask for a Plan](/use-cases/plan-first).
+  then fixes it with a test. See [Fix a Bug](/use-cases/bugfix).
+- **Say what must not change.** Name the files, APIs or behaviour. For tests that must not change, ask your
+  administrator to protect their paths. See [Code Checks](/features/code-checks).
+- **Ask for a plan if the task is large or unclear.** The `plan` pipeline proposes an approach and waits for your
+  approval. See [Ask for a Plan](/use-cases/plan-first).
 - **Split large features.** Write a parent issue with sub-issues and let a
   [workstream](/use-cases/complex-work) build them into one pull request.
 - **Follow up instead of starting over.** For a small change to work in progress, send a follow-up on the same branch
   and pull request. See [Review and Iterate](/use-cases/review).
-- **Put lasting rules in a skill.** If you find yourself writing the same instruction in every task, such as how your
-  team names things, it belongs in a [skill](/config/skills), so every agent follows it.
+- **Put permanent rules in a skill.** Put an instruction that you write in each task, such as a naming rule, in a
+  [skill](/config/skills). All agents then follow it.
 
-## In Your Coding Agent
+## Tasks From Your Coding Agent
 
-When you ask your own agent to send work to OpenFlask, it writes the task for you. Give it what it needs: the goal,
-how to check it, and anything it must not touch. Ask it to show you the task before it sends it, if you want to
-review the wording. See [Delegate to the Backend](/client/delegate).
+When you ask your own agent to send work to OpenFlask, the agent writes the task for you. Give it what it needs: the
+goal, how to check the result and anything that must not change. If you want to review the wording, ask the agent to
+show you the task before it sends it. See [Delegate to the Backend](/client/delegate).

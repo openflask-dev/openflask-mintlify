@@ -1,13 +1,12 @@
 ---
 title: "Delegate to the Backend"
-description: "Send a new task, the rest of what you started, or your own branch to the Cloud Backend, from your terminal or your coding agent."
 icon: paper-plane
 ---
 
-Use the CLI Client to hand work to the Cloud Backend. The work runs there while you do something else, through the
-team's checks and review, and comes back as a pull request.
+With the CLI Client, you can give work to the Cloud Backend. The work runs there, with your team's checks and review,
+while you do something else, and it comes back as a pull request.
 
-## Choose What to Send
+## Select the Target
 
 | You Want To | From Your Coding Agent | From Your Terminal |
 |---|---|---|
@@ -17,11 +16,12 @@ team's checks and review, and comes back as a pull request.
 | Build a parent issue's sub-issues | Use the terminal | [`flask stream`](/cli/stream) |
 | Start a task later | *"Send this to OpenFlask at 4pm."* | `flask start ... --in 15m` or `--at 16:00` |
 
-Run your agent, or the command, in your clone of the repository, so it knows which one you mean. Elsewhere, name the
-repository, such as *"in scratch"* for the practice repository, and add `--fresh` to `flask start`.
+Run your agent or the command in your clone of the repository, so that it knows which repository you mean. From any
+other folder, name the repository, for example *"in scratch"* for the practice repository, and add `--fresh` to
+`flask start`.
 
-*"Send"* means to the backend. *"Here"* or *"locally"* means a [local job](/client/local-jobs) on your machine. If it
-is not clear, your agent asks once.
+*"Send"* means the backend. *"Here"* or *"locally"* means a [local job](/client/local-jobs) on your computer. If this
+is not clear, your agent asks one time.
 
 ## Start a New Task
 
@@ -41,7 +41,7 @@ flask start web-app "Add a health endpoint that returns 200 when the database an
 Add `--pipeline plan` to ask for a plan first, or `--pipeline bugfix` for a reported bug. See
 [Prompting Best Practices](/client/prompting) to write the task.
 
-## Hand Over What You Started
+## Transfer Started Work
 
 Commit what you have, then say what is left:
 
@@ -50,10 +50,10 @@ git commit -am "Parser for the new format"
 flask finish web-app "Add tests for the parser and update the README"
 ```
 
-`flask finish` only finishes: with no commits of yours, it refuses instead of starting a new task. In a clone with a
-local job, it hands that job to the backend, which carries it on at its step.
+`flask finish` only finishes work that exists: if you have no commits of your own, it refuses instead of starting a
+new task. In a clone with a local job, it hands that job to the backend, which continues from the current step.
 
-## Have Your Branch Checked
+## Verify a Branch
 
 Push your branch, then:
 
@@ -61,12 +61,13 @@ Push your branch, then:
 flask verify web-app rate-limits "Adds rate limiting to the public API"
 ```
 
-The checks and an independent review run on your branch. Passing opens a pull request from it; otherwise the findings
-come back to you. After fixing and pushing, `flask retry` checks it again. See [Verify Your Work](/use-cases/verify).
+OpenFlask runs the checks and an independent review on your branch. If the branch passes, it opens a pull request from
+the branch; if not, you receive the findings. After you fix and push the code, `flask retry` checks it again. See
+[Verify Your Work](/use-cases/verify).
 
-## What Happens Next
+## Next Actions
 
-Every way prints, or your agent tells you, the job id, such as `job-77d2e410`. Follow it and bring the work back as in
+The command prints the job id, such as `job-77d2e410`, or your agent tells you. Follow the job and get the work as in
 [Pull From the Backend](/client/pull), or watch it on the [Live](/dashboard/live) board.
 
-For the whole story, with the web chat and issues too, see [Delegate Your Work](/use-cases/delegate).
+For all methods, including the web chat and issues, see [Delegate Your Work](/use-cases/delegate).

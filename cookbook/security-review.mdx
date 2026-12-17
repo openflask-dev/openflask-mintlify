@@ -1,13 +1,12 @@
 ---
 title: "Add a Security Review Step"
-description: "Add a new agent role that reviews every change for security only, wire it into the pipeline after the normal review, and show it on the board."
 icon: shield-halved
 ---
 
-Add a second, independent review to every task: a security reviewer with its own instructions, its own model and its
-own budget, that runs after the normal review approves. A change reaches **Ready** only when both reviewers approve.
+This recipe adds a second, independent review to every task. A security reviewer with its own instructions, model and
+budget runs after the normal review approves. A change reaches **Ready** only when both reviewers approve it.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -16,7 +15,7 @@ own budget, that runs after the normal review approves. A change reaches **Ready
 | `pipelines/standard.yaml` | Your copy of the standard pipeline, with a `security-review` step |
 | `factory.yaml` | The board, with the new step in the Review column |
 
-All four go in your [configuration folder](/config/overview#where-it-lives), here `.flask/acme/`.
+Put all four files in your [configuration folder](/config/overview#configuration-location), here `.flask/acme/`.
 
 ## How It Works
 
@@ -31,10 +30,10 @@ flowchart LR
   sec -->|approve| ready([Ready])
 ```
 
-A role is defined by its agent files, so adding `security.yaml` with `prototype: security` creates a new role. The
-worker starts a queue for it, with its own concurrency limit.
+An agent role is defined by its agent files, so adding `security.yaml` with `prototype: security` creates a new role.
+The worker starts a queue for that role, with its own limit on concurrent agents.
 
-## The Agent
+## Agent Definition
 
 ```yaml .flask/acme/agents/security.yaml
 prototype: security                # the role's name, and its instructions' file name
@@ -74,9 +73,9 @@ Report "approve" when you find nothing that should block the change. Otherwise r
 problem: the file and line, what an attacker could do, and the fix.
 ```
 
-## The Pipeline
+## Pipeline Definition
 
-Copy the shipped pipeline, then add the step and change two transitions:
+Copy the default pipeline. Then add the step and change two transitions:
 
 ```bash
 cp .flask/default/pipelines/standard.yaml .flask/acme/pipelines/standard.yaml
@@ -103,13 +102,13 @@ transitions:
   - { from: security-review, on: changes, to: build, max: 1, exhausted: handoff, label: security findings }
 ```
 
-Your `standard.yaml` replaces the shipped one whole, so every task gets the security review. To offer it only on
-request, name the file `secure.yaml` instead and add `secure` to the `choices` of the triggers that should offer it.
-See [Triggers](/config/triggers#which-pipelines-can-be-asked-for).
+Your `standard.yaml` replaces the full default file, so each task gets the security review. To use the review only on
+request, name the file `secure.yaml`. Then add `secure` to the `choices` of the triggers that must offer it. See
+[Triggers](/config/triggers#requestable-pipelines).
 
-## The Board
+## Board Columns
 
-A step in no column gets a column of its own. To show it in the Review column, write the board in your settings:
+A step that is in no column gets its own column. To show it in the Review column, write the board in your settings:
 
 ```yaml .flask/acme/factory.yaml
 board:
@@ -122,32 +121,32 @@ board:
     - { label: History, outcomes: [done, unchanged, failed, rejected, cancelled, stopped], pr: [merged, closed], show: false }
 ```
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Restart">
-    Run `npm start`. Instructions are built into the agents' image, so it builds an image for your configuration
-    folder, `factory-sandbox:dev-acme`, the first time.
+    Run `npm start`. Agent instructions are built into the agent image, so the first time, this command builds an
+    image for your configuration folder, `factory-sandbox:dev-acme`.
   </Step>
   <Step title="Check the Pipeline">
     Open [Pipelines](/dashboard/pipelines): the new step sits between Review and Ready. [Agents](/dashboard/agents)
     lists the Security role with its limits.
   </Step>
-  <Step title="Try It">
+  <Step title="Test the Pipeline">
     ```bash
     flask start web-app "Add a search endpoint that filters products by name"
     ```
-    The task's details show the security review as its own step, with its findings and cost.
+    The details of the task show the security review as a separate step, with its findings and cost.
   </Step>
 </Steps>
 
-## Extend It
+## Extensions
 
-- **Another model**: set a different `model` in `security.yaml`, so the second review is not the same model again.
-  See [Mix Models Across Steps](/cookbook/mix-models).
+- **Another model**: set another `model` in `security.yaml`, so the two reviews use different models. See
+  [Mix Models Across Steps](/cookbook/mix-models).
 - **Your own rules**: put your company's security standards in a [skill](/cookbook/team-skill) and add it to `skills`.
-- **Only where it matters**: keep the shipped `standard` and run `secure` with a label, such as `flask:secure` on an
-  issue.
+- **Only where it is necessary**: keep the default `standard` pipeline and run `secure` with a label, such as
+  `flask:secure` on an issue.
 
 ## Related
 

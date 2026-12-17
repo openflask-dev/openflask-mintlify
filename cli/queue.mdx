@@ -1,19 +1,18 @@
 ---
 title: "flask queue"
 sidebarTitle: "queue"
-description: "Starts waiting for their time."
 ---
 
 ```bash
 flask queue
 ```
 
-One line per [start asked for later](/automations/one-time): its id, when it starts, its repository and title. A start
-that could not begin says so, with the reason.
+This command prints one line for each [later start](/automations/one-time): its id, start time, repository and title.
+For a start that failed, it shows the reason.
 
 ```text
 job-9e04b7c2  12/11/2026, 4:00:00 PM  web-app            Update the changelog
 ```
 
-The id is also the job id it will have. Move one with [`flask reschedule`](/cli/reschedule), take one back with
-[`flask unschedule`](/cli/unschedule).
+The id is also the future job id. To change a start time, use [`flask reschedule`](/cli/reschedule). To remove a
+start, use [`flask unschedule`](/cli/unschedule).

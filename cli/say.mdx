@@ -1,14 +1,13 @@
 ---
 title: "flask say"
 sidebarTitle: "say"
-description: "Send a message to the agent working on a job."
 ---
 
 ```bash
 flask say <job> "<message>"
 ```
 
-The agent gets it while it works, without stopping. Review steps take no messages.
+The agent gets the message while it works and does not stop. Review steps do not accept messages.
 
 ```bash
 flask say job-77d2e410 "Use the existing retry helper in src/net/retry.ts"
@@ -18,5 +17,6 @@ flask say job-77d2e410 "Use the existing retry helper in src/net/retry.ts"
 the "build" agent has your message
 ```
 
-If the agent is between steps, it says the message reaches that agent at its next step, if it takes one. Sending messages
-needs the `steer` permission of the `cli` trigger. See [Follow Along and Send a Message](/use-cases/review#look-over-its-shoulder).
+If the agent is between steps, the command tells you that the message goes to its next step, if there is one. To send
+messages, the `cli` trigger needs the `steer` permission. See
+[Follow Along and Send a Message](/use-cases/review#watch-an-agent-and-send-it-messages).

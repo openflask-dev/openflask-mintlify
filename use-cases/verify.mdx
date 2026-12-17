@@ -1,20 +1,13 @@
 ---
 title: "Verify Your Work"
-description: "Get your own branch checked and reviewed to the same standard as an agent's work, before a colleague spends time on it."
 ---
 
-You wrote the change yourself, by hand or with your own agent. Before you ask a colleague for their time, hold it to the
-same bar an agent's work must pass. Verify runs the team's checks and an independent review on your pushed branch.
-Nothing is built and nothing is committed: it only judges your work. If it passes, a pull request is opened from your
-branch.
+This page shows how to get your own branch checked and reviewed by OpenFlask.
 
-```mermaid
-flowchart LR
-  push["You push your branch"] --> v["Verify: checks and independent review"]
-  v -->|pass| pr(["Pull request from your branch"])
-  v -->|findings| you["Findings for you: fix, push, retry"]
-  you --> v
-```
+## Problem
+
+You wrote a change by hand or with your own agent. Before a colleague reviews it, you want to find the problems. Verify
+applies the same checks and review to your branch as to the work of an agent.
 
 ## How to Use It
 
@@ -24,10 +17,10 @@ flowchart LR
     git push origin my-branch
     flask verify web-app my-branch "Adds rate limiting to the public API"
     ```
-    Add `--issue` to link an issue, and `--base` if it targets another branch.
+    Add `--issue` to link an issue. Add `--base` if the branch targets another branch.
   </Tab>
   <Tab title="Your Coding Agent">
-    In your clone, with the work committed:
+    Commit your work in your clone. Then ask:
 
     ```text
     Have OpenFlask verify this branch: it adds rate limiting to the public API.
@@ -36,21 +29,34 @@ flowchart LR
   </Tab>
 </Tabs>
 
-<Tip>
-  Say what the branch is meant to do: the reviewer judges the diff against it.
-</Tip>
+Describe what the branch must do. The reviewer compares the change with your description.
+
+## How It Works
+
+```mermaid
+flowchart LR
+  push["You push your branch"] --> v["Verify: checks and independent review"]
+  v -->|pass| pr(["Pull request from your branch"])
+  v -->|findings| you["Findings for you: fix, push, retry"]
+  you --> v
+```
+
+OpenFlask runs the checks of your team and an independent review on the pushed branch. It does not write code and does
+not commit.
 
 {/* Screenshot: a verify job's panel: the branch check passed, the review approved with one minor finding, and the
 pull request opened from the person's branch. */}
 
-## How It Ends
+## Result
 
-| Result | What it means | What to do |
+| Result | Meaning | What to Do |
 |---|---|---|
-| **Checked** | Checks passed and the reviewer approved. A pull request is open from your branch. The Dashboard shows it as **Taken over**: the branch is yours again | Get it reviewed and merged as usual |
-| **Needs approval** | Only a protected path changed. The pull request says a person must approve it | Ask whoever owns that path |
-| **Findings for you** | Checks failed or the reviewer asked for changes | Fix, push, and run `flask retry <job>` |
-| **Rejected** | The diff contains something that looks like a secret | Remove it from the branch's history |
+| **Checked** | The checks passed and the reviewer approved. A pull request from your branch is open. The Dashboard shows **Taken over**, because the branch is yours again | Get the usual review and merge it |
+| **Needs approval** | Only a protected path changed. The pull request says that a person must approve it | Ask the owner of that path |
+| **Findings for you** | A check failed or the reviewer asked for changes | Correct the code, push, and run `flask retry <job>` |
+| **Rejected** | The change contains text that looks like a secret | Remove it from the history of the branch |
 
-The branch stays yours throughout. OpenFlask never pushes to it, and
-[CI fixes](/use-cases/codebase#red-checks-get-fixed-for-you) leave it alone.
+## More Information
+
+The branch stays yours. OpenFlask does not push to it, and
+[automatic fixes](/use-cases/codebase#automatic-fixes-for-failed-checks) do not change it.

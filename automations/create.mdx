@@ -1,80 +1,87 @@
 ---
 title: "Create an Automation"
-description: "Set up each kind of automation: a one-time start from any tool, a recurring schedule file, or an event-based trigger file."
 ---
 
-Choose the kind of automation, then create it. One-time automations are created by anyone who may start work, from
-the tools they already use. Recurring and event-based automations are files in your
-[configuration folder](/config/overview#where-it-lives), written by an administrator.
+This page shows how to set up each type of automation. To decide which type you need, see the
+[Automations Overview](/automations/overview).
+
+## How to Use It
+
+A person who can start work creates a one-time automation. An administrator creates the other types as files in the
+[configuration folder](/config/overview#configuration-location).
 
 <Tabs>
   <Tab title="One-Time">
-    Ask for a task now and have it start later. Every way of starting work can do it:
+    Ask for a task and set a later start time.
 
-    | From | How |
+    | Tool | How |
     |---|---|
-    | The terminal | `flask start web-app "Update the changelog" --in 15m`, or `--at 16:00` |
-    | Your coding agent or the chat | *"Send this to OpenFlask at 4pm: update the changelog."* |
-    | The Dashboard | `Queue`, then `Start later`: the repository, the task, and when |
-    | The REST API | `POST /v1/jobs` with `startIn` or `startAt`. See [Start a Job](/api/start-job) |
+    | Terminal | `flask start web-app "Update the changelog" --in 15m`, or `--at 16:00` |
+    | Coding agent or chat | *"Send this to OpenFlask at 4pm: update the changelog."* |
+    | Dashboard | Open `Queue`, then `Start later`. Set the repository, the task and the time |
+    | REST API | `POST /v1/jobs` with `startIn` or `startAt`. See [Start a Job](/api/start-job) |
 
-    It waits in the [Queue](/dashboard/queue) until its time. See [One-Time Automation](/automations/one-time).
+    The task waits in the [Queue](/dashboard/queue) until its time. See [One-Time Automation](/automations/one-time).
   </Tab>
   <Tab title="Recurring">
-    Add one file per schedule:
+    1. Add one file for each schedule:
 
-    ```yaml .flask/acme/schedules/dependency-update.yaml
-    name: Weekday dependency update
-    schedule: "0 3 * * 1-5"          # every weekday at 03:00
-    timezone: Europe/Warsaw
-    projects: [web-app, api]
-    pipeline: maintenance            # may end with nothing to change
-    prompt: Update dependencies to the latest compatible versions and fix what breaks.
-    owner: you@acme.com
-    budgetUsd: 3                     # per run and repository
-    monthlyBudgetUsd: 40             # all its runs this month
-    ```
+       ```yaml .flask/acme/schedules/dependency-update.yaml
+       name: Weekday dependency update
+       schedule: "0 3 * * 1-5"          # every weekday at 03:00
+       timezone: Europe/Warsaw
+       projects: [web-app, api]
+       pipeline: maintenance            # may end with nothing to change
+       prompt: Update dependencies to the latest compatible versions and fix what breaks.
+       owner: you@acme.com
+       budgetUsd: 3                     # per run and repository
+       monthlyBudgetUsd: 40             # all its runs this month
+       ```
+    2. Restart OpenFlask with `npm start`.
+    3. Open [Schedule](/dashboard/schedule) and select **Run now** to test it.
 
-    Restart OpenFlask (`npm start`), so the timetable is set. Open [Schedule](/dashboard/schedule) and select **Run now** to try it.
-    See [Recurring Automation](/automations/recurring) and every setting in [Schedules](/config/schedules).
+    See [Recurring Automation](/automations/recurring) and all settings in [Schedules](/config/schedules).
   </Tab>
   <Tab title="Event-Based">
-    Add one trigger file per automation, naming the event, the repositories and the pipeline:
+    1. Add one trigger file for each automation:
 
-    ```yaml .flask/acme/triggers/auto-merge.yaml
-    on: task.ready                   # the event
-    repositories: [web-app]          # required when it merges
-    takes: job                       # it acts on the task the event is about
-    pipeline: merge
-    display:
-      name: Merge when ready
-      description: Merges web-app pull requests once checks and review pass.
-      behavior: Starts the merge pipeline for every task that ends ready.
-    ```
+       ```yaml .flask/acme/triggers/auto-merge.yaml
+       on: task.ready                   # the event
+       repositories: [web-app]          # required when it merges
+       takes: job                       # it acts on the task the event is about
+       pipeline: merge
+       display:
+         name: Merge when ready
+         description: Merges web-app pull requests once checks and review pass.
+         behavior: Starts the merge pipeline for every task that ends ready.
+       ```
+    2. Restart OpenFlask with `npm start`.
+    3. Open [Pipelines](/dashboard/pipelines). It shows the trigger from its event to its pipeline.
 
-    Restart OpenFlask. [Pipelines](/dashboard/pipelines) draws the trigger from its event to its pipeline. See
-    [Event-Based Automation](/automations/events) for every event.
+    See [Event-Based Automation](/automations/events) for all events.
   </Tab>
 </Tabs>
 
-## Check It
+## Result
 
-| Automation | Where You See It |
+| Type | Where You See It |
 |---|---|
-| One-time | [Queue](/dashboard/queue): when it starts, and the time left |
-| Recurring | [Schedule](/dashboard/schedule): the next run, this month's spending, and every run |
-| Event-based | [Pipelines](/dashboard/pipelines), and each task it starts, named `automatic: <its name>` |
+| One-time | [Queue](/dashboard/queue): the start time and the time that remains |
+| Recurring | [Schedule](/dashboard/schedule): the next run, the cost this month and each run |
+| Event-based | [Pipelines](/dashboard/pipelines), and each task that it starts, named `automatic: <its name>` |
 
-A file with a mistake stops OpenFlask from starting, naming the file and the field. Run `npm run flask -- doctor` after
-a change.
+## More Information
+
+If a file has an error, OpenFlask does not start. It shows the file and the field. After a change, run
+`npm run flask -- doctor`.
 
 ## Next Steps
 
 <CardGroup cols={2}>
   <Card title="Cookbook" icon="book-open" href="/cookbook/overview">
-    Working automations to copy, with every file in full.
+    Copy complete automations, with each file.
   </Card>
   <Card title="Triggers" icon="bolt" href="/config/triggers">
-    Every trigger setting.
+    See every trigger setting.
   </Card>
 </CardGroup>

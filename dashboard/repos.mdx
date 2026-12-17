@@ -1,29 +1,29 @@
 ---
 title: "Repos"
-description: "See every repository OpenFlask works on, how it is built and checked, and its latest jobs."
 icon: code-branch
 ---
 
-The `Repos` panel lists every repository OpenFlask works on that you may see.
+The `Repos` panel lists every repository that OpenFlask works on and that you have access to.
 
 <Frame>
   <img src="/images/dashboard/repos.png" alt="The Repos panel: a repository's source, code check, protected paths, sandbox images and latest jobs." />
 </Frame>
 
-## Use It To
+## Purpose
 
-- Check that a repository is set up before you start work on it.
+- Check that a repository is set up correctly before you start work on it.
 - See what the code check runs and which paths agents may not change.
 - See the latest jobs on a repository.
 
-## What You See
+## Displayed Information
 
 Filter the list and select a repository to open it:
 
-- **Where it comes from**: configured in a file or found on GitHub, its language, and whether its local copy is ready.
+- **Source**: a configuration file or GitHub, its language, and whether its local copy is ready.
 - **Sandbox**: the image agents work in, and the image the code check runs in.
 - **Code check**: the command it runs, and whether the secret scan is on.
-- **Protected paths**: paths agents may not change in this repository, and those protected in every repository.
-- **Latest jobs**, each linked to its task.
+- **Protected paths**: the paths that agents cannot change in this repository, and the paths protected in all
+  repositories.
+- **Latest jobs**, with a link to each task.
 
 To add a repository or change its settings, see [Repositories](/config/repositories).

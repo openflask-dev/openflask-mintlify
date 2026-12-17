@@ -1,25 +1,22 @@
 ---
 title: "Review and Iterate"
-description: "A task is rarely right the first time. Ask for changes on the same pull request, watch what agents are doing, and pick up a task that needs you."
 ---
 
-The endpoint works, but it should return 503 while the database is starting. You don't need a new task for that. Ask
-for more on the same branch and pull request, as many times as you like. Each request runs through the same checks and
-review, so a small change never skips the bar.
+This page shows how to ask for changes to the work of a task, how to watch an agent and what to do when a task needs a
+person.
 
-```mermaid
-flowchart LR
-  pr["Pull request, ready"] --> ask["You ask for a change"]
-  ask --> job["Follow-up job, same branch"]
-  job --> checks["Checks and review"]
-  checks --> pr
-```
+## Problem
 
-## Ask for a Change
+The first result is often not complete. For example, a new endpoint works, but it must also return 503 while the
+database starts. You do not want to create a new task or lose the context of the first one.
+
+## How to Use It
+
+Ask for a follow-up on the same task.
 
 <Tabs>
   <Tab title="Pull Request or Issue">
-    Comment, starting with `/flask`:
+    Write a comment that starts with `/flask`:
 
     ```text
     /flask also return 503 while the database is starting
@@ -41,38 +38,30 @@ flowchart LR
   </Tab>
 </Tabs>
 
-The job id, such as `job-77d2e410`, is the one `flask start` printed, or the one shown on the task in the Dashboard. The
-comment and issue ways need GitHub: on a laptop with no GitHub connected, use the Dashboard, your agent or the terminal.
+`flask start` shows the job id, such as `job-77d2e410`. The Dashboard also shows it on the task. Comments need GitHub.
+Without GitHub, use the Dashboard, your coding agent or the terminal.
 
-A follow-up is a new job on the same task, with everything the earlier ones did as context. Commits people added to
-the branch are kept: OpenFlask never force-pushes.
+## How It Works
 
-<Accordion title="Details: budgets, merged branches, comments">
-  - Each job has its own budget, so a follow-up is agreeing to spend that much again.
-  - Jobs of one task run one at a time.
-  - Once the pull request is merged, a follow-up starts a new branch (the same name ending `--2`) and a new pull
-    request.
-  - If both sides changed the branch, the follow-up fails and says so.
-  - Comments are read every 30 seconds, for 30 days after a task's last job, until its pull request is merged or
-    closed.
-</Accordion>
+```mermaid
+flowchart LR
+  pr["Pull request, ready"] --> ask["You ask for a change"]
+  ask --> job["Follow-up job, same branch"]
+  job --> checks["Checks and review"]
+  checks --> pr
+```
 
-## Pull the Handbrake
+A follow-up is a new job on the same task. The agent gets the record of the earlier jobs. The same checks and review run
+again. OpenFlask keeps commits that people added to the branch. It does not force-push.
 
-Sometimes the agent is going the wrong way, or you changed your mind. Three ways out:
+## Result
 
-| To | Terminal | Effect |
-|---|---|---|
-| Stop it, keeping the work | `flask stop <job>` | Ends the job; the work stays on the branch |
-| Run it again | `flask retry <job>` | A stopped task carries on; any other starts over |
-| Cancel it | `flask cancel <job>` | Ends it and drops what is queued; nothing is pushed |
+The same pull request contains the new change, after the checks and the review. You can ask for more follow-ups.
 
-The same actions are in the task's panel, in your coding agent and in the chat.
+## Watch an Agent and Send It Messages
 
-## Look Over Its Shoulder
-
-While an agent works, the task's panel on the **Live** board shows its conversation. Spot it about to reinvent a helper
-you already have? Tell it without stopping it, such as *"use the existing retry helper"*:
+The panel of the task on the `Live` board shows the conversation of the agent. You can send a message to the agent while
+it works.
 
 <Tabs>
   <Tab title="Terminal">
@@ -86,19 +75,38 @@ you already have? Tell it without stopping it, such as *"use the existing retry 
   </Tab>
 </Tabs>
 
-The agent has it within a few seconds. Review steps take no messages, so a review stays independent.
+The agent gets the message in some seconds. You cannot send messages to a review step. This keeps the review
+independent.
 
-## When the Task Comes Back to You
+## Stop, Retry or Cancel
 
-Some tasks need a person: the builder is blocked, the checks or review findings survived the allowed rounds, or the
-budget ran out. The task ends **Taken over**, and you get everything needed to carry on:
+| To | Command | Effect |
+|---|---|---|
+| Stop the job and keep the work | `flask stop <job>` | The job ends. The work stays on the branch |
+| Run it again | `flask retry <job>` | A stopped task continues. Other tasks start again |
+| Cancel it | `flask cancel <job>` | The job ends. Queued work is removed. Nothing is pushed |
 
-- the branch, pushed, and the pull request opened or updated;
-- a written **handoff**: what was tried, what blocks it, what you must decide, and how to check it;
-- the review findings still open.
+You can do the same in the panel of the task, in your coding agent and in the chat.
+
+## When a Task Needs a Person
+
+A task needs a person when the builder cannot continue, when a check or review finding remains after all repeats, or
+when the budget is used. The task ends as **Taken over**. You get:
+
+- the pushed branch and the pull request;
+- a written **handoff**: what was tried, what blocks the work, what you must decide and how to check it;
+- the open review findings.
 
 {/* Screenshot: a Taken over task's panel: the handoff summary and the open review findings below. */}
 
-Answer it with a follow-up, such as *"/flask use the v2 API, v1 is going away"*, or finish it yourself:
-`flask checkout <job>` puts the branch in your clone, with the summary and open findings. How often a person is asked
-is part of the [pipeline](/config/pipelines).
+Answer with a follow-up, such as *"/flask use the v2 API, v1 is going away"*. Or finish the work yourself:
+`flask checkout <job>` adds the branch to your clone, with the summary and the findings.
+
+## More Information
+
+- Each job has its own budget. A follow-up can spend that amount again.
+- The jobs of one task run one at a time.
+- After the pull request is merged, a follow-up starts a new branch (the same name with `--2`) and a new pull request.
+- If you and OpenFlask changed the branch at the same time, the follow-up fails and tells you.
+- OpenFlask reads comments each 30 seconds, for 30 days after the last job, until the pull request is merged or closed.
+- The [pipeline](/config/pipelines) sets when a task goes to a person.

@@ -2,12 +2,11 @@
 title: "Cookbook Overview"
 sidebarTitle: "Overview"
 icon: compass
-description: "Working configurations to copy: new agent roles and pipeline steps, automations, sandboxes, skills, access rules, and the REST API and MCP from your own tools."
 ---
 
-Each recipe is a working configuration you can copy into your [configuration folder](/config/overview), with every
-file in full, a diagram of how it works, and how to try it. Start from the one closest to what you need, and change
-it.
+Each recipe is a working configuration that you can copy into your [configuration folder](/config/overview). It
+includes every file in full, a diagram of how it works and the steps to try it. Start with the recipe that is closest
+to what you need, and then adapt it.
 
 ## Pipelines and Agents
 
@@ -26,14 +25,14 @@ Change how a task is done: new roles, new steps, other models.
   <Card title="Offer More Ways to Merge" icon="code-merge" href="/cookbook/merge-options">
     A squash merge beside the shipped one, as a request instead of a new pipeline.
   </Card>
-  <Card title="Clear the Bug Backlog" icon="bug" href="/cookbook/bug-backlog">
+  <Card title="Fix a Bug Backlog" icon="bug" href="/cookbook/bug-backlog">
     The bugfix pipeline: triage reproduces each report, builders fix with a test, limits keep the batch in check.
   </Card>
 </CardGroup>
 
 ## Automations
 
-Start work without anyone asking.
+These recipes start work without a request from a person.
 
 <CardGroup cols={2}>
   <Card title="Merge Trusted Repositories Automatically" icon="bolt" href="/cookbook/auto-merge">
@@ -42,7 +41,7 @@ Start work without anyone asking.
   <Card title="Answer Review Comments Automatically" icon="comments" href="/cookbook/review-comments">
     Every comment on a pull request becomes a follow-up on the same branch.
   </Card>
-  <Card title="Fix the Build Before Anyone Is Paged" icon="circle-exclamation" href="/cookbook/fix-the-build">
+  <Card title="Automatic CI Fixes" icon="circle-exclamation" href="/cookbook/fix-the-build">
     Tune the CI trigger: more tries, and instructions of its own.
   </Card>
   <Card title="Dependency Upgrades" icon="arrows-rotate" href="/cookbook/dependency-upgrades">
@@ -51,14 +50,14 @@ Start work without anyone asking.
   <Card title="Vulnerability Remediation" icon="shield-virus" href="/cookbook/vulnerability-remediation">
     Weekly security updates, and a request for findings pasted from a scanner.
   </Card>
-  <Card title="Ship a Feature Overnight" icon="moon" href="/cookbook/feature-overnight">
+  <Card title="Build a Feature With a Workstream" icon="moon" href="/cookbook/feature-overnight">
     A parent issue and its sub-issues built into one pull request.
   </Card>
 </CardGroup>
 
 ## Repositories and Skills
 
-Give agents the tools, limits and knowledge your code needs.
+These recipes give agents the tools, limits and knowledge that your code needs.
 
 <CardGroup cols={2}>
   <Card title="Build a Custom Sandbox Image" icon="box" href="/cookbook/custom-sandbox-image">
@@ -67,27 +66,27 @@ Give agents the tools, limits and knowledge your code needs.
   <Card title="Protect Acceptance Tests" icon="lock" href="/cookbook/acceptance-tests">
     Tests that define done, which no agent may change.
   </Card>
-  <Card title="Your Team's Standards as a Skill" icon="book" href="/cookbook/team-skill">
+  <Card title="Team Standards as a Skill" icon="book" href="/cookbook/team-skill">
     Conventions written once, followed by the builder and checked by the reviewer.
   </Card>
 </CardGroup>
 
 ## Access and Guardrails
 
-Decide who may ask for what, and what may land.
+These recipes set who can ask for what, and what OpenFlask can merge.
 
 <CardGroup cols={2}>
-  <Card title="Let Anyone Ask for a Change" icon="comments" href="/cookbook/anyone-can-ask">
+  <Card title="Change Requests From Non-Developers" icon="comments" href="/cookbook/anyone-can-ask">
     Google sign-in, access file grants and the web chat for people without GitHub.
   </Card>
-  <Card title="Lock Down Merging" icon="lock" href="/cookbook/lock-down-merging">
+  <Card title="Restrict Merging" icon="lock" href="/cookbook/lock-down-merging">
     GitHub Write, `can` lists, read-only tokens and strict automatic merges.
   </Card>
 </CardGroup>
 
 ## API and Integrations
 
-Drive OpenFlask from your own tools.
+These recipes control OpenFlask from your own tools.
 
 <CardGroup cols={2}>
   <Card title="Start Tasks From GitHub Actions" icon="github" href="/cookbook/github-actions">
@@ -101,7 +100,7 @@ Drive OpenFlask from your own tools.
   </Card>
 </CardGroup>
 
-## Putting It Together
+## Complete Configuration
 
 <CardGroup cols={2}>
   <Card title="Software Factory" icon="industry" href="/cookbook/software-factory">

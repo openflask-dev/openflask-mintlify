@@ -1,9 +1,10 @@
 ---
 title: "REST API Reference"
 sidebarTitle: "Overview"
-description: "The server's HTTP API. The Dashboard, the flask command and MCP all use it."
 icon: code
 ---
+
+The server has an HTTP API. The Dashboard, the `flask` command and MCP all use it.
 
 ## Base URL
 
@@ -18,7 +19,7 @@ http://127.0.0.1:4141/v1
   setup, change the address to the one your administrator gave you.
 </Tip>
 
-The same routes also answer without the `/v1` prefix, for the Dashboard; use `/v1`.
+The routes also answer without the `/v1` prefix, for the Dashboard. Use `/v1`.
 
 ## Authentication
 
@@ -33,16 +34,16 @@ curl http://127.0.0.1:4141/v1/me -H "Authorization: Bearer $TOKEN"
 | `jobs:read` | Reading |
 | `jobs:write` | Starting and changing work |
 
-A token acts as the person who made it, with their access to each repository. Beyond starting work, what it may do
-follows the `cli` trigger's `can` list: following up and retrying (`followup`), stopping and cancelling (`stop`),
-sending messages (`steer`) and merging (`merge`). See [Triggers](/config/triggers#what-a-way-of-asking-may-do-can).
+A token acts as the person who made it, with their access to each repository. A token can always start work. The `can`
+list of the `cli` trigger sets its other actions: `followup` (follow up and retry), `stop` (stop and cancel), `steer`
+(send messages) and `merge`. See [Triggers](/config/triggers#trigger-permissions-can).
 
-A server without sign-in has no users or tokens: the API is open on its own machine, and `SERVER_API_TOKEN`, when set,
-is the token writes need.
+A server without sign-in has no users or tokens. The API is open on its own computer. If `SERVER_API_TOKEN` is set,
+each write needs that token.
 
 ## Errors
 
-Errors answer with an HTTP status and a JSON body:
+An error gives an HTTP status and a JSON body:
 
 ```json
 { "error": "what went wrong, in words" }
@@ -58,8 +59,8 @@ Errors answer with an HTTP status and a JSON body:
 
 ## Ids
 
-Job ids look like `job-77d2e410`, task ids like `tas-3f9a01bc`. Any job of a task stands for the task's latest job,
-unless a request says `exact`.
+Job ids look like `job-77d2e410`, and task ids like `tas-3f9a01bc`. The id of any job of a task refers to the latest
+job of the task, unless a request uses `exact`.
 
-The Dashboard uses further routes of its own, for its board, workflows and configuration views. They are not listed
-here and may change.
+The Dashboard also uses its own routes for the board, workflows and configuration views. This reference does not list
+them, and they can change.

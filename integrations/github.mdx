@@ -1,19 +1,18 @@
 ---
 title: "GitHub"
-description: "Connect GitHub so OpenFlask can push branches, open pull requests, follow checks and merge."
 icon: github
 ---
 
-OpenFlask does all repository work as a **GitHub App**, never as a person's account. One App serves one deployment.
-Create it under your organization; for repositories on a personal account, create it under that account instead.
+OpenFlask does all repository work as a **GitHub App**, never as a person's account. Each deployment uses its own App.
+Create it in your organization, or in your personal account if the repositories belong to that account.
 
-## What It Does on GitHub
+## GitHub Operations
 
-- Pushes each task's `flask/…` branch, after a scan for secrets. Rejected and cancelled work is not pushed.
+- Pushes the `flask/…` branch of each task, after a scan for secrets. It does not push rejected or cancelled work.
 - Opens a pull request, and keeps one status comment on it and on the issue.
-- Reads checks, to [fix failed CI](/use-cases/codebase#red-checks-get-fixed-for-you) and to [merge](/use-cases/codebase) safely.
+- Reads checks, to [fix failed CI](/use-cases/codebase#automatic-fixes-for-failed-checks) and to [merge](/use-cases/codebase) safely.
 - Asks GitHub what each person may do on each repository. See [Roles and Permissions](/features/access).
-- Never force-pushes, and never merges unless someone asks or a trigger you wrote does.
+- Never force-pushes, and merges only when a person asks or when a trigger that you wrote does.
 
 ## Create the App
 
@@ -23,7 +22,7 @@ Create it under your organization; for repositories on a personal account, creat
 
     - **Name**: for example `openflask-acme`. Names are unique across GitHub.
     - **Homepage URL**: your Dashboard's address.
-    - **Webhook**: untick **Active**. OpenFlask polls GitHub, so it needs no webhooks.
+    - **Webhook**: clear **Active**. OpenFlask asks GitHub for changes, so it needs no webhooks.
 
     {/* Screenshot: GitHub's New GitHub App form with the name, homepage URL and the Webhook "Active" box unticked. */}
   </Step>
@@ -38,14 +37,15 @@ Create it under your organization; for repositories on a personal account, creat
     | Actions | Read | Read GitHub Actions logs |
     | Organization members | Read | Optional: ends access within minutes when someone leaves |
   </Step>
-  <Step title="Create It and Generate a Private Key">
+  <Step title="Create the App and Generate a Private Key">
     After creating the App, note its **App ID** and use **Generate a private key**. GitHub downloads a `.pem` file.
   </Step>
-  <Step title="Install It">
+  <Step title="Install the App">
     Use **Install App** and choose the repositories OpenFlask may work on.
   </Step>
   <Step title="Add It to the Server">
     ```bash .env
+    REPOSITORY_PROVIDER=github
     GITHUB_APP_ID=123456
     GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem   # or GITHUB_APP_PRIVATE_KEY with the key itself
     GITHUB_APP_INSTALLATION_ID=7890123                               # optional; found by itself
@@ -60,16 +60,17 @@ Create it under your organization; for repositories on a personal account, creat
   </Step>
 </Steps>
 
-## Make Repositories Available
+## Add Repositories
 
-Declare single repositories, or a whole organization, in your configuration. See
-[Repositories](/config/repositories). Scanning an organization lists the repositories the App is installed on. `GITHUB_TOKEN`, a personal access token, is only
-a fallback for local development with no App.
+Declare single repositories or a full organization in your configuration. See [Repositories](/config/repositories).
+For an organization, OpenFlask lists the repositories where the App is installed. `GITHUB_TOKEN`, a personal access
+token, is only for local development without an App.
 
-## Let People Link Their GitHub Account
+## GitHub Account Linking
 
-People who sign in with Google can link their GitHub account under **Configure account**, so OpenFlask knows their
-role on each repository and credits their work. This needs a GitHub **OAuth app**, separate from the GitHub App:
+People who sign in with Google can link their GitHub account under **Configure account**. OpenFlask then knows their
+role on each repository and gives them credit for their work. This needs a GitHub **OAuth app**, which is different
+from the GitHub App:
 
 1. **Developer settings → OAuth Apps → New OAuth App**, with the callback URL
    `https://your-host/profile/github/callback`.
@@ -80,12 +81,12 @@ role on each repository and credits their work. This needs a GitHub **OAuth app*
    GITHUB_OAUTH_CLIENT_SECRET=...
    ```
 
-Without a linked account, OpenFlask looks for one by the person's company email. With
-[Authentication](/backend/authentication), the account is known already.
+Without a linked account, OpenFlask looks for the account by the company email of the person. With GitHub
+[sign-in](/backend/authentication), OpenFlask knows the account already.
 
-## Good to Know
+## Notes
 
-- GitHub closes an issue from a pull request's `Closes #n` only when the pull request reaches the repository's
-  default branch. OpenFlask marks the issue done after the merge either way.
-- Turn on **Automatically delete head branches** in a repository's settings, or let the `merge` pipeline delete
-  branches it merged.
+- GitHub closes an issue from `Closes #n` only when the pull request merges into the default branch. OpenFlask marks
+  the issue done after each merge.
+- To delete merged branches, turn on **Automatically delete head branches** in the repository settings. You can also
+  let the `merge` pipeline delete them.

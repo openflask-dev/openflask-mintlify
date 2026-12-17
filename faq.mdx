@@ -1,129 +1,142 @@
 ---
 title: "FAQ"
-description: "Common questions about OpenFlask."
 ---
+
+This page answers common questions about OpenFlask.
 
 <AccordionGroup>
   <Accordion title="Models are getting better. Why not just one-shot everything with Claude Code?">
-    You can, and a strong model does very well on its own: working with one in your own terminal is one of the ways
-    OpenFlask supports. The idea is different. OpenFlask is not a way to get better code; it is one standard for how
-    software gets built, the way CI is the standard for how it gets checked.
+    You can. A strong model does very well on its own. OpenFlask also supports work with a model in your own terminal.
 
-    A better model makes it reject less often. It does not replace it: no model
-    can guarantee that the same checks were run, every time, for everyone.
+    But the purpose of OpenFlask is different. It does not try to get better code. It is one standard for how your team
+    builds software, as CI is the standard for how your team checks it.
+
+    With a better model, OpenFlask rejects work less often. The model does not replace OpenFlask. No model can guarantee
+    that the same checks ran each time, for each person.
   </Accordion>
   <Accordion title="Does it lock me in to a vendor?">
-    No, and that is one of the main reasons to use it. A vendor's own environment will usually work best with that
-    vendor's models, and may not welcome anyone else's. OpenFlask is built to work with all of them:
+    No. This is one of the main reasons to use OpenFlask. The environment of a vendor usually works best with the models
+    of that vendor. It can refuse other models. OpenFlask works with all of these:
 
-    - **Any model provider** OpenCode supports, with your own keys, chosen per agent. See
+    - **Any model provider** that OpenCode supports, with your own keys. You select the model for each agent. See
       [Models](/config/models).
-    - **Any of your team's coding agents**: Claude Code, Codex, OpenCode and Cursor all work with the same pipelines.
-    - **Open source** (MIT) and **self-hosted**: it runs on your machine or your own servers, and your skills, agents
-      and pipelines are plain files you own.
+    - **Any coding agent of your team**: Claude Code, Codex, OpenCode and Cursor use the same pipelines.
+    - **Your own computers.** OpenFlask is open source (MIT) and self-hosted. Your skills, agents and pipelines are
+      plain files that you own.
 
-    Switch models, or mix them, without rebuilding how your team works.
+    You can change or mix models. The way your team works stays the same.
   </Accordion>
   <Accordion title="What does OpenFlask add on top of a model?">
-    A layer that makes sure a change is done to the specification and checked the same way every time:
+    OpenFlask makes sure that each change follows the request and gets the same checks:
 
-    - your repository's tests, run in a fresh container;
-    - protected paths the agent may not change, and a scan for secrets;
-    - an independent review by a second agent;
-    - a person who decides whether to merge.
+    - the tests of your repository run in a new container;
+    - the agent cannot change protected paths, and a scan looks for secrets;
+    - a second agent does an independent review;
+    - a person decides if the change is merged.
 
-    You write the prompt. You don't have to remember what to check. See [Pipelines](/managing-work/pipelines).
+    You write the request. You do not have to remember what to check. See
+    [Agents and Pipelines](/managing-work/pipelines).
   </Accordion>
   <Accordion title="Why run work on a server instead of on my computer?">
-    A long, complicated feature then doesn't block your machine or your time. You hand it over and go back to your own
-    work, and you get a pull request when it is ready: on your laptop, or on your phone. See
+    A long task then does not use your computer or your time. You give it to OpenFlask and continue with your own work.
+    When the pull request is ready, you can read it on your laptop or your phone. See
     [Perform a Coding Task](/use-cases/task).
   </Accordion>
   <Accordion title="Why a team and not just me?">
-    A session in your own terminal is yours: if you can't finish it, nobody can take it over. In OpenFlask a task
-    belongs to the organization. One person asks, an agent does its part, and when a person is needed, anyone on the team
-    can take it over, with a summary of what was done and what is left. Work can move between people and agents in both
-    directions, even when unfinished. See [Review and Iterate](/use-cases/review) and
-    [Delegate Your Work](/use-cases/delegate).
+    A session in your own terminal belongs to you. If you cannot finish it, no other person can take it over.
+
+    In OpenFlask, a task belongs to the organization. One person asks for it, and an agent does its part. When a person
+    is necessary, each team member can take it over. They get a summary of the completed and remaining work. Work moves
+    between people and agents in both directions, also when it is not finished. See
+    [Review and Iterate](/use-cases/review) and [Delegate Your Work](/use-cases/delegate).
   </Accordion>
   <Accordion title="I always check everything myself. What do I gain?">
-    On your own you remember the tests on one feature, something else on the next, and on the third you can't be
-    bothered. A pipeline does the same steps every time, so quality doesn't depend on your mood or your memory.
+    When you work alone, you remember the tests for one feature and something else for the next. Sometimes you do no
+    checks. A pipeline does the same steps each time. The quality does not depend on your mood or your memory.
 
-    In a team it matters more: you don't know what each person uses or how. With OpenFlask, everyone who asks for work
-    goes through the same process, whatever their tool or habits.
+    This is more important in a team, because you do not know what each person uses. With OpenFlask, each request goes
+    through the same process.
   </Accordion>
   <Accordion title="What record is kept?">
-    For every task: the steps taken, each verdict and each cost, so you can see what passed the checks and who approved
-    it. See [Execution History](/features/history).
+    OpenFlask keeps each step, result and cost of each task. You can see what passed the checks and who approved it. See
+    [Execution History](/features/history).
   </Accordion>
   <Accordion title="Why was OpenFlask built?">
-    It was built first for its author's own daily work with AI. Getting good output meant spending a lot of attention on
-    prompting. On a good day you supervise closely: refine the prompts, run subagents to work independently, and have
-    one check another, and the quality is incomparably better. On other days you just want to write "do X and make no
-    mistakes" and be happy with the result.
+    The author first built it for their own daily work with AI. Good results needed much attention to prompts.
 
-    OpenFlask puts the good-day habits into the pipeline, so you can relax while working with AI instead of being the
-    strategist who has to remember every good practice each time.
+    On a good day, you supervise the work closely. You improve the prompts, run subagents and let one check another. The
+    quality is then much better. On other days, you only want to write "do X and make no mistakes".
+
+    OpenFlask puts the habits of a good day into the pipeline. You do not have to remember each good practice each time.
   </Accordion>
   <Accordion title="Can I still use Claude Code myself?">
-    Yes. Run the team's pipeline in your own agent, [on your own machine](/client/local-jobs), have your own branch
-    [verified](/use-cases/verify), or [hand the rest of a change to OpenFlask](/use-cases/delegate).
+    Yes. You have these options:
+
+    - run the pipeline of your team in your own agent, [on your own computer](/client/local-jobs);
+    - let OpenFlask [verify your branch](/use-cases/verify);
+    - [give the rest of a change to OpenFlask](/use-cases/delegate).
   </Accordion>
   <Accordion title="Where does my code go?">
-    OpenFlask has no hosted service of its own. Your code goes to the model provider you choose, to GitHub, and to the
-    package registries and other hosts you allow; agents' containers can reach nothing else, and the database and task
-    files stay on your server. See [Sandboxes](/features/sandboxes).
+    OpenFlask has no hosted service. Your code goes to the model provider that you select and to GitHub. It can also go
+    to package registries and other hosts that you allow. The containers of agents cannot reach other hosts. The database
+    and task files stay on your server. See [Sandboxes](/features/sandboxes).
   </Accordion>
   <Accordion title="Does it work with my existing CI?">
-    Yes. OpenFlask pushes a branch and opens a pull request, so your CI runs on it like on any other. If a check fails,
-    an agent reads the log and pushes a fix, for GitHub Actions; other CI gives its summary. See
-    [Manage Your Codebase](/use-cases/codebase#red-checks-get-fixed-for-you).
+    Yes. OpenFlask pushes a branch and opens a pull request, so your CI runs as usual. If a check fails, an agent reads
+    the log and pushes a fix. It reads the logs of GitHub Actions. From other CI systems, it gets the summary. See
+    [Manage Your Codebase](/use-cases/codebase#automatic-fixes-for-failed-checks).
   </Accordion>
   <Accordion title="What does a pull request from OpenFlask look like?">
-    An ordinary pull request from a `flask/…` branch, with a summary of the work and the review's findings, that says who
-    asked for it, and a status comment kept up to date on it and on the linked issue. If a task could not finish, the
-    pull request carries the written handoff. See [Perform a Coding Task](/use-cases/task#what-comes-back).
+    It is a normal pull request from a `flask/…` branch. It contains:
+
+    - a summary of the work and the findings of the review;
+    - the name of the person who asked for it;
+    - a status comment, also on the linked issue, that OpenFlask keeps up to date.
+
+    If OpenFlask could not finish the task, the pull request contains the written handoff. See
+    [Perform a Coding Task](/use-cases/task#result).
   </Accordion>
   <Accordion title="What if we use GitLab or Bitbucket?">
-    Not yet: GitHub is the only code host today. GitLab and Bitbucket are planned. See
+    GitHub is the only supported code host today. GitLab and Bitbucket are planned. See
     [Integrations](/integrations/overview).
   </Accordion>
   <Accordion title="Is OpenFlask another coding agent?">
-    No. It is the environment around the agents your team already uses: it runs them through your pipelines, with your
-    skills, checks and reviews, and keeps a record of everything they do.
+    No. It is the environment around the agents that your team uses. It runs them through your pipelines, with your
+    skills, checks and reviews. It keeps a record of all their work.
   </Accordion>
   <Accordion title="Does it merge code by itself?">
-    Not unless someone asks, or you write a trigger that does. A task normally ends as a pull request that has passed
-    the checks and a review. See [Manage Your Codebase](/use-cases/codebase).
+    Only if a person asks, or if you write a trigger that merges. A task usually ends as a pull request that passed the
+    checks and a review. See [Manage Your Codebase](/use-cases/codebase).
   </Accordion>
   <Accordion title="Can it work on code that is only on my laptop?">
-    Tasks on the server work on the repository as it is on GitHub, so push what you want them to see. To work on your
-    own files, [run the pipeline on your machine](/client/local-jobs).
+    A task on the server uses the repository on GitHub, so push your changes first. To work on your local files,
+    [run the pipeline on your computer](/client/local-jobs).
   </Accordion>
   <Accordion title="What does it cost?">
-    OpenFlask is free and open source under the MIT licence. You pay your model provider, within the budgets you set
-    per job, per agent run and per schedule. See [Budgets](/config/budgets).
+    OpenFlask is free and open source under the MIT licence. You pay your model provider. You set budgets for each job,
+    each agent run and each schedule. See [Budgets](/config/budgets).
   </Accordion>
   <Accordion title="Is there a hosted version?">
-    No. OpenFlask runs on your machine or on your own servers; one deployment serves one company.
+    No. OpenFlask runs on your computer or on your own servers. One deployment serves one company.
   </Accordion>
   <Accordion title="Which models can it use?">
-    Any provider OpenCode supports, with your own keys, chosen per agent. See [Models](/config/models).
+    It can use each provider that OpenCode supports, with your own keys. You select the model for each agent. See
+    [Models](/config/models).
   </Accordion>
   <Accordion title="What happens if the server restarts during a task?">
-    Every task is a durable workflow. Each step is recorded as it finishes, so the task carries on from the step it was
-    on. See [Execution History](/features/history).
+    Each task is a durable workflow. OpenFlask records each completed step, and the task continues from there. See
+    [Execution History](/features/history).
   </Accordion>
   <Accordion title="Can agents reach our other systems?">
-    No. Each agent works in its own container on a sealed network, and reaches only package registries and the
-    hosts a repository declares. It calls its model through a gateway, without holding your API key. See [Sandboxes](/features/sandboxes).
+    No. Each agent works in its own container on a closed network. It reaches only package registries and the hosts that
+    a repository declares. It uses its model through a gateway and never gets your API key. See
+    [Sandboxes](/features/sandboxes).
   </Accordion>
   <Accordion title="Who can start work?">
-    Whoever GitHub says may: triage or higher on a repository may start work there. People without a GitHub account
-    get what your access file grants them. See [Roles and Permissions](/features/access).
+    GitHub decides. A person with triage access or higher on a repository can start work there. A person without a GitHub
+    account gets the access that your access file gives. See [Roles and Permissions](/features/access).
   </Accordion>
   <Accordion title="Do we need webhooks?">
-    No. OpenFlask checks GitHub and Linear every 30 seconds, so it works behind a firewall.
+    No. OpenFlask checks GitHub and Linear each 30 seconds, so it works behind a firewall.
   </Accordion>
 </AccordionGroup>

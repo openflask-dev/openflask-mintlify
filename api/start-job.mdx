@@ -1,10 +1,9 @@
 ---
 title: "Start a Job"
 api: "POST /jobs"
-description: "Start a task, now or at a time."
 ---
 
-Who asked is always the token's owner, never a field of the body.
+This request starts a job. The owner of the token is always the requester. You cannot set the requester in the body.
 
 <ParamField body="project" type="string" required>A repository id from [`GET /projects`](/api/projects).</ParamField>
 <ParamField body="prompt" type="string" required>What to build or change, self-contained, and how to know it is done.</ParamField>

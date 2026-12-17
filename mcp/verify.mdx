@@ -1,11 +1,10 @@
 ---
 title: "verify"
-description: "Have code the person wrote checked and reviewed, changing nothing."
 ---
 
-Checks the code on the person's branch and has it reviewed. Passing opens a pull request from the branch; otherwise the
-findings come back: use [`wait`](/mcp/wait), then [`checkout`](/mcp/checkout). After fixing and pushing,
-[`retry`](/mcp/retry) checks it again.
+This tool checks and reviews the code on the branch of the person. If the branch passes, OpenFlask opens a pull
+request from it. If not, use [`wait`](/mcp/wait) and then [`checkout`](/mcp/checkout) to get the findings. After you
+correct and push the code, [`retry`](/mcp/retry) checks it again.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
@@ -16,5 +15,4 @@ findings come back: use [`wait`](/mcp/wait), then [`checkout`](/mcp/checkout). A
 | `issue` | string | | The issue it comes from |
 | `baseBranch` | string | | The branch it targets |
 
-To have OpenFlask finish the work instead, use [`delegate`](/mcp/delegate). See
-[Verify Your Work](/use-cases/verify).
+To let OpenFlask finish the work, use [`delegate`](/mcp/delegate). See [Verify Your Work](/use-cases/verify).

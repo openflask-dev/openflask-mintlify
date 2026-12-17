@@ -1,22 +1,21 @@
 ---
 title: "MCP Reference"
 sidebarTitle: "Overview"
-description: "The tools OpenFlask gives a coding agent, and how to connect to them."
 icon: plug
 ---
 
-Your coding agent uses these tools when you ask it in plain words: *"send this to OpenFlask: …"*, *"wait for
-that job"*, *"merge it"*. You rarely call them by name.
+Your coding agent uses these tools when you ask it in plain language: *"send this to OpenFlask: …"*, *"wait for that
+job"*, *"merge it"*. Usually, you do not call the tools by name.
 
 ## Connect
 
 <Tabs>
   <Tab title="Local: flask Mcp">
-    [`flask setup`](/cli/setup) adds the command `flask mcp` to your agents. It uses your saved sign-in, and it can work
-    with your clone: [`delegate`](/mcp/delegate) and [`verify`](/mcp/verify) take its folder.
+    [`flask setup`](/cli/setup) adds the command `flask mcp` to your agents. The command uses your saved sign-in and
+    can work with your clone: [`delegate`](/mcp/delegate) and [`verify`](/mcp/verify) accept its folder.
   </Tab>
   <Tab title="Remote: /v1/mcp">
-    Nothing to install. Point your agent at the server, with a personal access token from the Dashboard:
+    You do not install anything. Connect your agent to the server with a personal access token from the Dashboard:
 
     | Setting | Value |
     |---|---|
@@ -28,8 +27,8 @@ that job"*, *"merge it"*. You rarely call them by name.
       one your administrator gave you.
     </Tip>
 
-    Without a clone to look at, [`delegate`](/mcp/delegate) always starts a new task, and [`verify`](/mcp/verify)
-    takes a branch name.
+    Without a clone, [`delegate`](/mcp/delegate) always starts a new task, and [`verify`](/mcp/verify) needs a branch
+    name.
   </Tab>
 </Tabs>
 
@@ -41,15 +40,15 @@ that job"*, *"merge it"*. You rarely call them by name.
 | Find out | [projects](/mcp/projects), [pipelines](/mcp/pipelines), [list](/mcp/list), [status](/mcp/status), [task](/mcp/task), [wait](/mcp/wait), [result](/mcp/result), [checkout](/mcp/checkout), [artifacts](/mcp/artifacts), [queue](/mcp/queue) |
 | Change work | [followup](/mcp/followup), [send_message](/mcp/send-message), [stop](/mcp/stop), [retry](/mcp/retry), [cancel](/mcp/cancel), [merge](/mcp/merge), [reschedule](/mcp/reschedule), [unschedule](/mcp/unschedule) |
 
-## What a Token May Do
+## Token Permissions
 
-Starting work and reading are always allowed. Following up, stopping, sending messages and merging are allowed only
-where your company's `cli` trigger lists them under `can`. See [Triggers](/config/triggers#what-a-way-of-asking-may-do-can).
-A token can also be read-only.
+A token can always start work and read. It can follow up, stop, send messages and merge only if the `can` list of the
+`cli` trigger includes the action. See [Triggers](/config/triggers#trigger-permissions-can). A token can also
+be read-only.
 
 ## Results and Errors
 
-Each tool answers with text: JSON for data, a sentence for an action. When something fails, such as an unknown job or
-an action you may not take, the tool answers with the reason and marks the result as an error.
+Each tool answers with text: JSON for data, or a sentence for an action. A call can fail, for example for an unknown
+job or a forbidden action. The tool then gives the reason and marks the result as an error.
 
-Job ids look like `job-77d2e410`. Any run of a task will do: it stands for the task's latest run.
+Job ids look like `job-77d2e410`. The id of any job of a task refers to its latest job.

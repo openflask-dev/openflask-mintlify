@@ -1,15 +1,14 @@
 ---
 title: "flask checkout"
 sidebarTitle: "checkout"
-description: "Get a job's branch into the clone you are in."
 ---
 
 ```bash
 flask checkout <job> [--print]
 ```
 
-Fetches the job's branch and switches to it, fast-forward only, then prints its state, the pull request, and the
-agents' notes: the summary and the open review findings.
+This command gets the branch of the job and switches to it with a fast-forward only. Then it prints the state, the
+pull request and the notes of the agents: the summary and the open review findings.
 
 | Option | Meaning |
 |---|---|
@@ -30,4 +29,4 @@ Added GET /health, which returns 200 when the database answers and 503 otherwise
   F1: Consider a timeout on the database check
 ```
 
-If the repository's setup command failed during the job, its output is printed too.
+If the setup command of the repository failed during the job, the command also prints its output.

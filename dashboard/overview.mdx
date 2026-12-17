@@ -1,27 +1,28 @@
 ---
 title: "Dashboard Overview"
-description: "Understand the Dashboard, what each panel is for, and how it connects to the Cloud Backend."
 icon: compass
 ---
 
-The Dashboard is where you ask for work, watch it happen and steer it. From one place you can talk to the web chat,
-follow every task on a live board, find past work, manage automations, and see how OpenFlask is configured.
+In the Dashboard, you ask for work, watch it happen and steer it. From one place, you can talk to the web chat, and
+follow every task on a live board. You can also find past work, manage automations and see how OpenFlask is
+configured.
 
-The Dashboard is a program of its own that shows what the Cloud Backend holds and asks it to act: pipelines and schedules
-run on the backend, never in the Dashboard. It is at [http://127.0.0.1:4140](http://127.0.0.1:4140) on your machine, or
-at your company's address, and you can [run it apart from the backend](/dashboard/install#run-the-dashboard).
-You see only the tasks and repositories you have access to.
+The Dashboard is a separate program that displays the data of the Cloud Backend and sends your requests to it.
+Pipelines and schedules always run on the backend. On your own computer, you open it at
+[http://127.0.0.1:4140](http://127.0.0.1:4140), and you can also
+[run it apart from the backend](/dashboard/install#run-the-dashboard). You see only the tasks and repositories that
+you have access to.
 
 ## When to Use the Dashboard
 
 <CardGroup cols={2}>
-  <Card title="Ask in Plain Words" icon="comments" href="/dashboard/chat">
+  <Card title="Web Chat" icon="comments" href="/dashboard/chat">
     Describe a change in the web chat, with or without a GitHub account.
   </Card>
-  <Card title="Watch Work Happen" icon="table-columns" href="/dashboard/live">
+  <Card title="Live Board" icon="table-columns" href="/dashboard/live">
     See every task as it moves through its pipeline, and act on it.
   </Card>
-  <Card title="Find Any Piece of Work" icon="magnifying-glass" href="/dashboard/streams">
+  <Card title="Work Search" icon="magnifying-glass" href="/dashboard/streams">
     Search all tasks and workstreams, past and present.
   </Card>
   <Card title="Manage Automations" icon="calendar" href="/dashboard/schedule">
@@ -29,7 +30,7 @@ You see only the tasks and repositories you have access to.
   </Card>
 </CardGroup>
 
-## The Panels
+## Panels
 
 | Panel | What It Shows | Use It To |
 |---|---|---|
@@ -56,18 +57,18 @@ flowchart LR
   Server --> Chat["Web chat agent"]
 ```
 
-The Dashboard shows what the Cloud Backend reports and refreshes every few seconds. Tasks, history and configuration
-belong to the backend, so every person sees the same board from any browser. The Chat panel shows the web chat, which
-the backend serves on its own port.
+The Dashboard shows what the Cloud Backend reports and refreshes every few seconds. Because the backend stores the
+tasks, history and configuration, everyone sees the same board from any browser. The Chat panel embeds the web chat,
+which the backend serves on its own port.
 
 Use the theme button at the top right to switch between light and dark.
 
 ## Before You Start
 
-You need a running Cloud Backend. On your own machine, follow [Install Dashboard](/dashboard/install). For a team,
-your administrator sets it up with [Docker](/backend/docker) and sends you the address.
+You need a running Cloud Backend. To run one on your own computer, follow [Install Dashboard](/dashboard/install). In
+a team, your administrator sets it up with [Docker](/backend/docker) and sends you the address.
 
-## Where to Go Next
+## Next Steps
 
 <CardGroup cols={3}>
   <Card title="Install Dashboard" icon="rocket" href="/dashboard/install">

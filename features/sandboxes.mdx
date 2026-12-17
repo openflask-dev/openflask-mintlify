@@ -1,50 +1,52 @@
 ---
 title: "Sandboxes"
-description: "Every agent works in its own container, on a sealed network, seeing only its own repository."
 icon: box
 ---
 
-Agents run code. OpenFlask keeps that code away from everything it does not need.
+Agents run code, so OpenFlask keeps that code away from everything that it does not need.
 
 ## How Agents Are Isolated
 
-- **Writers and judges apart.** In the shipped pipelines the agent that writes the code works in one container and its
-  reviewer in another, which gets the work only as it was committed and ignores agent settings in the repository. The
-  agent whose work is judged cannot reach the one that judges it. Your own pipelines say which steps share a container
-  with [`container`](/config/pipelines#containers).
-- **A sealed network.** Each container sits on a network of its own. It has no route to OpenFlask's database,
-  Temporal, the host or other containers.
-- **A short list of destinations.** Through a small gateway, it reaches only the package registries (npm, PyPI,
-  crates.io, Go) and the hosts your repository declares.
-- **No model keys.** The agent's container holds a placeholder. The gateway beside it puts your key in as it passes the
-  request to the model provider, and passes on only calls to a model. An agent can use the model while it works, and
-  has no key to take away. With `FACTORY_SANDBOX_EGRESS=open` there is no gateway, and the container holds the keys.
-- **Nothing done from the provider's side.** A model is called only with tools the agent runs itself, and with files sent
-  as data. A provider's own web search, code execution or connections to other servers would get around the sealed
+- **Separate containers for writers and reviewers.** In the default pipelines, the agent that writes the code and the
+  agent that reviews it work in different containers. As a result, the writer cannot influence the reviewer. The
+  reviewer receives only the committed work and ignores any agent settings in the repository. In your own pipelines,
+  the [`container`](/config/pipelines#containers) setting decides which steps share a container.
+- **A closed network.** Each container has its own network. It cannot connect to the database of OpenFlask, Temporal,
+  the host or other containers.
+- **A short list of destinations.** A container reaches the network through a small gateway. Only the package
+  registries (npm, PyPI, crates.io, Go) and your repository's declared hosts are open.
+- **No model keys.** The agent container holds only a placeholder. The gateway next to it inserts your real key into
+  each request to the model provider, and it forwards only model calls. The agent can therefore use the model, but it
+  has no key that it could copy. With `FACTORY_SANDBOX_EGRESS=open`, there is no gateway, and the container holds the
+  keys.
+- **No actions on the provider's side.** A model call may use only tools that the agent runs itself, and files that it
+  sends as data. A provider's own web search, code execution or connections to other servers would bypass the closed
   network, so the gateway refuses them.
-- **Its own repository only.** An agent sees nothing of your other repositories.
+- **Only its own repository.** An agent cannot see your other repositories.
 - **Checks in a fresh container.** The code check never runs in the container the agent used.
 
-## What Is Checked Before Anything Leaves
+## Checks Before a Push
 
-- **Secrets.** Every change is scanned for secrets before it is pushed. A change with one is rejected and never pushed.
+- **Secrets.** OpenFlask scans each change for secrets before a push. It rejects a change with a secret and does not
+  push it.
 - **Protected paths.** Paths such as acceptance tests can be protected: an agent that changes one is rejected.
-- **No force-pushes.** OpenFlask never rewrites a branch people have pushed to.
+- **No force-pushes.** OpenFlask does not rewrite a branch that a person pushed to.
 
-## When to Change It
+## Configuration Changes
 
 | You need | Do |
 |---|---|
-| A repository's tests call an outside service | Add the host to the repository's `egress` list. See [Repositories](/config/repositories#what-building-the-code-needs) |
+| A repository's tests call an outside service | Add the host to the repository's `egress` list. See [Repositories](/config/repositories#build-environment) |
 | Every task needs a host | `FACTORY_EGRESS_ALLOW` |
 | No restriction, for trusted local use | `FACTORY_SANDBOX_EGRESS=open` |
 
-A listed host can receive anything an agent sends it, so keep the list short. Refused destinations are listed in the
-task's `egress-blocked.log`.
+An agent can send any data to a listed host, so keep the list short. Refused destinations are recorded in the task's
+`egress-blocked.log`.
 
 {/* Screenshot: a failed code check report listing a refused destination and the hint to add it to egress. */}
 
-## Good to Know
+## Notes
 
-- Only HTTP and HTTPS go through. Tools must honour `HTTPS_PROXY`; npm, pip, cargo, git and curl do.
-- Tests that need databases or credentials belong in your own CI. See [Failing Checks Are Fixed for You](/use-cases/codebase#red-checks-get-fixed-for-you).
+- The gateway sends only HTTP and HTTPS. Tools must use `HTTPS_PROXY`. npm, pip, cargo, git and curl do.
+- Run tests that need databases or credentials in your own CI. See
+  [Failing Checks Are Fixed for You](/use-cases/codebase#automatic-fixes-for-failed-checks).

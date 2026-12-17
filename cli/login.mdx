@@ -1,7 +1,6 @@
 ---
 title: "flask login"
 sidebarTitle: "login"
-description: "Sign in to your company's server."
 ---
 
 ```bash
@@ -9,8 +8,8 @@ flask login [url]
 flask login <url> --token
 ```
 
-Opens your browser, where you sign in as you do to the Dashboard. The client receives a token that nobody sees or
-copies, and saves it with the address. A server with no sign-in needs none.
+This command opens your browser. Sign in as you do in the Dashboard. The client gets a token that no person sees or
+copies, and saves it with the address. A server without sign-in needs no token.
 
 | Argument or option | Meaning |
 |---|---|
@@ -35,5 +34,5 @@ logged in to http://127.0.0.1:4141 as you@acme.com (saved in ~/.config/openflask
 signed in until 3 days pass without use, and 30 days at most
 ```
 
-The browser must be on the same computer as the command. A sign-in lapses after 3 days without use and after 30
-days at most: run `flask login` again, and a running agent picks it up.
+The browser must be on the same computer as the command. A sign-in ends after 3 days without use, and after 30 days at
+the latest. Run `flask login` again. A running agent then uses the new sign-in.

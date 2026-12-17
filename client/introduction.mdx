@@ -1,13 +1,12 @@
 ---
 title: "CLI Client Introduction"
 sidebarTitle: "Introduction"
-description: "Understand the CLI Client: the flask command, its connection to your coding agent, and local jobs."
 icon: compass
 ---
 
-The CLI Client connects your terminal and your coding agent to the Cloud Backend. With it you can send a coding task,
-follow it, ask for changes, merge it, and bring the work back into your clone, without leaving Claude Code, Codex,
-OpenCode or Cursor. It also runs the team's pipelines on your own machine as local jobs.
+The CLI Client connects your terminal and your coding agent to the Cloud Backend. Without leaving Claude Code, Codex,
+OpenCode or Cursor, you can send a task, follow it and ask for changes. You can also merge it and bring the work back
+into your clone. The client can also run your team's pipelines on your own computer as local jobs.
 
 ## When to Use the CLI Client
 
@@ -44,9 +43,9 @@ flowchart LR
   Flask --> Backend
 ```
 
-Every command acts as you, with your role on each repository. See [Roles and Permissions](/features/access).
+Each command acts as you, with your role on each repository. See [Roles and Permissions](/features/access).
 
-## A Day With It
+## Example Workflow
 
 ```bash
 cd ~/code/web-app
@@ -60,7 +59,7 @@ flask merge job-77d2e410
 
 {/* Screenshot: a terminal running flask start and flask wait, ending with the task ready and its pull request address. */}
 
-## The Commands You'll Use Most
+## Common Commands
 
 | To | Run |
 |---|---|
@@ -76,10 +75,10 @@ Every command is in [CLI Commands](/cli/overview).
 
 ## Before You Start
 
-You need Node.js 22 or later and git, on Linux or macOS, and the address of a Cloud Backend: your company's, or
-[the one on your machine](/dashboard/install) at `http://127.0.0.1:4141`.
+You need Node.js 22 or later and git, on Linux or macOS. You also need the address of a Cloud Backend: that of your
+company, or [the one on your computer](/dashboard/install) at `http://127.0.0.1:4141`.
 
-## Where to Go Next
+## Next Steps
 
 <CardGroup cols={2}>
   <Card title="Install CLI Client" icon="rocket" href="/client/install">

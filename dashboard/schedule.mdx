@@ -1,6 +1,5 @@
 ---
 title: "Schedule"
-description: "Follow every recurring automation: its next run, this month's spending, its history, and run, pause or resume it."
 icon: calendar
 ---
 
@@ -10,32 +9,37 @@ The `Schedule` panel lists every [recurring automation](/automations/recurring) 
   <img src="/images/dashboard/schedule.png" alt="The Schedule panel: each recurring automation with its timetable, next run, spending this month and owner." />
 </Frame>
 
-## Use It To
+## Purpose
 
 - See when each schedule runs next, and when it last ran.
 - Check what a schedule has spent this month against its limit.
-- Run a schedule now, or pause it while you look into a problem.
+- Run a schedule now, or pause it while you examine a problem.
 
-## Read the List
+## List Contents
 
-Each row shows the schedule's state (`scheduled`, `paused` or running), its timetable, its repositories, the next and
-last run, this month's spending and its owner. Search by name, repository or owner, and use the chips to show only
-scheduled or paused ones.
+Each row describes one schedule:
+
+- its state (`scheduled`, `paused` or running);
+- its timetable and repositories;
+- the next and last run;
+- the cost in this month and the owner.
+
+Search by name, repository or owner. Use the buttons to show only scheduled or paused schedules.
 
 ## Open a Schedule
 
-A schedule's details show its next run, its spending this month against its monthly budget, its owner, and its recent
-runs on each repository, with the task each one started.
+The details of a schedule show its next run, its spending this month against the monthly budget and its owner. They
+also list the recent runs on each repository, with the task that each run started.
 
-## What You Can Do
+## Actions
 
 | Action | What Happens |
 |---|---|
 | **Run now** | Starts a run straight away, outside the timetable |
-| **Pause** | No more runs start until someone resumes it |
-| **Resume** | The timetable starts again. A schedule paused after three failed runs in a row on a repository resumes too |
+| **Pause** | No new runs start until a person resumes it |
+| **Resume** | The timetable starts again. This also resumes a schedule that paused after three failed runs on a repository |
 
-These buttons need run access to every repository the schedule works on. From the CLI Client, `flask schedules` lists
+These buttons need run access to each repository of the schedule. From the CLI Client, `flask schedules` lists
 schedules and `flask schedules pause <id>` pauses one.
 
-Schedules are written by an administrator. See [Schedules](/config/schedules).
+An administrator writes the schedules. See [Schedules](/config/schedules).

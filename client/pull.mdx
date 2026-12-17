@@ -1,6 +1,5 @@
 ---
 title: "Pull From the Backend"
-description: "Follow a task, bring its branch into your clone, ask for changes, or take a running job over on your machine."
 icon: download
 ---
 
@@ -25,8 +24,8 @@ cd ~/code/web-app
 flask checkout job-77d2e410
 ```
 
-`flask checkout` fetches the task's branch and switches to it, then prints its state, the pull request, the summary
-and the open review findings. From your agent: *"Check its branch out here."*
+`flask checkout` fetches the branch of the task and switches to it. It then prints the state of the task, the pull
+request, the summary and the open review findings. In your coding agent, you can say *"Check its branch out here."*
 
 To read the files the agents were given and produced, use [`flask artifacts <job>`](/cli/artifacts).
 
@@ -36,16 +35,17 @@ To read the files the agents were given and produced, use [`flask artifacts <job
 flask followup job-77d2e410 "Also return 503 while the database is starting"
 ```
 
-The change runs on the same branch and pull request. To merge when you are happy, run `flask merge job-77d2e410`. See
-[Review and Iterate](/use-cases/review).
+The change runs on the same branch and pull request. When you are satisfied, run `flask merge job-77d2e410` to merge.
+See [Review and Iterate](/use-cases/review).
 
-## Take a Job Over Here
+## Continue a Job Locally
 
-When you would rather finish a task yourself, with your own agent beside you:
+To finish a task yourself with your own agent:
 
 ```bash
 flask pull job-77d2e410
 ```
 
-`flask pull` stops the job on the backend, brings its work into your clone, and carries the pipeline on as a
-[local job](/client/local-jobs), at the step it was on. The opposite is [`flask finish`](/client/delegate#hand-over-what-you-started).
+`flask pull` stops the job on the backend, and brings its work into your clone. It then continues the pipeline from
+the current step as a [local job](/client/local-jobs). The opposite is
+[`flask finish`](/client/delegate#transfer-started-work).

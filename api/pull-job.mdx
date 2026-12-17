@@ -1,11 +1,10 @@
 ---
 title: "Pull a Job"
 api: "POST /jobs/{id}/pull"
-description: "Stop a job on the server and get what is needed to carry it on locally."
 ---
 
-What [`flask pull`](/cli/pull) uses. Stops the job, and returns its task, pipeline, the step it was on, its branch and
-base branch, and its steps so far, so a local job can carry it on at that step.
+[`flask pull`](/cli/pull) uses this request. It stops the job and returns its task, pipeline, current step, branch,
+base branch and earlier steps. A local job can then continue from that step.
 
 <ParamField path="id" type="string" required>A job id.</ParamField>
 

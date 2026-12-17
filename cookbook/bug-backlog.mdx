@@ -1,14 +1,14 @@
 ---
-title: "Clear the Bug Backlog"
-description: "Run the bugfix pipeline on a backlog of labelled issues: triage reproduces each report first, builders fix real bugs with a test, and limits keep the spending in check."
+title: "Fix a Bug Backlog"
 icon: bug
 ---
 
-Label the bugs on Friday; on Monday, merge what passed. The shipped `bugfix` pipeline starts with a triage agent that
-tries to reproduce each report. Real bugs are fixed with a test that fails without the fix. Reports that are not bugs
-end with an explanation, and unclear ones go to a person.
+This recipe works through a list of reported bugs: for example, you label them on Friday and merge the successful
+fixes on Monday. The default `bugfix` pipeline starts with a triage agent that tries to reproduce each report. A
+confirmed bug is fixed together with a test that fails without the fix. A report that turns out not to be a bug ends
+with an explanation. An unclear report goes to a person.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -28,10 +28,11 @@ flowchart LR
   build --> check[Check code] --> review[Review] --> ready([Ready])
 ```
 
-Triage notes how to reproduce the bug and where the cause is. The builder reads them, writes a test that fails because
-of the bug, and makes it pass with the smallest change. The reviewer checks that the test fails without the fix.
+The triage agent writes down how to reproduce the bug and where its cause is. The builder reads these notes, writes a
+test that fails because of the bug, and makes the test pass with the smallest possible change. The reviewer checks
+that the test fails without the fix.
 
-## The Pipeline, as Shipped
+## Default Pipeline
 
 ```yaml .flask/default/pipelines/bugfix.yaml
 entry: triage
@@ -55,7 +56,7 @@ transitions:
   # ...
 ```
 
-## Pick the Pipeline With Labels
+## Pipeline Labels
 
 The shipped issue trigger maps the `bug` label:
 
@@ -71,15 +72,16 @@ byLabel: { bug: bugfix }          # flask + bug runs bugfix
 | `flask` and `bug` | `bugfix`: triage judges whether it is a bug |
 | `flask:bugfix` | `bugfix`, by name |
 
-For a report a person already confirmed, the `bug-confirmed` request tells triage not to judge it, only to reproduce
-and document it. It is offered from the CLI, the chat and the Dashboard:
+If a person has already confirmed a report, use the `bug-confirmed` request. The triage agent then does not question
+the report and only reproduces and documents it. You can use this request from the CLI, the chat and the Dashboard:
 `flask start web-app "..." --pipeline bug-confirmed`.
 
-Your tracker uses another label for bugs? Copy the file and change `byLabel`, such as `{ defect: bugfix }`.
+If your tracker uses another label for bugs, copy the file and change `byLabel`, for example to `{ defect: bugfix }`.
 
-## Keep a Big Batch Under Control
+## Limit Concurrency and Cost
 
-Fifty labelled bugs start fifty tasks. Limit how many agents of each role work at once, and what each run may spend:
+Fifty labelled bugs start fifty tasks. Therefore, limit how many agents of each role work at the same time and how
+much each run may spend:
 
 ```bash .env
 FACTORY_MAX_TRIAGE=3              # triage agents at once
@@ -88,17 +90,18 @@ FACTORY_BUDGET_TRIAGE_USD=1       # the most one triage run may spend
 FACTORY_BUDGET_BUILDER_USD=3      # the most one build run may spend
 ```
 
-The rest wait in the [Queue](/dashboard/queue) as **no agent** and start as agents free up. The job budget,
-`limits.jobBudgetUsd` in your [settings](/config/factory), caps each task as a whole. See [Budgets](/config/budgets).
+Other tasks wait in the [Queue](/dashboard/queue) as **no agent** and start when agents are free. The job budget,
+`limits.jobBudgetUsd` in your [settings](/config/factory), limits the total cost of each job. See
+[Budgets](/config/budgets).
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Label the Bugs">
-    Add `flask` to each issue that already has `bug`. Each starts within about 30 seconds, and its issue shows a status
-    comment.
+    Add `flask` to each issue that already has `bug`. Each task starts within approximately 30 seconds, and its issue
+    shows a status comment.
   </Step>
-  <Step title="On Monday, Sort the Results">
+  <Step title="Review the Results">
     On [Live](/dashboard/live), merge the **Ready** ones and decide on the **Taken over** ones. In
     [Streams](/dashboard/streams), filter to the repository to read the explanations on the ones that ended
     **Unchanged**.
@@ -109,13 +112,13 @@ The rest wait in the [Queue](/dashboard/queue) as **no agent** and start as agen
 
 ## Tips
 
-- The better the report, the more likely it is reproduced: steps, expected and actual behaviour, error messages.
+- A good report is easier to reproduce. Include the steps, the expected and actual behaviour and the error messages.
 - For an error from production, paste the stack trace and the request that caused it into the issue. Agents cannot
-  reach your production systems.
+  connect to your production systems.
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="When It's a Bug Report" icon="bug" href="/use-cases/task#when-its-a-bug-report">Bug fixes, day to day.</Card>
+  <Card title="Fix a Bug" icon="bug" href="/use-cases/bugfix">Bug fixes, day to day.</Card>
   <Card title="Pipelines" icon="diagram-project" href="/config/pipelines">Every pipeline setting.</Card>
 </CardGroup>

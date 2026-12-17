@@ -1,10 +1,9 @@
 ---
 title: "Start a Waiting Job Now"
 api: "POST /jobs/scheduled/{id}/start-now"
-description: "Start a job waiting in the Queue without waiting for its time."
 ---
 
-The person who asked for it, or an administrator, may.
+This request starts a waiting task now. Only the person who asked for it or an administrator can use it.
 
 <ParamField path="id" type="string" required>The id from [`GET /jobs/queue`](/api/queue).</ParamField>
 

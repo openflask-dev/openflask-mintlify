@@ -1,21 +1,20 @@
 ---
 title: "Contributing"
-description: "Report a problem, suggest a change, or work on OpenFlask from source."
 icon: code
 ---
 
 OpenFlask is open source under the MIT licence. You can help by using it and reporting what you find, or by changing
-it yourself.
+the code yourself.
 
 ## Report a Problem
 
-Open an issue on [GitHub](https://github.com/embleo/openflask/issues). Say what you did, what you expected, and what
-happened instead. Include the output of `npm run flask -- doctor` on the backend, or `flask doctor` on your machine,
-and anything relevant from `.flask-output/logs/`.
+Open an issue on [GitHub](https://github.com/embleo/openflask/issues) that says what you did, what you expected and
+what happened instead. Include the output of `npm run flask -- doctor` from the backend or of `flask doctor` from your
+computer, together with any related lines from `.flask-output/logs/`.
 
 For the CLI Client, use [`embleo/openflask-client`](https://github.com/embleo/openflask-client/issues).
 
-## Work From Source
+## Development From Source
 
 The Dashboard and the Cloud Backend live in one repository:
 
@@ -35,22 +34,23 @@ The Dashboard and the Cloud Backend live in one repository:
     npm start
     ```
 
-The repository's `AGENTS.md` describes its conventions for people and coding agents alike, and `CONTRIBUTING.md` the short version.
+The `AGENTS.md` file of the repository describes the rules for people and agents. `CONTRIBUTING.md` is the short
+version.
 
-## What the Checks Enforce
+## Enforced Checks
 
-`npm run check` runs these, and a pull request is expected to pass all of them:
+`npm run check` runs these checks. A pull request must pass all of them.
 
 | Check | What it enforces |
 |---|---|
-| Types | TypeScript `strict`, plus no unused variables or parameters, no missing returns and no switch fall-through |
+| Types | TypeScript `strict`. No unused variables or parameters, no missing returns and no switch fall-through |
 | Lint | oxlint with type information: no `any`, type-only imports, no unawaited or misused promises, no `[object Object]` in a message, and a limit on how complex one function can be |
 | Formatting | Prettier, so nothing is formatted by hand. `npm run format` fixes it |
 | Dead code | knip fails on code that nothing uses |
 | Agent files and settings | The agent instruction files point at `AGENTS.md` and do not copy it, and every setting the code reads is described in `.env.example` |
 
-Two Git hooks run them for you. Committing formats and lints the files you staged. Pushing runs `npm run check` and
-`npm test`. Please do not skip them with `--no-verify`: fix the cause instead.
+Two Git hooks run the checks for you. Each commit formats and lints the staged files, and each push runs
+`npm run check` and `npm test`. Do not skip them with `--no-verify`; fix the cause of the failure instead.
 
 ## Propose a Change
 
@@ -59,5 +59,5 @@ Two Git hooks run them for you. Committing formats and lints the files you stage
 3. Run `npm run check` and `npm test`.
 4. Open a pull request that says what the change does and why.
 
-You can use OpenFlask to make the change: point it at your fork as in
+You can use OpenFlask to make the change. Connect it to your fork as in
 [Use Your Own Repository](/dashboard/first-time-setup#use-your-own-repository).

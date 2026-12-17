@@ -1,15 +1,14 @@
 ---
 title: "flask pull"
 sidebarTitle: "pull"
-description: "Stop a job on the server and carry it on here."
 ---
 
 ```bash
 flask pull <job> [--report | --no-report]
 ```
 
-Stops the job on the server, brings its work into the clone you are in, and carries the pipeline on here as a
-[local job](/cli/run), at the step it was on.
+This command stops the job on the server and gets its work into your clone. The pipeline continues here as a
+[local job](/cli/run) from the current step.
 
 | Option | Meaning |
 |---|---|
@@ -20,4 +19,4 @@ stopping job job-77d2e410 on OpenFlask and bringing it here...
 run … carries on "Standard pipeline" here, on flask/tas-3f9a01bc-add-health-endpoint
 ```
 
-The opposite is [`flask finish`](/cli/finish). See [Delegate Your Work](/use-cases/delegate).
+[`flask finish`](/cli/finish) does the opposite. See [Delegate Your Work](/use-cases/delegate).

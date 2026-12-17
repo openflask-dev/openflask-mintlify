@@ -1,11 +1,11 @@
 ---
 title: "Server Commands"
 sidebarTitle: "Overview"
-description: "The administrator's tool: set up, jobs, issues and upkeep, run in the server's checkout."
 icon: server
 ---
 
-Administrators run these on the server, in the OpenFlask checkout, as `npm run flask -- <command>`. The tool talks to Temporal directly and is not checked against anyone's permissions.
+Administrators run these commands on the server, in the OpenFlask checkout, as `npm run flask -- <command>`. The tool
+connects directly to Temporal and checks no permissions.
 
 | Group | Commands |
 |---|---|
@@ -16,11 +16,11 @@ Administrators run these on the server, in the OpenFlask checkout, as `npm run f
 
 ## Choosing the Settings File
 
-Every command reads `.env`. To use another, such as for a test instance:
+Each command reads `.env`. To use another file, for example for a test instance:
 
 ```bash
 SERVER_ENV_FILE=.env.test npm run flask -- doctor
 npm run flask -- --env .env.test doctor
 ```
 
-`--env` wins over `SERVER_ENV_FILE`. A file that does not exist stops the command.
+`--env` overrides `SERVER_ENV_FILE`. If the file does not exist, the command stops.

@@ -1,14 +1,13 @@
 ---
 title: "Software Factory"
-description: "The whole configuration for taking GitHub issues through planning, development, checks, review, CI fixes and merge, with people deciding only what to build and what to approve."
 icon: industry
 ---
 
-A software factory turns an issue into a tested, reviewed pull request, and merges it when its checks pass. People
-write issues and decide what to approve; agents triage, plan, build, check, review and fix CI. This recipe puts the
-other recipes together into one configuration folder.
+A software factory turns an issue into a tested and reviewed pull request and merges it when its checks pass. People
+write the issues and decide what to approve, while agents triage, plan, build, check, review and fix CI. This recipe
+combines the other recipes into one configuration folder that does all of this.
 
-## What's in the Box
+## Included Files
 
 ```text
 .flask/acme/                              your configuration repository
@@ -40,7 +39,7 @@ flowchart LR
   comment["Review comment"] --> build
 ```
 
-## Set Up Intake
+## Configure Issue Intake
 
 ```bash .env
 TRACKER_PROVIDER=github
@@ -60,9 +59,9 @@ display:
   behavior: "Bugs are reproduced first; epics are planned first; everything else is built."
 ```
 
-See [Clear the Bug Backlog](/cookbook/bug-backlog) and [Plan Before Building](/cookbook/plan-then-build).
+See [Fix a Bug Backlog](/cookbook/bug-backlog) and [Plan Before Building](/cookbook/plan-then-build).
 
-## Protect What Defines Done
+## Protect Acceptance Criteria
 
 ```yaml .flask/acme/repositories/web-app.yaml
 id: web-app
@@ -76,7 +75,7 @@ environment:
 
 See [Protect Acceptance Tests](/cookbook/acceptance-tests).
 
-## Close the Loop on Pull Requests
+## Pull Request Automation
 
 ```yaml .flask/acme/triggers/review-comments.yaml
 on: pr.review-commented
@@ -91,10 +90,10 @@ display:
   behavior: Starts a follow-up for each new comment from a person who may run work on the repository.
 ```
 
-Failing CI is fixed by the shipped `ci` trigger. See [Fix the Build Before Anyone Is Paged](/cookbook/fix-the-build)
-and [Answer Review Comments Automatically](/cookbook/review-comments).
+The default `ci` trigger fixes failed CI. See [Automatic CI Fixes](/cookbook/fix-the-build) and
+[Answer Review Comments Automatically](/cookbook/review-comments).
 
-## Merge Where You Trust the Checks
+## Automatic Merge
 
 ```yaml .flask/acme/triggers/auto-merge.yaml
 on: task.ready
@@ -110,11 +109,11 @@ display:
 
 See [Merge Trusted Repositories Automatically](/cookbook/auto-merge).
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Keep the Folder in a Repository">
-    Clone your configuration repository into place, and change it with pull requests like any other code:
+    Clone your configuration repository into this place. Change it with pull requests, as you change other code:
 
     ```bash
     git clone git@github.com:acme/openflask-config.git .flask/acme
@@ -124,9 +123,9 @@ See [Merge Trusted Repositories Automatically](/cookbook/auto-merge).
     Run `npm start`, then `npm run flask -- doctor`. Open [Pipelines](/dashboard/pipelines) to see every trigger and
     pipeline drawn.
   </Step>
-  <Step title="Feed It a Small Issue">
-    Write an issue with clear acceptance criteria and label it `flask`. Follow it on [Live](/dashboard/live): your part
-    is the **Taken over** column, where each task waits with a summary of what was done and what is left.
+  <Step title="Create a Small Issue">
+    Write an issue with clear acceptance criteria and label it `flask`. Follow it on [Live](/dashboard/live). Your
+    part is the **Taken over** column, where each task waits with a summary of what was done and what remains.
   </Step>
 </Steps>
 
@@ -135,9 +134,9 @@ with its handoff open. */}
 
 ## Tips
 
-- Start with one repository and a handful of issues, then widen as you trust the checks.
-- Add the [security review](/cookbook/security-review) before you let it merge by itself on repositories that handle
-  customer data.
+- Start with one repository and some issues. Add more when you trust the checks.
+- For repositories with customer data, add the [security review](/cookbook/security-review) before you allow automatic
+  merges.
 
 ## Related
 

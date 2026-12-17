@@ -1,52 +1,52 @@
 ---
 title: "Roles and Permissions"
-description: "Permissions come from GitHub. There is no separate list of users to keep up to date."
 icon: shield-halved
 ---
 
-OpenFlask asks GitHub what each person may do on each repository, and follows the answer. Your organization's teams
-and roles are the permissions. For people without a GitHub account, a small file grants access by email.
+OpenFlask asks GitHub what each person may do on each repository and follows the answer. The teams and roles in your
+organization are also the permissions in OpenFlask. People without a GitHub account get access through a small file
+that lists their email addresses.
 
-## When You Need This Page
+## Use Cases
 
-- You are deciding who may start work, and on which repositories.
-- A product manager or designer without a GitHub account needs to ask for changes.
-- Someone leaves the company.
+- You must decide who can start work, and on which repositories.
+- A product manager or designer without a GitHub account must ask for changes.
+- A person leaves the company.
 
-## Who Decides What
+## Decision Sources
 
 | Question | Decided By | Set Up In |
 |---|---|---|
 | Who may sign in at all? | Your sign-in provider and its admission rules | [Authentication](/backend/authentication) |
 | What may someone do on a repository? | Their GitHub role | GitHub itself |
-| What may someone without a GitHub account do? | The access file | [ACL Configuration](/config/acl#4-no-github-account-the-access-file) |
-| Who is the owner, and what role do new people get? | `IDENTITY_OWNER_EMAIL` and `IDENTITY_DEFAULT_ROLE` | [ACL Configuration](/config/acl#2-owners-and-admins-everything) |
+| What may someone without a GitHub account do? | The access file | [Access Control List](/config/acl#4-no-github-account-the-access-file) |
+| Who is the owner, and what role do new people get? | `IDENTITY_OWNER_EMAIL` and `IDENTITY_DEFAULT_ROLE` | [Access Control List](/config/acl#2-owners-and-admins-full-access) |
 
-## The Rules
+## Access Rules
 
-Every request is checked the same way, whether it comes from the Dashboard, the chat, the terminal, an agent, a label
-or a comment:
+OpenFlask checks every request in the same way. This applies to requests from the Dashboard, the chat, the terminal,
+an agent, an issue label or a comment.
 
 <Steps>
-  <Step title="Owners and Admins May Do Everything">
+  <Step title="Owners and Admins Have Full Access">
     The owner is named by `IDENTITY_OWNER_EMAIL`. Everyone else starts as a member.
   </Step>
-  <Step title="People With a GitHub Account Get What Their Role Allows">
-    **Triage** or higher on a repository may start work there, follow up, retry, stop and cancel. **Read** may see
-    its tasks. **Write** is needed to [merge](/use-cases/codebase).
+  <Step title="GitHub Users Get the Access of Their Role">
+    A person with **Triage** access or higher can start work, follow up, retry, stop and cancel. A person with
+    **Read** access can see the tasks. A [merge](/use-cases/codebase) needs **Write** access.
   </Step>
-  <Step title="People Without a GitHub Account Get What the Access File Grants">
+  <Step title="Other Users Get Access From the Access File">
     `run` to start and follow work, or `view` to see it, per repository.
   </Step>
-  <Step title="Everyone Else Gets Nothing">
-    Tasks you may not see do not appear and cannot be opened.
+  <Step title="Other People Have No Access">
+    Tasks that you cannot see do not appear, and you cannot open them.
   </Step>
 </Steps>
 
 {/* Screenshot: the account menu in the Dashboard showing the signed-in person's role and linked GitHub account. */}
 
-People with a grant sign in to the Dashboard and use the web chat and the CLI Client like everyone else, and their
-changes pass the same checks and review.
+People with a grant sign in to the Dashboard and use the web chat and the CLI Client like everyone else. Their changes
+go through the same checks and review.
 
-For how each step falls back to the next, how accounts are found, and how to configure every part, see
-[ACL Configuration](/config/acl).
+To learn the order of the sources, how OpenFlask finds accounts and how to configure each part, see
+[Access Control List](/config/acl).

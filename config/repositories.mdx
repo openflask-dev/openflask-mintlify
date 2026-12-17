@@ -1,13 +1,16 @@
 ---
 title: "Repositories"
-description: "What OpenFlask works on, how to build and check it, and what its sandboxes may reach."
 icon: code-branch
 ---
 
-One YAML file per entry, in `.flask/<namespace>/repositories/`. Nothing is added by accident: the Dashboard shows
-exactly what you declared, either one repository per file or a whole GitHub organization.
+Each entry is one YAML file in `.flask/<namespace>/repositories/`, and it declares either one repository or a whole
+GitHub organization. The Dashboard shows only the repositories that you declare.
 
-## A Single Repository
+The `repoUrl` address only identifies the repository. The server uses HTTPS with the token of the GitHub App to fetch and
+push, so it needs no SSH key. If your configuration folder is new, set `SERVER_CONFIG_NAMESPACE` to its name in your
+settings file.
+
+## Single Repository
 
 ```yaml .flask/acme/repositories/web-app.yaml
 id: web-app
@@ -21,14 +24,14 @@ protectedTestPaths:               # paths the builder may not change
   - tests/acceptance/**
 ```
 
-To start a new namespace with one repository, the [setup wizard](/cli/server/setup) writes the file for you. Note that
-it names the namespace after the repository: this makes `.flask/web-app/repositories/web-app.yaml`.
+For a new namespace with one repository, the [setup wizard](/cli/server/setup) can write the file for you. Note that
+it names the namespace after the repository, so the file is `.flask/web-app/repositories/web-app.yaml`.
 
 ```bash
 npm run flask -- setup web-app --repo git@github.com:acme/web-app.git --check "npm test" --tracker github
 ```
 
-## A Whole GitHub Organization
+## GitHub Organization
 
 ```yaml .flask/acme/repositories/acme.yaml
 type: namespace
@@ -36,10 +39,10 @@ id: acme
 url: https://github.com/acme
 ```
 
-Every repository in it appears with defaults from `repoDefaults` in `factory.yaml`, matched on its language. A
+Each repository of the organization appears with defaults from `repoDefaults` in `factory.yaml` for its language. A
 `type: repo` file with the same `id` overrides them.
 
-## What Building the Code Needs
+## Build Environment
 
 ```yaml
 environment:
@@ -48,38 +51,44 @@ environment:
   egress: [api.stripe.com]         # hosts reachable besides package registries
 ```
 
-Tests that need services or credentials belong to the repository's own CI. Repositories need no changes.
+Tests that need services or credentials belong in the repository's own CI. You do not need to change anything in your
+repositories.
 
-- A failed `setup` does not end the job: the agent is given the log and can react. In the code check it fails the
-  round. `flask status` shows the command, the end of its output and its exit code.
-- Anything `setup` creates or changes in the checkout is left out of commits.
-- Repositories found by scanning an organization have no environment: add a `type: repo` file for them.
+- A failed `setup` does not end the job: the agent receives the log and can react to it. In the code check, however, a
+  failed `setup` fails the round. `flask status` shows the command, its exit code and the end of its output.
+- Commits do not include files that `setup` creates or changes in the checkout.
+- Repositories of an organization entry have no environment. To set one, add a `type: repo` file for the repository.
 
-<Accordion title="Prebuilt images: faster starts for repositories with a setup command">
-  A repository with a `setup` command gets a prebuilt image: the sandbox image with the checkout and setup already
-  done, kept in your local Docker. Jobs start from it and run `setup` again, which is quick when dependencies are
-  already there.
+<Accordion title="Prebuilt Images">
+  A repository with a `setup` command gets a prebuilt image: the sandbox image with the checkout and the setup already
+  done. It is stored in your local Docker. Jobs start from this image and run `setup` again, which is fast because the
+  dependencies are already installed.
 
-  - It is rebuilt every 15 minutes (`FACTORY_PREBUILD_MINUTES`) when the base branch, the setup command or the sandbox
-    image changed. `npm run flask -- prebuild web-app` rebuilds it now; `FACTORY_PREBUILDS=0` turns them off.
-  - `npm ci` deletes `node_modules` first, so it only saves the downloads; `npm install` keeps them.
+  - Each 15 minutes (`FACTORY_PREBUILD_MINUTES`), OpenFlask builds the image again if the base branch, the setup
+    command or the sandbox image changed. `npm run flask -- prebuild web-app` builds it now. `FACTORY_PREBUILDS=0`
+    turns prebuilt images off.
+  - `npm ci` deletes `node_modules` first, so the image saves only the downloads. `npm install` keeps the modules.
 </Accordion>
 
-<Accordion title="Which branch tasks target">
-  `defaultBranch` is what every task on the repository starts from and what its pull requests go to, however it was
-  asked for. A request can still name another with `--base`. The branch must exist.
+<Accordion title="Target Branch">
+  Each task on the repository starts from `defaultBranch`, and its pull request targets that branch. A request can
+  name another branch with `--base`. The branch must exist.
 
-  The order is: the repository's own file; else `defaultBranch` in [`factory.yaml`](/config/factory); else, for a
-  repository found on GitHub, the branch GitHub calls its default; else `main`.
+  To decide which branch that is, OpenFlask uses the first value that it finds:
+
+1. The file of the repository.
+2. `defaultBranch` in [`factory.yaml`](/config/factory).
+3. For a repository on GitHub, the default branch of GitHub.
+4. `main`.
 </Accordion>
 
-## What Sandboxes May Reach
+## Sandbox Network Access
 
 Each sandbox reaches only the model provider, the package registries and the hosts a repository lists in `egress`. See
 [Sandboxes](/features/sandboxes), including `FACTORY_EGRESS_ALLOW` and
 `FACTORY_SANDBOX_EGRESS=open`.
 
-## All Settings
+## Settings Reference
 
 | Setting | Meaning |
 |---|---|

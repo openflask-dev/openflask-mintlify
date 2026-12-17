@@ -1,12 +1,13 @@
 ---
 title: "artifacts"
-description: "What a job's agents produced."
 ---
+
+This tool returns the files that the agents of a job produced.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
 | `jobId` | string | yes | A job id |
 | `path` | string | | A file from the list |
 
-Without a path, lists the job's files: diffs, reports, findings, the handoff and transcripts. With one, returns its
-content.
+Without a path, the tool lists the job files: diffs, reports, findings, the handoff and transcripts. With a path, it
+returns the content of that file.

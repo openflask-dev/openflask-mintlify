@@ -1,14 +1,13 @@
 ---
 title: "Dependency Upgrades"
-description: "Update dependencies in every repository every week, with a request of your own that tells agents exactly what may change, an owner and a monthly budget."
 icon: arrows-rotate
 ---
 
-Every week, each repository gets a task that updates its dependencies and fixes what breaks. Repositories with nothing
-to update end quietly, with no pull request. A repository whose last update is still in review is skipped, and the
-month's spending never goes over the limit you set.
+With this recipe, every repository gets a weekly task that updates its dependencies and fixes whatever breaks. A
+repository with nothing to update gets no pull request, and a repository whose last update is still in review is
+skipped. The spending in a month never exceeds your limit.
 
-## What's in the Box
+## Included Files
 
 | File | What It Does |
 |---|---|
@@ -26,11 +25,11 @@ flowchart LR
   review --> ready([Ready: pull request])
 ```
 
-A schedule names a **request** or a pipeline. A request runs a pipeline with your instructions in front of every agent
-step's prompt, and with the pipeline's variables set. Here, `mayEndUnchanged: true` lets a run that finds nothing to
-update end without a pull request.
+A schedule names either a pipeline or a **request**. A request runs a pipeline with the variables that you set and
+puts your instructions in front of the prompt of every agent step. Here, `mayEndUnchanged: true` allows a run that
+finds nothing to update to end without a pull request.
 
-## The Request
+## Request Definition
 
 ```yaml .flask/acme/triggers/dependency-update.yaml
 on: schedule                      # a schedule can name it
@@ -47,7 +46,7 @@ display:
   behavior: As a standard task, but may end without a pull request when everything is up to date.
 ```
 
-## The Schedule
+## Schedule Definition
 
 ```yaml .flask/acme/schedules/weekly-dependencies.yaml
 name: Weekly dependency update
@@ -61,26 +60,26 @@ budgetUsd: 2                      # the most one run may spend, per repository
 monthlyBudgetUsd: 150             # all runs this month, together
 ```
 
-## When a Run Is Skipped
+## Skipped Runs
 
-- The previous run on that repository is still working, or its pull request is still open.
-- The owner has never signed in, is no longer admitted, or may not run work on the repository.
+- The previous run on the repository still runs, or its pull request is still open.
+- The owner never signed in, has no access now, or cannot run work on the repository.
 - The month's budget is spent.
-- Three failed runs in a row on a repository pause it until someone resumes it.
+- Three runs in a row failed on a repository. The repository then pauses until a person resumes it.
 
-If the backend was off at the time, the run happens once it is back, within a day.
+If the backend was off at the planned time, the run happens when the backend is on again, within one day.
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Add Your Repositories">
-    Declare your GitHub organization once, and every repository in it is available. See
-    [Repositories](/config/repositories#a-whole-github-organization).
+    Declare your GitHub organization one time. All its repositories are then available. See
+    [Repositories](/config/repositories#github-organization).
   </Step>
   <Step title="Restart">
     Run `npm start`. The timetable is set when the worker starts.
   </Step>
-  <Step title="Try It Now">
+  <Step title="Run a Test">
     Open [Schedule](/dashboard/schedule), open the schedule, and select **Run now**. Each repository gets a job.
   </Step>
 </Steps>
@@ -88,11 +87,11 @@ If the backend was off at the time, the run happens once it is back, within a da
 {/* Screenshot: the Schedule panel after a Monday run: most repositories Unchanged, a few with pull requests, two
 skipped because last week's update is still open. */}
 
-## Extend It
+## Extensions
 
-- **Major versions, monthly**: a second request without the "do not raise a major version" line, on a monthly schedule
-  with a higher budget.
-- **Merge them by itself** on repositories you trust. See
+- **Major versions each month**: add a second request without the "do not raise a major version" line, with a monthly
+  schedule and a higher budget.
+- **Merge them automatically** in repositories that you trust. See
   [Merge Trusted Repositories Automatically](/cookbook/auto-merge).
 - **Security fixes first**: see [Vulnerability Remediation](/cookbook/vulnerability-remediation).
 

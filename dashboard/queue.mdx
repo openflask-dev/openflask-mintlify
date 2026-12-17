@@ -1,20 +1,19 @@
 ---
 title: "Queue"
-description: "See tasks waiting for their time or for a free agent, start a task later, and start, move or cancel a waiting one."
 icon: hourglass-half
 ---
 
-The `Queue` panel holds [One-Time Automation](/automations/one-time): tasks asked for now that start later. It also
-shows tasks whose next step waits for a free agent.
+The `Queue` panel shows [one-time automations](/automations/one-time), which are tasks that you request now to start
+later. It also shows tasks whose next step is waiting for a free agent.
 
 <Frame>
   <img src="/images/dashboard/queue.png" alt="The Queue panel: tasks waiting for their time or for a free agent, with a Start later button." />
 </Frame>
 
-## Use It To
+## Purpose
 
-- Start a long task after working hours, or once something else lands.
-- See what waits, and for how long.
+- Start a long task after working hours, or after another change is complete.
+- See the waiting tasks and their waiting time.
 - Find out why a task has not started: tasks waiting for an agent show as **no agent**.
 
 ## Start a Task Later
@@ -24,8 +23,8 @@ shows tasks whose next step waits for a free agent.
     Select `Start later`.
   </Step>
   <Step title="Describe the Task">
-    Choose the `Repository`, and a `Pipeline` or the usual one. Under `What to do`, describe the task so it stands on
-    its own: the goal, and how to know it is done.
+    Select the `Repository`, and either a `Pipeline` or the usual one. In `What to do`, describe the task so that it
+    makes sense without any other context. Include the goal and how to know that it is done.
   </Step>
   <Step title="Choose When">
     Choose `in a length of time`, such as `15m`, `2h` or `1d`, or `at a date and time`. Then select `Queue it`.
@@ -38,12 +37,12 @@ shows tasks whose next step waits for a free agent.
 |---|---|
 | **Start now** | It starts straight away |
 | **Change time** | It starts at the new time |
-| **Cancel** | It never starts |
+| **Cancel** | It does not start |
 
-The person who asked, or an administrator, can change it. Search by task, repository or who asked.
+The person who asked for it, or an administrator, can change it. Search by task, repository or requester.
 
 ## Tasks Waiting for an Agent
 
-A task whose next step needs an agent of a role that is fully busy waits here as **no agent**. It starts as soon as an
+When all agents of a role are busy, a task that needs that role waits here as **no agent**. It starts as soon as an
 agent is free. If tasks often wait, ask your administrator to raise the limit. See
 [Other Settings](/config/factory#scaling).

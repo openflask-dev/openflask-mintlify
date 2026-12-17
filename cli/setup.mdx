@@ -1,16 +1,15 @@
 ---
 title: "flask setup"
 sidebarTitle: "setup"
-description: "Connect your coding agents to OpenFlask."
 ---
 
 ```bash
 flask setup [agent...]
 ```
 
-For each coding agent: adds an MCP server named `flask` (the command `flask mcp`), keeping one you already have, and
-links the OpenFlask skill. For Claude Code and OpenCode it also writes a subagent for each review role, from the
-pipelines kept by [`flask standards`](/cli/standards).
+For each coding agent, this command adds an MCP server named `flask` (the command `flask mcp`) and links the OpenFlask
+skill. It keeps an existing server. For Claude Code and OpenCode, it also writes a subagent for each review role, from
+the pipelines of [`flask standards`](/cli/standards).
 
 | Argument | Meaning |
 |---|---|
@@ -29,7 +28,7 @@ ok     codex: …
 Restart the agent to see the OpenFlask tools.
 ```
 
-Restart each agent afterwards. It exits with an error if any agent failed. Run it again after
-`flask standards refresh` to bring the subagents up to date.
+Then restart each agent. The command ends with an error if an agent failed. Run it again after
+`flask standards refresh` to update the subagents.
 
-What it changes for each agent: see [Harnesses](/integrations/harnesses).
+For the changes of each agent, see [Harnesses](/integrations/harnesses).

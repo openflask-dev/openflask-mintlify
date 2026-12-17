@@ -1,14 +1,13 @@
 ---
 title: "flask start"
 sidebarTitle: "start"
-description: "Give a task to OpenFlask from your clone."
 ---
 
 ```bash
 flask start <project> "<task>" [options]
 ```
 
-Run it in your clone of the repository. It looks at the clone and decides:
+Run this command in your clone of the repository. It examines the clone and selects the action:
 
 | Your clone has | What happens |
 |---|---|
@@ -16,7 +15,7 @@ Run it in your clone of the repository. It looks at the clone and decides:
 | Nothing of yours | A new task from the base branch |
 | Uncommitted changes | Refused: commit first |
 
-It says which it did.
+The command shows the action that it did.
 
 | Argument or option | Meaning |
 |---|---|
@@ -41,4 +40,4 @@ flask start web-app "Add a health endpoint that returns 200 when the database is
   flask wait job-77d2e410
 ```
 
-Use `--in` or `--at`, not both. A start asked for later waits in the [Queue](/cli/queue).
+Use `--in` or `--at`, not both. A later start waits in the [Queue](/cli/queue).

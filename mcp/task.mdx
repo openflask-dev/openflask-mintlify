@@ -1,12 +1,16 @@
 ---
 title: "task"
-description: "The whole task a job belongs to, and what can be done next."
 ---
+
+This tool returns the whole task of a job and what you can do next.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
 | `jobId` | string | yes | Any job of the task |
 
-Returns, across all the task's jobs: its state (running, a plan waiting for a go-ahead, ready to merge, needs a person,
-done, closed), its pull request as the repository says it is (so a merge made by hand shows), every job and how it
-ended, and what can be done next. The tool to answer *"where is this, and what now?"*.
+Use this tool to answer *"where is this, and what now?"*. For all jobs of the task, it returns:
+
+- the state: running, a plan that waits for approval, ready to merge, needs a person, done or closed;
+- the pull request, with its state in the repository, so a manual merge also appears;
+- each job and how it ended;
+- the possible next actions.

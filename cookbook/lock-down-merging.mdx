@@ -1,13 +1,12 @@
 ---
-title: "Lock Down Merging"
-description: "Decide exactly who and what may merge: GitHub Write, the can lists of each way of asking, read-only tokens, and automatic merges limited to named repositories."
+title: "Restrict Merging"
 icon: lock
 ---
 
-Starting work is cheap to undo; merging is not. OpenFlask checks merging in several independent layers, and each one
-can only take permission away. Use them together to make merging as strict as your team needs.
+Starting work is easy to undo, but merging is not. For this reason, OpenFlask checks a merge in several independent
+layers, each of which can only take permission away. Combine them to make merging as strict as your team needs.
 
-## What's in the Box
+## Included Files
 
 | File or Setting | What It Does |
 |---|---|
@@ -28,15 +27,15 @@ flowchart TD
   g -->|yes| m["Merge pipeline: up to date, CI passed, merged"]
 ```
 
-- **The person**: only GitHub's answer about their own account counts. No OpenFlask role and no access file grant
-  stands in, so an owner without Write on GitHub cannot merge either. GitHub is asked every time.
-- **The way of asking**: the CLI Client, coding agents and tokens go through the `cli` trigger; the web chat through
-  `webchat`. Each has a `can` list. The Dashboard acts as the signed-in person and is not held to either list.
-- **The merge itself**: the merge pipeline waits for your CI, and can refuse repositories without CI.
+- **The person**: only the access that GitHub gives to the person's own account counts. No OpenFlask role and no grant
+  replaces it, so even an owner without Write access on GitHub cannot merge. OpenFlask asks GitHub every time.
+- **The way of asking**: the CLI Client, coding agents and tokens use the `cli` trigger. The web chat uses `webchat`.
+  Each has a `can` list. The lists do not limit the Dashboard, which acts as the signed-in person.
+- **The merge**: the merge pipeline waits for your CI. It can refuse repositories without CI.
 
-## No Merging From Tools
+## Disable Merge From Tools
 
-Copy the shipped CLI trigger and remove `merge` from its `can` list:
+Copy the default CLI trigger and remove `merge` from its `can` list:
 
 ```yaml .flask/acme/triggers/cli.yaml
 on: asked
@@ -50,19 +49,18 @@ display:
   behavior: Starts and steers jobs; merging happens in the Dashboard.
 ```
 
-People can still merge from a task's details in the Dashboard, where their GitHub role decides.
+People can still merge in the details of a task in the Dashboard. Their GitHub role decides.
 
-## Keep the Chat From Merging
+## Disable Merge in the Web Chat
 
-The shipped web chat may not merge. Keep it that way, or allow it deliberately by adding `merge` to the `can` list of
-your copy of `webchat.yaml`.
+The default web chat cannot merge. To allow this, add `merge` to the `can` list in your copy of `webchat.yaml`.
 
-## Read-Only Tokens for Machines
+## Read-Only Tokens for Automation
 
-When you create a token for CI or a dashboard, tick `read only`. It may list and follow work, and never change it. See
-[Configure Your Account](/client/account#create-an-access-token).
+When you create a token for CI or a dashboard, tick `read only`. The token can then list and follow work, but cannot
+change it. See [Configure Your Account](/client/account#create-an-access-token).
 
-## Merge Strictly, Even When Automatic
+## Strict Automatic Merge
 
 ```yaml .flask/acme/triggers/auto-merge.yaml
 on: task.ready
@@ -78,9 +76,9 @@ display:
   behavior: Starts the merge pipeline for every ready task on docs-site.
 ```
 
-OpenFlask refuses to start with a trigger that merges by itself and names no repositories.
+OpenFlask does not start if a trigger merges automatically and names no repositories.
 
-## Run It
+## Run the Recipe
 
 <Steps>
   <Step title="Restart">
@@ -90,13 +88,13 @@ OpenFlask refuses to start with a trigger that merges by itself and names no rep
     ```bash
     flask merge job-77d2e410
     ```
-    It is refused: merging is not allowed from the command line on this installation.
+    OpenFlask refuses the merge, because this installation does not allow merges from the command line.
   </Step>
 </Steps>
 
 ## Related
 
 <CardGroup cols={2}>
-  <Card title="ACL Configuration" icon="user-lock" href="/config/acl#merging">How merging is checked.</Card>
+  <Card title="Access Control List" icon="user-lock" href="/config/acl#merging">How merging is checked.</Card>
   <Card title="Merge Trusted Repositories Automatically" icon="bolt" href="/cookbook/auto-merge">When to let it merge by itself.</Card>
 </CardGroup>

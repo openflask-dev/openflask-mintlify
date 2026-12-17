@@ -1,12 +1,11 @@
 ---
-title: "ACL Configuration"
-description: "How OpenFlask decides who may see, run and merge work on each repository, the order it falls back through, and how to configure each step."
+title: "Access Control List"
 icon: user-lock
 ---
 
-OpenFlask keeps no list of permissions of its own. For each person and each repository, it goes through a short chain
-of sources in a fixed order, and the first source that knows the person decides. Your GitHub roles do most of the
-work; an access file covers people who will never have a GitHub account.
+OpenFlask keeps no permission list of its own. For each person and repository, it checks a few sources in a fixed
+order, and the first source that knows the person decides. In most cases, that is the person's GitHub role. An access
+file covers people who do not have a GitHub account.
 
 ## How Access Is Decided
 
@@ -24,8 +23,8 @@ flowchart TD
   F -->|no| N2["Nothing"]
 ```
 
-One source decides for each person, never two. A person with a GitHub account gets what GitHub says, even when that is
-nothing: a grant in the access file does not add to it.
+Only one source ever decides for a person. Someone with a GitHub account gets exactly the access that GitHub gives,
+even if that is no access. A grant in the access file does not add to it.
 
 ## Access Levels
 
@@ -33,32 +32,32 @@ nothing: a grant in the access file does not add to it.
 |---|---|
 | **run** | See the repository's tasks, start work, follow up, retry, stop and cancel. `run` includes `view` |
 | **view** | See the repository's tasks and their details |
-| **none** | Nothing. The repository and its tasks do not appear, and opening one answers as if it did not exist |
+| **none** | Nothing. The repository and its tasks do not appear. A request to open one gets the answer that it does not exist |
 
 Merging is checked separately and more strictly. See [Merging](#merging).
 
-Every way in is checked the same way: the Dashboard, the web chat, the CLI Client, a coding agent over MCP, the REST
-API, an issue label and a comment.
+OpenFlask does the same checks for all ways to ask: the Dashboard, web chat, CLI Client, MCP, REST API, issue labels
+and comments.
 
-## The Fallback Chain
+## Source Order
 
-### 1. No Sign-In: Everything
+### 1. No Sign-In: Full Access
 
-With `IDENTITY_PROVIDER=none` (what a new `.env` says), or the setting left out, there is one user, the operator, and nothing is checked. This is
-the backend on your machine from [Install Dashboard](/dashboard/install).
+With `IDENTITY_PROVIDER=none` (the value in a new `.env`), or without the setting, there is one user, the operator.
+OpenFlask checks no access. This is the backend on your computer from [Install Dashboard](/dashboard/install).
 
-[Server commands](/cli/server/overview), run as `npm run flask -- <command>` on the backend, always act as the operator
-and are not checked against anyone.
+[Server commands](/cli/server/overview) run on the backend as `npm run flask -- <command>`. They always act as the
+operator, without access checks.
 
-### 2. Owners and Admins: Everything
+### 2. Owners and Admins: Full Access
 
-Owners and admins may run work on every repository and see the views that cross all repositories.
+Owners and admins can run work on each repository and can see the views of all repositories.
 
 - **The owner** is the person whose email is `IDENTITY_OWNER_EMAIL`. The owner always stays admitted.
 - **Everyone else** gets `IDENTITY_DEFAULT_ROLE` when they sign in: `member` by default.
 
-A person's role is set again each time they sign in. Setting `IDENTITY_DEFAULT_ROLE=admin` makes everyone who can sign
-in an admin, and the backend warns about it when it starts.
+OpenFlask sets the role of a person again at each sign-in. `IDENTITY_DEFAULT_ROLE=admin` makes each person who can
+sign in an admin. The backend shows a warning about this when it starts.
 
 ### 3. A GitHub Account: GitHub Decides
 
@@ -69,7 +68,7 @@ OpenFlask looks for the person's GitHub account in this order:
 3. A GitHub profile that shows their email.
 4. A member of the repository's organization whose email is on one of its verified domains.
 
-When it finds one, it asks GitHub what that account may do on the repository:
+When OpenFlask finds an account, it asks GitHub for the access of that account on the repository:
 
 | GitHub Role on the Repository | OpenFlask Level |
 |---|---|
@@ -78,13 +77,14 @@ When it finds one, it asks GitHub what that account may do on the repository:
 | A custom role | Its base permission: Write or Admin gives run, Read gives view |
 | No access | none |
 
-GitHub's answer is kept for 5 minutes, so a change on GitHub takes effect within 5 minutes. If your organization's
-base permission is Write, every member may run work on every repository, because that is what GitHub says.
+OpenFlask keeps the answer of GitHub for 5 minutes, so a change on GitHub applies within 5 minutes. If the base
+permission of your organization is Write, GitHub gives each member that access. Then each member can run work on each
+repository.
 
 ### 4. No GitHub Account: The Access File
 
-For people who will never have a GitHub account, such as product managers and directors, write `access.yaml` in your
-[configuration folder](/config/overview#where-it-lives):
+For people who do not have a GitHub account, such as product managers and directors, write `access.yaml` in your
+[configuration folder](/config/overview#configuration-location):
 
 ```yaml .flask/acme/access.yaml
 grants:
@@ -100,42 +100,41 @@ grants:
 - OpenFlask reads the file again whenever it changes, without a restart.
 - A file with a mistake grants nothing until it is fixed, and the backend's log says what is wrong.
 - Only your configuration folder's file counts: nothing shipped grants anyone anything.
-- It holds people's email addresses. In your configuration repository, commit it or not as you choose.
+- It contains email addresses. You decide if you commit it to your configuration repository.
 
-If someone in the file turns out to have a GitHub account, GitHub decides, and the backend logs that their grant is
-ignored.
+If a person in the file has a GitHub account, GitHub decides. The backend writes in the log that it ignores the grant.
 
-### 5. Everyone Else: Nothing
+### 5. Everyone Else: No Access
 
-A signed-in person whom no source knows gets nothing on that repository.
+A signed-in person that no source knows gets no access to the repository.
 
-### When GitHub Cannot Answer
+### GitHub Unavailable
 
-If GitHub cannot be reached, or refuses to answer, nothing is granted for that request, and the access file does not
-stand in: not knowing is not the same as having no account. The answer is not kept, so GitHub is asked again on the
-next request.
+If GitHub does not answer, OpenFlask gives no access for that request. It does not use the access file, because an
+unknown account is not the same as no account. It asks GitHub again at the next request.
 
 ## Merging
 
-Merging changes the repository itself, so only GitHub's answer about the person's own account counts. They need
-**Write**, **Maintain** or **Admin** on the repository. **Triage** is not enough. No OpenFlask role and no grant in the
-access file stands in, so an owner or admin without Write on GitHub cannot merge either. GitHub is asked every time.
+A merge changes the repository, so OpenFlask uses only the access that GitHub gives to the account of the person. The
+person needs **Write**, **Maintain** or **Admin** on the repository. **Triage** is not sufficient. An OpenFlask role
+or a grant in the access file does not replace this. An owner or admin without Write on GitHub cannot merge. OpenFlask
+asks GitHub each time.
 
 The way of asking must also allow it. See [Ways of Asking](#ways-of-asking).
 
-## Who Stays Signed In
+## Session Validity
 
-Sign-in decides who exists in OpenFlask at all. See [Authentication](/backend/authentication). OpenFlask checks again
-every 10 minutes whether each person is still admitted, so a sign-in or a token does not outlive a person's removal:
+Sign-in decides who can use OpenFlask. See [Authentication](/backend/authentication). Each 10 minutes, OpenFlask
+checks that each person is still admitted. A sign-in or a token stops when a person is removed:
 
 | Sign-In | Still Admitted While |
 |---|---|
 | Google | Their address is in `IDENTITY_ADMISSION_EMAILS`, or on a domain in `IDENTITY_ADMISSION_DOMAINS` |
 | GitHub | Their username is in `IDENTITY_ADMISSION_GITHUB_LOGINS`, or they are still a member of an organization in `IDENTITY_ADMISSION_GITHUB_ORGS` |
 
-When membership cannot be checked, what was decided at sign-in stands, and the backend warns about it. Give the
-[GitHub App](/integrations/github) the **Organization members: Read** permission, so removed members lose access, tokens
-included, within minutes.
+If OpenFlask cannot check the membership, the decision from sign-in stays, and the backend shows a warning. Give the
+[GitHub App](/integrations/github) the **Organization members: Read** permission. Removed members then lose access,
+including their tokens, within some minutes.
 
 ## Tokens
 
@@ -146,13 +145,13 @@ A personal access token acts as the person who made it, with the same checks as 
 | Full | Read and change work: `jobs:read` and `jobs:write` |
 | Read only | Read work: `jobs:read` |
 
-A token can never create tokens, change its owner's profile or sign anyone in: those need a browser. See
+A token cannot create tokens, change the profile of its owner or sign a person in. These actions need a browser. See
 [Create an Access Token](/client/account#create-an-access-token).
 
 ## Ways of Asking
 
-Separately from people, each way of asking may be limited. The command line and coding agents (`cli`) and the web chat
-(`webchat`) each have a `can` list in their trigger file. Starting work and reading are always allowed:
+You can also limit each way of asking. The command line and coding agents (`cli`) and the web chat (`webchat`) each
+have a `can` list in their trigger file. It is always possible to start work and to read:
 
 | `can` | Allows | Shipped on `cli` | Shipped on `webchat` |
 |---|---|---|---|
@@ -162,10 +161,10 @@ Separately from people, each way of asking may be limited. The command line and 
 | `steer` | Send a running agent a message | yes | no |
 | `issues` | Create and label Linear issues | no | yes |
 
-The Dashboard is not held to either list: it acts as the signed-in person. See
-[Triggers](/config/triggers#what-a-way-of-asking-may-do-can).
+The two lists do not limit the Dashboard. It acts as the signed-in person. See
+[Triggers](/config/triggers#trigger-permissions-can).
 
-## Configure It
+## Configuration Summary
 
 | To | Set | Where |
 |---|---|---|
@@ -181,7 +180,7 @@ The Dashboard is not held to either list: it acts as the signed-in person. See
 ## Examples
 
 <Tabs>
-  <Tab title="A Product Manager Without GitHub">
+  <Tab title="User Without GitHub">
     Let Maria start work on `web-app`:
 
     ```yaml .flask/acme/access.yaml
@@ -191,12 +190,12 @@ The Dashboard is not held to either list: it acts as the signed-in person. See
         role: run
     ```
   </Tab>
-  <Tab title="A Contractor Who Only Looks">
+  <Tab title="Read-Only Contractor">
     Give their GitHub account **Read** on the repository, on GitHub. If they have no GitHub account, grant `view`
     instead.
   </Tab>
-  <Tab title="Tokens That Cannot Merge">
-    Copy the shipped `cli` trigger into your configuration folder and remove `merge` from its `can` list:
+  <Tab title="Tokens Without Merge Permission">
+    Copy the default `cli` trigger into your configuration folder. Remove `merge` from its `can` list:
 
     ```yaml .flask/acme/triggers/cli.yaml
     on: asked
@@ -207,14 +206,14 @@ The Dashboard is not held to either list: it acts as the signed-in person. See
     # display: keep the shipped block as it is
     ```
 
-    Your file replaces the shipped one whole, so copy all of it and change only `can`.
+    Your file replaces the full default file. Copy all of it and change only `can`.
   </Tab>
 </Tabs>
 
-## Check Someone's Access
+## Check User Access
 
 - `flask whoami` shows a person's role and what their sign-in may do.
 - `flask projects` lists the repositories they may work on.
 - The Dashboard shows each person only what they may see.
-- The backend logs every access decision it could not make, and every grant it ignored, with `[access]`, in
-  `.flask-output/logs/`.
+- The backend writes to `.flask-output/logs/` each access decision that it could not make and each grant that it
+  ignored. These lines contain `[access]`.

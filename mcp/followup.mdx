@@ -1,12 +1,13 @@
 ---
 title: "followup"
-description: "More or different work on a job, keeping what it has done. Returns the new job id."
 ---
+
+This tool asks for more or different work on a job. The job keeps what it has done. The tool returns the new job id.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
 | `jobId` | string | yes | A job id |
 | `message` | string | yes | What to change or fix, self-contained |
 
-Runs on the same branch and pull request, after the current job if one is going. Needs `followup` in the `cli`
-trigger's `can`. See [Review and Iterate](/use-cases/review).
+The work runs on the same branch and pull request, after the current job if one runs. The tool needs `followup` in the
+`can` list of the `cli` trigger. See [Review and Iterate](/use-cases/review).

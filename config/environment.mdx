@@ -1,41 +1,55 @@
 ---
 title: "Environment Variables"
-description: "Every setting a deployment reads from its .env file."
 icon: sliders
 ---
 
-A setting is named by the part of OpenFlask it configures: `SERVER_` (the cloud system), `DASHBOARD_` (the web dashboard), `DB_` (the
-database), `IDENTITY_` (who may sign in), `REPOSITORY_` (the code host) and `TRACKER_` (the issue tracker). Tuning of the job engine,
-meaning sandboxes, workers and limits, starts with `FACTORY_`. Settings of other products keep their own names, such as `GITHUB_APP_ID`
-and `TEMPORAL_ADDRESS`.
+The prefix of a setting tells you which part of OpenFlask it configures:
 
-OpenFlask reads `.env` and the environment of your shell. `npm run setup` asks what the file needs and writes it, and never changes
-one that exists: see [Set It Up](/backend/local#set-it-up). It sets at least `SERVER_SECRET`, `DB_HOST` and your model key, and
-`npm start` stops and names whatever is missing. To use another file, such as for a test instance, run
-`npm run setup -- --namespace acme` or `--env <file>`, and set `SERVER_ENV_FILE` in the shell, or pass `--env <file>` to
-`npm start` and `npm run flask`.
+- `SERVER_`: the cloud system;
+- `DASHBOARD_`: the web dashboard;
+- `DB_`: the database;
+- `IDENTITY_`: who can sign in;
+- `REPOSITORY_`: the code host;
+- `TRACKER_`: the issue tracker;
+- `FACTORY_`: sandboxes, workers and limits of the job engine.
+
+Settings of other products keep their own names, such as `GITHUB_APP_ID` and `TEMPORAL_ADDRESS`.
+
+OpenFlask reads settings from `.env` and from your shell environment. The command `npm run setup` asks for the values
+and writes the file. It never changes a file that already exists (see [Configuration](/backend/local#configuration)). The file
+needs at least `SERVER_SECRET`, `DB_HOST` and your model key, and `npm start` stops and names any setting that is
+missing.
+
+To use a different file, for example for a test instance, create it with `npm run setup -- --namespace acme` or
+`--env <file>`. Then either set `SERVER_ENV_FILE` in your shell, or add `--env <file>` to `npm start` and
+`npm run flask`.
 
 <Warning>
-  Keys and secrets go in `.env` only. Never paste them into an issue, a chat or a coding agent.
+  Put keys and secrets only in `.env`. Do not paste them into an issue, a chat or a coding agent.
 </Warning>
 
-## For a Team Deployment
+## Team Deployment Settings
 
-You do not need most of this page. A team deployment sets the GitHub App, the issue tracker, sign-in and the owner:
-see [the whole `.env`](/backend/docker#example-env). A new `.env` says on purpose that nothing is configured:
-`IDENTITY_PROVIDER=none` (no sign-in, one user, local only), `REPOSITORY_PROVIDER=none` (no code host,
-repositories are local mirrors) and `TRACKER_PROVIDER=none` (no issue tracker). Change those lines to `google` or `github`, `github`,
-and `github` or `linear`. If you add a line for one of them instead of changing it, the last one wins. `npm run flask -- doctor`
-reports each as `none` until you do.
+You will not need most of the settings on this page. A team deployment mainly sets the GitHub App, the issue tracker,
+sign-in and the owner; see the [example](#example-env).
+
+A new `.env` file states explicitly that nothing is connected yet:
+
+- `IDENTITY_PROVIDER=none`: no sign-in, one user, only on this computer. Change it to `google` or `github`.
+- `REPOSITORY_PROVIDER=none`: no code host, and repositories are local mirrors. Change it to `github`.
+- `TRACKER_PROVIDER=none`: no issue tracker. Change it to `github` or `linear`.
+
+Edit these lines instead of adding new ones, because when a setting appears twice, the last line wins. Until you
+change them, `npm run flask -- doctor` reports each one as `none`.
 
 ## Required
 
 | Variable | Meaning |
 |---|---|
 | `SERVER_SECRET` | Any long random string, used for cookies and sandbox passwords. `openssl rand -hex 24` |
-| A model key, such as `DEEPSEEK_API_KEY` | The `keyEnv` of each model in [`factory.yaml`](/config/factory) |
-| `SERVER_DEFAULT_MODEL` | The model agents and the web chat use unless they name another, such as `anthropic/claude-opus-5-5`. See [Models](/config/models) |
-| `SERVER_DEFAULT_REASONING` | How deeply agents set to `default` think: `low`, `medium`, `high` or `very-high`. See [Reasoning](/config/models#reasoning) |
+| `DEEPSEEK_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `XAI_API_KEY` | The keys of the model providers. You need at least one: the `keyEnv` of each model in [`factory.yaml`](/config/factory) |
+| `SERVER_DEFAULT_MODEL` | The default model of agents and the web chat, such as `anthropic/claude-opus-5-5`. See [Models](/config/models) |
+| `SERVER_DEFAULT_REASONING` | The reasoning level of agents set to `default`: `low`, `medium`, `high` or `very-high`. See [Reasoning](/config/models#reasoning) |
 | `SERVER_CONFIG_NAMESPACE` | The name of your configuration folder in `.flask/`. Required once you have one |
 
 ## GitHub
@@ -55,6 +69,7 @@ reports each as `none` until you do.
 |---|---|
 | `TRACKER_PROVIDER` | `none` (no issue tracker; in a new `.env`), `github` or `linear`. Linear when left out |
 | `LINEAR_CLIENT_ID`, `LINEAR_CLIENT_SECRET` | The [Linear](/integrations/linear) application OpenFlask works as |
+| `LINEAR_OAUTH_SCOPE` | The scopes that the Linear application asks for. `read,write` |
 | `LINEAR_API_KEY` | Only for creating Linear labels and states, once |
 | `LINEAR_OAUTH_CLIENT_ID`, `LINEAR_OAUTH_CLIENT_SECRET` | Letting people link their Linear account |
 
@@ -70,6 +85,10 @@ reports each as `none` until you do.
 | `IDENTITY_ADMISSION_EMAILS` | Single addresses allowed in, with any provider |
 | `IDENTITY_OWNER_EMAIL` | The owner, with every permission |
 | `IDENTITY_DEFAULT_ROLE` | The role new people get. `member` |
+| `IDENTITY_SESSION_TTL_HOURS` | The number of hours before a sign-in ends. `12` |
+| `GOOGLE_REDIRECT_URI`, `GITHUB_LOGIN_REDIRECT_URI` | The callback address of sign-in. By default, the address that the browser used |
+| `IDENTITY_OPERATOR_NAME`, `IDENTITY_OPERATOR_EMAIL` | Without sign-in only: the name and email on git commits. Without them, work is attributed to `OpenFlask` |
+| `IDENTITY_OPERATOR_GITHUB_ID`, `IDENTITY_OPERATOR_LINEAR_ID` | Without sign-in only: the GitHub username and the Linear user id to assign issues to |
 
 ## Database and Temporal
 
@@ -79,6 +98,7 @@ reports each as `none` until you do.
 | `DB_PORT` | `3307` |
 | `DB_USER`, `DB_PASSWORD` | `root`, `factory-local` |
 | `DB_NAME` | `factory` |
+| `DB_SSL` | `1` connects with TLS, for a managed database. The certificate of the server is not checked |
 | `TEMPORAL_ADDRESS` | `localhost:7233` |
 | `TEMPORAL_NAMESPACE` | `default`. Temporal's own grouping of workflows: not your configuration folder |
 
@@ -97,16 +117,32 @@ reports each as `none` until you do.
 | `DASHBOARD_WEBCHAT_PROXY_URL` | The web chat's address, when it is not the Dashboard's host name |
 | `SERVER_INTAKE_DISABLED` | `1` stops labelled issues from starting work |
 | `SERVER_FOLLOWUP_SECONDS` | How often comments and checks are read. `30`; `0` never |
+| `SERVER_MIRRORS` | The folder of the repository copies that agents work on. `.flask-output/mirrors` |
+| `SERVER_ARTIFACTS_DIR`, `SERVER_SKILLS_CACHE` | The folders of job results and downloaded skills. By default, beside the mirrors folder |
+
+## Web Chat
+
+The web chat is an OpenCode server that the backend reaches through a proxy.
+
+| Variable | Meaning |
+|---|---|
+| `DASHBOARD_WEBCHAT_URL` | The address of the web chat server. `http://127.0.0.1:4199` |
+| `DASHBOARD_WEBCHAT_HOST`, `DASHBOARD_WEBCHAT_PORT` | Where the web chat server listens. `127.0.0.1`, `4199` |
+| `DASHBOARD_WEBCHAT_PASSWORD` | Its password. By default, OpenFlask derives it from `SERVER_SECRET` |
+| `DASHBOARD_WEBCHAT_DATA` | The folder of its sessions, apart from your own OpenCode. `~/.local/share/opencode-webchat` |
+| `DASHBOARD_WEBCHAT_DIR` | Its OpenCode configuration folder. By default, the `webchat` folder of the repository |
 
 ## Agents' Containers
 
 | Variable | Meaning |
 |---|---|
 | `FACTORY_SANDBOX_IMAGE` | The default sandbox image |
+| `FACTORY_GATE_IMAGE`, `FACTORY_GATEWAY_IMAGE` | The images of the code check and of the gateway beside each container. By default, the sandbox image |
+| `FACTORY_SANDBOX_NETWORK` | The Docker network of agent containers and code checks. `flask-sandbox` |
 | `FACTORY_SANDBOX_MEMORY`, `FACTORY_SANDBOX_CPUS` | Each container's size |
 | `FACTORY_SANDBOX_EGRESS` | `allowlist` (the default) or `open` |
 | `FACTORY_EGRESS_ALLOW` | More hosts every container may reach |
-| `FACTORY_PREBUILDS`, `FACTORY_PREBUILD_MINUTES` | [Prebuilt images](/config/repositories#what-building-the-code-needs): `0` turns them off; how often they are refreshed |
+| `FACTORY_PREBUILDS`, `FACTORY_PREBUILD_MINUTES` | [Prebuilt images](/config/repositories#build-environment): `0` turns them off; how often they are refreshed |
 
 ## Agent Limits
 
@@ -114,9 +150,9 @@ These override the agents' own settings for one deployment. See [Agents](/config
 
 | Variable | Overrides |
 |---|---|
-| `FACTORY_MAX_BUILDERS`, `FACTORY_MAX_REVIEWERS` | How many work at once |
-| `FACTORY_BUDGET_BUILDER_USD`, `FACTORY_BUDGET_REVIEWER_USD` | Budget per run |
-| `FACTORY_MAX_ITERATIONS_BUILDER`, `FACTORY_MAX_ITERATIONS_REVIEWER` | Iterations per run |
+| `FACTORY_MAX_BUILDERS`, `FACTORY_MAX_REVIEWERS`, `FACTORY_MAX_PLANNERS`, `FACTORY_MAX_TRIAGE`, `FACTORY_MAX_HANDOFF` | How many agents of the role work at the same time |
+| `FACTORY_BUDGET_BUILDER_USD`, `FACTORY_BUDGET_REVIEWER_USD`, `FACTORY_BUDGET_PLANNER_USD`, `FACTORY_BUDGET_TRIAGE_USD`, `FACTORY_BUDGET_HANDOFF_USD` | The budget of one run of the role, in US dollars |
+| `FACTORY_MAX_ITERATIONS_BUILDER`, `FACTORY_MAX_ITERATIONS_REVIEWER`, `FACTORY_MAX_ITERATIONS_PLANNER`, `FACTORY_MAX_ITERATIONS_TRIAGE`, `FACTORY_MAX_ITERATIONS_HANDOFF` | The maximum number of iterations in one run of the role |
 | `FACTORY_BUDGET_JOB_USD` | The job budget |
 
 ## Scaling and Storage
@@ -130,3 +166,61 @@ These override the agents' own settings for one deployment. See [Agents](/config
 | `FACTORY_WORKER_ID` | A worker's name, when two run on one machine |
 
 See [Scaling](/config/factory#scaling).
+
+## CLI Client
+
+The [CLI Client](/client/introduction) reads these variables from the shell of the developer, not from the settings
+file of the server. They replace the values that `flask login` saved.
+
+| Variable | Meaning |
+|---|---|
+| `OPENFLASK_URL` | The address of the Cloud Backend |
+| `OPENFLASK_TOKEN` | The token to use |
+| `OPENFLASK_CONFIG` | The file of the saved sign-in. `~/.config/openflask/config.json` |
+
+## Example .env
+
+A team deployment with GitHub and Google sign-in uses a file like this one. It is the same for each way to deploy.
+
+```bash .env
+# required
+SERVER_SECRET=...
+DB_HOST=127.0.0.1
+ANTHROPIC_API_KEY=...                 # a key for at least one model provider
+
+# GitHub
+GITHUB_APP_ID=123456
+GITHUB_APP_PRIVATE_KEY_PATH=/etc/openflask/openflask-acme.pem
+REPOSITORY_PROVIDER=github
+TRACKER_PROVIDER=github
+
+# Sign-in with Google
+IDENTITY_PROVIDER=google
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+IDENTITY_ADMISSION_DOMAINS=acme.com
+IDENTITY_OWNER_EMAIL=you@acme.com
+
+# Instead of Google: sign in with GitHub (see Authentication)
+# IDENTITY_PROVIDER=github
+# GITHUB_LOGIN_CLIENT_ID=...
+# GITHUB_LOGIN_CLIENT_SECRET=...
+# IDENTITY_ADMISSION_GITHUB_ORGS=acme
+
+# Optional: let Google users link their GitHub account
+# GITHUB_OAUTH_CLIENT_ID=...
+# GITHUB_OAUTH_CLIENT_SECRET=...
+
+# Only without a GitHub App, for local development: a personal access token instead
+# GITHUB_TOKEN=...
+
+# Your configuration folder, and opening the backend to your team
+SERVER_CONFIG_NAMESPACE=acme
+SERVER_API_HOST=0.0.0.0
+DASHBOARD_WEBCHAT_PROXY_HOST=0.0.0.0
+
+# The Dashboard, a separate program that reads the same file where it runs
+DASHBOARD_BACKEND_URL=https://flask-api.acme.com
+DASHBOARD_HOST=0.0.0.0
+DASHBOARD_TRUST_PROXY=1
+```

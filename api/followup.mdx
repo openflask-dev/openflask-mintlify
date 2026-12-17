@@ -1,10 +1,10 @@
 ---
 title: "Follow Up on a Job"
 api: "POST /jobs/{id}/followup"
-description: "More or different work on the same branch and pull request."
 ---
 
-Runs as a new job, after the current one if one is going. With a token, needs `followup` in the `cli` trigger's `can`.
+This request asks for more work on a job. It runs as a new job, after the current job if one runs. A token needs
+`followup` in the `can` list of the `cli` trigger.
 
 <ParamField path="id" type="string" required>A job id.</ParamField>
 <ParamField body="message" type="string" required>What to change or fix, self-contained. Up to 20,000 characters.</ParamField>

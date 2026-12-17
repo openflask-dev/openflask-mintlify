@@ -1,0 +1,53 @@
+---
+title: "Google Sign-In"
+sidebarTitle: "Google"
+icon: google
+---
+
+With Google sign-in, people sign in with the accounts of your Google Workspace domains, and with addresses that you list.
+
+## Setup
+
+<Steps>
+  <Step title="Set the Consent Screen to Internal">
+    In Google Cloud, set the user type of the **OAuth consent screen** to **Internal** and add the scopes
+    `openid`, `email` and `profile`. Google requires this before you can create a client.
+  </Step>
+  <Step title="Create an OAuth Client">
+    Go to **APIs & Services → Credentials → Create credentials → OAuth client ID**, of type **Web application**.
+    Under **Authorized redirect URIs**, add each address that people use to open the Dashboard, with
+    `/auth/google/callback` at the end:
+
+    ```text
+    https://your-host/auth/google/callback
+    ```
+
+    {/* Screenshot: Google Cloud's OAuth client form with the type Web application and the redirect URI filled in. */}
+  </Step>
+  <Step title="Add It to the Backend">
+    ```bash .env
+    IDENTITY_PROVIDER=google
+    GOOGLE_CLIENT_ID=...
+    GOOGLE_CLIENT_SECRET=...
+    IDENTITY_ADMISSION_DOMAINS=acme.com          # your Workspace domains, comma-separated
+    IDENTITY_OWNER_EMAIL=you@acme.com
+    ```
+    Restart OpenFlask.
+  </Step>
+</Steps>
+
+## Test Sign-In
+
+You can test sign-in only after you
+[open the backend to your team](/backend/docker#network-access-for-your-team). Then open the Dashboard and sign in with
+the owner's account.
+
+{/* Screenshot: OpenFlask's sign-in page with the sign-in button. */}
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Authentication" icon="shield-check" href="/backend/authentication">
+    Set who can sign in, link accounts and use tokens.
+  </Card>
+</CardGroup>

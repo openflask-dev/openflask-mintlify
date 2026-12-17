@@ -1,14 +1,14 @@
 ---
 title: "Merge a Job's Pull Request"
 api: "POST /jobs/{id}/merge"
-description: "Start the job that merges. Asking is the decision."
 ---
 
-Brings the branch up to date, has an agent resolve any conflicts, waits for the checks and merges, asking nobody
-again. It stops, with the reason on the pull request, if it cannot merge.
+This request merges the pull request of a job. OpenFlask updates the branch, lets an agent resolve conflicts, waits
+for the checks and merges. It does not ask again. If it cannot merge, it stops and writes the reason on the pull
+request.
 
-Your own GitHub account must be able to write to the repository. With a token, needs `merge` in the `cli` trigger's
-`can`. See [Manage Your Codebase](/use-cases/codebase).
+Your own GitHub account must have write access to the repository. A token needs `merge` in the `can` list of the `cli`
+trigger. See [Manage Your Codebase](/use-cases/codebase).
 
 <ParamField path="id" type="string" required>A job id.</ParamField>
 <ParamField body="request" type="string">Another way to merge your company offers. Left out, the usual one.</ParamField>

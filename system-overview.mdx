@@ -1,15 +1,29 @@
 ---
-title: "System Overview"
-description: "How a task moves through the Dashboard, the CLI Client and the Cloud Backend, and the concepts the rest of the documentation builds on."
+title: "Overview"
 ---
 
-The [Introduction](/introduction) names OpenFlask's three pieces: the Dashboard, the CLI Client and the Cloud Backend.
-This page explains how work moves through them, and the ideas the rest of the documentation builds on.
+This page explains how a task moves through the three components of OpenFlask. It also introduces the concepts that the
+rest of the documentation uses.
 
-## How a Task Moves Through the Pieces
+## Components
+
+OpenFlask has three components, which you install separately. The Cloud Backend does the work and keeps the record. The
+Dashboard and the CLI Client connect you to it: one in your browser and one in your terminal or coding agent. You
+always need the Cloud Backend. Add the other components as you need them.
+
+| Component | What It Does |
+|---|---|
+| [Cloud Backend](/backend/overview) | Runs the pipelines, the agents and the checks. Keeps the record of each task |
+| [Dashboard](/dashboard/overview) | Shows all tasks in your browser. You can ask for work and control it there |
+| [CLI Client](/client/introduction) | Connects your terminal or your coding agent to the Cloud Backend |
+
+## How a Task Moves Through the Components
+
+A task starts in the Dashboard, in the CLI Client or from an issue. The Cloud Backend does all the work. You then
+follow the result in the Dashboard or with the CLI Client.
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph You["Where you ask"]
     Dashboard["Dashboard and web chat"]
     Client["CLI Client"]
@@ -30,63 +44,61 @@ flowchart LR
   Worker --> GitHub["Branch and pull request"]
 ```
 
-1. **You ask.** Use the web chat, a label on an issue, `flask start`, your coding agent, or the REST API. Each way
-   starts the same kind of task.
-2. **The backend checks who you are.** Your role on the repository decides what you may do. See
-   [ACL Configuration](/config/acl).
-3. **The worker runs the pipeline.** A builder agent works in its own container. The code check runs in a fresh
-   container, and a reviewer agent reads the result.
-4. **The work comes back.** OpenFlask pushes a branch, opens a pull request, and updates the linked issue.
-5. **You decide.** Follow the task in the [Dashboard](/dashboard/live) or with [`flask`](/client/pull), ask for
-   changes, and merge when you are happy.
+1. **You ask for a task (Dashboard or CLI Client).** Use the web chat in the Dashboard. Or use `flask start` or your
+   coding agent through the CLI Client. You can also use a label on an issue or the REST API.
+2. **The Cloud Backend checks your access.** Your role on the repository sets what you can do. See
+   [Access Control List](/config/acl).
+3. **The Cloud Backend runs the pipeline.** With the standard pipeline, an agent writes the code in its own container.
+   The code check runs in a new container. A second agent reviews the result.
+4. **The Cloud Backend delivers the work.** It pushes a branch, opens a pull request and updates the linked issue.
+5. **You decide what to do next (Dashboard or CLI Client).** Follow the task in the [Dashboard](/dashboard/live) or
+   with the [CLI Client](/client/pull). Ask for changes or merge the pull request.
 
-The Dashboard and the Cloud Backend come from [`embleo/openflask`](https://github.com/embleo/openflask), the CLI
-Client from [`embleo/openflask-client`](https://github.com/embleo/openflask-client). See
-[Cloud Backend Architecture](/backend/architecture) for the services inside the backend.
+The Cloud Backend and the Dashboard are in [`embleo/openflask`](https://github.com/embleo/openflask). The CLI Client is
+in [`embleo/openflask-client`](https://github.com/embleo/openflask-client). For the services of the Cloud Backend, see
+[Architecture](/backend/architecture).
 
 ## Where Agents Run
 
-The same pipelines run in two places:
+The same pipelines can run in two places.
 
-| Where | Agent | Model |
+| Place | Agent | Model |
 |---|---|---|
-| **On the Cloud Backend** | [OpenCode](https://opencode.ai), an open-source coding agent, in a container per step | The one named in your [settings](/config/models), with the backend's key |
-| **On your machine, as a [local job](/client/local-jobs)** | Your own Claude Code, Codex, OpenCode or Cursor | Your own agent's model |
+| **On the Cloud Backend** | [OpenCode](https://opencode.ai), an open-source coding agent, in a container | The model in your [settings](/config/models), with the key of the backend |
+| **On your computer, as a [local job](/client/local-jobs)** | Your own Claude Code, Codex, OpenCode or Cursor | The model of your own agent |
 
-Both use the same skills and checks, and both are recorded on the team's board.
+Both places use the same skills and checks. OpenFlask records both on the board of the team.
 
-## Managing Work
+## Concepts
 
-The ideas behind every task, in short pages:
+- [Tasks and Jobs](/managing-work/tasks-and-jobs): what you ask for, and each execution of it.
+- [Agents and Pipelines](/managing-work/pipelines): who does the work, and in which steps.
+- [Outcomes](/managing-work/outcomes): how a job can end.
+- [Workstreams](/managing-work/workstreams): one large piece of work with several tasks.
+- [Workflows](/managing-work/workflows): the record that lets work continue after a restart.
+- [Putting It All Together](/managing-work/putting-it-together): how all the concepts work together.
 
-- [Tasks and Jobs](/managing-work/tasks-and-jobs): what you ask for, and each run of it.
-- [Pipelines](/managing-work/pipelines): how a task is done, by which agents.
-- [Outcomes](/managing-work/outcomes): the nine ways a job can end.
-- [Workstreams](/managing-work/workstreams): work made of several tasks.
-- [Workflows](/managing-work/workflows): the durable record that survives restarts.
+## Triggers and Automations
 
-## Schedule, Trigger and Automation
-
-- A **trigger** says what starts work and which pipeline it runs: a labelled issue, a chat message, the command line, a
-  failed CI check, a schedule, or another task finishing.
-- An **automation** starts work without anyone asking each time: once at a later time, on a timetable (a
-  **schedule**), or when something happens to a task. See [Automations](/automations/overview).
+- A **trigger** sets what starts work and which pipeline runs. Examples are an issue label, a chat message, a command,
+  a failed CI check, a schedule or the end of another task.
+- An **automation** starts work without a request each time. See [Automations](/automations/overview).
 
 ## Your Configuration
 
-Your settings live in a folder of your own, `.flask/<name>/`, inside the `openflask` folder, over the shipped defaults
-in `.flask/default/`. It holds only what differs. See [Extend OpenFlask](/config/overview).
+Your settings are in your own folder, `.flask/<name>/`, in the `openflask` folder. The default settings are in
+`.flask/default/`. Your folder contains only the differences. See [Extend OpenFlask](/config/overview).
 
-## Where To Go Next
+## Where to Go Next
 
 <CardGroup cols={3}>
-  <Card title="Dashboard Overview" icon="table-columns" href="/dashboard/overview">
-    Find your way around the board, the chat and the other panels.
+  <Card title="Cloud Backend" icon="server" href="/backend/overview">
+    Run OpenFlask for your team.
+  </Card>
+  <Card title="Dashboard" icon="table-columns" href="/dashboard/overview">
+    Learn the board, the chat and the other panels.
   </Card>
   <Card title="CLI Client" icon="terminal" href="/client/introduction">
     Send work from your terminal or your coding agent.
-  </Card>
-  <Card title="Cloud Backend Overview" icon="server" href="/backend/overview">
-    Run OpenFlask for your team.
   </Card>
 </CardGroup>

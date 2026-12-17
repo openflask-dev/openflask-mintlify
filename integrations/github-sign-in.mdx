@@ -1,0 +1,50 @@
+---
+title: "GitHub Sign-In"
+sidebarTitle: "GitHub OAuth"
+icon: github
+---
+
+With GitHub sign-in, members of your GitHub organizations sign in with their GitHub account through a GitHub OAuth app.
+
+## Setup
+
+<Steps>
+  <Step title="Create an OAuth App">
+    In your organization's settings on GitHub, go to **Developer settings → OAuth Apps → New OAuth App**. This app
+    is different from the [GitHub App](/integrations/github) of OpenFlask.
+
+    - **Homepage URL**: your Dashboard's address.
+    - **Authorization callback URL**: `https://your-host/auth/github/callback`.
+
+    Create it, note the **Client ID**, and select **Generate a new client secret**.
+
+    {/* Screenshot: GitHub's Register a new OAuth application form with the homepage and callback URLs filled in. */}
+  </Step>
+  <Step title="Add It to the Backend">
+    ```bash .env
+    IDENTITY_PROVIDER=github
+    GITHUB_LOGIN_CLIENT_ID=...
+    GITHUB_LOGIN_CLIENT_SECRET=...
+    IDENTITY_ADMISSION_GITHUB_ORGS=acme           # members of these organizations get in
+    IDENTITY_OWNER_EMAIL=you@acme.com
+    ```
+    Restart OpenFlask. GitHub asks each person to share their profile, email addresses and organization
+    memberships.
+  </Step>
+</Steps>
+
+## Test Sign-In
+
+You can test sign-in only after you
+[open the backend to your team](/backend/docker#network-access-for-your-team). Then open the Dashboard and sign in with
+the owner's account.
+
+{/* Screenshot: OpenFlask's sign-in page with the sign-in button. */}
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Authentication" icon="shield-check" href="/backend/authentication">
+    Set who can sign in, link accounts and use tokens.
+  </Card>
+</CardGroup>

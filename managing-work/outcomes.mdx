@@ -1,36 +1,30 @@
 ---
 title: "Outcomes"
-description: "Every job ends in one of nine outcomes. Ready means a pull request is open; Taken over means the work is with a person."
 ---
 
-Every job ends in one of these outcomes:
+Each job ends with one outcome. The outcome tells you the state of the work and if you must do something.
+
+The set of outcomes is fixed. You cannot add, rename or change an outcome. Your pipelines decide how a job reaches an
+outcome: each end step of a [pipeline](/managing-work/pipelines) names one. A person or an error can also end a job.
 
 | Outcome | Meaning | Work Pushed |
 |---|---|---|
-| **Ready** | Checks passed and the review approved. A pull request is open | Yes |
-| **Done** | Merged, by the merge pipeline or by anyone | Yes |
-| **Unchanged** | Nothing needed changing. No pull request | Nothing to push |
-| **Taken over** | The work is with a person now: it could not finish, a plan waits for a go-ahead, or a branch you asked to [verify](/use-cases/verify) passed and is yours again. The written summary that comes with it is the **handoff** | Yes |
-| **Blocked** | Nothing moves until a person acts | Yes |
-| **Rejected** | A protected path was changed or a secret was found | No |
-| **Stopped** | Someone stopped it; its work is kept | Yes |
-| **Failed** | Something broke, such as an agent error | Yes |
-| **Cancelled** | Someone cancelled it | No |
+| **Ready** | The checks passed and the reviewer approved. A pull request is open | Yes |
+| **Done** | The pull request is merged, by a person or automatically | Yes |
+| **Unchanged** | No change was necessary. There is no pull request | Nothing to push |
+| **Taken over** | A person has the work now. This does not always mean a failure | Yes |
+| **Blocked** | The job cannot continue until a person acts | Yes |
+| **Rejected** | A protected path changed or a secret was found | No |
+| **Stopped** | A person stopped the job. The work is kept | Yes |
+| **Failed** | An error occurred, such as an agent error | Yes |
+| **Cancelled** | A person cancelled the job | No |
 
-Work is pushed after a scan for secrets, and the linked issue follows the outcome: see
-[Issue Intake](/features/issues#what-the-issue-shows). Nothing is merged unless someone asks, or a trigger you wrote
-does, and every outcome can start an [automation](/automations/events).
-
-**Taken over** is not a failure: for a verify job it means the branch passed, or only a protected path changed. A verify
-job with findings for you ends **Blocked**; one with a secret, **Rejected**.
+Before OpenFlask pushes work, it scans the work for secrets. It also updates the linked issue.
 
 ## Next Steps
 
 <CardGroup cols={2}>
-  <Card title="Review and Iterate" icon="rotate" href="/use-cases/review">
-    What to do when a task comes back to you.
-  </Card>
   <Card title="Workstreams" icon="layer-group" href="/managing-work/workstreams">
-    Work made of several tasks.
+    Work with several tasks.
   </Card>
 </CardGroup>

@@ -1,14 +1,14 @@
 ---
 title: "npm run flask -- label-sync"
 sidebarTitle: "label-sync"
-description: "Start jobs for labelled issues, once."
 ---
 
 ```bash
 npm run flask -- label-sync
 ```
 
-One pass of [`listen`](/cli/server/listen): starts a job for each new issue labelled `flask`, then exits.
+This command does one pass of [`listen`](/cli/server/listen). It starts a job for each new issue with the `flask`
+label and then stops.
 
 ```text
 no new flask-labelled issues

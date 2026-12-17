@@ -1,26 +1,26 @@
 ---
 title: "Pipelines"
-description: "See every pipeline drawn from the files the worker runs, with the triggers that start each one and the agents in it."
 icon: diagram-project
 ---
 
-The `Pipelines` panel draws every pipeline from the files the worker runs: each step, where each outcome leads, the
-triggers that start it, and the agent behind each step.
+The `Pipelines` panel draws every pipeline from the same files that the worker runs. Each diagram shows the steps,
+where each outcome leads, the triggers that start the pipeline and the agent behind each step.
 
 <Frame>
   <img src="/images/dashboard/pipelines.png" alt="The Pipelines panel: the standard pipeline drawn as a graph of steps and outcomes, with every pipeline and trigger listed on the left." />
 </Frame>
 
-## Use It To
+## Purpose
 
-- Understand how a task is done: which agent builds, which checks run, who reviews, and what happens on each outcome.
+- Understand how a task is done: which agent builds, which checks run, who reviews and what happens after each
+  outcome.
 - Check a pipeline or trigger change before you rely on it.
 - See which trigger starts which pipeline, such as an [event automation](/automations/events).
 
-## What You See
+## Displayed Information
 
 - **Steps**: agent steps, code checks and the merge step, joined by their outcomes.
 - **Triggers**: what starts each pipeline, such as a label, the chat, the command line or another task finishing.
-- **Ends**: the outcome each path ends in, such as **Ready** or **Taken over**.
+- **Ends**: the outcome at the end of each path, such as **Ready** or **Taken over**.
 
 To change a pipeline, an administrator edits its file. See [Pipelines](/config/pipelines).

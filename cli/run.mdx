@@ -1,7 +1,6 @@
 ---
 title: "flask run"
 sidebarTitle: "run"
-description: "Run one of your company's pipelines in the clone you are in, with your own agent."
 ---
 
 ```bash
@@ -11,9 +10,9 @@ flask run --stream <issue> [options]
 flask run --stop
 ```
 
-Starts a [local job](/client/local-jobs) on a branch of its own and says what the first step is. Your coding agent
-does the steps; [`flask done`](/cli/done) ends each one. The pipelines come from the copy kept by
-[`flask standards`](/cli/standards), so it works even when the server cannot be reached.
+This command starts a [local job](/client/local-jobs) on its own branch and shows the first step. Your coding agent
+does the steps, and [`flask done`](/cli/done) ends each step. The pipelines come from the copy of
+[`flask standards`](/cli/standards), so the command works without a connection to the server.
 
 | Argument or option | Meaning |
 |---|---|
@@ -26,7 +25,7 @@ does the steps; [`flask done`](/cli/done) ends each one. The pipelines come from
 | `--report`, `--no-report` | Whether this run shows on the team's board. Left out, your [`flask reporting`](/cli/reporting) setting |
 | `--stop` | End the job here at its last step, keeping its branch |
 
-`--local` is accepted and changes nothing: every `flask run` is local.
+The command accepts `--local`, but the option has no effect, because each `flask run` is local.
 
 ## Example
 
@@ -38,6 +37,6 @@ flask run "Add a pricing page"
 run <id> of "Standard pipeline" on <its branch>
 ```
 
-followed by the first step and what to do for it.
+Then it shows the first step and what to do.
 
-Usually your agent runs these for you when you ask it to *"use OpenFlask here"* for something.
+Usually, your agent runs these commands when you ask it to *"use OpenFlask here"*.

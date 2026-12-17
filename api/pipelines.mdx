@@ -1,11 +1,10 @@
 ---
 title: "List Pipelines"
 api: "GET /pipelines"
-description: "The pipelines and requests that can be asked for, and when to use each."
 ---
 
-Their ids are what [`POST /jobs`](/api/start-job) takes as `pipeline`, and the ways to merge are what
-[`POST /jobs/{id}/merge`](/api/merge-job) takes as `request`.
+This request lists the pipelines. Use an id as `pipeline` in [`POST /jobs`](/api/start-job). Use a way to merge as
+`request` in [`POST /jobs/{id}/merge`](/api/merge-job).
 
 <RequestExample>
 ```bash

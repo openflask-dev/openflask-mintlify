@@ -1,39 +1,30 @@
 ---
 title: "Perform a Coding Task"
-description: "Say what should change. Get back a pull request that already passed your checks and a second pair of eyes."
 ---
 
-It's 4:45 on a Thursday, and the health endpoint still isn't written. Say it in one sentence instead of starting it
-now. An agent builds it in its own container, a fresh container runs your checks, another agent reviews the result, and
-a pull request is waiting when you come back. This is the everyday use of OpenFlask, and the place to start.
+This page shows how to ask OpenFlask to change a repository and get a pull request. It is the most common use of
+OpenFlask.
 
-```mermaid
-flowchart LR
-  you["You: one sentence"] --> build[Builder agent]
-  build --> check[Code check, fresh container]
-  check -->|pass| review[Reviewer agent]
-  check -->|fail| build
-  review -->|changes| build
-  review -->|approve| pr(["Pull request, ready"])
-```
+## Problem
 
-If the checks or the review find problems, the work goes back to the builder, a few times at most, before anyone is
-asked. You only see it when it is worth your time.
+A small change takes your time: you must write it, test it and wait for a review. If an agent writes it on your computer,
+you must still watch the agent and check its work. With OpenFlask, you describe the change and continue with other work.
+The pull request that you get already passed your checks and a review.
 
-## Ask in Whichever Way Is Closest
+## How to Use It
 
-Start where you already are. Every way ends in the same kind of task.
+Ask for the task in the tool that you use.
 
 <Tabs>
   <Tab title="Web Chat">
-    In the Dashboard's **Chat** panel:
+    Open `Chat` in the Dashboard and send:
 
     ```text
     On web-app, add a health endpoint that returns 200 when the database answers.
     ```
   </Tab>
   <Tab title="Issue">
-    Write the issue, then add the `flask` label. See [Issue Intake](/features/issues).
+    Write the issue. Then add the `flask` label. See [Issue Intake](/features/issues).
   </Tab>
   <Tab title="Your Coding Agent">
     ```text
@@ -41,7 +32,7 @@ Start where you already are. Every way ends in the same kind of task.
     ```
   </Tab>
   <Tab title="Terminal">
-    In your clone of the repository, with the [client installed](/client/install):
+    In your clone of the repository, with the [CLI Client](/client/install) installed:
 
     ```bash
     flask start web-app "Add a health endpoint that returns 200 when the database answers"
@@ -49,7 +40,7 @@ Start where you already are. Every way ends in the same kind of task.
   </Tab>
   <Tab title="API">
     ```bash
-    # $TOKEN: a personal access token, made under Configure account in the Dashboard
+    # $TOKEN: a personal access token. Create it under Configure account in the Dashboard
     curl -X POST http://127.0.0.1:4141/v1/jobs -H "Authorization: Bearer $TOKEN" \
       -H "Content-Type: application/json" \
       -d '{"project": "web-app", "prompt": "Add a health endpoint that returns 200 when the database answers"}'
@@ -59,53 +50,51 @@ Start where you already are. Every way ends in the same kind of task.
 </Tabs>
 
 <Tip>
-  These examples use the Cloud Backend on your machine, `http://127.0.0.1:4141`. When you work with your organization's
-  setup, change the address to the one your administrator gave you.
+  These examples use the Cloud Backend on your computer, `http://127.0.0.1:4141`. For the setup of your organization,
+  use the address from your administrator.
 </Tip>
+
+### Write a Good Request
+
+The agent reads only your request and the repository on the remote. It does not see your screen or your earlier
+conversations. Include:
+
+- what must change;
+- how you know that the result is correct;
+- what the agent must not change.
 
 {/* Screenshot: the Live board with the new task in Build, its card showing the repository and the first round. */}
 
-<Tip>
-  Write for a colleague who has never seen your screen: say what should change, how you will know it is right, and
-  anything the agent must not touch. The agent reads only what you wrote and the repository as it is pushed.
-</Tip>
+## What Happens
 
-## What Comes Back
+```mermaid
+flowchart LR
+  you["Your request"] --> build[Builder agent]
+  build --> check[Code check, new container]
+  check -->|pass| review[Reviewer agent]
+  check -->|fail| build
+  review -->|changes| build
+  review -->|approve| pr(["Pull request, ready"])
+```
 
-When the task ends **Ready**, a pull request is open, with a summary, the review's findings and their answers. It is
-never merged unless someone asks. Every step and its cost is on the task's panel in the
-[dashboard](/dashboard/overview).
+1. The builder agent writes the change in its own container.
+2. The code check runs your check command in a new container.
+3. The reviewer agent reads the change.
+4. If the check fails or the reviewer asks for changes, the builder corrects the work. The pipeline limits the number
+   of repeats. After the limit, the task goes to a person.
 
-**On a normal day** the loop is: ask for a task, wait for it, [review it and ask for changes](/use-cases/review),
-then [merge it](/use-cases/codebase). The task runs on the server by default. Use
-[your own machine](/client/local-jobs) when you want to work on it yourself with your own agent beside you.
+## Result
 
-## When It's a Bug Report
+When the task ends as **Ready**, a pull request is open. It contains a summary, the findings of the review and the
+answers to them. OpenFlask does not merge it until a person asks, unless you set up a
+[trigger](/automations/events) for that. The panel of the task in the [Dashboard](/dashboard/overview) shows each step
+and its cost.
 
-"Login fails sometimes" is not yet a bug, and fixing it blind wastes everyone's time. For a bug report, reproduce it
-before fixing it. A **triage** agent tries to reproduce the report and decides whether it is a real bug; it changes
-nothing.
+Then you usually [review it and ask for changes](/use-cases/review), and [merge it](/use-cases/codebase).
 
-| Triage finds | What happens |
-|---|---|
-| A bug | It writes down how to reproduce it and where the cause is, and the builder fixes it with a test |
-| Intended behaviour | The task ends **Unchanged**, with the explanation |
-| Not sure | The task goes to a person |
+## More Information
 
-Ask for it the same ways as any task:
-
-<Tabs>
-  <Tab title="Issue">Add the labels `flask` and `bug`, or `flask:bugfix`.</Tab>
-  <Tab title="Terminal">`flask start web-app "Login fails when the email contains a +" --pipeline bugfix`</Tab>
-  <Tab title="Chat or Agent">*"This is a bug on web-app: login fails when the email contains a +."*</Tab>
-</Tabs>
-
-Include what you did, what you expected, what happened, and any error message: the more exact, the likelier triage
-reproduces it. When you already know it is a bug, say so: triage still reproduces it and writes down how, but does not
-question it.
-
-## Not Right Now
-
-- **Start it later.** To have a task start at a time, such as after working hours, see
-  [One-Time Automation](/automations/one-time).
-- **Plan first.** For a large or vague task, [ask for a plan](/use-cases/plan-first) before anything is built.
+- For a large or unclear task, [ask for a plan](/use-cases/plan-first) first.
+- For a bug report, use [Fix a Bug](/use-cases/bugfix).
+- A task runs on the Cloud Backend by default. To do it with your own agent on your computer, see
+  [Local Jobs](/client/local-jobs).

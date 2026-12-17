@@ -1,64 +1,65 @@
 ---
 title: "Chat"
-description: "Ask for a change in plain words. Anyone your company lets in can use it, with or without a GitHub account."
 icon: comments
 ---
 
-The `Chat` panel is the web chat. You talk to the **webchat**, the agent that starts and steers tasks. Describe what
-you want; the webchat picks the repository and pipeline, starts the task and tells you how it is going. It can only
-start and steer work: it has no shell and cannot change files itself.
+In the `Chat` panel, you ask for work by writing a message. Describe the change that you want, and an agent called the
+**webchat** selects the repository and the pipeline, starts the task and reports its progress. The webchat does not
+write code itself. It only starts and controls tasks, and it has no shell and no way to change files.
 
 <Frame>
   <img src="/images/dashboard/chat.png" alt="The Chat panel with a conversation open: the request, the reply naming the task and its pipeline, and a later answer to how it is going." />
 </Frame>
 
-## Use It To
+## Purpose
 
 - Ask for a change when you have no issue for it and no terminal open.
-- Ask for work when you are not a developer: a product manager, a designer, a director. The change still goes through
-  the same checks and review as an engineer's.
-- Ask how things are going: *"what is running on web-app?"*, *"why did the health endpoint task stop?"*
+- Ask for work even if you are not a developer, for example as a product manager, designer or director. Your change
+  goes through the same checks and review as an engineer's.
+- Ask how work is going, for example *"what is running on web-app?"* or *"why did the health endpoint task stop?"*
 
 ## Ask for a Change
 
 <Steps>
   <Step title="Open the Chat Panel">
-    Each conversation is yours alone.
+    Only you can see your conversation.
   </Step>
   <Step title="Describe the Change">
     ```text
     On web-app, add a health endpoint that returns 200 when the database is reachable.
     ```
-    Name the repository, or let the webchat ask which one you mean.
+    Name the repository, or let the webchat ask you which one you mean.
   </Step>
-  <Step title="Follow It">
-    The webchat replies with the task's id. Ask it for an update at any time, or open [Live](/dashboard/live).
+  <Step title="Monitor the Task">
+    The webchat replies with the task id. You can ask it for an update at any time, or follow the task in
+    [Live](/dashboard/live).
   </Step>
 </Steps>
 
-## What You Can Ask For
+## Supported Requests
 
 | Ask | What Happens |
 |---|---|
 | A change | A task on the standard pipeline |
 | *"Plan it first"* | A [plan](/use-cases/plan-first) that waits for your go-ahead |
-| *"This is a bug"* | [When It's a Bug Report](/use-cases/task#when-its-a-bug-report) |
+| *"This is a bug"* | [Fix a Bug](/use-cases/bugfix) |
 | *"Also handle empty input"* about a task | A [follow-up](/use-cases/review) |
 | *"Stop the health endpoint task"* | The task stops, keeping its work |
 | *"Build this at 4pm"* | A [one-time automation](/automations/one-time) |
 | *"Create an issue for this"* | A Linear issue, where your company uses Linear |
 
 Merging from the chat is off unless your administrator allows it. See
-[Triggers](/config/triggers#what-a-way-of-asking-may-do-can).
+[Triggers](/config/triggers#trigger-permissions-can).
 
-## Who Can Use It
+## Access
 
-Everyone who can sign in to the Dashboard, with the same permissions as anywhere else. People without a GitHub
-account need a grant in your company's access file. See [Roles and Permissions](/features/access).
+Everyone who can sign in to the Dashboard can use the chat, with the same permissions as elsewhere. People without a
+GitHub account need a grant in your company's access file. See [Roles and Permissions](/features/access).
 
 ## Settings
 
-- The webchat's model is `webchat.model` in your [settings](/config/factory); the first listed model if left out.
-- What the chat may do beyond starting tasks is the `webchat` trigger's `can` list. See
+- The webchat uses the model in `webchat.model` in your [settings](/config/factory), or the first listed model if you
+  set none.
+- The `can` list of the `webchat` trigger controls what else the chat may do besides starting tasks. See
   [Triggers](/config/triggers).
-- To serve the chat to your team, see [Open It to Your Team](/backend/docker#open-it-to-your-team).
+- To give your team access to the chat, see [Network Access for Your Team](/backend/docker#network-access-for-your-team).

@@ -1,13 +1,71 @@
 ---
-title: "Pipelines"
-description: "A pipeline decides how a task is done: which agent builds, which checks run, who reviews, and what happens on every outcome."
+title: "Agents and Pipelines"
 ---
 
-A **pipeline** is a YAML file your team owns. It decides which agent builds, which checks run, who reviews, and what
-happens on every outcome. The worker runs exactly that file, and the Dashboard draws it. The `standard` pipeline:
+Two things decide how OpenFlask does a task. **Agents** do the work. A **pipeline** sets which agent works, in which
+order, and what happens after each result. OpenFlask includes both, and you can change both.
+
+## Agents
+
+An agent is a role that OpenFlask gives to a model. Each agent has instructions, skills, a budget and a time limit.
+OpenFlask includes five agents.
+
+| Agent | What It Does | Writes Code |
+|---|---|---|
+| **Builder** | Plans and writes the change | Yes |
+| **Reviewer** | Reviews the change against the request | No |
+| **Planner** | Writes a plan for a person to approve | No |
+| **Triage** | Tries to reproduce a reported bug and decides if it is a bug | No |
+| **Handoff** | Writes a summary for a person when OpenFlask cannot finish a task | No |
+
+The default agents are in `.flask/default/agents/`. Do not edit these files. Instead, create your own agents, with your
+own names, in `.flask/<name>/agents/`. Your agent can also replace a default agent. See [Agents](/config/agents).
+
+## Skills
+
+A **skill** is a set of instructions for one type of work, such as test-driven development or code review. An agent
+follows the skills that its file names. OpenFlask uses a fixed version of each skill, so that all agents use the same
+text.
+
+The default skills are in `.flask/default/skills/`. Do not edit these files. Instead, create your own skills, with your
+own names, in `.flask/<name>/skills/`. See [Skills](/config/skills).
+
+## Pipelines
+
+A pipeline is the procedure for a task. The default pipelines are in `.flask/default/pipelines/`, one YAML file for
+each. The worker executes this file, and the Dashboard shows it as a diagram.
+
+### Parts of a Pipeline
+
+| Part | What It Does |
+|---|---|
+| **Agent step** | An agent does work and reports a result, such as `done` or `changes` |
+| **Gate step** | A script checks the work or does a specific action, such as a merge. It is not an agent. A gate step that checks the work is called a [check](/features/code-checks) |
+| **End step** | Ends the job with an [outcome](/managing-work/outcomes) |
+| **Transition** | Selects the next step for each result. It can limit the number of repeats |
+
+### Included Pipelines
+
+OpenFlask includes these pipelines.
+
+| Pipeline | Use It For |
+|---|---|
+| `standard` | A clear task: build, check, review and open a pull request |
+| `plan` | A large or unclear task: [get a plan](/use-cases/plan-first) and approve it first |
+| `bugfix` | A reported bug: [reproduce it and then fix it](/use-cases/bugfix) |
+| `verify` | A branch that you wrote: [check and review it](/use-cases/verify) |
+| `merge` | [Merge a pull request](/use-cases/codebase) and resolve conflicts |
+| `stream-merge` | Merge one task of a [workstream](/use-cases/complex-work) into the stream branch |
+
+Do not edit the default files. Instead, create your own pipelines, with your own names, in `.flask/<name>/pipelines/`.
+Your folder can also replace or remove a default pipeline. See [Pipelines Configuration](/config/pipelines).
+
+## Example: The Standard Pipeline
+
+OpenFlask uses the `standard` pipeline for most tasks. It combines agent steps, a check, transitions and end steps.
 
 ```mermaid
-flowchart LR
+flowchart TB
   build[Build] -->|done| check[Check code]
   check -->|pass| review[Review]
   check -->|fail, up to 3 times| build
@@ -18,33 +76,28 @@ flowchart LR
   handoff --> taken([Taken over])
 ```
 
-| Pipeline | Use It For |
-|---|---|
-| `standard` | A clear task: build, check, review, pull request |
-| `plan` | A large or vague task: [ask for a plan](/use-cases/plan-first) and wait for a go-ahead |
-| `bugfix` | A reported bug: [reproduce it first](/use-cases/task#when-its-a-bug-report), then fix it |
-| `verify` | A branch you wrote: [have it checked and reviewed](/use-cases/verify) |
-| `merge` | Land a finished pull request, [resolving conflicts](/use-cases/codebase) |
+1. **Build** is an agent step. The builder agent writes the change.
+2. **Check code** is a check. A script examines the change and runs your tests.
+3. **Review** is an agent step. The reviewer agent approves the change or asks for changes.
+4. **Handoff** is an agent step. The handoff agent writes a summary for a person.
 
-## The Parts
+The transitions select the next step:
 
-- An **agent** is a role OpenFlask gives to a model, with a budget, a time limit and instructions: **builder** (the only
-  one that writes code), **reviewer**, **planner**, **triage** and **handoff**. Not to be confused with your own coding
-  agent, such as Claude Code.
-- The **webchat** is the agent behind the [web chat](/dashboard/chat). It only starts and steers tasks: it has no shell
-  and cannot change files.
-- **Skills** are instructions agents follow, pinned to a version so every agent uses the same one.
-- The **code check** is a script, not an agent: after every build, in a fresh container, it confirms something changed,
-  no protected path was touched and no secret was added, and runs the repository's check command, such as `npm test`.
-  See [Code Checks](/features/code-checks).
+- If the check fails or the reviewer asks for changes, the work goes back to **Build**. The number of repeats has a
+  limit. After the limit, the work goes to **Handoff**.
+- If the builder cannot continue, the work goes to **Handoff**.
+
+The job ends at an end step: **Ready** (a pull request is open), **Rejected** (a protected path changed or a secret was
+found) or **Taken over** (a person has the work).
+
+<Tip>
+  If you are looking for configuration, see [Pipelines Configuration](/config/pipelines).
+</Tip>
 
 ## Next Steps
 
 <CardGroup cols={2}>
   <Card title="Outcomes" icon="flag-checkered" href="/managing-work/outcomes">
-    The nine ways a job can end.
-  </Card>
-  <Card title="Pipelines Configuration" icon="gear" href="/config/pipelines">
-    Change a pipeline: steps, rounds and outcomes.
+    Learn how a job can end.
   </Card>
 </CardGroup>

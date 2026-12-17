@@ -1,15 +1,17 @@
 ---
 title: "One-Time Automation"
-description: "Ask for a task now and have it start later: in 15 minutes, at 4pm, or tomorrow morning."
 ---
 
-A task can be asked for now and started later. It waits in the **Queue** until its time, then starts as an ordinary
-task. Nothing runs, and nothing is spent, until then. Use it to start a long task after working hours, to line up work
-once something else lands, or to spread work out instead of starting everything at once.
+A one-time automation starts one task at a later time that you select.
 
-For work that repeats, [set up a recurring task](/automations/recurring) instead.
+## Problem
 
-## Schedule It
+You know what to ask, but the task must not start now. For example, a long task must run after working hours, or work
+must wait until another change is complete. You also want to distribute tasks over time.
+
+For work that repeats, use a [recurring automation](/automations/recurring).
+
+## How to Use It
 
 <Tabs>
   <Tab title="Terminal">
@@ -18,7 +20,7 @@ For work that repeats, [set up a recurring task](/automations/recurring) instead
     flask start web-app "Update the changelog" --at 16:00
     flask start web-app "Update the changelog" --at "YYYY-MM-DD 16:00"
     ```
-    `--at` is read in your computer's time zone.
+    `--at` uses the time zone of your computer.
   </Tab>
   <Tab title="Your Coding Agent or the Chat">
     *"Send this to OpenFlask at 4pm: update the changelog."*
@@ -29,24 +31,33 @@ For work that repeats, [set up a recurring task](/automations/recurring) instead
   </Tab>
 </Tabs>
 
+## How It Works
+
+The task waits in the **Queue**. It starts as a normal task at its time. Before that time, it does not run and it costs
+nothing.
+
 {/* Screenshot: the Queue panel with two waiting starts: title, repository, who asked, when it starts and the time left,
 with the actions to start, move or take back each one. */}
 
-## Change Your Mind
+## Result
 
-| You want to | Terminal |
+A normal task starts at the selected time.
+
+## Change or Remove a Waiting Task
+
+| To | Command |
 |---|---|
-| See what is waiting | [`flask queue`](/cli/queue) |
-| Move it | [`flask reschedule <id> --in 1h`](/cli/reschedule) or `--at 18:00` |
-| Take it back | [`flask unschedule <id>`](/cli/unschedule) |
+| See the waiting tasks | [`flask queue`](/cli/queue) |
+| Change the time | [`flask reschedule <id> --in 1h`](/cli/reschedule) or `--at 18:00` |
+| Remove it | [`flask unschedule <id>`](/cli/unschedule) |
 
-In the Dashboard's [Queue](/dashboard/queue) panel you can also start a waiting task now. The person who asked, or an
+In the [Queue](/dashboard/queue) panel, you can also start a waiting task now. The person who asked, or an
 administrator, can change it.
 
-<Accordion title="Limits">
-  - At most 30 days ahead, and 20 waiting starts per person.
-  - A time must say its zone: the server never guesses whose "4pm" it is. The `flask` command adds yours.
-  - It starts within about a second of its time. If the server was down then, it starts when the server is back, and
-    the Queue says how late.
-  - Your access to the repository is checked when you ask, not again when it starts.
-</Accordion>
+## More Information
+
+- The start time can be at most 30 days later. Each person can have 20 waiting tasks.
+- A time in the API must include its time zone. The `flask` command adds your time zone.
+- A task starts within about one second of its time. If the Cloud Backend was off, the task starts when it is on again,
+  and the Queue shows the delay.
+- OpenFlask checks your access to the repository when you ask, not when the task starts.

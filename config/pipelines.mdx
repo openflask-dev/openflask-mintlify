@@ -1,15 +1,14 @@
 ---
 title: "Pipelines"
-description: "How a task is done, as a graph of steps and outcomes. The worker runs exactly the file, and the Dashboard draws it."
 icon: diagram-project
 ---
 
-One YAML file per pipeline, in `.flask/<namespace>/pipelines/`. The file name is its id. Your file of the same name
-replaces a shipped one; a file holding `enabled: false` removes it.
+Each pipeline is one YAML file in `.flask/<namespace>/pipelines/`, and the file name is the id of the pipeline. A file
+of yours with the same name as a default pipeline replaces it, and a file with `enabled: false` removes it.
 
 ## Common Changes
 
-Start from the shipped file: copy it into your namespace and change only what you need.
+To change a default pipeline, copy its file into your namespace and change only what you need.
 
 ```bash
 cp .flask/default/pipelines/standard.yaml .flask/acme/pipelines/standard.yaml
@@ -19,10 +18,10 @@ cp .flask/default/pipelines/standard.yaml .flask/acme/pipelines/standard.yaml
 |---|---|
 | More build rounds before a person is asked | `max` on the `check-code` → `build` transition (3 shipped) |
 | More review rounds | `max` on the `review` → `build` transition (2 shipped) |
-| A second review | Add an agent step and wire it, as in [the example below](#a-pipeline) |
+| A second review | Add an agent step and wire it, as in [the example below](#pipeline-example) |
 | A different test command | Not here: it is the repository's `checkCommand`. See [Repositories](/config/repositories) |
 
-The Dashboard's Pipelines panel draws your file, so check it there after a restart.
+After a restart, check your change in the Pipelines panel of the Dashboard, which shows the file as a diagram.
 
 ## Shipped Pipelines
 
@@ -35,7 +34,7 @@ The Dashboard's Pipelines panel draws your file, so check it there after a resta
 | `merge` | Land a pull request, resolving conflicts. |
 | `stream-merge` | Merge a sub-task into a workstream's branch. |
 
-## A Pipeline
+## Pipeline Example
 
 ```yaml .flask/acme/pipelines/careful.yaml
 entry: build                     # the step a job starts at
@@ -92,7 +91,7 @@ transitions:
   - { from: handoff, on: done, to: taken-over }
 ```
 
-To offer it, add it to a trigger's `choices`. See [Triggers](/config/triggers#which-pipelines-can-be-asked-for).
+To offer it, add it to a trigger's `choices`. See [Triggers](/config/triggers#requestable-pipelines).
 
 ## Agent Steps
 
@@ -113,24 +112,25 @@ To offer it, add it to a trigger's `choices`. See [Triggers](/config/triggers#wh
 
 `container` decides which steps share a container:
 
-- **`default`, or left out:** the step runs in the job's default container, with every other such step.
-- **The same name:** the steps share that container. Each carries on with the files and installed packages the one
-  before it left.
-- **Another name:** another container. Only committed work gets from one to the other, and each step starts from the
-  latest.
+- **`default`, or no value:** the step runs in the default container of the job, together with all other such steps.
+- **The same name:** the steps share that container. Each step continues with the files and installed packages of the
+  step before it.
+- **Another name:** another container. Only committed work moves between containers, and each step starts from the
+  latest commit.
 
-Each container uses memory while the job runs. The repository's `setup` runs once in each container that has an agent
-with a shell.
+Each container uses memory while the job runs, and the repository's `setup` command runs once in every container that
+has an agent with a shell.
 
 <Warning>
-  Give a step that judges work, such as a review, another container than the step that wrote it. In a shared one, an
-  agent that was tricked could change what its reviewer is told to do. The shipped pipelines do this with
-  `container: review`. If yours does not, OpenFlask says so at start and in `flask doctor`, and runs it as written.
+  Run a step that judges work, such as a review, in a different container from the step that wrote the work. In a
+  shared container, an agent that was tricked could change the instructions of its reviewer. The default pipelines use
+  `container: review` for this. If your pipeline does not separate them, OpenFlask warns you at startup and in
+  `flask doctor`, but still runs the pipeline as written.
 </Warning>
 
 ## Code Check Steps
 
-A code check runs in a fresh container, on committed work. You wire every output.
+A code check runs on the committed work in a new container. Your pipeline needs a transition for each of its outputs.
 
 | `type` | Checks, in order | Outputs |
 |---|---|---|
@@ -139,7 +139,7 @@ A code check runs in a fresh container, on committed work. You wire every output
 
 ## Merge Steps
 
-A `merge` step lands the job's pull request, in one job that asks nobody.
+A `merge` step merges the pull request of the job without asking anyone for approval.
 
 | Setting | Required | Meaning |
 |---|---|---|
@@ -152,26 +152,27 @@ A `merge` step lands the job's pull request, in one job that asks nobody.
 | `comment` | | What the pull request says. May use `{base}`, `{how}`, `{asker}` |
 | `deleteBranch` | | Delete the branch once merged. Shipped on |
 
-Its outcomes are `merged`, `conflicts` (wire it to an agent that resolves them) and `blocked`.
+Its outcomes are `merged`, `conflicts` and `blocked`. Connect `conflicts` to an agent that resolves them.
 
 | Method | Result |
 |---|---|
-| `rebase` | The branch's commits arrive as written. If the base moved, OpenFlask first rebases its own branch and waits for the new checks |
+| `rebase` | The commits of the branch stay as written. If the base branch changed, OpenFlask first rebases its branch and waits for the new checks |
 | `squash` | One commit by the GitHub App, with the people as co-authors |
 | `merge` | The commits as written, plus a merge commit |
 
 ## Terminal Steps
 
-`outcome` is one of: `ready`, `done`, `taken-over`, `blocked`, `unchanged` or `rejected`. What each does, such as
-pushing, opening a pull request or moving the issue, is fixed. See [Outcomes](/managing-work/outcomes).
+`outcome` is one of: `ready`, `done`, `taken-over`, `blocked`, `unchanged` or `rejected`. You cannot change the
+actions of an outcome, such as a push, a pull request or a change of the issue. See
+[Outcomes](/managing-work/outcomes).
 
 ## Transitions
 
 Each is `{ from, on, to }`: from this step, on this outcome, go there. `max` limits how many times it is taken, and
 `exhausted` says where to go after that. Every loop needs a `max`. `label` names it on the map.
 
-This is where you decide how autonomous a pipeline is: allow more rounds and people are asked less; send outcomes to
-the handoff and they are asked sooner.
+Transitions decide how autonomous a pipeline is. If you allow more rounds, OpenFlask asks a person less often; if you
+send an outcome to the handoff, it asks a person sooner.
 
 ## Variables
 
@@ -196,14 +197,20 @@ transitions:
 - A request sets them with `with:`. See [Triggers](/config/triggers#requests).
 - A file is checked under every combination of its variables when it loads.
 
-## What Agents Are Given
+## Agent Input Files
 
-Earlier results are not pasted into prompts. Each agent gets a `.flask-job/` folder in its checkout, never committed:
-`task.md`, and for each step `<step>/<visit>/` with `output.md`, `result.json`, `diff.patch`, and where they exist
-`findings.json`, `responses.md`, `report.json` and `log.txt`.
+OpenFlask does not paste earlier results into prompts. Instead, each agent finds them in a `.flask-job/` folder in its
+checkout, which is never committed. The folder contains `task.md` and, for each step, a folder `<step>/<visit>/` with
+`output.md`, `result.json` and `diff.patch`, plus `findings.json`, `responses.md`, `report.json` and `log.txt` where
+they exist.
 
-## Checking a Pipeline
+## Pipeline Validation
 
-Loading fails, naming the file and field, when an outcome is not wired, a step is unreachable, a loop has no `max`, or
-a field is unknown. The Dashboard's [Pipelines](/dashboard/pipelines) panel draws every pipeline from these
-files.
+A pipeline does not load in these conditions, and OpenFlask shows the file and field:
+
+- an outcome has no transition;
+- no transition reaches a step;
+- a loop has no `max`;
+- a field is unknown.
+
+The [Pipelines](/dashboard/pipelines) panel of the Dashboard shows each pipeline from these files.
