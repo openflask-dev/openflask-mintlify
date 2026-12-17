@@ -10,12 +10,37 @@ The documentation of OpenFlask (Mintlify, MDX). This file is the only place with
 ## Writing rules
 
 - Names: the product is OpenFlask and the command is `flask`; configuration lives in `.flask/` and the variables are named by the part they configure (`SERVER_`, `DASHBOARD_`, `DB_`, `IDENTITY_`, `FACTORY_`), never by the product.
-  A request is a **task** (`tas-…`), one execution of a pipeline is a **job** (`job-…`). Do not write ticket or run for these.
+  A request is a **task** (`tas-…`), one execution of a workflow is a **job** (`job-…`). Do not write ticket or run for these.
 - Describe what the product does today. No cost estimates, no promises, no roadmap claims outside the roadmap page.
 - Examples read like normal requests a person would type. Every command shown must work as written.
-- Plain, short sentences. One idea per page; link to the page that owns a topic instead of repeating it.
+- Write in Simplified Technical English (ASD-STE100). See below.
+- One idea per page; link to the page that owns a topic instead of repeating it.
 - No personal or deployment details: no account, team or project names, emails, local paths, private hostnames.
 - Never edit environment files or print tokens.
+
+## Simplified Technical English
+
+Every page follows ASD-STE100. In practice:
+
+- **Short sentences:** at most 20 words in an instruction and 25 in a description. At most 6 sentences in a paragraph.
+- **Clear before short.** Do not chop a sentence into fragments. Keep the words that join ideas, such as "because" and
+  "which". Name things concretely, not "the containers of that job" or "these items". If a split makes the text vague or
+  repetitive, write the sentence again.
+- **Talk to the reader.** In a step, give the instruction: "Run `npm start`", not "The command starts...". One
+  instruction in each sentence.
+- **Active voice and simple tenses.**
+- **One word for one thing.** Use the same term each time. Do not use synonyms for variety.
+- **Technical headings and titles:** name the subject or the task, such as "Developer Onboarding" or "Verify a
+  Branch". No idioms, questions or slogans.
+- **No figures of speech**, stories or marketing language.
+- Use a list or a table for several items or conditions.
+
+## Page shape
+
+- No `description` in the frontmatter: it shows as a subtitle. Start the page with a sentence that introduces it.
+- A use case or automation page says, in this order: what it is about, the problem it solves, how to use it, how it
+  works, the result, and anything else worth knowing.
+- When you rewrite a page, keep its sections, facts and meaning. Remove something only when asked.
 
 ## README
 
