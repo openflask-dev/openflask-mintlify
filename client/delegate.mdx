@@ -25,10 +25,19 @@ is not clear, your agent asks one time.
 
 ## Start a New Task
 
-```bash
-cd ~/code/web-app
-flask start web-app "Add a health endpoint that returns 200 when the database answers"
-```
+<Tabs>
+  <Tab title="Your Coding Agent">
+    ```text
+    Send this to OpenFlask: add a health endpoint that returns 200 when the database answers.
+    ```
+  </Tab>
+  <Tab title="Terminal">
+    ```bash
+    cd ~/code/web-app
+    flask start web-app "Add a health endpoint that returns 200 when the database answers"
+    ```
+  </Tab>
+</Tabs>
 
 `flask start` looks at your clone first:
 
@@ -45,10 +54,19 @@ Add `--pipeline plan` to ask for a plan first, or `--pipeline bugfix` for a repo
 
 Commit what you have, then say what is left:
 
-```bash
-git commit -am "Parser for the new format"
-flask finish web-app "Add tests for the parser and update the README"
-```
+<Tabs>
+  <Tab title="Your Coding Agent">
+    ```text
+    Complete it with OpenFlask: add tests for the parser and update the README.
+    ```
+  </Tab>
+  <Tab title="Terminal">
+    ```bash
+    git commit -am "Parser for the new format"
+    flask finish web-app "Add tests for the parser and update the README"
+    ```
+  </Tab>
+</Tabs>
 
 `flask finish` only finishes work that exists: if you have no commits of your own, it refuses instead of starting a
 new task. In a clone with a local job, it hands that job to the backend, which continues from the current step.
@@ -57,9 +75,18 @@ new task. In a clone with a local job, it hands that job to the backend, which c
 
 Push your branch, then:
 
-```bash
-flask verify web-app rate-limits "Adds rate limiting to the public API"
-```
+<Tabs>
+  <Tab title="Your Coding Agent">
+    ```text
+    Have OpenFlask verify this branch: it adds rate limiting to the public API.
+    ```
+  </Tab>
+  <Tab title="Terminal">
+    ```bash
+    flask verify web-app rate-limits "Adds rate limiting to the public API"
+    ```
+  </Tab>
+</Tabs>
 
 OpenFlask runs the checks and an independent review on your branch. If the branch passes, it opens a pull request from
 the branch; if not, you receive the findings. After you fix and push the code, `flask retry` checks it again. See

@@ -56,7 +56,7 @@
               "managing-work/outcomes",
               "managing-work/workstreams",
               "managing-work/workflows",
-              "managing-work/putting-it-together"
+              "managing-work/work-lifecycle"
             ]
           },
           {
@@ -110,11 +110,13 @@
           {
             "group": "Configuration",
             "pages": [
+              "config/basic-setup",
               "config/environment",
               "config/acl",
               "config/models",
               "config/budgets",
-              "config/factory"
+              "config/factory",
+              "config/scaling"
             ]
           },
           {
@@ -175,6 +177,13 @@
               "features/issues",
               "features/durable-workflows",
               "features/history"
+            ]
+          },
+          {
+            "group": "Community",
+            "pages": [
+              "backend/contributing",
+              "backend/troubleshooting"
             ]
           },
           {
@@ -382,13 +391,6 @@
               "dashboard/agents",
               "dashboard/repos"
             ]
-          },
-          {
-            "group": "Community",
-            "pages": [
-              "dashboard/contributing",
-              "dashboard/troubleshooting"
-            ]
           }
         ]
       },
@@ -403,7 +405,7 @@
             ]
           },
           {
-            "group": "Use the CLI Client",
+            "group": "Use Cases",
             "pages": [
               "client/login",
               "client/account",
@@ -774,7 +776,7 @@
     },
     {
       "source": "/troubleshooting",
-      "destination": "/dashboard/troubleshooting"
+      "destination": "/backend/troubleshooting"
     },
     {
       "source": "/install/your-agent",
@@ -807,10 +809,6 @@
     {
       "source": "/dashboard",
       "destination": "/dashboard/overview"
-    },
-    {
-      "source": "/config/scaling",
-      "destination": "/config/factory#scaling"
     },
     {
       "source": "/dashboard/account",
@@ -867,6 +865,18 @@
     {
       "source": "/use-cases/workstreams",
       "destination": "/use-cases/complex-work"
+    },
+    {
+      "source": "/managing-work/putting-it-together",
+      "destination": "/managing-work/work-lifecycle"
+    },
+    {
+      "source": "/dashboard/contributing",
+      "destination": "/backend/contributing"
+    },
+    {
+      "source": "/dashboard/troubleshooting",
+      "destination": "/backend/troubleshooting"
     }
   ]
 }

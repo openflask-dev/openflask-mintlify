@@ -9,14 +9,14 @@ The prefix of a setting tells you which part of OpenFlask it configures:
 - `DASHBOARD_`: the web dashboard;
 - `DB_`: the database;
 - `IDENTITY_`: who can sign in;
-- `REPOSITORY_`: the code host;
+- `REPOSITORY_`: the repository provider;
 - `TRACKER_`: the issue tracker;
 - `FACTORY_`: sandboxes, workers and limits of the job engine.
 
 Settings of other products keep their own names, such as `GITHUB_APP_ID` and `TEMPORAL_ADDRESS`.
 
 OpenFlask reads settings from `.env` and from your shell environment. The command `npm run setup` asks for the values
-and writes the file. It never changes a file that already exists (see [Configuration](/backend/local#configuration)). The file
+and writes the file. It never changes a file that already exists (see [Configuration](/config/basic-setup)). The file
 needs at least `SERVER_SECRET`, `DB_HOST` and your model key, and `npm start` stops and names any setting that is
 missing.
 
@@ -36,7 +36,7 @@ sign-in and the owner; see the [example](#example-env).
 A new `.env` file states explicitly that nothing is connected yet:
 
 - `IDENTITY_PROVIDER=none`: no sign-in, one user, only on this computer. Change it to `google` or `github`.
-- `REPOSITORY_PROVIDER=none`: no code host, and repositories are local mirrors. Change it to `github`.
+- `REPOSITORY_PROVIDER=none`: no repository provider, and repositories are local mirrors. Change it to `github`.
 - `TRACKER_PROVIDER=none`: no issue tracker. Change it to `github` or `linear`.
 
 Edit these lines instead of adding new ones, because when a setting appears twice, the last line wins. Until you
@@ -49,14 +49,14 @@ change them, `npm run flask -- doctor` reports each one as `none`.
 | `SERVER_SECRET` | Any long random string, used for cookies and sandbox passwords. `openssl rand -hex 24` |
 | `DEEPSEEK_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `XAI_API_KEY` | The keys of the model providers. You need at least one: the `keyEnv` of each model in [`factory.yaml`](/config/factory) |
 | `SERVER_DEFAULT_MODEL` | The default model of agents and the web chat, such as `anthropic/claude-opus-5-5`. See [Models](/config/models) |
-| `SERVER_DEFAULT_REASONING` | The reasoning level of agents set to `default`: `low`, `medium`, `high` or `very-high`. See [Reasoning](/config/models#reasoning) |
+| `SERVER_DEFAULT_REASONING` | The reasoning level of agents set to `default`: `low`, `medium`, `high` or `very-high`. See [Reasoning](/config/models#default-model-and-reasoning) |
 | `SERVER_CONFIG_NAMESPACE` | The name of your configuration folder in `.flask/`. Required once you have one |
 
 ## GitHub
 
 | Variable | Meaning |
 |---|---|
-| `REPOSITORY_PROVIDER` | `none` (no code host: repositories are local mirrors and no pull requests are opened; in a new `.env`) or `github`. `github` when left out |
+| `REPOSITORY_PROVIDER` | `none` (no repository provider: repositories are local mirrors and no pull requests are opened; in a new `.env`) or `github`. `github` when left out |
 | `GITHUB_APP_ID` | The [GitHub App](/integrations/github) |
 | `GITHUB_APP_PRIVATE_KEY` or `GITHUB_APP_PRIVATE_KEY_PATH` | Its key, itself or as a file |
 | `GITHUB_APP_INSTALLATION_ID` | Optional; found by itself |
@@ -142,7 +142,7 @@ The web chat is an OpenCode server that the backend reaches through a proxy.
 | `FACTORY_SANDBOX_MEMORY`, `FACTORY_SANDBOX_CPUS` | Each container's size |
 | `FACTORY_SANDBOX_EGRESS` | `allowlist` (the default) or `open` |
 | `FACTORY_EGRESS_ALLOW` | More hosts every container may reach |
-| `FACTORY_PREBUILDS`, `FACTORY_PREBUILD_MINUTES` | [Prebuilt images](/config/repositories#build-environment): `0` turns them off; how often they are refreshed |
+| `FACTORY_PREBUILDS`, `FACTORY_PREBUILD_MINUTES` | [Prebuilt images](/features/sandboxes#repository-environment): `0` turns them off; how often they are refreshed |
 
 ## Agent Limits
 
@@ -165,18 +165,7 @@ These override the agents' own settings for one deployment. See [Agents](/config
 | `FACTORY_WORKERS_MIN`, `FACTORY_WORKERS_MAX` | `1` and `3` |
 | `FACTORY_WORKER_ID` | A worker's name, when two run on one machine |
 
-See [Scaling](/config/factory#scaling).
-
-## CLI Client
-
-The [CLI Client](/client/introduction) reads these variables from the shell of the developer, not from the settings
-file of the server. They replace the values that `flask login` saved.
-
-| Variable | Meaning |
-|---|---|
-| `OPENFLASK_URL` | The address of the Cloud Backend |
-| `OPENFLASK_TOKEN` | The token to use |
-| `OPENFLASK_CONFIG` | The file of the saved sign-in. `~/.config/openflask/config.json` |
+See [Scaling Workers](/config/scaling).
 
 ## Example .env
 

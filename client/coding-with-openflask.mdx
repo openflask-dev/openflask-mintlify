@@ -13,15 +13,26 @@ each phase, with example tasks for your terminal, your coding agent or the web c
 Ask for a plan when a change is large or unclear. The planner proposes an approach, and OpenFlask builds nothing until
 you approve it:
 
-```bash
-flask start web-app "Add full-text search over products and articles.
+<Tabs>
+  <Tab title="Your Coding Agent">
+    ```text
+    Plan this with OpenFlask first: add full-text search over products and articles. Filter by category, price range
+    and date, with results within 200 ms for the catalogue that we have today. Propose the data model changes, the API
+    endpoints and the risks.
+    ```
+  </Tab>
+  <Tab title="Terminal">
+    ```bash
+    flask start web-app "Add full-text search over products and articles.
 
-Requirements:
-- Filter by category, price range and date
-- Results within 200 ms for the catalogue we have today
+    Requirements:
+    - Filter by category, price range and date
+    - Results within 200 ms for the catalogue we have today
 
-Propose the data model changes, the API endpoints and the risks." --pipeline plan
-```
+    Propose the data model changes, the API endpoints and the risks." --pipeline plan
+    ```
+  </Tab>
+</Tabs>
 
 Approve with a comment such as `/flask go ahead`, or correct it first. See [Ask for a Plan](/use-cases/plan-first).
 
@@ -58,9 +69,18 @@ Protect the acceptance tests of your team. No agent can then change them to make
 A second agent reviews each change before you see it. For your own branch, ask for the same checks and review before
 you open a pull request:
 
-```bash
-flask verify web-app rate-limits "Adds rate limiting to the public API"
-```
+<Tabs>
+  <Tab title="Your Coding Agent">
+    ```text
+    Have OpenFlask verify this branch: it adds rate limiting to the public API.
+    ```
+  </Tab>
+  <Tab title="Terminal">
+    ```bash
+    flask verify web-app rate-limits "Adds rate limiting to the public API"
+    ```
+  </Tab>
+</Tabs>
 
 On a pull request OpenFlask opened, comment `/flask` followed by what you want changed. See
 [Review and Iterate](/use-cases/review) and [Verify Your Work](/use-cases/verify).
@@ -116,8 +136,8 @@ Each team member can take over a task that needs a person, with the handoff summ
 
 - **Permissions** come from your GitHub roles, so you keep no separate user list. See
   [Roles and Permissions](/features/access).
-- **One standard**: shared skills, agents and pipelines are in your configuration repository. You change them with
-  pull requests. See [Extend OpenFlask](/config/overview).
+- **One standard**: shared skills, agents and pipelines are in your configuration folder, so that every person
+  uses the same ones. See [Extend OpenFlask](/config/overview).
 - **Budgets** cap each job, each agent step and each schedule. See [Budgets](/config/budgets).
 - **A full record**: who asked, what each agent did, the findings of the checks and the cost. See
   [Execution History](/features/history).

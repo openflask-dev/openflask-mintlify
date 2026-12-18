@@ -1,0 +1,128 @@
+---
+title: "Basic Setup"
+icon: wand-magic-sparkles
+---
+
+OpenFlask reads its settings from a settings file, `.env`, in the `openflask` folder. The basic setup creates this file.
+You can create it in the browser, in the terminal or by hand. All three give the same result.
+
+Before you start, clone the repository and install its packages:
+
+```bash
+git clone https://github.com/embleo/openflask.git
+cd openflask
+npm install
+```
+
+<Tabs>
+  <Tab title="Browser (Recommended)">
+    The browser setup guides you through each section, shows where to find each key and ID, and shows the result before
+    it writes the file.
+
+    ```bash
+    npm run setup:web
+    ```
+
+    A page opens on your computer. If it does not open, open the address that the terminal shows. The address works
+    only once and only on this computer. You can complete the sections in any order.
+
+    ![The AI model section of the browser setup, with Anthropic selected and its API key field open.](/images/setup/setup-model.png)
+
+    | Section | What You Set |
+    |---|---|
+    | **AI model** | The model providers that you have a key for, their keys and the reasoning level of agents |
+    | **Your work** | Where your code and your issues are: GitHub, Linear or nowhere. For GitHub, the repositories to work on |
+    | **Sign-in** | How people sign in: not at all, with Google or with GitHub |
+    | **Database** | The MySQL database. By default, the one that `npm start` runs in Docker |
+    | **Temporal** | The Temporal workflow engine. By default, the one that `npm start` runs in Docker |
+    | **Review and save** | A summary of all choices, the name of the setup, and the button that writes the file |
+
+    ![The sign-in section of the browser setup, with the options No sign-in, Google and GitHub.](/images/setup/setup-signin.png)
+
+    ![The review section of the browser setup, with a summary of the choices and the name of the setup.](/images/setup/setup-review.png)
+  </Tab>
+  <Tab title="Terminal">
+    ```bash
+    npm run setup
+    ```
+
+    The setup asks for each setting in turn. To accept a default value, press Enter. Secrets and keys that you type stay
+    hidden, and a generated secret goes into the file without appearing on the screen.
+
+    | Question | Default |
+    |---|---|
+    | Name for this setup | None, which writes `.env`. A name such as `acme` writes `.env.acme` |
+    | Secret | Generated for you. Type your own to use it |
+    | The local database that `npm start` runs in Docker | Yes. Answer no to give a host, port, user, password and name |
+    | The local Temporal that `npm start` runs in Docker | Yes. Answer no to give an address and namespace |
+    | A model provider that you have a key for, then its key | No default: DeepSeek, Anthropic, OpenAI, Google or xAI |
+    | Whether to add another provider | No. Answer yes to add more, one at a time |
+    | Which model agents and the web chat use | The first listed model of a provider that you gave a key for |
+    | The reasoning level of agents set to `default` | The own default of the model |
+    | How people sign in | None. Or Google or GitHub |
+    | Where your code is | None. Or GitHub |
+    | Where your issues are | None. Or GitHub Issues or Linear. GitHub Issues also makes GitHub your repository provider |
+    | Which repositories to work on. The setup asks this only for GitHub with a named setup | None. `owner/name`, or an owner for all of its repositories |
+  </Tab>
+  <Tab title="By Hand">
+    1. Copy the template:
+
+       ```bash
+       cp .env.example .env
+       ```
+    2. Open `.env` in an editor.
+    3. Set `SERVER_SECRET` to a long random value. You can make one with `openssl rand -hex 24`.
+    4. Remove the `#` before the key of your model provider, and add your key.
+
+    The template describes every setting.
+  </Tab>
+</Tabs>
+
+## Settings That the Setup Writes
+
+Each answer of the setup becomes one or more variables. The [Environment Variables](/config/environment) page describes
+every variable.
+
+| Answer | Variables |
+|---|---|
+| Name of the setup | The file name: `.env`, or `.env.<name>` for a named setup. The setup always writes `SERVER_CONFIG_NAMESPACE`, which is `default` for an unnamed setup. A named setup also names `DB_NAME` and `TEMPORAL_NAMESPACE` after itself |
+| Secret | `SERVER_SECRET` |
+| Model provider keys | `DEEPSEEK_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `XAI_API_KEY` |
+| Default model and reasoning | `SERVER_DEFAULT_MODEL`, `SERVER_DEFAULT_REASONING`. See [Models](/config/models) |
+| Database | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` |
+| Temporal | `TEMPORAL_ADDRESS`, `TEMPORAL_NAMESPACE` |
+| Sign-in | `IDENTITY_PROVIDER`. For Google or GitHub also the OAuth client, the admission settings and `IDENTITY_OWNER_EMAIL`. See [Authentication](/backend/authentication) |
+| Repository provider | `REPOSITORY_PROVIDER`. For GitHub also `GITHUB_APP_ID` and its private key, or `GITHUB_TOKEN`. See [GitHub](/integrations/github) |
+| Issue tracker | `TRACKER_PROVIDER`. For Linear also `LINEAR_CLIENT_ID` and `LINEAR_CLIENT_SECRET`. See [Issue Trackers](/integrations/github-issues) |
+
+If you choose no sign-in, the setup also generates `SERVER_API_TOKEN`. Each request that starts or changes work must
+include it. The Dashboard reads it from the settings file and sends it automatically. You must give the token to the
+[CLI Client](/client/login) and to your own scripts.
+
+## Setup Options
+
+| Option | Purpose |
+|---|---|
+| `--namespace acme` | Write `.env.acme` and create the configuration folder `.flask/acme/`. The database and the Temporal namespace are named `flask-acme`. Use it for [a test instance](/backend/docker#run-a-test-instance) or a separate setup |
+| `--env .env.test` | Set the name of the file yourself |
+| `--yes` | Accept all defaults and ask nothing. Model keys come from your shell environment |
+
+Options go after `--`, for example `npm run setup -- --namespace acme`.
+
+## Notes
+
+- Before the setup writes the file, it shows the settings and asks you to confirm them.
+- If you chose sign-in, the setup then shows the callback address to register in your OAuth app.
+- The setup never overwrites a file. If the settings file already exists, the setup stops and says so.
+- Only you can read the settings file, because it contains secrets.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Run Locally" icon="laptop" href="/backend/local">
+    Start the Cloud Backend on your computer.
+  </Card>
+  <Card title="Environment Variables" icon="sliders" href="/config/environment">
+    See every setting.
+  </Card>
+</CardGroup>

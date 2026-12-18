@@ -66,12 +66,18 @@ except the Dashboard. See [Install Dashboard](/dashboard/install).
 
 ## Execution and Isolation
 
-Each job has its own containers, and each container has a checkout of the repository that the job works on. By
-default, the agent steps that write the work share one container; the pipeline sets which steps share a container. A
-container cannot connect to the database, to
-Temporal, to the host computer or to other containers. Through a small gateway, it can reach only the model provider,
-the package registries and the hosts that the repository declares. The code check always runs in a new container,
-never in the one that the agent used. See [Sandboxes](/features/sandboxes).
+Agents run code, so OpenFlask isolates that code in four ways:
+
+- **One repository for each job.** The containers of a job contain a checkout of only the repository that the job works
+  on. They cannot see your other repositories.
+- **Shared and separate containers.** By default, the agent steps that write the work share one container, and the
+  review runs in a separate one. The pipeline sets this for each step. The code check always runs in a new container.
+- **No access to your systems.** A container cannot connect to the database, to Temporal, to the host computer or to
+  other containers.
+- **A short list of destinations.** A container reaches the network only through a small gateway. The gateway allows the
+  model provider, the package registries and the hosts that the repository declares.
+
+See [Sandboxes](/features/sandboxes) for the details.
 
 On the backend, agents run in [OpenCode](https://opencode.ai), with the model named in your [settings](/config/models).
 
@@ -79,7 +85,8 @@ On the backend, agents run in [OpenCode](https://opencode.ai), with the model na
 
 | State | Where It Lives |
 |---|---|
-| Accounts, tokens, tasks, schedules, workflow history | MySQL, in the Docker volume `factory_mysql-data` |
+| Accounts, tokens, tasks and schedules | MySQL |
+| Workflows and their history | MySQL, in the database of Temporal |
 | Task files and work not yet pushed | `.flask-output/` in the `openflask` folder, or shared storage set by `SERVER_STORAGE` |
 | Copies of your repositories | `.flask-output/mirrors/` |
 | Your configuration | `.flask/<namespace>/` |
@@ -104,7 +111,7 @@ Back up all of these. See [Backup](/backend/docker#backup).
 | **One server** | `npm run start:backend` runs the server, the worker and the web chat on one computer. This is the [Docker](/backend/docker) deployment |
 | **Separate Dashboard** | `npm run dashboard` runs the Dashboard on its own, in another pod or on another machine, against the backend's address. See [Install Dashboard](/dashboard/install) |
 | **Everything together** | `npm start` runs the backend and the Dashboard in one terminal. For your own machine only |
-| **More workers** | Add workers on other machines; they take work from the same queues. See [Scaling](/config/factory#scaling) |
+| **More workers** | Add workers on other machines; they take work from the same queues. See [Scaling Workers](/config/scaling) |
 | **Shared storage** | Point every copy at the same storage with `SERVER_STORAGE`, such as an S3 bucket |
 
 Run only one server, because every server reads the same comments, checks and issues. Also run only one web chat.

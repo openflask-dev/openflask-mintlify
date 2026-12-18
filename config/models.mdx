@@ -9,9 +9,7 @@ model of your own agent instead.
 
 ## Included Models
 
-OpenFlask needs a key for only one provider, whichever you choose. The default agents and the web chat name no model
-of their own and use the default model. [The setup](/backend/local#configuration) asks which model that is and writes it
-as `SERVER_DEFAULT_MODEL`. Without that setting, the default is the first model in this list whose key you have set.
+OpenFlask needs a key for only one provider, whichever you choose. The default agents use these models:
 
 | Provider | Models | Key |
 |---|---|---|
@@ -21,102 +19,92 @@ as `SERVER_DEFAULT_MODEL`. Without that setting, the default is the first model 
 | Google | `google/gemini-4-neon`, `google/gemini-3.8-flash` | `GEMINI_API_KEY` |
 | xAI | `xai/grok-4.7` | `XAI_API_KEY` |
 
-[`npm run setup`](/backend/local#configuration) asks which providers you have a key for. If you name a specific model for
-an agent, a pipeline step or the web chat, you need the key of its provider. `npm start` tells you if the key is
-missing.
+The [basic setup](/config/basic-setup) asks which providers you have a key for. If an agent uses a specific model, you
+need the key of its provider, and `npm start` tells you if the key is missing.
 
-## Change the Default Model
+## Default Model and Reasoning
 
-Set it in your settings file, and restart:
+Two settings decide how agents work, and each one has a default value that all agents can share:
+
+- The **model** is the language model that an agent calls.
+- The **reasoning level** controls how long the model thinks before it answers: `low`, `medium`, `high` or `very-high`.
+  A higher level takes more time and costs more.
+
+Without a default, you would set both in each agent file, and you would change many files to switch to another model or
+provider. With a default, you set both in one place. The agents that name no value of their own use the default.
 
 ```bash .env
 SERVER_DEFAULT_MODEL=anthropic/claude-opus-5-5
+SERVER_DEFAULT_REASONING=high
 ```
 
-## Set a Model for One Agent
+| Setting | Value | If You Do Not Set It |
+|---|---|---|
+| `SERVER_DEFAULT_MODEL` | A model of the list, as `provider/model` | The first model of the list that has a key |
+| `SERVER_DEFAULT_REASONING` | `low`, `medium`, `high` or `very-high` | The reasoning level that the model uses by default |
 
-To use a different model for one agent, or only for the web chat, name the model in its configuration. Run these steps
-in the OpenFlask folder; in this example, your [configuration folder](/system-overview#your-configuration) is named
-`me`:
+Restart OpenFlask after you change a default.
 
-<Steps>
-  <Step title="Set the Model for Agents">
-    Copy an agent into your configuration folder and add its model. Here, the planner:
+## Models and Reasoning in Agent Files
 
-    ```bash
-    mkdir -p .flask/me/agents
-    cp .flask/default/agents/planner.yaml .flask/me/agents/planner.yaml
-    echo 'model: anthropic/claude-opus-5-5' >> .flask/me/agents/planner.yaml
-    ```
-    For the web chat, set it in your `factory.yaml`:
+The [agent file](/config/agents) of each agent sets its own model and reasoning level. The value `default` uses the
+default setting. The default agents use their own reasoning levels:
 
-    ```yaml .flask/me/factory.yaml
-    webchat:
-      model: anthropic/claude-opus-5-5
-    ```
-  </Step>
-  <Step title="Name the Namespace and Add the Key">
-    ```bash .env
-    SERVER_CONFIG_NAMESPACE=me
-    ANTHROPIC_API_KEY=...
-    ```
-    Then restart with `npm start`. It builds an image for your configuration folder the first time.
-  </Step>
-</Steps>
+| Agent | `model` | `reasoning` |
+|---|---|---|
+| Planner, Reviewer | `default` | `high` |
+| Builder, Triage | `default` | `medium` |
+| Handoff | `default` | `low` |
 
-## Reasoning
+To give one agent another model or level, copy its file into your configuration folder and change the two lines. Your
+file replaces the default file, so copy all of it. This example gives the planner another model:
 
-The reasoning level controls how long a model thinks before it answers: `low`, `medium`, `high` or `very-high`. A
-higher level takes more time and costs more. The default agents use these levels:
+```yaml .flask/acme/agents/planner.yaml
+prototype: planner
+model: anthropic/claude-opus-5-5     # a model of the list, or default
+reasoning: high                      # low, medium, high, very-high or default
+shell: false
+timeout: 30 minutes
+budgetUsd: 1
+maxConcurrent: 2
+maxIterations: 40
+env:
+  maxConcurrent: FACTORY_MAX_PLANNERS
+  budgetUsd: FACTORY_BUDGET_PLANNER_USD
+  maxIterations: FACTORY_MAX_ITERATIONS_PLANNER
+label: Planner
+color: "#8250df"
+maxRepairPrompts: 2
+```
 
-| Agent | `reasoning` |
-|---|---|
-| Planner, Reviewer | `high` |
-| Builder, Triage | `medium` |
-| Handoff | `low` |
+You need the key of the provider in `.env`, and OpenFlask builds a new image for your configuration folder at the next
+`npm start`. The web chat uses the default model. To give it another model, set `webchat.model` in your `factory.yaml`.
 
-A `reasoning:` value on a [pipeline step](/config/pipelines) overrides the value in the [agent file](/config/agents).
-If neither names a level, OpenFlask uses `SERVER_DEFAULT_REASONING`, and if that is not set, the model uses its own
-default.
+## The Model List
 
-The web chat is not affected.
+`factory.yaml` lists the models that agents may use. Each entry gives the variable of the key, and the mapping of the
+reasoning levels to the names that the provider uses:
 
-## Reasoning Level Mapping
-
-Because providers name their levels differently, each model in `factory.yaml` maps the four OpenFlask levels to the
-names of its provider:
-
-```yaml .flask/me/factory.yaml
+```yaml .flask/acme/factory.yaml
 models:
   deepseek/deepseek-v4-pro:
     keyEnv: DEEPSEEK_API_KEY
     reasoning: { low: low, medium: high, high: high, very-high: max }
 ```
 
-The value on the right is the provider's own name for the level, as OpenCode lists it. OpenFlask does not guess a
-level that a model does not map: the model keeps its own default, and the worker log says so. All default models have
-a mapping except `deepseek/deepseek-v4-flash`.
+Providers name their levels differently, so the value on the right is the provider's own name for the level, as
+OpenCode lists it. If a model has no mapping for a level, it keeps its own default, and the worker log says so. All
+default models have a mapping except `deepseek/deepseek-v4-flash`.
 
-Your `models` list replaces the default list. Add a `reasoning` line to each model, or the levels have no effect.
-
-## Default Values From Settings
-
-To take a value from your settings file, write `default` as the model or the level, in an agent file or on a pipeline
-step. `model: default` uses `SERVER_DEFAULT_MODEL`, and `reasoning: default` uses `SERVER_DEFAULT_REASONING`. The
-default agents already use `model: default`. To make one of them think at your own level, copy its file into your
-[configuration folder](/config/overview#configuration-location) and change one line:
-
-```yaml .flask/me/agents/reviewer.yaml
-# the rest of the shipped file, with:
-reasoning: default
-```
+Your `models` list replaces the default list, so name all models that you use, and add a `reasoning` line to each of
+them. Without that line, the reasoning levels have no effect on the model.
 
 ## Unlisted Models
 
-Add the model to `factory.yaml` in your configuration folder. Your list replaces the default list, so name all models
-that you use:
+To use a model that the default list does not contain, add it to the list. Set `keyEnv` to the variable name that
+OpenCode expects for that provider:
 
-```yaml .flask/me/factory.yaml
+```yaml .flask/acme/factory.yaml
 models:
   anthropic/claude-opus-5-5:
     keyEnv: ANTHROPIC_API_KEY
@@ -125,10 +113,6 @@ models:
     baseUrl: https://api.example.com/v1
 ```
 
-Set `keyEnv` to the variable name that OpenCode expects for that provider. OpenFlask already knows the API addresses
-of Anthropic, DeepSeek, Google, OpenAI and xAI; for any other provider, give the address as `baseUrl`. The
-[gateway](/features/sandboxes) calls that address with your key, and the agent container never receives the key.
-
-The web chat uses `webchat.model` in `factory.yaml`, or the first model in the list that has a key. A pipeline step
-can also override the model of its agent with `model`. See [Agents](/config/agents) and
-[Pipelines](/config/pipelines).
+OpenFlask already knows the API addresses of Anthropic, DeepSeek, Google, OpenAI and xAI. For any other provider, give
+the address as `baseUrl`. The [gateway](/features/sandboxes) calls that address with your key, and the agent container
+never receives the key.

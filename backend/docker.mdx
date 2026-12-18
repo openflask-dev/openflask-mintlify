@@ -12,7 +12,7 @@ Use Docker to run the Cloud Backend for your team on one server. This is the sam
 your GitHub organization. Most of your time goes into creating the GitHub App and the sign-in client. Everything else
 is a change to one settings file.
 
-If a step fails, see [Troubleshooting](/dashboard/troubleshooting).
+If a step fails, see [Troubleshooting](/backend/troubleshooting).
 
 <Tip>
   Your coding agent can guide you through the installation. On the server, give Claude Code, Codex, OpenCode or Cursor
@@ -25,7 +25,7 @@ If a step fails, see [Troubleshooting](/dashboard/troubleshooting).
 
 | You Need | Notes |
 |---|---|
-| **A server** | Linux, with Docker, Node.js 22 and git 2.40 or later. With the default pipelines, each job uses up to two agent containers, so choose a server size for the number of jobs that run at the same time. See [Scaling](/config/factory#scaling) |
+| **A server** | Linux, with Docker, Node.js 22 and git 2.40 or later. With the default pipelines, each job uses up to two agent containers, so choose a server size for the number of jobs that run at the same time. See [Scaling Workers](/config/scaling) |
 | **A host name and a TLS certificate** | Such as `openflask.your-company.com`. OpenFlask polls GitHub, so it needs no inbound webhooks |
 | **Admin rights on your GitHub organization** | To create and install a GitHub App. If you are not an owner, ask an owner to create it and to send you its App ID and private key. OpenFlask works on the repositories where the App is installed |
 | **Google Workspace or GitHub accounts** | For sign-in. For Google, a Google Cloud project and an admin who can create the OAuth client |
@@ -54,12 +54,18 @@ git --version
 On the server:
 
 ```bash
-git clone https://github.com/embleo/openflask.git && cd openflask && npm run start:backend
+git clone https://github.com/embleo/openflask.git
+cd openflask
+npm install
 ```
 
-Write the settings file first with `npm run setup`, which asks for the secret, the database and your model key (see
-[Configuration](/backend/local#configuration)). Then run the start command above. When it prints `Ready.`, press Ctrl+C. All
-other settings on this page go into the same `.env` file.
+Then create the settings file as described in [Basic Setup](/config/basic-setup), and start the backend:
+
+```bash
+npm run start:backend
+```
+
+When the command prints `Ready.`, press Ctrl+C. All other settings on this page go into the same `.env` file.
 
 The start command runs only the Cloud Backend, and it updates the database and the build each time. Restart it after
 every change to `.env`. Until you turn on sign-in, the backend accepts connections only from the server itself. The
@@ -77,7 +83,7 @@ steps and the settings.
 | Configure | Purpose | Guide |
 |---|---|---|
 | **Authentication** | Who can sign in, and who is the owner | [Authentication](/backend/authentication) |
-| **Repositories** | The code host, and the repositories that OpenFlask works on | [GitHub](/integrations/github), then [Repositories](/config/repositories) |
+| **Repositories** | The repository provider, and the repositories that OpenFlask works on | [GitHub](/integrations/github), then [Repositories](/config/repositories) |
 | **Issue trackers** | Start work from issues. This is optional | [GitHub Issues](/integrations/github-issues) or [Linear](/integrations/linear) |
 
 Then restart the backend and check the configuration:

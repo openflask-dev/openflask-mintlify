@@ -42,34 +42,6 @@ url: https://github.com/acme
 Each repository of the organization appears with defaults from `repoDefaults` in `factory.yaml` for its language. A
 `type: repo` file with the same `id` overrides them.
 
-## Build Environment
-
-```yaml
-environment:
-  setup: npm ci                    # once per sandbox, and before the code check
-  env: { NODE_ENV: test }
-  egress: [api.stripe.com]         # hosts reachable besides package registries
-```
-
-Tests that need services or credentials belong in the repository's own CI. You do not need to change anything in your
-repositories.
-
-- A failed `setup` does not end the job: the agent receives the log and can react to it. In the code check, however, a
-  failed `setup` fails the round. `flask status` shows the command, its exit code and the end of its output.
-- Commits do not include files that `setup` creates or changes in the checkout.
-- Repositories of an organization entry have no environment. To set one, add a `type: repo` file for the repository.
-
-<Accordion title="Prebuilt Images">
-  A repository with a `setup` command gets a prebuilt image: the sandbox image with the checkout and the setup already
-  done. It is stored in your local Docker. Jobs start from this image and run `setup` again, which is fast because the
-  dependencies are already installed.
-
-  - Each 15 minutes (`FACTORY_PREBUILD_MINUTES`), OpenFlask builds the image again if the base branch, the setup
-    command or the sandbox image changed. `npm run flask -- prebuild web-app` builds it now. `FACTORY_PREBUILDS=0`
-    turns prebuilt images off.
-  - `npm ci` deletes `node_modules` first, so the image saves only the downloads. `npm install` keeps the modules.
-</Accordion>
-
 <Accordion title="Target Branch">
   Each task on the repository starts from `defaultBranch`, and its pull request targets that branch. A request can
   name another branch with `--base`. The branch must exist.
@@ -82,11 +54,10 @@ repositories.
 4. `main`.
 </Accordion>
 
-## Sandbox Network Access
+## Sandbox Environment
 
-Each sandbox reaches only the model provider, the package registries and the hosts a repository lists in `egress`. See
-[Sandboxes](/features/sandboxes), including `FACTORY_EGRESS_ALLOW` and
-`FACTORY_SANDBOX_EGRESS=open`.
+A repository can set the `environment` of its sandboxes: the setup command, environment variables and extra hosts. See
+[Repository Environment](/features/sandboxes#repository-environment).
 
 ## Settings Reference
 
@@ -98,7 +69,7 @@ Each sandbox reaches only the model provider, the package registries and the hos
 | `repoUrl` | Its git address. Defaults to the local mirror |
 | `defaultBranch` | See above |
 | `checkCommand` | What the code check runs. Empty skips it |
-| `sandboxImage` | The image agents work in |
+| `sandboxImage` | The image that agents work in. See [Sandboxes](/features/sandboxes) |
 | `gateImage` | The image the code check runs in. Defaults to `sandboxImage` |
 | `protectedTestPaths` | Paths agents may not change, such as acceptance tests |
-| `environment` | `setup`, `env` and `egress`, above |
+| `environment` | `setup`, `env` and `egress`. See [Sandboxes](/features/sandboxes#repository-environment) |

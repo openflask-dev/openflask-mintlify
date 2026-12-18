@@ -73,7 +73,7 @@ See [Review and Iterate](/use-cases/review).
 An agent container exists in the Docker of the worker that started it, so all steps of a job stay on that worker. If
 work waits for 5 minutes without being picked up, the workflow checks whether that worker is still running. If it is
 not, another worker takes over the job and starts new containers from the saved work. See
-[Other Settings](/config/factory#scaling).
+[Scaling Workers](/config/scaling).
 
 ## Monitoring
 

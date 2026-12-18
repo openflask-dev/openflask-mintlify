@@ -108,17 +108,14 @@ request, name the file `secure.yaml`. Then add `secure` to the `choices` of the 
 
 ## Board Columns
 
-A step that is in no column gets its own column. To show it in the Review column, write the board in your settings:
+A step that is in no column gets its own column. To show the new step in the Review column, copy the `board` block
+of `.flask/default/factory.yaml` into your `factory.yaml`. Then add `security-review` to the steps of the Review column:
 
 ```yaml .flask/acme/factory.yaml
 board:
   columns:
-    - { label: Plan, stages: [triage, plan] }
-    - { label: Build, stages: [build, resolve] }
+    # ... the other columns of the default file, unchanged
     - { label: Review, stages: [check-code, check-branch, review, security-review, merge, handoff] }
-    - { label: Taken over, outcomes: [taken-over, blocked] }
-    - { label: Ready, outcomes: [ready] }
-    - { label: History, outcomes: [done, unchanged, failed, rejected, cancelled, stopped], pr: [merged, closed], show: false }
 ```
 
 ## Run the Recipe

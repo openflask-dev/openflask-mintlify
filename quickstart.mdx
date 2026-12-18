@@ -63,7 +63,7 @@ Make sure that you have:
         ```
 
         The command asks you questions one at a time. Press Enter to keep a default value. See
-        [Configuration](/backend/local#configuration) for all questions.
+        [Basic Setup](/config/basic-setup) for all questions.
       </Tab>
       <Tab title="By Hand">
         1. Copy the template:
@@ -99,7 +99,19 @@ Make sure that you have:
     3. Open `Live` to follow the task.
 
     `scratch` is a practice repository that OpenFlask creates for you. The task goes through build, check and review.
-    It ends as **Ready**. To read the code, see [First Time Setup](/dashboard/first-time-setup).
+    It ends as **Ready**.
+
+    The practice repository is not on GitHub, so you read the branch of the task and not a pull request. In the `openflask`
+    folder, run:
+
+    ```bash
+    git clone .flask-output/mirrors/scratch.git ~/scratch
+    cd ~/scratch
+    git log -p --remotes --not origin/main
+    ```
+
+    Without a pull request, there is nothing to merge, so the task stays in Ready. When you have read the code, press
+    **Close** in the task details.
   </Step>
   <Step title="Connect Your Coding Agent">
     The CLI Client lets Claude Code, Codex, OpenCode or Cursor send work to OpenFlask.
@@ -134,7 +146,7 @@ Make sure that you have:
   </Step>
 </Steps>
 
-If OpenFlask does not start, see [Troubleshooting](/dashboard/troubleshooting).
+If OpenFlask does not start, see [Troubleshooting](/backend/troubleshooting).
 
 ## Use Your Own Repositories
 
@@ -194,7 +206,7 @@ it holds your code.
         role: run            # run: start and follow work. view: only see it
     ```
 
-    See [Access Control List](/config/acl).
+    See [Securing Access](/config/acl).
   </Step>
   <Step title="Restart and Check">
     Stop OpenFlask with Ctrl+C. Then run:

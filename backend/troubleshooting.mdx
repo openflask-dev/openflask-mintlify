@@ -70,7 +70,7 @@ If an agent names a skill that is not installed, a skill source changed or the i
 ### New Containers Fail With an Address Error
 
 Docker has no free network subnets. Add `default-address-pools` to the `daemon.json` file of Docker. See
-[Other Settings](/config/factory#scaling).
+[Scaling Workers](/config/scaling).
 
 ## Sign-In Problems
 
@@ -92,7 +92,7 @@ Make sure that `TRACKER_PROVIDER` names the tracker of the issue. Then run `npm 
 ### Tasks Wait With No Agent
 
 All agents of that role are busy, or no worker runs. Increase `maxConcurrent`, or start a worker. See
-[Other Settings](/config/factory#scaling).
+[Scaling Workers](/config/scaling).
 
 ### Linear Labels or States Fail
 

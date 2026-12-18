@@ -24,13 +24,6 @@ openflask/
       agents/  …  repositories/
 ```
 
-**Keep your configuration folder in your own repository.** Clone the repository into this location, and change the
-files with pull requests, as you do for other code:
-
-```bash
-git clone git@github.com:acme/openflask-config.git .flask/acme
-```
-
 After you change agents or skills, restart with `npm start`, which rebuilds the images that they need.
 
 <Accordion title="Override Rules">
@@ -67,7 +60,7 @@ Every file refuses a setting it does not know, and says which.
   <Card title="Schedules" icon="calendar" href="/config/schedules">Work on a timetable.</Card>
   <Card title="Repositories" icon="code-branch" href="/config/repositories">What OpenFlask works on, and how to build it.</Card>
   <Card title="Other Settings" icon="gear" href="/config/factory">Models, budgets, the board, defaults and scaling.</Card>
-  <Card title="Access Control List" icon="user-lock" href="/config/acl">Who may see, run and merge work, and the access file.</Card>
+  <Card title="Securing Access" icon="user-lock" href="/config/acl">Who may see, run and merge work, and the access file.</Card>
 </CardGroup>
 
 ## Validate Changes

@@ -3,38 +3,46 @@ title: "Pipelines"
 icon: diagram-project
 ---
 
-Each pipeline is one YAML file in `.flask/<namespace>/pipelines/`, and the file name is the id of the pipeline. A file
-of yours with the same name as a default pipeline replaces it, and a file with `enabled: false` removes it.
+A pipeline is the procedure of a task: it lists the steps, their order and the next step for each result. A step
+is done by an [agent](/config/agents), by a check or by a merge. The worker runs exactly the file, and the Dashboard
+shows it as a diagram.
 
-## Common Changes
+## Default Pipelines
 
-To change a default pipeline, copy its file into your namespace and change only what you need.
-
-```bash
-cp .flask/default/pipelines/standard.yaml .flask/acme/pipelines/standard.yaml
-```
-
-| You want | Change |
-|---|---|
-| More build rounds before a person is asked | `max` on the `check-code` → `build` transition (3 shipped) |
-| More review rounds | `max` on the `review` → `build` transition (2 shipped) |
-| A second review | Add an agent step and wire it, as in [the example below](#pipeline-example) |
-| A different test command | Not here: it is the repository's `checkCommand`. See [Repositories](/config/repositories) |
-
-After a restart, check your change in the Pipelines panel of the Dashboard, which shows the file as a diagram.
-
-## Shipped Pipelines
+OpenFlask includes these pipelines. Their files are in `.flask/default/pipelines/`.
 
 | Pipeline | Use it for |
 |---|---|
-| `standard` | A clear task: build, check code and review in a loop, then a pull request. Never merges. |
-| `plan` | A large or vague task: posts a plan and waits; `/flask go ahead` has it built. |
-| `bugfix` | A reported bug: triage reproduces it first, then the standard loop. |
-| `verify` | A branch a person pushed: check and review it, change nothing. |
-| `merge` | Land a pull request, resolving conflicts. |
-| `stream-merge` | Merge a sub-task into a workstream's branch. |
+| `standard` | A clear task: build, check code and review in a loop, then a pull request. It never merges |
+| `plan` | A large or unclear task: it posts a plan and waits. `/flask go ahead` has it built |
+| `bugfix` | A reported bug: triage reproduces it first, then the standard loop |
+| `verify` | A branch that a person pushed: check and review it, and change nothing |
+| `merge` | Merge a pull request and resolve conflicts |
+| `stream-merge` | Merge a sub-task into the branch of a workstream |
 
-## Pipeline Example
+## Create Your Own Pipelines
+
+You can add pipelines, change them and remove them. Do not edit the default files. Put your own files in the
+`pipelines` folder of your configuration folder, `.flask/<namespace>/pipelines/`. The file name is the id of the
+pipeline.
+
+A file of yours with the same name as a default pipeline replaces it, so copy the whole default file before you change
+it. A file that contains only `enabled: false` removes the pipeline. After a restart, check your change in the Pipelines
+panel of the Dashboard.
+
+### Common Changes
+
+| You want | Change |
+|---|---|
+| More build rounds before a person is asked | `max` on the `check-code` → `build` transition (3 by default) |
+| More review rounds | `max` on the `review` → `build` transition (2 by default) |
+| A second review | Add an agent step and its transitions, as in [the example below](#pipeline-file) |
+| A different test command | This is not in the pipeline. It is the `checkCommand` of the repository. See [Repositories](/config/repositories) |
+
+## Pipeline File
+
+A pipeline file lists the steps of the pipeline (`nodes`) and the transitions between them (`transitions`). This
+example is a pipeline with two reviews:
 
 ```yaml .flask/acme/pipelines/careful.yaml
 entry: build                     # the step a job starts at

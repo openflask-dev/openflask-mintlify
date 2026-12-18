@@ -3,48 +3,85 @@ title: "Triggers"
 icon: bolt
 ---
 
-Each way to ask for work is one YAML file in `.flask/<namespace>/triggers/`. A trigger says: *when this happens, start
-this pipeline with these variables.*
+A trigger connects an event to a pipeline. An event is something that happens: a person asks for work, a label is added
+to an issue, a check fails, a task becomes ready, or a schedule is due. When the event occurs, OpenFlask starts the
+pipeline that the trigger names, with the variables that the trigger sets.
 
-## Common Changes
+Each way to start work uses a trigger. A label on an issue, a message in the web chat, a `flask start` command and a
+failed CI check are all triggers. A trigger is one YAML file.
 
-| You want | Do |
-|---|---|
-| Merge automatically when a task is ready | Add a trigger `on: task.ready`. See [Event-Based Automation](/automations/events) |
-| Let the web chat merge | Copy `webchat.yaml` into your namespace and add `merge` to its `can` list |
-| Stop tokens from merging | Copy `cli.yaml` into your namespace and remove `merge` from its `can` list |
-| Switch off CI fixes | Add `ci.yaml` to your namespace holding only `enabled: false` |
+## Default Triggers
 
-Copy default files from `.flask/default/triggers/` into `.flask/<namespace>/triggers/`. Your file replaces the full
-default file.
-
-## Shipped Triggers
+OpenFlask includes these triggers. Their files are in `.flask/default/triggers/`.
 
 | Trigger | Fires on | Runs |
 |---|---|---|
-| `issue-tracker` | An issue labelled `flask` | `standard` (a `flask:<pipeline>` label picks another) |
+| `issue-tracker` | An issue with the `flask` label | `standard`. A `flask:<pipeline>` label selects another pipeline |
 | `bug-confirmed` | A confirmed bug | `bugfix` |
 | `cli` | The command line and your own agent over MCP | `standard` |
 | `webchat` | The web chat | `standard` |
-| `followup` | A `/flask` comment, or **Send follow-up** | `standard`, on the task's branch |
-| `ci` | A required check failing on a pull request OpenFlask opened | a follow-up: the `followup` [request](#requests) |
-| `finish` | "Complete it with OpenFlask" | continues from your commits |
-| `maintenance` | A schedule | `standard`, allowed to end with nothing to change |
+| `followup` | A `/flask` comment, or **Send follow-up** | `standard`, on the branch of the task |
+| `ci` | A required check that fails on a pull request of OpenFlask | A follow-up: the `followup` [request](#requests) |
+| `finish` | "Complete it with OpenFlask" | `standard`, from your commits |
+| `maintenance` | A schedule | `standard`, which can end with nothing to change |
 | `merge` | **Merge**, `flask merge`, the MCP `merge` tool | `merge` |
+
+## Create Your Own Triggers
+
+You can add triggers, change them and remove them. Do not edit the default files. Put your own files in the `triggers`
+folder of your configuration folder, `.flask/<namespace>/triggers/`. The file name is the id of the trigger. A file of
+yours with the same name as a default trigger replaces it, so copy the whole default file before you change it.
+
+### Trigger File
+
+This trigger merges each task of one repository as soon as the task is ready:
+
+```yaml .flask/acme/triggers/auto-merge.yaml
+on: task.ready                   # the event
+repositories: [web-app]          # the repositories that the trigger covers. A trigger that merges must name them
+takes: job                       # what the work starts from: a task, a job or commits
+pipeline: merge                  # the pipeline to start
+display:
+  name: Merge when ready
+  description: Merges web-app pull requests once checks and review pass.
+  behavior: Starts the merge pipeline for every task that ends ready.
+```
+
+| Setting | Meaning |
+|---|---|
+| `on` | The event that fires the trigger. See [Trigger Events](#trigger-events-on) |
+| `pipeline` | The pipeline to start |
+| `takes` | What the work starts from. This makes the trigger a [request](#requests) |
+| `repositories` | The repositories that the trigger covers. Without it, all repositories |
+| `instructions` | Text that OpenFlask adds before the prompt of each agent step |
+| `with` | The values of the variables that the pipeline declares |
+| `choices` | The other pipelines that a request can name. See [Requestable Pipelines](#requestable-pipelines) |
+| `can` | The actions that this way of asking allows. See [Trigger Permissions](#trigger-permissions-can) |
+| `display` | How the Dashboard names and describes the trigger |
+| `enabled` | `false` removes the trigger |
+
+### Common Changes
+
+| You want | Do |
+|---|---|
+| Merge automatically when a task is ready | Add a trigger with `on: task.ready`. See [Event-Based Automation](/automations/events) |
+| Let the web chat merge | Copy `webchat.yaml` and add `merge` to its `can` list |
+| Stop tokens from merging | Copy `cli.yaml` and remove `merge` from its `can` list |
+| Turn off CI fixes | Add `ci.yaml` that contains only `enabled: false` |
 
 ## Trigger Events (`on`)
 
 | `on` | Fires when |
 |---|---|
-| `asked` | Someone calls it by name, from `cli`, `chat`, `dashboard` or `comment` |
+| `asked` | A person calls it by name, from `cli`, `chat`, `dashboard` or `comment` |
 | `schedule` | A schedule names it |
-| `issue.labeled` | The `flask` label is added; `byLabel: { bug: bugfix }` lets other labels pick the pipeline |
-| `issue.commented` | A `/flask` comment |
-| `ci.failed` | A required check fails on a pull request OpenFlask opened |
-| `task.ready`, `task.done`, `task.closed` | A task became ready, was merged, or was closed without merging |
-| `task.plan-proposed` | A plan waits for a go-ahead |
-| `task.needs-person` | A task ended taken over or blocked |
-| `pr.merged`, `pr.closed`, `pr.review-commented` | Something happened on the task's pull request |
+| `issue.labeled` | A person adds the `flask` label. `byLabel: { bug: bugfix }` lets other labels select the pipeline |
+| `issue.commented` | A person writes a `/flask` comment |
+| `ci.failed` | A required check fails on a pull request of OpenFlask |
+| `task.ready`, `task.done`, `task.closed` | A task became ready, was merged, or was closed without a merge |
+| `task.plan-proposed` | A plan waits for approval |
+| `task.needs-person` | A task ended as taken over or blocked |
+| `pr.merged`, `pr.closed`, `pr.review-commented` | Something happened on the pull request of the task |
 
 ## Chained Triggers
 
@@ -58,31 +95,6 @@ takes: job                        # it acts on the task's last run
 pipeline: standard
 instructions: The plan is approved as written: build it.
 ```
-
-Or merge automatically, in a repository where you trust the checks:
-
-```yaml .flask/acme/triggers/auto-merge.yaml
-on: task.ready
-repositories: [web-app]
-takes: job
-pipeline: merge
-```
-
-## Trigger Permissions (`can`)
-
-Starting the pipeline and reading are always allowed. Any other action must be listed under `can`:
-
-| `can` | Allows | Shipped on `cli` | Shipped on `webchat` |
-|---|---|---|---|
-| `followup` | Ask for more work on a job, or retry it | yes | yes |
-| `stop` | Stop or cancel a job | yes | yes |
-| `merge` | Merge a pull request. A token may only where this is listed | yes | no |
-| `steer` | Send a running agent a message (`flask say`) | yes | no |
-| `issues` | Create and label Linear issues | no | yes |
-
-The `cli` trigger covers the command line and your own agent over MCP, and `webchat` covers the web chat. Neither list
-limits the Dashboard, which acts as the signed-in person with their repository access. The other triggers each do only
-one thing, so they have no `can` list.
 
 ## Requestable Pipelines
 
@@ -116,7 +128,7 @@ instructions: |                  # added in front of every agent step's prompt
   Their commits are already on this branch. Read them first, finish what is left, keep what they did.
 ```
 
-| Shipped request | Takes | Runs |
+| Default Request | Takes | Runs |
 |---|---|---|
 | `standard` | a task | `standard` |
 | `finish` | your commits | `standard` |
@@ -131,6 +143,22 @@ with its own `with` values instead of copying the pipeline.
 
 A **way to merge** is a request with `takes: job` whose pipeline has a `merge` step. You can add your own, such as a
 squash merge. Each one then gets its own button and works with `flask merge <job> --how <name>`.
+
+## Trigger Permissions (`can`)
+
+Starting the pipeline and reading are always allowed. Any other action must be listed under `can`:
+
+| `can` | Allows | Default `cli` | Default `webchat` |
+|---|---|---|---|
+| `followup` | Ask for more work on a job, or retry it | yes | yes |
+| `stop` | Stop or cancel a job | yes | yes |
+| `merge` | Merge a pull request. A token may only where this is listed | yes | no |
+| `steer` | Send a running agent a message (`flask say`) | yes | no |
+| `issues` | Create and label Linear issues | no | yes |
+
+The `cli` trigger covers the command line and your own agent over MCP, and `webchat` covers the web chat. Neither list
+limits the Dashboard, which acts as the signed-in person with their repository access. The other triggers each do only
+one thing, so they have no `can` list.
 
 ## Display Settings
 

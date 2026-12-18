@@ -4,13 +4,28 @@ icon: industry
 ---
 
 A software factory turns an issue into a tested and reviewed pull request and merges it when its checks pass. People
-write the issues and decide what to approve, while agents triage, plan, build, check, review and fix CI. This recipe
-combines the other recipes into one configuration folder that does all of this.
+write the issues and decide what to approve, while agents triage, plan, build, check, review and fix CI.
+
+OpenFlask already works like this without any configuration, except that a person merges. This recipe shows what you
+add to make the factory more autonomous, in one configuration folder.
+
+## What This Recipe Adds
+
+| Capability | Without Configuration | With This Recipe |
+|---|---|---|
+| An issue with the `flask` label becomes a pull request that passed the checks and a review | Yes | The same |
+| A `bug` label reproduces the bug first | Yes | The same |
+| A plan before the build | The `flask:plan` label asks for it | The `epic` label also asks for it |
+| An agent fixes failed CI checks | Yes | The same |
+| A comment becomes a follow-up | Only a comment that starts with `/flask` | Each comment of a person |
+| Acceptance tests that no agent can change | No | Yes, in the repository file |
+| Merge | A person asks for it | Automatic in the repositories that you name |
+| Dependency updates | No schedule | A weekly schedule |
 
 ## Included Files
 
 ```text
-.flask/acme/                              your configuration repository
+.flask/acme/                              your configuration folder
 ├── factory.yaml                          models, the board, budgets
 ├── access.yaml                           people without GitHub
 ├── repositories/
@@ -112,13 +127,6 @@ See [Merge Trusted Repositories Automatically](/cookbook/auto-merge).
 ## Run the Recipe
 
 <Steps>
-  <Step title="Keep the Folder in a Repository">
-    Clone your configuration repository into this place. Change it with pull requests, as you change other code:
-
-    ```bash
-    git clone git@github.com:acme/openflask-config.git .flask/acme
-    ```
-  </Step>
   <Step title="Restart and Check">
     Run `npm start`, then `npm run flask -- doctor`. Open [Pipelines](/dashboard/pipelines) to see every trigger and
     pipeline drawn.

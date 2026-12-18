@@ -3,37 +3,61 @@ title: "Agents"
 icon: robot
 ---
 
-An agent is two files:
+An agent is a role that OpenFlask gives to a model: it has instructions, skills, a budget and a time limit. A
+[pipeline](/config/pipelines) tells each agent when to work.
 
-- **The wrapper**, `.flask/<namespace>/agents/<id>.yaml`: model, shell, skills, budget, concurrency and timeout.
-- **The prototype**, `.flask/<namespace>/agents/prototypes/<role>.md`: the role's instructions.
+## Default Agents
 
-OpenFlask includes five roles: `builder`, `reviewer`, `planner`, `triage` and `handoff`. Only the builder writes code.
+OpenFlask includes five agents. Their files are in `.flask/default/agents/`.
 
-## Wrapper File
+| Agent | What It Does | Skills | Writes Code |
+|---|---|---|---|
+| **Builder** | Plans and writes the change | `tdd`, `diagnosing-bugs` | Yes |
+| **Reviewer** | Reviews the change against the request | `code-review`, `codebase-design` | No |
+| **Planner** | Writes a plan for a person to approve | None | No |
+| **Triage** | Tries to reproduce a reported bug and decides if it is a bug | `diagnosing-bugs` | No |
+| **Handoff** | Writes a summary for a person when OpenFlask cannot finish a task | `code-review` | No |
+
+## Create Your Own Agents
+
+You can add agents, change them and remove them. Do not edit the default files. Put your own files in the `agents`
+folder of your configuration folder, `.flask/<namespace>/agents/`.
+
+An agent consists of two files:
+
+- **The wrapper file**, `<id>.yaml`, sets the model, the skills, the budget and the limits of the agent.
+- **The instruction file**, `prototypes/<role>.md`, contains the instructions that the agent follows.
+
+### Wrapper File
+
+The wrapper file is a YAML file. This is the wrapper file of the default builder:
 
 ```yaml .flask/default/agents/builder.yaml
-prototype: builder                 # the role this fulfils, and the prototype file name
+prototype: builder                 # the role of the agent, and the name of its instruction file
 model: default                     # a model from factory.yaml, or default: the one in your settings
-reasoning: medium                  # how deeply it thinks, or default. See Models
-shell: true                        # whether it may use a shell. A reviewer is safest without
-skills: [tdd, diagnosing-bugs]     # skills it follows
-timeout: 2 hours                   # for one step
-budgetUsd: 3                       # ceiling per run
-maxConcurrent: 10                  # how many may work at once
-maxIterations: 100
+reasoning: medium                  # low, medium, high, very-high or default
+shell: true                        # whether the agent can run commands. A reviewer is safer without
+skills: [tdd, diagnosing-bugs]     # the skills that the agent follows
+timeout: 2 hours                   # the time limit of one step
+budgetUsd: 3                       # the cost limit of one run
+maxConcurrent: 10                  # how many agents of this role can work at the same time
+maxIterations: 100                 # the most steps in one run
 maxRepairPrompts: 2                # repair prompts before a bad result fails
-env:                               # environment variables that override per deployment
+env:                               # environment variables that override these values for one deployment
   maxConcurrent: FACTORY_MAX_BUILDERS
   budgetUsd: FACTORY_BUDGET_BUILDER_USD
   maxIterations: FACTORY_MAX_ITERATIONS_BUILDER
-label: Builder
-color: "#1a7f37"
+label: Builder                     # the name that the Dashboard shows
+color: "#1a7f37"                   # the color that the Dashboard shows
 ```
 
-`prototype`, `timeout`, `budgetUsd`, `maxConcurrent`, `maxIterations` and `env` are required.
+`prototype`, `timeout`, `budgetUsd`, `maxConcurrent`, `maxIterations` and `env` are required. For `model` and
+`reasoning`, see [Models](/config/models).
 
-## Instruction File
+### Instruction File
+
+The instruction file is a Markdown file. Its name is the role: `prototypes/reviewer.md` holds the instructions of the
+reviewer. The part between the `---` lines sets the permissions of the agent. The text below it is the system prompt.
 
 ```markdown .flask/default/agents/prototypes/reviewer.md
 ---
@@ -47,14 +71,34 @@ permissions:
 You review the change on the branch against the request ...
 ```
 
-`permissions` is a list of `action`, `resource` and `effect` (`allow`, `deny` or `ask`) rules. The body is the system
-prompt.
+`permissions` is a list of `action`, `resource` and `effect` rules. `effect` is `allow`, `deny` or `ask`.
 
-## Replace or Remove an Agent
+### Roles
 
-Only one agent can serve each role. For example, the file `acme/agents/my-builder.yaml` with `prototype: builder`
-replaces the default builder, and its instructions go into `acme/agents/prototypes/builder.md`. To remove an agent,
-add a file with `enabled: false`; OpenFlask then starts only if no active pipeline uses that role.
+The `prototype` value of a wrapper file is the **role** of the agent. A pipeline refers to a role, and only one agent
+can serve each role:
+
+- **Replace an agent.** An agent of yours with the same `prototype` as a default agent replaces the default agent,
+  whatever the file name is. For example, `.flask/acme/agents/my-builder.yaml` with `prototype: builder` replaces the
+  default builder. Its instructions go into `.flask/acme/agents/prototypes/builder.md`.
+- **Add an agent.** An agent with a new `prototype` creates a new role. For example, `security.yaml` with
+  `prototype: security` and the file `prototypes/security.md` creates the role `security`. Add a step with this role to
+  a pipeline to use it. See [Add a Security Review Step](/cookbook/security-review).
+- **Remove an agent.** A file with only `enabled: false` removes the agent with that file name. OpenFlask then starts
+  only if no active pipeline uses its role.
+
+OpenFlask does not start if two agents in the same configuration folder have the same `prototype`.
+
+## Concurrent Agents
+
+The `maxConcurrent` setting limits how many agents of one role work at the same time. By default, it allows 10 builders
+and 3 reviewers. Raise it in the wrapper file, or for one deployment with `FACTORY_MAX_BUILDERS` and
+`FACTORY_MAX_REVIEWERS`. Because every agent works in a container, the memory and processors of the computer are the
+real limit.
+
+Docker gives every container network its own subnet and by default has room for about 30. To run more at the same
+time, add address pools (`default-address-pools`) to the `daemon.json` file of Docker. To add more workers, see
+[Scaling Workers](/config/scaling).
 
 <Accordion title="Agent Image Builds">
   A namespace with its own agents or skills runs them in its own image, `factory-sandbox:dev-<namespace>`. `npm start`

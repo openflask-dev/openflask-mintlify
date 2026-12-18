@@ -19,8 +19,8 @@ that lists their email addresses.
 |---|---|---|
 | Who may sign in at all? | Your sign-in provider and its admission rules | [Authentication](/backend/authentication) |
 | What may someone do on a repository? | Their GitHub role | GitHub itself |
-| What may someone without a GitHub account do? | The access file | [Access Control List](/config/acl#4-no-github-account-the-access-file) |
-| Who is the owner, and what role do new people get? | `IDENTITY_OWNER_EMAIL` and `IDENTITY_DEFAULT_ROLE` | [Access Control List](/config/acl#2-owners-and-admins-full-access) |
+| What may someone without a GitHub account do? | The access file | [Securing Access](/config/acl#4-no-github-account-the-access-file) |
+| Who is the owner, and what role do new people get? | `IDENTITY_OWNER_EMAIL` and `IDENTITY_DEFAULT_ROLE` | [Securing Access](/config/acl#2-owners-and-admins-full-access) |
 
 ## Access Rules
 
@@ -49,4 +49,4 @@ People with a grant sign in to the Dashboard and use the web chat and the CLI Cl
 go through the same checks and review.
 
 To learn the order of the sources, how OpenFlask finds accounts and how to configure each part, see
-[Access Control List](/config/acl).
+[Securing Access](/config/acl).

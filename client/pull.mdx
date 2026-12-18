@@ -7,44 +7,69 @@ When a task runs on the Cloud Backend, use the CLI Client to follow it and bring
 
 ## Follow a Task
 
-| To | Run |
-|---|---|
-| See your tasks | [`flask list`](/cli/list) |
-| See one task's state | [`flask status <job>`](/cli/status) |
-| Wait until it ends | [`flask wait <job>`](/cli/wait) |
-| Watch the agent's conversation as it happens | [`flask watch <job>`](/cli/watch), and [`flask say`](/cli/say) to tell it something |
-| Read its result | [`flask result <job>`](/cli/result): outcome, summary, branch, pull request, cost |
-
-From your coding agent, ask: *"Wait for that job, then tell me how it went."*
+| To | Ask Your Coding Agent | Run in the Terminal |
+|---|---|---|
+| See your tasks | *"List my OpenFlask tasks."* | [`flask list`](/cli/list) |
+| See the state of one task | *"How is that job going?"* | [`flask status <job>`](/cli/status) |
+| Wait until it ends | *"Wait for that job, then tell me how it went."* | [`flask wait <job>`](/cli/wait) |
+| Watch the conversation of the agent | *"Show me what the OpenFlask agent does on that job."* | [`flask watch <job>`](/cli/watch), and [`flask say`](/cli/say) to send it a message |
+| Read the result | *"What was the result of that job?"* | [`flask result <job>`](/cli/result): outcome, summary, branch, pull request, cost |
 
 ## Bring the Work Into Your Clone
 
-```bash
-cd ~/code/web-app
-flask checkout job-77d2e410
-```
+<Tabs>
+  <Tab title="Your Coding Agent">
+    ```text
+    Check out the branch of that job here.
+    ```
+  </Tab>
+  <Tab title="Terminal">
+    ```bash
+    cd ~/code/web-app
+    flask checkout job-77d2e410
+    ```
+  </Tab>
+</Tabs>
 
 `flask checkout` fetches the branch of the task and switches to it. It then prints the state of the task, the pull
-request, the summary and the open review findings. In your coding agent, you can say *"Check its branch out here."*
+request, the summary and the open review findings.
 
 To read the files the agents were given and produced, use [`flask artifacts <job>`](/cli/artifacts).
 
 ## Ask for Changes
 
-```bash
-flask followup job-77d2e410 "Also return 503 while the database is starting"
-```
+<Tabs>
+  <Tab title="Your Coding Agent">
+    ```text
+    Follow up on that task: also return 503 while the database is starting.
+    ```
+  </Tab>
+  <Tab title="Terminal">
+    ```bash
+    flask followup job-77d2e410 "Also return 503 while the database is starting"
+    ```
+  </Tab>
+</Tabs>
 
-The change runs on the same branch and pull request. When you are satisfied, run `flask merge job-77d2e410` to merge.
+The change runs on the same branch and pull request. When you are satisfied, ask your agent to merge the task, or run `flask merge job-77d2e410`.
 See [Review and Iterate](/use-cases/review).
 
 ## Continue a Job Locally
 
 To finish a task yourself with your own agent:
 
-```bash
-flask pull job-77d2e410
-```
+<Tabs>
+  <Tab title="Your Coding Agent">
+    ```text
+    Take over that job here with flask pull.
+    ```
+  </Tab>
+  <Tab title="Terminal">
+    ```bash
+    flask pull job-77d2e410
+    ```
+  </Tab>
+</Tabs>
 
 `flask pull` stops the job on the backend, and brings its work into your clone. It then continues the pipeline from
 the current step as a [local job](/client/local-jobs). The opposite is

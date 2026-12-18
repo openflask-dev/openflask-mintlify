@@ -32,11 +32,39 @@ Agents run code, so OpenFlask keeps that code away from everything that it does 
 - **Protected paths.** Paths such as acceptance tests can be protected: an agent that changes one is rejected.
 - **No force-pushes.** OpenFlask does not rewrite a branch that a person pushed to.
 
+## Repository Environment
+
+```yaml
+environment:
+  setup: npm ci                    # once per sandbox, and before the code check
+  env: { NODE_ENV: test }
+  egress: [api.stripe.com]         # hosts reachable besides package registries
+```
+
+Tests that need services or credentials belong in the repository's own CI. You do not need to change anything in your
+repositories.
+
+- A failed `setup` does not end the job: the agent receives the log and can react to it. In the code check, however, a
+  failed `setup` fails the round. `flask status` shows the command, its exit code and the end of its output.
+- Commits do not include files that `setup` creates or changes in the checkout.
+- Repositories of an organization entry have no environment. To set one, add a `type: repo` file for the repository.
+
+<Accordion title="Prebuilt Images">
+  A repository with a `setup` command gets a prebuilt image: the sandbox image with the checkout and the setup already
+  done. It is stored in your local Docker. Jobs start from this image and run `setup` again, which is fast because the
+  dependencies are already installed.
+
+  - Each 15 minutes (`FACTORY_PREBUILD_MINUTES`), OpenFlask builds the image again if the base branch, the setup
+    command or the sandbox image changed. `npm run flask -- prebuild web-app` builds it now. `FACTORY_PREBUILDS=0`
+    turns prebuilt images off.
+  - `npm ci` deletes `node_modules` first, so the image saves only the downloads. `npm install` keeps the modules.
+</Accordion>
+
 ## Configuration Changes
 
 | You need | Do |
 |---|---|
-| A repository's tests call an outside service | Add the host to the repository's `egress` list. See [Repositories](/config/repositories#build-environment) |
+| A repository's tests call an outside service | Add the host to the repository's `egress` list. See [Repositories](/features/sandboxes#repository-environment) |
 | Every task needs a host | `FACTORY_EGRESS_ALLOW` |
 | No restriction, for trusted local use | `FACTORY_SANDBOX_EGRESS=open` |
 

@@ -3,13 +3,13 @@ title: "Skills"
 icon: book
 ---
 
-A skill is a set of instructions that your agents follow. It either comes from a git repository at a fixed commit or
-is written by your team.
+A skill is a set of instructions that an agent follows for one type of work, such as test-driven development or code
+review. A skill is a `SKILL.md` file, in the same format as the skills of Claude Code and other coding agents.
 
-## Skill Packages
+## Default Skills
 
-Each source is one YAML file. It names a repository, a fixed commit, and the folders under its `skills/` tree to
-install.
+OpenFlask includes skills in a **skill package**. A package is a YAML file in `.flask/default/skills/`. It names a git
+repository, a fixed commit and the folders of that repository that hold skills:
 
 ```yaml .flask/default/skills/engineering.yaml
 repo: owner/repository
@@ -17,26 +17,59 @@ ref: 5863806dd4e15c63174bee4e7515a4256792ecfa    # a full commit sha
 paths: [engineering, productivity]
 ```
 
-`ref` must be a full commit sha rather than a branch or a tag. All agents then use the same version until you change
-it. Every folder under those paths that contains a `SKILL.md` is one skill.
+`ref` must be a full commit sha rather than a branch or a tag, so that all agents use the same version until you change
+it. Each folder under those paths that contains a `SKILL.md` is one skill.
 
-## Custom Skills
+## Create Your Own Skills
 
-To write your own skill, create a folder with a `SKILL.md` in your namespace, for example
-`.flask/acme/skills/house-style/SKILL.md`. The folder name is the id of the skill, and the Dashboard shows the `name`
-and `description` from the frontmatter. Your skill replaces a downloaded skill with the same id.
+You can add skills, change them and remove them. Do not edit the default files. Put your own skills in the `skills`
+folder of your configuration folder, `.flask/<namespace>/skills/`.
+
+### Custom Skills
+
+A custom skill is a folder that contains a `SKILL.md` file. The name of the folder is the id of the skill. The file has
+two parts: a header between `---` lines, with the `name` and the `description` of the skill, and the instructions in
+Markdown below it.
+
+```markdown .flask/acme/skills/house-style/SKILL.md
+---
+name: House style
+description: How the Acme web team writes TypeScript. Use it when you write or review TypeScript code.
+---
+
+# House Style
+
+When you write or review TypeScript code, follow these rules:
+
+1. Name files in kebab-case and React components in PascalCase.
+2. Return errors as `Result<T, AppError>` from services. Throw only in route handlers.
+3. Give every public function a test in the same folder, named `<file>.test.ts`.
+4. Store dates in UTC. Format them only in the user interface.
+5. Do not write request bodies to the log, because they can contain personal data.
+
+If a rule does not fit the task, explain why in your summary.
+```
+
+The Dashboard shows the `name` and the `description`. A skill of yours with the same id as a downloaded skill replaces
+it.
+
+### Custom Skill Packages
+
+To use skills from your own git repository, add a package file with its own name to your `skills` folder. A file with
+the name of a default package, such as `engineering.yaml`, replaces that package and its skills. A file with only
+`enabled: false` removes a package.
+
+## Give a Skill to an Agent
+
+Name the skill in the [wrapper file](/config/agents#wrapper-file) of the agent: `skills: [house-style, tdd]`. OpenFlask
+does not start if an agent names a skill that is not installed.
 
 ## Skill Distribution
 
 - The build of the sandbox image downloads the skills, so agents get them from the image.
-- For the Dashboard, OpenFlask downloads each new fixed version when it starts, and keeps the list in its storage.
-  This first start needs access to GitHub.
-
-## Assign a Skill to an Agent
-
-Name the skill in the wrapper of the agent: `skills: [house-style, tdd]`. OpenFlask does not start if an agent names a
-skill that is not installed.
+- For the Dashboard, OpenFlask downloads each new fixed version when it starts, and keeps the list in its storage. This
+  first start needs access to GitHub.
 
 <Note>
-  After you change a source or a skill, build the sandbox image again and restart.
+  After you change a package or a skill, build the sandbox image again and restart.
 </Note>

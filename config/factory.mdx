@@ -7,17 +7,10 @@ Most of the behaviour of OpenFlask is set in `factory.yaml`. In your own `.flask
 the settings that differ from the default file, and OpenFlask merges them into it one by one. If a setting is unknown,
 OpenFlask does not start.
 
+The settings for [models](/config/models) (`models` and `webchat.model`) and for [budgets](/config/budgets)
+(`limits.jobBudgetUsd`) are in their own pages. This page describes the other settings.
+
 ```yaml .flask/acme/factory.yaml
-models:
-  anthropic/claude-opus-5-5:
-    keyEnv: ANTHROPIC_API_KEY
-
-webchat:
-  model: anthropic/claude-opus-5-5     # the web chat's model
-
-limits:
-  jobBudgetUsd: 10                    # the most one job may spend
-
 defaultBranch: dev
 
 repoDefaults:
@@ -27,17 +20,12 @@ repoDefaults:
 
 ## Settings
 
-| Setting | Meaning | Shipped |
+| Setting | Meaning | Default |
 |---|---|---|
-| `models` | The models agents may use, each with `keyEnv` and, for unknown providers, `hosts`. Your list replaces the shipped one | DeepSeek, Anthropic, OpenAI, Google and xAI models: see [Models](/config/models) |
-| `webchat.model` | The web chat's model | The first listed model |
-| `limits.jobBudgetUsd` | The most one job may spend across all its agent steps | `10` |
-| `defaultBranch` | The branch tasks start from and pull requests go to, unless a repository says otherwise | GitHub's default, or `main` |
-| `board.columns` | The Live board's columns | See below |
+| `defaultBranch` | The branch that tasks start from and that pull requests target, unless a repository says otherwise | The default branch of GitHub, or `main` |
+| `board.columns` | The columns of the Live board | See below |
 | `streams` | Workstreams | See below |
-| `repoDefaults` | Settings for repositories found by scanning, by language | See below |
-
-See [Models](/config/models) and [Budgets](/config/budgets).
+| `repoDefaults` | Settings for the repositories of an organization, by language | See below |
 
 ## Board Columns
 
@@ -49,13 +37,15 @@ board:
     - { label: Review, stages: [check-code, check-branch, review, merge, handoff] }
     - { label: Taken over, outcomes: [taken-over, blocked] }
     - { label: Ready, outcomes: [ready] }
-    - { label: History, outcomes: [done, unchanged, failed, rejected, cancelled, stopped], pr: [merged, closed], show: false }
+    # the default file has one more column for finished tasks, with show: false. Keep it in your copy
 ```
 
-- A column lists `stages`, the steps of any pipeline, for tasks still working, or `outcomes` for tasks that ended.
+- A column lists `stages`, the steps of any pipeline, for tasks that are still working. It lists `outcomes` for tasks
+  that ended.
 - `pr: [merged, closed]` selects tasks by the state of their pull request. A task that a person merged by hand then
   leaves the board.
-- `show: false` keeps a column off the board; finished work is in [Streams](/dashboard/streams).
+- `show: false` keeps a column off the board. The default board uses it for finished tasks, so that the board shows
+  only work in progress. Finished work is in [Streams](/dashboard/streams).
 - A step or outcome that is in no column gets its own column, so no task is hidden.
 
 ## Workstreams
@@ -82,74 +72,21 @@ Repositories found by scanning a GitHub organization get settings by their langu
 A repository's own file overrides them. See [Repositories](/config/repositories).
 
 <Accordion title="Settings and Access Files in Git">
-  The OpenFlask repository ignores the `factory.yaml` and `access.yaml` files of each namespace, so you cannot push
-  them to it by mistake. In your own repository, you decide if you commit them. The `access.yaml` file contains email
-  addresses.
+  The `.gitignore` file of the OpenFlask repository ignores the `factory.yaml` and `access.yaml` files of every
+  namespace except `default`, with these wildcard lines:
+
+  ```text .gitignore
+  /.flask/*/factory.yaml
+  /.flask/*/access.yaml
+  ```
+
+  Remove the lines to commit these files. The `access.yaml` file contains email addresses, so decide carefully before
+  you commit it.
+
+  To keep all files of one namespace out of git, add a `.gitignore` file to its folder, for example
+  `.flask/acme/.gitignore`, with this content:
+
+  ```text .flask/acme/.gitignore
+  *
+  ```
 </Accordion>
-
-## Scaling
-
-One server and one worker are enough for a small team. As more tasks run at the same time, first raise the agent
-limits, and then add workers.
-
-### Concurrent Agents
-
-The setting `maxConcurrent` limits how many agents of one role work at the same time; by default, it allows 10
-builders and 3 reviewers. Raise it in the [agent file](/config/agents), or for one deployment with
-`FACTORY_MAX_BUILDERS` and `FACTORY_MAX_REVIEWERS`. Because every agent works in a container, the memory and
-processors of the computer are the real limit.
-
-Docker gives every container network its own subnet and by default has room for about 30. To run more at the same
-time, add address pools (`default-address-pools`) to Docker's `daemon.json` file.
-
-### More Workers
-
-A worker takes work from the queues, so you can add one without changing anything on the server. Each worker needs:
-
-- the same version and the same `.flask/` configuration;
-- access to Temporal, the database and the shared storage (below);
-- the GitHub, tracker and model keys;
-- a name of its own: the machine's name is used, so set `FACTORY_WORKER_ID` for two on one machine.
-
-The container of a task exists only on the worker that created it, so all agent steps of the task stay on that worker.
-If a worker stops, another worker takes over its tasks within about five minutes and starts new containers from the
-saved work.
-
-### Automatic Worker Scaling
-
-```bash .env
-FACTORY_SCALER=local        # start and stop workers on this machine
-FACTORY_WORKER_JOBS=4       # runs per worker
-FACTORY_WORKERS_MIN=1
-FACTORY_WORKERS_MAX=3
-```
-
-The server keeps enough workers for the running and waiting runs, within your limits, and lets a worker finish its
-work before it removes it. Workers on the same computer share its memory and processors, so they add little capacity.
-Running workers as Kubernetes pods is planned.
-
-`FACTORY_WORKER_JOBS` limits how many runs one worker takes at the same time. The other runs wait in the
-[Queue](/dashboard/queue), and the one that has waited longest starts first.
-
-### Shared Storage
-
-By default, task files and work that has not been pushed are stored in folders on one computer. If you run more than
-one copy of the services, they all need the same storage:
-
-```bash .env
-SERVER_STORAGE=s3://bucket/prefix      # an S3 bucket, or a folder every copy mounts
-```
-
-For S3, OpenFlask takes the credentials and region from the usual AWS settings or from the role of the computer. To
-use a compatible server, set `AWS_ENDPOINT_URL_S3`. To move an existing installation, stop the services, set
-`SERVER_STORAGE` and run:
-
-```bash
-npm run flask -- storage-migrate
-```
-
-### Current Limits
-
-- Run only one server, because each server reads comments, checks and issues.
-- Run one web chat at a time.
-- Nothing deletes old task files or saved work.

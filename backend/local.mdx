@@ -15,7 +15,7 @@ a test instance next to another one. For a team, run it on a server with [Docker
   and merge work. The setup asks you to confirm that you want this. See [Authentication](/backend/authentication).
 </Warning>
 
-If a step fails, see [Troubleshooting](/dashboard/troubleshooting).
+If a step fails, see [Troubleshooting](/backend/troubleshooting).
 
 ## Before You Start
 
@@ -37,71 +37,18 @@ node --version
 git --version
 ```
 
-## Configuration
+## Get the Code and Configure
+
+Clone the repository and install its packages:
 
 ```bash
-git clone https://github.com/embleo/openflask.git && cd openflask
-npm run setup
+git clone https://github.com/embleo/openflask.git
+cd openflask
+npm install
 ```
 
-The setup asks for each setting in turn. To accept a default value, press Enter. Secrets and keys that you type stay
-hidden, and a generated secret goes into the file without appearing on the screen.
-
-| Question | Default |
-|---|---|
-| Name for this setup | None, which writes `.env`. A name such as `acme` writes `.env.acme` |
-| Secret (`SERVER_SECRET`) | Generated for you. Type your own to use it |
-| The local database that `npm start` runs in Docker | Yes. Answer no to give a host, port, user, password and name |
-| The local Temporal that `npm start` runs in Docker | Yes. Answer no to give an address and namespace |
-| A model provider you have a key for, then its key | No default: DeepSeek, Anthropic, OpenAI, Google or xAI |
-| Whether to add another provider | No. Say yes to add more, one at a time |
-| Which model agents and the web chat use | The first listed of a provider you gave a key for |
-| How deeply agents set to `default` [think](/config/models#reasoning) | The model's own default |
-| How people sign in | None. Or [Google or GitHub](/backend/authentication) |
-| Where your code is | None. Or [GitHub](/integrations/github) |
-| Where your issues are | None. Or GitHub Issues or [Linear](/integrations/linear). GitHub Issues also makes GitHub your code host |
-| Which repositories to work on, asked with GitHub in a named setup | None. `owner/name`, or an owner alone for all of theirs |
-
-To work alone without GitHub, press Enter for the last three questions; you can
-[connect those services later](/integrations/overview). When you choose a service, the setup asks only for the values
-that the service needs:
-
-| Choice | It Asks For |
-|---|---|
-| Google sign-in | The OAuth client ID and secret, the domains or email addresses that may sign in, and your email as owner |
-| GitHub sign-in | The OAuth app's client ID and secret, the organizations or usernames that may sign in, and your email as owner |
-| GitHub as code host | A GitHub App's ID and the path of its private key, or a personal access token |
-| Linear | The OAuth app's client ID and secret |
-
-Before the setup writes the file, it shows the settings and asks you to confirm them. If you chose sign-in, it then
-shows the callback address to register in your OAuth app. Because the file contains secrets, only you can read it.
-
-Without sign-in, the setup also generates `SERVER_API_TOKEN`, which every request that starts or changes work must
-include. The Dashboard reads it from the settings file and sends it automatically. However, you must give it to the
-[CLI Client](/client/login) and to your own scripts.
-
-The setup never overwrites a file: if the settings file already exists, the setup stops and says so.
-
-| Option | Use It To |
-|---|---|
-| `--namespace acme` | The same as typing the name: write `.env.acme`, with the database and the Temporal namespace `flask-acme`, and create the configuration folder `.flask/acme/`. For [a test instance](/backend/docker#run-a-test-instance) or a setup of its own |
-| `--env .env.test` | Name the file yourself |
-| `--yes` | Take every default and ask nothing. Model keys come from your shell's environment |
-
-Options go after `--`, as in `npm run setup -- --namespace acme`.
-
-### Browser Setup
-
-To use a form instead, run:
-
-```bash
-npm run setup:web
-```
-
-This opens a page on your computer with the same questions, grouped into sections that you can complete in any order.
-It writes the same file. The page also shows where to find each key and ID on GitHub, Linear and Google. Open the
-address that the terminal shows; it works only once, and only on this computer. Like the terminal setup, the page
-never overwrites a file.
+Then create the settings file. The [Basic Setup](/config/basic-setup) page describes the setup in the browser, the setup
+in the terminal and the manual method, and it lists the variables that the setup writes.
 
 ## Start the Backend
 
@@ -159,8 +106,7 @@ it through:
 | `npm run dashboard` | The Dashboard alone | A backend is already running, here or elsewhere |
 | `npm start` | Everything above, in one terminal | You try OpenFlask on your own machine. Not for a team's server |
 
-`npm start` is the shortest way to a working Dashboard. See
-[Local Installation](/dashboard/install#local-installation).
+`npm start` is the shortest way to a working Dashboard. See the [Quick Start](/quickstart).
 
 ## Stop and Restart
 

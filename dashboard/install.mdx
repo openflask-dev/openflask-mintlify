@@ -7,49 +7,69 @@ icon: rocket
   The Dashboard and the Cloud Backend come from one repository: source, releases and issues.
 </Card>
 
-The Dashboard is a separate program that displays the data of a Cloud Backend and sends your requests to it. All
-pipelines and schedules run on the backend. You connect it to a backend that is already running, either your company's
-or one that you [start yourself](/backend/docker).
+The Dashboard is a separate program. It displays the data of a Cloud Backend and sends your requests to it. All
+pipelines and schedules run on the backend.
+
+<Warning>
+  The Dashboard needs a running Cloud Backend. Without one, it shows nothing. Start the backend first: on your own
+  computer, see [Run Locally](/backend/local). For a team, see [Docker](/backend/docker). For the backend of your
+  company, ask your administrator for its address.
+</Warning>
 
 ## Before You Start
 
-You need [Node.js](https://nodejs.org) 22 or later, git and the address of a running Cloud Backend. If you want to try
-all of OpenFlask on your own computer instead, see [Local Installation](#local-installation).
+You need [Node.js](https://nodejs.org) 22 or later and git. Make sure that both are installed:
 
 ```bash
 node --version
 git --version
 ```
 
+## Install the Dashboard
+
+```bash
+git clone https://github.com/embleo/openflask.git
+cd openflask
+npm install
+```
+
+If you already ran the Cloud Backend from a clone of the repository on the same computer, use that clone.
+
 ## Run the Dashboard
 
 ```bash
-git clone https://github.com/embleo/openflask.git && cd openflask && npm install
+npm run dashboard
+```
+
+Open [http://127.0.0.1:4140](http://127.0.0.1:4140) and sign in. By default, the Dashboard connects to a backend on the
+same computer, at `http://127.0.0.1:4141`.
+
+To connect to a backend on another computer, set `DASHBOARD_BACKEND_URL` to its address. The flow is the same:
+
+```bash
 DASHBOARD_BACKEND_URL=https://flask.acme.com npm run dashboard
 ```
 
-Open [http://127.0.0.1:4140](http://127.0.0.1:4140) and sign in. Without `DASHBOARD_BACKEND_URL`, the Dashboard looks
-for a backend on your own computer at `http://127.0.0.1:4141`. To keep the setting, put it in a settings file. The
-Dashboard reads `.env`, or the file that you name with `npm run dashboard -- --env .env.acme`.
+To keep the setting, add it to the settings file. The Dashboard reads `.env`, or the file that you name with
+`npm run dashboard -- --env .env.acme`.
 
 | Setting | Meaning |
 |---|---|
 | `DASHBOARD_BACKEND_URL` | The Cloud Backend to show. `http://127.0.0.1:4141` |
 | `DASHBOARD_HOST`, `DASHBOARD_PORT` | Where the Dashboard listens. `127.0.0.1`, `4140` |
-| `DASHBOARD_WEBCHAT_PROXY_PORT`, `DASHBOARD_WEBCHAT_PROXY_URL` | Where the web chat is, if not port `4143` of the backend's host name |
+| `DASHBOARD_WEBCHAT_PROXY_PORT`, `DASHBOARD_WEBCHAT_PROXY_URL` | Where the web chat is, if not port `4143` of the host name of the backend |
 
 The Dashboard forwards API and sign-in requests to the backend under the address that people used to open the
 Dashboard. Therefore, register the address of the Dashboard, not of the backend, as the callback address in your
 GitHub or Google sign-in app. A Dashboard that accepts connections from other computers refuses to start unless the
-backend has sign-in. Press Ctrl+C to stop it; this does not affect the backend.
+backend has sign-in. Press Ctrl+C to stop the Dashboard. This does not affect the backend.
 
 <Tip>
-  To try OpenFlask on your computer, `npm start` runs the Dashboard and the Cloud Backend together. Use this only on
-  your own computer. For your team, run the backend on a [server](/backend/docker) and the Dashboard separately. See
-  [Local Installation](#local-installation).
+  To start the Dashboard and the Cloud Backend together on your own computer, run `npm start`. Use it only on your own
+  computer. See the [Quick Start](/quickstart).
 </Tip>
 
-### Secure Connection to the Backend
+## Secure Connection to the Backend
 
 Every request that the Dashboard forwards carries your session cookie or token, and the backend checks it. The
 Dashboard therefore needs no sign-in of its own. The following rules protect this connection:
@@ -61,86 +81,19 @@ Dashboard therefore needs no sign-in of its own. The following rules protect thi
 - **Sign-in on the backend.** A backend that other computers can reach refuses to run without sign-in. A Dashboard in
   another pod can therefore never reach an unprotected backend.
 - **Say what you trust.** Behind an ingress that handles TLS, set `DASHBOARD_TRUST_PROXY=1`. The Dashboard then passes
-  on the client address and `https` that the ingress reports. Without this setting, the Dashboard ignores these
-  headers from clients, so that nobody can pretend to be someone else. The backend then sees only the Dashboard's own
-  connection.
-- **One host only.** The Dashboard sends requests only to the backend address that you set. A request cannot change
-  the address.
-
-## Local Installation
-
-If you want to use OpenFlask alone or just try it, one command starts the Cloud Backend and the Dashboard together. It
-also starts the database and the workflow engine in Docker. This setup is for your own computer only; for a team, see
-[Docker](/backend/docker).
-
-First check the requirements in [Run Locally](/backend/local#before-you-start), which also describes what the command
-prepares.
-
-```bash
-git clone https://github.com/embleo/openflask.git && cd openflask
-npm run setup
-npm start
-```
-
-`npm run setup` asks for each value of the settings file, suggests a default for each, and writes the file. See
-[Configuration](/backend/local#configuration). For a file with another name, add `-- --namespace acme` to the setup and
-`-- --env .env.acme` to the start.
-
-If a setting is missing, `npm start` stops and names it. The first start takes a few minutes, mostly to build the
-agent image. When `npm start` prints `Ready.`, it opens the Dashboard at
-[http://127.0.0.1:4140](http://127.0.0.1:4140). Then follow [First Time Setup](/dashboard/first-time-setup).
-
-{/* Screenshot: the terminal after npm start: Checking this machine, Settings, Database and Temporal, Building, Sandbox
-image, Practice repository and Web chat ticked off, ending in "Ready." with the Dashboard address. */}
-
-There is no sign-in on your computer, because you are the only user. If a step fails, see
-[Troubleshooting](/dashboard/troubleshooting).
-
-<Tip>
-  Your coding agent can also guide you. Give it this sentence: *"Install OpenFlask on this machine from
-  https://github.com/embleo/openflask, following its guided install."* It checks your computer and does the same steps
-  with you. You paste the key yourself.
-</Tip>
-
-### Restart
-
-Keep the terminal that runs `npm start` open while you use the Dashboard. Press Ctrl+C to stop OpenFlask, and run
-`npm start` in the `openflask` folder to start it again; your tasks are still there. For logs, options and other
-commands, see [Run Locally](/backend/local#stop-and-restart). The Dashboard is at
-[http://127.0.0.1:4140](http://127.0.0.1:4140) and the backend at [http://127.0.0.1:4141](http://127.0.0.1:4141). All
-addresses are in [Ports](/backend/architecture#ports).
-
-## Update the Dashboard
-
-Stop OpenFlask, then run:
-
-```bash
-git pull
-npm start
-```
-
-`npm start` installs the packages, builds the code, updates the database and rebuilds the agent images if their
-sources changed. If you run only the Dashboard, `git pull` and `npm run dashboard` are enough, because the Dashboard
-builds itself before it starts.
-
-## Uninstall the Dashboard
-
-From the `openflask` folder:
-
-```bash
-docker compose down -v      # stops the database and workflow engine and deletes their data
-```
-
-Then delete the `openflask` folder. To free the disk space of the agent images, remove `factory-sandbox:dev` with
-`docker image rm`.
+  on the client address and `https` that the ingress reports. Without this setting, the Dashboard ignores these headers
+  from clients, so that nobody can pretend to be someone else. The backend then sees only the connection of the
+  Dashboard.
+- **One host only.** The Dashboard sends requests only to the backend address that you set. A request cannot change the
+  address.
 
 ## Next Steps
 
 <CardGroup cols={2}>
   <Card title="First Time Setup" icon="wand-magic-sparkles" href="/dashboard/first-time-setup">
-    Run your first task, read the code it wrote, and use your own repository.
+    Open the Dashboard and ask for your first change.
   </Card>
-  <Card title="Troubleshooting" icon="life-ring" href="/dashboard/troubleshooting">
+  <Card title="Troubleshooting" icon="life-ring" href="/backend/troubleshooting">
     Fix problems with starting, ports and sign-in.
   </Card>
 </CardGroup>

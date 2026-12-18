@@ -1,0 +1,61 @@
+---
+title: "Scaling Workers"
+icon: arrow-up-right-dots
+---
+
+A worker runs the pipelines: it takes work from the queues and starts the containers of the agents. One server and one
+worker are enough for a small team. When more tasks run at the same time, first raise the number of agents that can
+work together (see [Concurrent Agents](/config/agents#concurrent-agents)). Then add workers.
+
+## More Workers
+
+A worker takes work from the queues, so you can add one without changing anything on the server. Each worker needs:
+
+- the same version and the same `.flask/` configuration;
+- access to Temporal, the database and the shared storage (below);
+- the GitHub, tracker and model keys;
+- a name of its own. The name of the computer is the default, so set `FACTORY_WORKER_ID` if two workers run on one
+  computer.
+
+The container of a task exists only on the worker that created it, so all agent steps of the task stay on that worker.
+If a worker stops, another worker takes over its tasks within about five minutes and starts new containers from the
+saved work.
+
+## Automatic Worker Scaling
+
+```bash .env
+FACTORY_SCALER=local        # start and stop workers on this machine
+FACTORY_WORKER_JOBS=4       # runs per worker
+FACTORY_WORKERS_MIN=1
+FACTORY_WORKERS_MAX=3
+```
+
+The server keeps enough workers for the running and waiting runs, within your limits, and lets a worker finish its
+work before it removes it. Workers on the same computer share its memory and processors, so they add little capacity.
+Running workers as Kubernetes pods is planned.
+
+`FACTORY_WORKER_JOBS` limits how many runs one worker takes at the same time. The other runs wait in the
+[Queue](/dashboard/queue), and the one that has waited longest starts first.
+
+## Shared Storage
+
+By default, task files and work that has not been pushed are stored in folders on one computer. If you run more than
+one copy of the services, they all need the same storage:
+
+```bash .env
+SERVER_STORAGE=s3://bucket/prefix      # an S3 bucket, or a folder every copy mounts
+```
+
+For S3, OpenFlask takes the credentials and region from the usual AWS settings or from the role of the computer. To
+use a compatible server, set `AWS_ENDPOINT_URL_S3`. To move an existing installation, stop the services, set
+`SERVER_STORAGE` and run:
+
+```bash
+npm run flask -- storage-migrate
+```
+
+## Current Limits
+
+- Run only one server, because each server reads comments, checks and issues.
+- Run only one web chat.
+- Nothing deletes old task files or saved work.

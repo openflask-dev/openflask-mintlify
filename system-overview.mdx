@@ -47,7 +47,7 @@ flowchart TB
 1. **You ask for a task (Dashboard or CLI Client).** Use the web chat in the Dashboard. Or use `flask start` or your
    coding agent through the CLI Client. You can also use a label on an issue or the REST API.
 2. **The Cloud Backend checks your access.** Your role on the repository sets what you can do. See
-   [Access Control List](/config/acl).
+   [Securing Access](/config/acl).
 3. **The Cloud Backend runs the pipeline.** With the standard pipeline, an agent writes the code in its own container.
    The code check runs in a new container. A second agent reviews the result.
 4. **The Cloud Backend delivers the work.** It pushes a branch, opens a pull request and updates the linked issue.
@@ -76,7 +76,7 @@ Both places use the same skills and checks. OpenFlask records both on the board 
 - [Outcomes](/managing-work/outcomes): how a job can end.
 - [Workstreams](/managing-work/workstreams): one large piece of work with several tasks.
 - [Workflows](/managing-work/workflows): the record that lets work continue after a restart.
-- [Putting It All Together](/managing-work/putting-it-together): how all the concepts work together.
+- [Work Lifecycle](/managing-work/work-lifecycle): how all the concepts work together.
 
 ## Triggers and Automations
 
