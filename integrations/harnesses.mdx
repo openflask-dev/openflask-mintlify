@@ -10,9 +10,9 @@ agents on the Cloud Backend.
 
 | Harness | Connects Through | Review Steps of a Local Job |
 |---|---|---|
-| **Claude Code** | An MCP server, the OpenFlask skill and a subagent per review role | In a subagent, with a fresh context |
+| **Claude Code** | An MCP server, the OpenFlask skill and a subagent per OpenFlask agent | In a subagent, with a fresh context |
 | **Codex** | An MCP server and the OpenFlask skill | In the main conversation |
-| **OpenCode** | An MCP server, the OpenFlask skill and a subagent per review role | In a subagent, with a fresh context |
+| **OpenCode** | An MCP server, the OpenFlask skill and a subagent per OpenFlask agent | In a subagent, with a fresh context |
 | **Cursor** | An MCP server and the OpenFlask skill | In the main conversation |
 
 ## Connect
@@ -31,7 +31,7 @@ without a name to connect every harness that it finds. Finally, restart the harn
 
     - adds an MCP server named `flask` for your user, the same as `claude mcp add --scope user flask -- flask mcp`;
     - links the OpenFlask skill into `~/.claude/skills`, so that Claude knows when and how to use it;
-    - writes a subagent for each review role into `~/.claude/agents`.
+    - writes a subagent for each OpenFlask agent into `~/.claude/agents`.
   </Tab>
   <Tab title="Codex">
     ```bash
@@ -52,7 +52,7 @@ without a name to connect every harness that it finds. Finally, restart the harn
 
     - adds an MCP server named `flask` globally, the same as `opencode mcp add flask --global -- flask mcp`;
     - links the OpenFlask skill into `~/.agents/skills`;
-    - writes a subagent for each review role into `~/.config/opencode/agent`.
+    - writes a subagent for each OpenFlask agent into `~/.config/opencode/agent`.
   </Tab>
   <Tab title="Cursor">
     ```bash
@@ -86,11 +86,11 @@ See [Delegate to the Backend](/client/delegate) and [Local Jobs](/client/local-j
 ## Local Jobs Without Subagents
 
 Codex and Cursor have no subagents. In a [local job](/client/local-jobs), their review steps run in the main
-conversation. Claude Code and OpenCode run each review step in a subagent for that role.
+conversation. Claude Code and OpenCode run each review step in a subagent for that OpenFlask agent.
 
 ## Update Subagents
 
-OpenFlask writes the subagents from the roles of your company. `flask standards refresh` downloads the latest roles.
+OpenFlask writes the subagents from the agents of your company. `flask standards refresh` downloads the latest agents.
 `flask setup` then writes the subagents again.
 
 ## Remove It
