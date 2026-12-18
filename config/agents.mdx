@@ -3,8 +3,8 @@ title: "Agents"
 icon: robot
 ---
 
-An agent is a role that OpenFlask gives to a model: it has instructions, skills, a budget and a time limit. A
-[pipeline](/config/pipelines) tells each agent when to work.
+An agent is a model that follows instructions: it has skills, a budget and a time limit. A
+[pipeline](/config/pipelines) tells each agent when to work, and each step of a pipeline names one agent.
 
 ## Default Agents
 
@@ -25,22 +25,23 @@ folder of your configuration folder, `.flask/<namespace>/agents/`.
 
 An agent consists of two files:
 
-- **The wrapper file**, `<id>.yaml`, sets the model, the skills, the budget and the limits of the agent.
-- **The instruction file**, `prototypes/<role>.md`, contains the instructions that the agent follows.
+- **The wrapper file**, `<id>.yaml`, sets the model, the skills, the budget and the limits of the agent. Its name, the
+  agent id, is what a pipeline step names.
+- **The instruction file**, `prototypes/<name>.md`, contains the instructions that the agent follows.
 
 ### Wrapper File
 
 The wrapper file is a YAML file. This is the wrapper file of the default builder:
 
 ```yaml .flask/default/agents/builder.yaml
-prototype: builder                 # the role of the agent, and the name of its instruction file
+prototype: builder                 # the name of the instruction file: prototypes/builder.md
 model: default                     # a model from factory.yaml, or default: the one in your settings
 reasoning: medium                  # low, medium, high, very-high or default
 shell: true                        # whether the agent can run commands. A reviewer is safer without
 skills: [tdd, diagnosing-bugs]     # the skills that the agent follows
 timeout: 2 hours                   # the time limit of one step
 budgetUsd: 3                       # the cost limit of one run
-maxConcurrent: 10                  # how many agents of this role can work at the same time
+maxConcurrent: 10                  # how many runs of this agent can work at the same time
 maxIterations: 100                 # the most steps in one run
 maxRepairPrompts: 2                # repair prompts before a bad result fails
 env:                               # environment variables that override these values for one deployment
@@ -56,8 +57,8 @@ color: "#1a7f37"                   # the color that the Dashboard shows
 
 ### Instruction File
 
-The instruction file is a Markdown file. Its name is the role: `prototypes/reviewer.md` holds the instructions of the
-reviewer. The part between the `---` lines sets the permissions of the agent. The text below it is the system prompt.
+The instruction file is a Markdown file. The `prototype` setting of the agent names it: `prototypes/reviewer.md` holds
+the instructions of an agent with `prototype: reviewer`. The part between the `---` lines sets the permissions of the agent. The text below it is the system prompt.
 
 ```markdown .flask/default/agents/prototypes/reviewer.md
 ---
@@ -73,25 +74,24 @@ You review the change on the branch against the request ...
 
 `permissions` is a list of `action`, `resource` and `effect` rules. `effect` is `allow`, `deny` or `ask`.
 
-### Roles
+### Replace, Add and Remove Agents
 
-The `prototype` value of a wrapper file is the **role** of the agent. A pipeline refers to a role, and only one agent
-can serve each role:
+The file name is the id of the agent. Each agent has its own model, skills, limits and queue, even when two agents
+follow the same instruction file:
 
-- **Replace an agent.** An agent of yours with the same `prototype` as a default agent replaces the default agent,
-  whatever the file name is. For example, `.flask/acme/agents/my-builder.yaml` with `prototype: builder` replaces the
-  default builder. Its instructions go into `.flask/acme/agents/prototypes/builder.md`.
-- **Add an agent.** An agent with a new `prototype` creates a new role. For example, `security.yaml` with
-  `prototype: security` and the file `prototypes/security.md` creates the role `security`. Add a step with this role to
-  a pipeline to use it. See [Add a Security Review Step](/cookbook/security-review).
+- **Replace an agent.** An agent file in your configuration folder with the same name as a default agent replaces
+  it. For example, `.flask/acme/agents/builder.yaml` replaces the default builder.
+- **Add an agent.** An agent file with another name stands next to the default agents. For example,
+  `.flask/acme/agents/my-builder.yaml` with `prototype: builder` is a second builder, with its own model and limits.
+  A pipeline step chooses it with `agent: my-builder`. An agent with a new instruction file, such as `security.yaml`
+  with `prototype: security` and `prototypes/security.md`, works the same way. See
+  [Add a Security Review Step](/cookbook/security-review).
 - **Remove an agent.** A file with only `enabled: false` removes the agent with that file name. OpenFlask then starts
-  only if no active pipeline uses its role.
-
-OpenFlask does not start if two agents in the same configuration folder have the same `prototype`.
+  only if no active pipeline uses the agent.
 
 ## Concurrent Agents
 
-The `maxConcurrent` setting limits how many agents of one role work at the same time. By default, it allows 10 builders
+The `maxConcurrent` setting limits how many runs of one agent work at the same time. By default, it allows 10 builders
 and 3 reviewers. Raise it in the wrapper file, or for one deployment with `FACTORY_MAX_BUILDERS` and
 `FACTORY_MAX_REVIEWERS`. Because every agent works in a container, the memory and processors of the computer are the
 real limit.

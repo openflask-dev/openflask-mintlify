@@ -39,12 +39,12 @@ entry: triage
 nodes:
   triage:
     type: agent
-    role: triage                     # shell: true, so it can run the code to reproduce
+    agent: triage                     # shell: true, so it can run the code to reproduce
     outcomes: [bug, expected, unclear]
     commit: false
   build:
     type: agent
-    role: builder
+    agent: builder
     outcomes: [done, blocked, nothing]
     commit: true
   # check-code, review, handoff and the end steps as in the standard pipeline
@@ -80,7 +80,7 @@ If your tracker uses another label for bugs, copy the file and change `byLabel`,
 
 ## Limit Concurrency and Cost
 
-Fifty labelled bugs start fifty tasks. Therefore, limit how many agents of each role work at the same time and how
+Fifty labelled bugs start fifty tasks. Therefore, limit how many runs of each agent work at the same time and how
 much each run may spend:
 
 ```bash .env

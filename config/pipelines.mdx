@@ -53,7 +53,7 @@ display: { name: "Careful", description: "Two reviews before a pull request." }
 nodes:
   build:
     type: agent
-    role: builder
+    agent: builder
     session: continue            # one conversation across visits; fresh (the default) starts a new one
     outcomes: [done, blocked]
     commit: true                 # commit and push the work afterwards
@@ -64,13 +64,13 @@ nodes:
     type: check-code
   review:
     type: agent
-    role: reviewer
+    agent: reviewer
     outcomes: [approve, changes]
     container: review            # another container, apart from the step that writes
     prompt: "Review .flask-job/review/{visit}/diff.patch against .flask-job/task.md."
   second-review:
     type: agent
-    role: reviewer
+    agent: reviewer
     model: anthropic/claude-opus-5-5
     reasoning: high
     outcomes: [approve, changes]
@@ -78,7 +78,7 @@ nodes:
     prompt: "Review .flask-job/second-review/{visit}/diff.patch against .flask-job/task.md, for security only."
   handoff:
     type: agent
-    role: handoff
+    agent: handoff
     outcomes: [done]
     container: review
     prompt: "Write the handoff for a person from .flask-job/."
@@ -105,7 +105,7 @@ To offer it, add it to a trigger's `choices`. See [Triggers](/config/triggers#re
 
 | Setting | Required | Meaning |
 |---|---|---|
-| `role` | yes | The [agent](/config/agents) that runs the step |
+| `agent` | yes | The id of the [agent](/config/agents) that runs the step |
 | `outcomes` | yes | What the agent may report; each needs a transition |
 | `prompt` | yes | What it is told. May use `{task}`, `{node}`, `{visit}`, `{branch}`, `{baseBranch}`, `{checkCommand}`, `{protectedNote}` |
 | `session` | | `fresh` (default) or `continue` |

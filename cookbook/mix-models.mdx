@@ -3,7 +3,7 @@ title: "Mix Models Across Steps"
 icon: brain
 ---
 
-Each agent role names its model, and each pipeline step can override that choice. This recipe uses that to give
+Each agent names its model, and each pipeline step can override that choice. This recipe uses that to give
 planning and a second review to a strong model, and building to a cheaper one. Your team asks for work in the same way
 as before.
 
@@ -20,8 +20,8 @@ as before.
 
 | Where | Setting | Wins Over |
 |---|---|---|
-| A pipeline step | `model:` on the step | The role's model |
-| An agent role | `model:` in its wrapper | The first listed model whose key is set |
+| A pipeline step | `model:` on the step | The agent's model |
+| An agent | `model:` in its wrapper | The first listed model whose key is set |
 | The web chat | `webchat.model` in `factory.yaml` | The first listed model whose key is set |
 
 `factory.yaml` must list each model that an agent uses, with the environment variable of its key.
@@ -75,7 +75,7 @@ display: { name: "Careful", description: "Two reviews, by two models, before a p
 nodes:
   build:
     type: agent
-    role: builder
+    agent: builder
     session: continue
     outcomes: [done, blocked]
     commit: true
@@ -85,19 +85,19 @@ nodes:
     type: check-code
   review:
     type: agent
-    role: reviewer
+    agent: reviewer
     outcomes: [approve, changes]
     prompt: "Review .flask-job/review/{visit}/diff.patch against .flask-job/task.md."
   second-review:
     type: agent
-    role: reviewer
+    agent: reviewer
     model: anthropic/claude-opus-5-5     # this step only
     budgetUsd: 2                           # this step only
     outcomes: [approve, changes]
     prompt: "Review .flask-job/second-review/{visit}/diff.patch against .flask-job/task.md. Look for what a first review missed."
   handoff:
     type: agent
-    role: handoff
+    agent: handoff
     outcomes: [done]
     prompt: "Write the handoff for a person from .flask-job/."
   ready: { type: terminal, outcome: ready }
@@ -127,10 +127,10 @@ Add `careful` to the `choices` of the triggers that must offer it. Then ask for 
     Run `npm start`. Because you changed an agent, it rebuilds the image of your configuration folder.
   </Step>
   <Step title="Check the Agents">
-    [Agents](/dashboard/agents) shows the model and cost of each role, and its most expensive run against the budget.
+    [Agents](/dashboard/agents) shows the model and cost of each agent, and its most expensive run against the budget.
   </Step>
   <Step title="Compare">
-    After one week, compare the cost of each role on [Agents](/dashboard/agents). In the task details, see how often
+    After one week, compare the cost of each agent on [Agents](/dashboard/agents). In the task details, see how often
     the second review returns work.
   </Step>
 </Steps>
@@ -146,5 +146,5 @@ Add `careful` to the `choices` of the triggers that must offer it. Then ask for 
 
 <CardGroup cols={2}>
   <Card title="Models" icon="brain" href="/config/models">Providers, keys and hosts.</Card>
-  <Card title="Add a Security Review Step" icon="shield-halved" href="/cookbook/security-review">A new role, with its own instructions.</Card>
+  <Card title="Add a Security Review Step" icon="shield-halved" href="/cookbook/security-review">A new agent, with its own instructions.</Card>
 </CardGroup>
