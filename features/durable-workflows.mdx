@@ -3,10 +3,9 @@ title: "Durable Workflows"
 icon: arrows-rotate
 ---
 
-A task can take an hour, cost money and change a pull request. A restart of the backend must therefore not make it
-start over or forget its work. For this reason, OpenFlask runs all work as durable workflows with
-[Temporal](https://temporal.io). Temporal records each step when it completes, and after any interruption the work
-continues from the last completed step.
+A task can take an hour, cost money and change a pull request, so a backend restart must not cause it to lose progress
+or start again. For this reason, OpenFlask runs all work as durable workflows with [Temporal](https://temporal.io). Temporal
+records each step when it completes, and after any interruption the work continues from the last completed step.
 
 ```mermaid
 sequenceDiagram

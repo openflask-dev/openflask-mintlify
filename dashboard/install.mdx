@@ -57,12 +57,18 @@ To keep the setting, add it to the settings file. The Dashboard reads `.env`, or
 |---|---|
 | `DASHBOARD_BACKEND_URL` | The Cloud Backend to show. `http://127.0.0.1:4141` |
 | `DASHBOARD_HOST`, `DASHBOARD_PORT` | Where the Dashboard listens. `127.0.0.1`, `4140` |
-| `DASHBOARD_WEBCHAT_PROXY_PORT`, `DASHBOARD_WEBCHAT_PROXY_URL` | Where the web chat is, if not port `4143` of the host name of the backend |
+| `DASHBOARD_WEBCHAT_PROXY_PORT`, `DASHBOARD_WEBCHAT_PROXY_URL` | The port or the full address of the web chat. By default, port `4143` on the host name of the Dashboard |
 
-The Dashboard forwards API and sign-in requests to the backend under the address that people used to open the
-Dashboard. Therefore, register the address of the Dashboard, not of the backend, as the callback address in your
-GitHub or Google sign-in app. A Dashboard that accepts connections from other computers refuses to start unless the
-backend has sign-in. Press Ctrl+C to stop the Dashboard. This does not affect the backend.
+Press Ctrl+C to stop the Dashboard. This does not affect the backend.
+
+### Sign-In Through the Dashboard
+
+- **How it works.** Your browser communicates only with the Dashboard, which passes requests on to the backend. The web
+  chat is the exception: it has its own address.
+- **Callback address.** Sign-in returns to the Dashboard. In your GitHub or Google sign-in app, enter the address of the
+  Dashboard as the callback address, not the address of the backend.
+- **Access from other computers.** If other computers can reach the Dashboard, the backend must have sign-in. Otherwise,
+  the Dashboard does not start.
 
 <Tip>
   To start the Dashboard and the Cloud Backend together on your own computer, run `npm start`. Use it only on your own
@@ -78,12 +84,11 @@ Dashboard therefore needs no sign-in of its own. The following rules protect thi
   plain `http://` address. If the network between them is private or encrypted, for example by a service mesh, you can
   allow it with `DASHBOARD_BACKEND_PLAIN_HTTP=1`. In Kubernetes, point the Dashboard at the backend's Service, and set
   this value only if the cluster encrypts traffic between pods.
-- **Sign-in on the backend.** A backend that other computers can reach refuses to run without sign-in. A Dashboard in
-  another pod can therefore never reach an unprotected backend.
-- **Say what you trust.** Behind an ingress that handles TLS, set `DASHBOARD_TRUST_PROXY=1`. The Dashboard then passes
-  on the client address and `https` that the ingress reports. Without this setting, the Dashboard ignores these headers
-  from clients, so that nobody can pretend to be someone else. The backend then sees only the connection of the
-  Dashboard.
+- **Sign-in on the backend.** A backend that other computers can reach refuses to run without sign-in. This prevents a
+  Dashboard in another pod from connecting to an unprotected backend.
+- **Trusted proxy.** If a proxy or an ingress handles TLS in front of the Dashboard, set `DASHBOARD_TRUST_PROXY=1`. The
+  Dashboard passes the client address and the protocol from the proxy to the backend. Without this setting, it ignores
+  those headers, because a client could forge them. The backend sees only the connection of the Dashboard.
 - **One host only.** The Dashboard sends requests only to the backend address that you set. A request cannot change the
   address.
 

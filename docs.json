@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "OpenFlask",
-  "description": "An open-source platform that brings every coding agent your team uses under one way of working.",
+  "description": "An open-source platform that runs your team's coding agents through the same pipelines, checks and skills.",
   "colors": {
     "primary": "#7c8cff",
     "light": "#a9b4ff",
@@ -29,6 +29,10 @@
   },
   "navbar": {
     "links": [
+      {
+        "label": "Website",
+        "href": "https://openflask.dev"
+      },
       {
         "label": "Code",
         "href": "https://github.com/embleo/openflask"

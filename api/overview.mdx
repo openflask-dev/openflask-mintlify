@@ -23,7 +23,8 @@ The routes also answer without the `/v1` prefix, for the Dashboard. Use `/v1`.
 
 ## Authentication
 
-Send a personal access token from the Dashboard (**Configure account**, or [`POST /tokens`](/api/create-token)):
+Send a personal access token. Create it in the Dashboard under
+[**Configure account**](/client/account#create-an-access-token), or with [`POST /tokens`](/api/create-token):
 
 ```bash
 curl http://127.0.0.1:4141/v1/me -H "Authorization: Bearer $TOKEN"
@@ -34,8 +35,8 @@ curl http://127.0.0.1:4141/v1/me -H "Authorization: Bearer $TOKEN"
 | `jobs:read` | Reading |
 | `jobs:write` | Starting and changing work |
 
-A token acts as the person who made it, with their access to each repository. A token can always start work. The `can`
-list of the `cli` trigger sets its other actions: `followup` (follow up and retry), `stop` (stop and cancel), `steer`
+A token acts as the person who made it, with their access to each repository. A token with the `jobs:write` scope can
+start work. The `can` list of the `cli` trigger sets its other actions: `followup` (follow up and retry), `stop` (stop and cancel), `steer`
 (send messages) and `merge`. See [Triggers](/config/triggers#trigger-permissions-can).
 
 A server without sign-in has no users or tokens. The API is open on its own computer. If `SERVER_API_TOKEN` is set,

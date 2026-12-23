@@ -7,8 +7,8 @@ this a **workstream**.
 
 ## Problem
 
-One task for a large feature makes a pull request that is too large to review. If you divide the feature yourself, you
-must start each part and keep the correct order. A workstream does this for you.
+Implementing a large feature as a single task produces a pull request that is too large to review effectively. If you
+divide the feature yourself, you must start each part and keep the correct order. A workstream does this for you.
 
 Use it for features that you can divide into steps, such as the data model, then the API, then the user interface.
 
@@ -67,8 +67,8 @@ You get one pull request from the stream branch to the base branch. You review a
   in another repository. OpenFlask writes a comment on the parent issue.
 - **A stream pauses** when a task does not end as ready or unchanged, or a merge into the stream branch fails. Correct
   it with a follow-up or by hand, and the stream continues.
-- There is no command that stops a full stream. Stop the current task, and close the sub-issues that you do not want.
-  OpenFlask skips closed sub-issues.
+- There is no command that stops a full stream. Stop the current task and close the sub-issues that are no longer
+  needed. OpenFlask skips closed sub-issues.
 - To work through the sub-issues with your own coding agent, use `flask run --stream <issue>`. See
   [Local Jobs](/client/local-jobs).
 - The `streams` setting in [`factory.yaml`](/config/factory#workstreams) limits sub-issues and can turn streams off.

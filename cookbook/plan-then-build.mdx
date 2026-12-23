@@ -64,8 +64,8 @@ The plan is built on the same branch and pull request, through the usual checks 
 
 ## Build Plans Automatically
 
-Where you trust the planner, you can remove the wait. This trigger builds each proposed plan in the repositories that
-it names:
+If you trust the results of the planner in a repository, you can skip the approval. This trigger builds every proposed
+plan automatically in the repositories listed under `repositories`:
 
 ```yaml .flask/acme/triggers/build-plan.yaml
 on: task.plan-proposed

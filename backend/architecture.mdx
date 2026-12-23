@@ -68,10 +68,11 @@ except the Dashboard. See [Install Dashboard](/dashboard/install).
 
 Agents run code, so OpenFlask isolates that code in four ways:
 
-- **One repository for each job.** The containers of a job contain a checkout of only the repository that the job works
-  on. They cannot see your other repositories.
-- **Shared and separate containers.** By default, the agent steps that write the work share one container, and the
-  review runs in a separate one. The pipeline sets this for each step. The code check always runs in a new container.
+- **One repository for each job.** Each job's containers have access only to the repository that the job works on. They
+  cannot see your other repositories.
+- **Shared and separate containers.** In the standard pipeline, the builder uses one container for the whole job. The
+  reviewer and the handoff agent use a second one, so the review is separate from the author of the code. The pipeline
+  sets this for each step. Each code check runs in a new container.
 - **No access to your systems.** A container cannot connect to the database, to Temporal, to the host computer or to
   other containers.
 - **A short list of destinations.** A container reaches the network only through a small gateway. The gateway allows the

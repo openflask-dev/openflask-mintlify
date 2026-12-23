@@ -84,12 +84,14 @@ Make sure that you have:
     npm start
     ```
 
-    The first start takes some minutes, because OpenFlask builds the container image for the agents. When the terminal
-    shows `Ready.`, the Dashboard opens at [http://127.0.0.1:4140](http://127.0.0.1:4140).
+    The first start can take several minutes because OpenFlask builds the container image for the agents. When the
+    terminal shows `Ready.`, the Dashboard opens at [http://127.0.0.1:4140](http://127.0.0.1:4140).
 
     Keep this terminal open. To stop OpenFlask, press Ctrl+C.
   </Step>
   <Step title="Run Your First Task">
+    Send your first request to `scratch`, a practice repository that OpenFlask creates for you.
+
     1. Open `Chat` in the Dashboard.
     2. Send this request:
 
@@ -98,8 +100,7 @@ Make sure that you have:
        ```
     3. Open `Live` to follow the task.
 
-    `scratch` is a practice repository that OpenFlask creates for you. The task goes through build, check and review.
-    It ends as **Ready**.
+    The task goes through build, check and review. It ends as **Ready**.
 
     The practice repository is not on GitHub, so you read the branch of the task and not a pull request. In the `openflask`
     folder, run:
@@ -192,8 +193,10 @@ it holds your code.
     checkCommand: npm test
     ```
 
-    `checkCommand` is the command that the code check runs. To add all repositories of a GitHub organization, see
-    [Repositories](/config/repositories#github-organization).
+    `checkCommand` runs your tests, or any other script that shows whether a change works. If it fails, the agent must
+    correct its work.
+
+    To add all repositories of a GitHub organization, see [Repositories](/config/repositories#github-organization).
   </Step>
   <Step title="Set Who Has Access">
     The role of a person on GitHub sets their access to a repository. A person without a GitHub account needs an entry
@@ -209,14 +212,25 @@ it holds your code.
     See [Securing Access](/config/acl).
   </Step>
   <Step title="Restart and Check">
-    Stop OpenFlask with Ctrl+C. Then run:
+    OpenFlask reads its settings only when it starts. Restart it to apply the GitHub connection and the sign-in.
 
-    ```bash
-    npm start
-    npm run flask -- doctor
-    ```
+    1. In the terminal that runs OpenFlask, press Ctrl+C. Then start it again:
 
-    Sign in to the Dashboard with GitHub. Run `flask login http://127.0.0.1:4141` again to sign the CLI Client in.
+       ```bash
+       npm start
+       ```
+    2. When the terminal shows `Ready.`, open a second terminal in the `openflask` folder. Check the connection to
+       GitHub and the other settings:
+
+       ```bash
+       npm run flask -- doctor
+       ```
+    3. Sign in to the Dashboard with GitHub.
+    4. The CLI Client now also needs a GitHub sign-in. Sign it in again:
+
+       ```bash
+       flask login http://127.0.0.1:4141
+       ```
   </Step>
 </Steps>
 

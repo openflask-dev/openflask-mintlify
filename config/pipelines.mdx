@@ -26,9 +26,9 @@ You can add pipelines, change them and remove them. Do not edit the default file
 `pipelines` folder of your configuration folder, `.flask/<namespace>/pipelines/`. The file name is the id of the
 pipeline.
 
-A file of yours with the same name as a default pipeline replaces it, so copy the whole default file before you change
-it. A file that contains only `enabled: false` removes the pipeline. After a restart, check your change in the Pipelines
-panel of the Dashboard.
+If your file has the same name as a default pipeline, it replaces that pipeline completely. Therefore, copy the whole
+default file before you change it. A file that contains only `enabled: false` removes the pipeline. After a restart,
+check your change in the Pipelines panel of the Dashboard.
 
 ### Common Changes
 
@@ -133,7 +133,7 @@ has an agent with a shell.
   Run a step that judges work, such as a review, in a different container from the step that wrote the work. In a
   shared container, an agent that was tricked could change the instructions of its reviewer. The default pipelines use
   `container: review` for this. If your pipeline does not separate them, OpenFlask warns you at startup and in
-  `flask doctor`, but still runs the pipeline as written.
+  `flask doctor`. It does not block the pipeline: the steps still run in the shared container.
 </Warning>
 
 ## Code Check Steps

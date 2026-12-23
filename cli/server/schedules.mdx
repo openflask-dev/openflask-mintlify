@@ -10,9 +10,11 @@ npm run flask -- schedules pause <id>
 npm run flask -- schedules resume <id>
 ```
 
+This command lists your schedules and lets you run, pause or resume them.
+
 | Action | Does |
 |---|---|
-| (none) or `list` | Each schedule, its next run and what happened lately |
+| (none) or `list` | Shows each schedule with its timetable, next run, spending this month, owner and up to five recent runs |
 | `run <id>` | Runs it now, with the same checks and limits |
 | `pause <id>` | Stops it until resumed |
 | `resume <id>` | Starts it again, including after three failures in a row |

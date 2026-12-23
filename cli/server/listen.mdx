@@ -14,4 +14,11 @@ This command looks for issues with the `flask` label at an interval in seconds. 
 [listen] polling github for `flask`-labelled issues every 30s
 ```
 
-A running server does this without the command. See [Issue Intake](/features/issues).
+The server already does this, so you normally do not need this command. Use it when automatic intake is turned off with
+`SERVER_INTAKE_DISABLED=1`.
+
+<Warning>
+  Do not run this command while a server with automatic intake is running. Both could start a job for the same issue.
+</Warning>
+
+See [Issue Intake](/features/issues).

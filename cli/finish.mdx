@@ -7,9 +7,9 @@ sidebarTitle: "finish"
 flask finish <project> "<what is left>" [options]
 ```
 
-This command is like [`flask start`](/cli/start), but it only finishes existing work. Without your commits in the
-clone, it stops and starts no task. In a clone with a [local job](/cli/run), it gives the job to the server, which
-continues from the current step.
+This command is like [`flask start`](/cli/start), but it only finishes existing work. If your local clone of the
+repository has no commits beyond the base branch, the command stops without starting a task. If the clone has a
+[local job](/cli/run), the command gives the job to the server, which continues from the current step.
 
 Takes the same options as `flask start`: `--pipeline`, `--base`, `--issue`, `--in` and `--at`.
 

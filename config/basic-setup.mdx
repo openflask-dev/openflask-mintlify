@@ -23,7 +23,7 @@ npm install
     npm run setup:web
     ```
 
-    A page opens on your computer. If it does not open, open the address that the terminal shows. The address works
+    The setup page opens in your browser. If it does not, go to the address shown in the terminal. The address works
     only once and only on this computer. You can complete the sections in any order.
 
     ![The AI model section of the browser setup, with Anthropic selected and its API key field open.](/images/setup/setup-model.png)
@@ -53,10 +53,10 @@ npm install
     |---|---|
     | Name for this setup | None, which writes `.env`. A name such as `acme` writes `.env.acme` |
     | Secret | Generated for you. Type your own to use it |
-    | The local database that `npm start` runs in Docker | Yes. Answer no to give a host, port, user, password and name |
-    | The local Temporal that `npm start` runs in Docker | Yes. Answer no to give an address and namespace |
+    | The local database that `npm start` runs in Docker | **Yes**. Answer **No** to give a host, port, user, password and name |
+    | The local Temporal that `npm start` runs in Docker | **Yes**. Answer **No** to give an address and namespace |
     | A model provider that you have a key for, then its key | No default: DeepSeek, Anthropic, OpenAI, Google or xAI |
-    | Whether to add another provider | No. Answer yes to add more, one at a time |
+    | Whether to add another provider | **No**. Answer **Yes** to add more, one at a time |
     | Which model agents and the web chat use | The first listed model of a provider that you gave a key for |
     | The reasoning level of agents set to `default` | The own default of the model |
     | How people sign in | None. Or Google or GitHub |
@@ -111,9 +111,9 @@ Options go after `--`, for example `npm run setup -- --namespace acme`.
 
 ## Notes
 
-- Before the setup writes the file, it shows the settings and asks you to confirm them.
+- The setup shows a summary of the settings and asks for your confirmation before it writes the file.
 - If you chose sign-in, the setup then shows the callback address to register in your OAuth app.
-- The setup never overwrites a file. If the settings file already exists, the setup stops and says so.
+- The setup never overwrites a file. If the settings file already exists, the setup stops with an error message.
 - Only you can read the settings file, because it contains secrets.
 
 ## Next Steps

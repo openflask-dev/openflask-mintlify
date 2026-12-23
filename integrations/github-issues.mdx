@@ -22,13 +22,13 @@ GitHub Issues uses the [GitHub App](/integrations/github). You do not create oth
     `--tracker github` when you register a repository with `npm run flask -- setup`.
   </Step>
   <Step title="Restart the Server">
-    OpenFlask looks for labelled issues each 30 seconds.
+    OpenFlask looks for labelled issues every 30 seconds.
   </Step>
 </Steps>
 
 ## Labels
 
-In every repository that it watches, OpenFlask creates the labels that it accepts. These are `flask`, and
+OpenFlask creates the labels that it uses in every repository that it watches. These are `flask`, and
 `flask:<pipeline>` for each pipeline that an issue can request, such as `flask:plan` and `flask:bugfix`. An issue with
 both the `bug` and `flask` labels runs the bugfix pipeline.
 

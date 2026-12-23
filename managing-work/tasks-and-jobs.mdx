@@ -2,12 +2,16 @@
 title: "Tasks and Jobs"
 ---
 
-A **task** is a request to change one repository. Examples are *add a health endpoint* or *fix issue #412*. A task has
-one branch and one pull request.
+A **task** is a request to change one repository. For example:
 
-A **job** is one execution of a workflow for a task. The first job writes the code. A [follow-up](/use-cases/review), a
-merge or a fix for a failed check is one more job. All jobs of a task use the same branch and pull request. Each job has
-its own budget and its own record.
+- *"Add a health endpoint."*
+- *"Fix issue #412."*
+
+Each task has one branch and one pull request.
+
+A **job** is one execution of a workflow for a task. The first job writes the code. Each later action starts a
+separate job: a [follow-up](/use-cases/review), a merge, or a fix for a failed check. All jobs of a task use the same
+branch and pull request. Each job has its own budget and its own record.
 
 ```mermaid
 flowchart LR

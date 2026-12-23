@@ -30,8 +30,8 @@ Two settings decide how agents work, and each one has a default value that all a
 - The **reasoning level** controls how long the model thinks before it answers: `low`, `medium`, `high` or `very-high`.
   A higher level takes more time and costs more.
 
-Without a default, you would set both in each agent file, and you would change many files to switch to another model or
-provider. With a default, you set both in one place. The agents that name no value of their own use the default.
+Set the model and the reasoning level once in `.env`. Every agent whose file has the value `default` uses them, so you
+can switch models by changing one line. An agent whose file names its own model or level keeps it.
 
 ```bash .env
 SERVER_DEFAULT_MODEL=anthropic/claude-opus-5-5

@@ -38,7 +38,7 @@ This page answers common questions about OpenFlask.
     [Agents and Pipelines](/managing-work/pipelines).
   </Accordion>
   <Accordion title="Why run work on a server instead of on my computer?">
-    A long task then does not use your computer or your time. You give it to OpenFlask and continue with your own work.
+    A long task does not occupy you or your computer. Hand it over to OpenFlask and continue with your own work.
     When the pull request is ready, you can read it on your laptop or your phone. See
     [Perform a Coding Task](/use-cases/task).
   </Accordion>
@@ -105,8 +105,11 @@ This page answers common questions about OpenFlask.
     skills, checks and reviews. It keeps a record of all their work.
   </Accordion>
   <Accordion title="Does it merge code by itself?">
-    Only if a person asks, or if you write a trigger that merges. A task usually ends as a pull request that passed the
-    checks and a review. See [Manage Your Codebase](/use-cases/codebase).
+    Not by default. A finished task waits as a pull request that has passed the checks and a review. A person then
+    merges it or asks OpenFlask to merge it.
+
+    The only exception is a [trigger](/automations/events) that you configure to merge automatically. See
+    [Manage Your Codebase](/use-cases/codebase).
   </Accordion>
   <Accordion title="Can it work on code that is only on my laptop?">
     A task on the server uses the repository on GitHub, so push your changes first. To work on your local files,
@@ -137,6 +140,6 @@ This page answers common questions about OpenFlask.
     account gets the access that your access file gives. See [Roles and Permissions](/features/access).
   </Accordion>
   <Accordion title="Do we need webhooks?">
-    No. OpenFlask checks GitHub and Linear each 30 seconds, so it works behind a firewall.
+    No. OpenFlask checks GitHub and Linear every 30 seconds, so it works behind a firewall.
   </Accordion>
 </AccordionGroup>

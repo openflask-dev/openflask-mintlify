@@ -11,9 +11,9 @@ Run this command in your clone of the repository. It examines the clone and sele
 
 | Your clone has | What happens |
 |---|---|
-| Commits of yours beyond the base branch | They are pushed, and OpenFlask finishes the work on a branch of its own. Yours is not changed |
-| Nothing of yours | A new task from the base branch |
-| Uncommitted changes | Refused: commit first |
+| Your commits that are not on the base branch | OpenFlask pushes your commits and finishes the work on a separate branch. Your branch is not changed |
+| No commits or changes | OpenFlask starts a new task from the base branch |
+| Uncommitted changes | The command stops, because uncommitted changes would be left out. Commit them first, or use `--fresh` to start without them |
 
 The command shows the action that it did.
 

@@ -36,7 +36,7 @@ sequenceDiagram
 
 ```yaml .flask/acme/triggers/review-comments.yaml
 on: pr.review-commented
-repositories: [web-app]           # leave out for every repository
+repositories: [web-app]           # remove this line to cover all repositories
 takes: job                        # it continues the task the pull request belongs to
 pipeline: standard
 instructions: |

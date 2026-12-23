@@ -3,9 +3,9 @@ title: "Other Settings"
 icon: gear
 ---
 
-Most of the behaviour of OpenFlask is set in `factory.yaml`. In your own `.flask/<namespace>/factory.yaml`, write only
-the settings that differ from the default file, and OpenFlask merges them into it one by one. If a setting is unknown,
-OpenFlask does not start.
+Most of the behaviour of OpenFlask is set in `factory.yaml`. In your own `.flask/<namespace>/factory.yaml`, include
+only the settings that you want to change. OpenFlask uses the default file for all other settings. If a setting is
+unknown, OpenFlask does not start.
 
 The settings for [models](/config/models) (`models` and `webchat.model`) and for [budgets](/config/budgets)
 (`limits.jobBudgetUsd`) are in their own pages. This page describes the other settings.

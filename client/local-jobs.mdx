@@ -36,8 +36,8 @@ the CLI Client with a connected agent. See [Install CLI Client](/client/install)
     The job gets its own branch and shows the first step.
   </Step>
   <Step title="Work Through the Steps">
-    Build steps continue your conversation, so you work on them with your agent. Review steps start a new conversation
-    in a subagent for that OpenFlask agent. Each step ends with `flask done <outcome> "<summary>"`, which your agent runs for
+    Build steps run in your current conversation, so you can guide your agent as it works. Review steps start a new
+    conversation in a subagent for that OpenFlask agent. Each step ends with `flask done <outcome> "<summary>"`, which your agent runs for
     you. A build ends with `done` or `blocked`, and a review with `approve` or `changes`. The command commits, runs
     the checks in your clone and shows the next step. `flask next` shows it again. To end a build:
 

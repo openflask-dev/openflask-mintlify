@@ -9,6 +9,8 @@ flask reporting on
 flask reporting off
 ```
 
-Without an argument, this command shows the current setting. With reporting on, which is the default, each
-[local job](/cli/run) shows on the board of the team with the mark local. Data from a time without a connection stays
-on this computer and is sent later. With reporting off, local jobs send nothing.
+This command controls whether your [local jobs](/cli/run) appear on the board of the team. Without an argument, it shows
+the current setting.
+
+- `on` (default): local jobs appear on the board, marked **local**. Updates made while you are offline are sent later.
+- `off`: nothing is sent.

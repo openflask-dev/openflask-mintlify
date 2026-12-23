@@ -29,8 +29,9 @@ OpenFlask includes these triggers. Their files are in `.flask/default/triggers/`
 ## Create Your Own Triggers
 
 You can add triggers, change them and remove them. Do not edit the default files. Put your own files in the `triggers`
-folder of your configuration folder, `.flask/<namespace>/triggers/`. The file name is the id of the trigger. A file of
-yours with the same name as a default trigger replaces it, so copy the whole default file before you change it.
+folder of your configuration folder, `.flask/<namespace>/triggers/`. The file name is the id of the trigger. If your
+file has the same name as a default trigger, it replaces that trigger completely. Therefore, copy the whole default
+file before you change it.
 
 ### Trigger File
 
@@ -116,8 +117,9 @@ byLabel: { bug: bugfix }         # an issue also labelled "bug" runs bugfix
 
 ## Requests
 
-A trigger with `takes` is a **request**, a named type of work. It defines what the work starts from and what the
-agents are told. You can use the name of a request wherever you can use a pipeline name.
+A trigger with `takes` is a **request**, a named type of work. It defines the starting point of the work (a
+task, an earlier job or commits) and the instructions for the agents. You can use the name of a request wherever you
+can use a pipeline name.
 
 ```yaml .flask/default/triggers/finish.yaml
 on: asked

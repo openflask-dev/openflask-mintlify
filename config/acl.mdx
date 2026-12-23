@@ -3,9 +3,9 @@ title: "Securing Access"
 icon: user-lock
 ---
 
-OpenFlask keeps no permission list of its own. For each person and repository, it checks a few sources in a fixed
-order, and the first source that knows the person decides. In most cases, that is the person's GitHub role. An access
-file covers people who do not have a GitHub account.
+OpenFlask keeps no permission list of its own. For each person and repository, it checks several sources in a fixed
+order. The first source that has a record of the person determines their access. In most cases, that is the person's
+GitHub role. An access file covers people who do not have a GitHub account.
 
 ## How Access Is Decided
 
@@ -23,8 +23,8 @@ flowchart TD
   F -->|no| N2["Nothing"]
 ```
 
-Only one source ever decides for a person. Someone with a GitHub account gets exactly the access that GitHub gives,
-even if that is no access. A grant in the access file does not add to it.
+Access always comes from a single source. For a person with a GitHub account, that source is GitHub. If GitHub gives
+them no access to a repository, OpenFlask gives them none either. A grant in the access file does not add to it.
 
 ## Access Levels
 
@@ -77,7 +77,7 @@ When OpenFlask finds an account, it asks GitHub for the access of that account o
 | A custom role | Its base permission: Write or Admin gives run, Read gives view |
 | No access | none |
 
-OpenFlask keeps the answer of GitHub for 5 minutes, so a change on GitHub applies within 5 minutes. If the base
+OpenFlask caches the response from GitHub for 5 minutes, so a change on GitHub applies within 5 minutes. If the base
 permission of your organization is Write, GitHub gives each member that access. Then each member can run work on each
 repository.
 
@@ -98,7 +98,7 @@ grants:
 
 - A person with several grants on a repository gets the highest: `run` wins over `view`.
 - OpenFlask reads the file again whenever it changes, without a restart.
-- A file with a mistake grants nothing until it is fixed, and the backend's log says what is wrong.
+- If the file contains an error, it grants no access until you correct it. The backend log describes the error.
 - Only your configuration folder's file counts: nothing shipped grants anyone anything.
 - It contains email addresses. You decide if you commit it to git.
 

@@ -42,9 +42,9 @@ job"*, *"merge it"*. Usually, you do not call the tools by name.
 
 ## Token Permissions
 
-A token can always start work and read. It can follow up, stop, send messages and merge only if the `can` list of the
-`cli` trigger includes the action. See [Triggers](/config/triggers#trigger-permissions-can). A token can also
-be read-only.
+Every token can read tasks and jobs. A read-only token can do nothing else. A token with write permission can also
+start work. It can follow up, stop, send messages and merge only if the `can` list of the `cli` trigger includes the
+action. See [Triggers](/config/triggers#trigger-permissions-can).
 
 ## Results and Errors
 

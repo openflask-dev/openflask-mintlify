@@ -39,8 +39,8 @@ A new `.env` file states explicitly that nothing is connected yet:
 - `REPOSITORY_PROVIDER=none`: no repository provider, and repositories are local mirrors. Change it to `github`.
 - `TRACKER_PROVIDER=none`: no issue tracker. Change it to `github` or `linear`.
 
-Edit these lines instead of adding new ones, because when a setting appears twice, the last line wins. Until you
-change them, `npm run flask -- doctor` reports each one as `none`.
+Change the existing lines instead of adding new ones. If a setting appears more than once, OpenFlask uses the last
+value. Until you change them, `npm run flask -- doctor` reports each one as `none`.
 
 ## Required
 

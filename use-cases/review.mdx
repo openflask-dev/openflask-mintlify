@@ -90,11 +90,17 @@ You can do the same in the panel of the task, in your coding agent and in the ch
 
 ## When a Task Needs a Person
 
-A task needs a person when the builder cannot continue, when a check or review finding remains after all repeats, or
-when the budget is used. The task ends as **Taken over**. You get:
+OpenFlask hands a task over to a person in three cases:
+
+- The builder cannot continue.
+- The code check still fails, or review findings remain, after the last permitted attempt.
+- The budget is used up.
+
+The task ends as **Taken over**. You get:
 
 - the pushed branch and the pull request;
-- a written **handoff**: what was tried, what blocks the work, what you must decide and how to check it;
+- a written **handoff**: the approaches attempted, the blocking issue, the decision required from you and how to verify
+  it;
 - the open review findings.
 
 {/* Screenshot: a Taken over task's panel: the handoff summary and the open review findings below. */}
@@ -108,5 +114,5 @@ Answer with a follow-up, such as *"/flask use the v2 API, v1 is going away"*. Or
 - The jobs of one task run one at a time.
 - After the pull request is merged, a follow-up starts a new branch (the same name with `--2`) and a new pull request.
 - If you and OpenFlask changed the branch at the same time, the follow-up fails and tells you.
-- OpenFlask reads comments each 30 seconds, for 30 days after the last job, until the pull request is merged or closed.
+- OpenFlask reads comments every 30 seconds, for 30 days after the last job, until the pull request is merged or closed.
 - The [pipeline](/config/pipelines) sets when a task goes to a person.
