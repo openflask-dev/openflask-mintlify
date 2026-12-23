@@ -6,7 +6,13 @@ api: "POST /jobs/scheduled/{id}/cancel"
 This request removes a waiting start. Only the person who asked for it or an administrator can use it. After the job
 starts, [cancel the job](/api/cancel-job).
 
+## Request
+
 <ParamField path="id" type="string" required>The id from [`GET /jobs/queue`](/api/queue).</ParamField>
+
+## Response
+
+<ResponseField name="cancelled" type="boolean">`true`. If the job already started, the answer is `409`.</ResponseField>
 
 <RequestExample>
 ```bash

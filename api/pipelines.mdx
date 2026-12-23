@@ -6,6 +6,23 @@ api: "GET /pipelines"
 This request lists the pipelines. Use an id as `pipeline` in [`POST /jobs`](/api/start-job). Use a way to merge as
 `request` in [`POST /jobs/{id}/merge`](/api/merge-job).
 
+## Request
+
+This request has no parameters.
+
+## Response
+
+A list. Each item has these fields.
+
+<ResponseField name="id" type="string" />
+<ResponseField name="name" type="string" />
+<ResponseField name="description" type="string" />
+<ResponseField name="useWhen" type="string">When to use it.</ResponseField>
+<ResponseField name="choosable" type="boolean">Whether you can use it as `pipeline` in `POST /jobs`.</ResponseField>
+<ResponseField name="nodes" type="object[]">
+  The steps, each with its `id`, its `type` and its `agent`. The `agent` is `null` for a step without an agent.
+</ResponseField>
+
 <RequestExample>
 ```bash
 curl http://127.0.0.1:4141/v1/pipelines \

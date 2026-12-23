@@ -6,6 +6,21 @@ api: "GET /tokens"
 This request lists your tokens. It needs sign-in and the database. Without them, no person can own a token, and the
 answer is `401`.
 
+## Request
+
+This request has no parameters.
+
+## Response
+
+A list. Each item has these fields. The token itself is never in the answer.
+
+<ResponseField name="id" type="string" />
+<ResponseField name="name" type="string" />
+<ResponseField name="scopes" type="string[]">`jobs:read`, `jobs:write`, or both.</ResponseField>
+<ResponseField name="createdAt" type="string">In ISO 8601.</ResponseField>
+<ResponseField name="lastUsedAt" type="string | null">In ISO 8601. `null` if the token was never used.</ResponseField>
+<ResponseField name="expiresAt" type="string | null">In ISO 8601.</ResponseField>
+
 <RequestExample>
 ```bash
 curl http://127.0.0.1:4141/v1/tokens \

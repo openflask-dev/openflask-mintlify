@@ -5,8 +5,12 @@ api: "GET /schedules/{id}/runs"
 
 This request lists the runs of a schedule, 25 at a time.
 
+## Request
+
 <ParamField path="id" type="string" required>A schedule's id.</ParamField>
 <ParamField query="page" type="integer">The page, from 1.</ParamField>
+
+## Response
 
 <ResponseField name="items" type="object[]">The runs, each with its repository and how it went.</ResponseField>
 <ResponseField name="total" type="number">How many there are on every page.</ResponseField>

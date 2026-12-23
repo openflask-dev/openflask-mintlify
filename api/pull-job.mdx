@@ -6,7 +6,11 @@ api: "POST /jobs/{id}/pull"
 [`flask pull`](/cli/pull) uses this request. It stops the job and returns its task, pipeline, current step, branch,
 base branch and earlier steps. A local job can then continue from that step.
 
+## Request
+
 <ParamField path="id" type="string" required>A job id.</ParamField>
+
+## Response
 
 <ResponseField name="jobId" type="string" />
 <ResponseField name="taskId" type="string" />

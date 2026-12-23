@@ -6,6 +6,24 @@ api: "GET /standards"
 [`flask standards`](/cli/standards) downloads the data of this request. It contains pipelines, agents with their
 instructions and skills, check rules, your repositories and a `version`.
 
+## Request
+
+This request has no parameters.
+
+## Response
+
+<ResponseField name="version" type="string">Changes when any other field changes.</ResponseField>
+<ResponseField name="pipelines" type="object[]">Each pipeline with its full definition in `spec`.</ResponseField>
+<ResponseField name="agents" type="object[]">Each agent with its `instructions`, its `skills` and whether it can use the `shell`.</ResponseField>
+<ResponseField name="checks" type="object">
+  The check rules: the paths that are `alwaysProtected`, and the `secretPattern` that finds secrets.
+</ResponseField>
+<ResponseField name="outcomes" type="object">For each outcome, whether it pushes the branch (`push`) and opens a pull request (`pr`).</ResponseField>
+<ResponseField name="repositories" type="object[]">
+  Each repository that you can see, with its `id`, `repoUrl`, `defaultBranch`, `checkCommand`, `protectedPaths` and its
+  `setup` command, if it has one.
+</ResponseField>
+
 <RequestExample>
 ```bash
 curl http://127.0.0.1:4141/v1/standards \

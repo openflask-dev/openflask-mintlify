@@ -6,8 +6,21 @@ api: "GET /projects/{project}/issues/{issue}"
 [`flask run --issue`](/cli/run) uses this request to start a local job from an issue. You need access to the
 repository. For Linear, you also need an account that can see the team of the issue.
 
+## Request
+
 <ParamField path="project" type="string" required>A repository id.</ParamField>
 <ParamField path="issue" type="string" required>The issue: its number on GitHub, or a Linear id.</ParamField>
+
+## Response
+
+<ResponseField name="issue" type="string">The id of the issue.</ResponseField>
+<ResponseField name="ref" type="string">The issue as people write it.</ResponseField>
+<ResponseField name="title" type="string" />
+<ResponseField name="body" type="string" />
+<ResponseField name="state" type="string">`open` or `closed`.</ResponseField>
+<ResponseField name="labels" type="string[]" />
+<ResponseField name="comments" type="string[]">The text of the comments.</ResponseField>
+<ResponseField name="closes" type="string">The line that links a pull request to the issue, if there is one.</ResponseField>
 
 <RequestExample>
 ```bash

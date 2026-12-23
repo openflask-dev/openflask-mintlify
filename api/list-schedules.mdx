@@ -5,9 +5,13 @@ api: "GET /schedules"
 
 This request lists the schedules on the repositories that you can see, 25 at a time.
 
+## Request
+
 <ParamField query="page" type="integer">The page, from 1.</ParamField>
 <ParamField query="q" type="string">Search.</ParamField>
 <ParamField query="state" type="string">Only schedules in this state, such as `paused`.</ParamField>
+
+## Response
 
 <ResponseField name="items" type="object[]">
   The schedules.

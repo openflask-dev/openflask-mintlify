@@ -5,8 +5,12 @@ api: "POST /streams"
 
 This request starts a workstream. OpenFlask builds the sub-issues of a parent issue one after another, into one pull request.
 
+## Request
+
 <ParamField body="project" type="string" required>A repository id.</ParamField>
 <ParamField body="issue" type="string" required>The parent issue.</ParamField>
+
+## Response
 
 <ResponseField name="started" type="boolean">Whether it started.</ResponseField>
 <ResponseField name="id" type="string">The stream.</ResponseField>

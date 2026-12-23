@@ -5,10 +5,14 @@ api: "GET /jobs/{id}/artifacts"
 
 This request lists the files that the agents of a job received and produced.
 
+## Request
+
 <ParamField path="id" type="string" required>A job id.</ParamField>
 
-The request returns the paths of the job files: the task, the output of each step, diffs, check reports, review
-findings, the handoff and transcripts. Read one with [`GET /jobs/{id}/artifacts/{path}`](/api/job-artifact).
+## Response
+
+A list of paths, as strings. The files are the task, the output of each step, diffs, check reports, review findings,
+the handoff and transcripts. Read one with [`GET /jobs/{id}/artifacts/{path}`](/api/job-artifact).
 
 <RequestExample>
 ```bash

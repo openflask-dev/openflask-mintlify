@@ -6,7 +6,11 @@ api: "POST /jobs/{id}/retry"
 This request runs a job again. A stopped job continues from its saved work on the same branch. Another finished job
 starts again from the base branch. A token needs `followup` in the `can` list of the `cli` trigger.
 
+## Request
+
 <ParamField path="id" type="string" required>A job id.</ParamField>
+
+## Response
 
 <ResponseField name="jobId" type="string">The new job.</ResponseField>
 <ResponseField name="workflowId" type="string">Its workflow in Temporal.</ResponseField>

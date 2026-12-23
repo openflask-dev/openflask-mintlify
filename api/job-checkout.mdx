@@ -5,7 +5,11 @@ api: "GET /jobs/{id}/checkout"
 
 This request returns how to get the work of a job onto a computer.
 
+## Request
+
 <ParamField path="id" type="string" required>A job id.</ParamField>
+
+## Response
 
 <ResponseField name="branch" type="string">The branch the work is on.</ResponseField>
 <ResponseField name="commands" type="string[]">The git commands to run in a clone of the repository.</ResponseField>

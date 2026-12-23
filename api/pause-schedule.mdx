@@ -6,7 +6,13 @@ api: "POST /schedules/{id}/pause"
 This request pauses a schedule. A pause costs no money, so a token can use it. A token needs `stop` in the `can` list
 of the `cli` trigger. You must have access to run work on all repositories of the schedule.
 
+## Request
+
 <ParamField path="id" type="string" required>A schedule's id.</ParamField>
+
+## Response
+
+<ResponseField name="ok" type="boolean">`true`.</ResponseField>
 
 <RequestExample>
 ```bash

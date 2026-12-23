@@ -5,11 +5,15 @@ api: "GET /jobs"
 
 This request lists the jobs that you can see, one page at a time.
 
+## Request
+
 <ParamField query="pageSize" type="integer">How many to return.</ParamField>
 <ParamField query="pageToken" type="string">The `nextPageToken` of the previous page.</ParamField>
 <ParamField query="phases" type="string">Only jobs on these steps or outcomes, comma-separated, such as `build,review`.</ParamField>
 <ParamField query="doneSince" type="integer">Only jobs that ended after this time, in epoch milliseconds.</ParamField>
 <ParamField query="tasks" type="string">Any value: one row per task instead of per job.</ParamField>
+
+## Response
 
 <ResponseField name="items" type="object[]">
   The jobs.

@@ -5,15 +5,37 @@ api: "GET /jobs/{id}/task"
 
 This request returns the whole task of a job: all of its jobs, and what you can do next.
 
+## Request
+
 <ParamField path="id" type="string" required>Any job of the task.</ParamField>
 
-The request returns these items:
+## Response
 
-- the state of the task: running, a plan that waits for approval, ready to merge, needs a person, done or closed;
-- the pull request, with its state in the repository, so a manual merge also appears;
-- each job and how it ended;
-- the jobs that wait (`queued`);
-- the possible next actions.
+<ResponseField name="taskId" type="string">The task.</ResponseField>
+<ResponseField name="state" type="string">
+  The state of the task: `new`, `running`, `plan-proposed`, `ready`, `needs-a-person`, `verified`, `rejected`, `done`,
+  `closed`, `stopped`, `failed` or `cancelled`.
+</ResponseField>
+<ResponseField name="label" type="string">The state in words, such as `ready to merge`.</ResponseField>
+<ResponseField name="pr" type="object | null">
+  The pull request, with its state in the repository, so a manual merge also appears.
+  <Expandable title="the pull request">
+    <ResponseField name="url" type="string" />
+    <ResponseField name="state" type="string">`open`, `merged`, `closed` or `unknown`.</ResponseField>
+  </Expandable>
+</ResponseField>
+<ResponseField name="next" type="object[]">The possible next actions, each with an `id` and a `label`.</ResponseField>
+<ResponseField name="queued" type="string[]">The ids of the jobs that wait.</ResponseField>
+<ResponseField name="runs" type="object[]">
+  Each job of the task, in order.
+  <Expandable title="each job">
+    <ResponseField name="jobId" type="string" />
+    <ResponseField name="title" type="string" />
+    <ResponseField name="status" type="string">How the job ended, or that it is running.</ResponseField>
+    <ResponseField name="request" type="string">The request that started the job, if there was one.</ResponseField>
+    <ResponseField name="pipeline" type="string">The pipeline of the job, if it is known.</ResponseField>
+  </Expandable>
+</ResponseField>
 
 <RequestExample>
 ```bash

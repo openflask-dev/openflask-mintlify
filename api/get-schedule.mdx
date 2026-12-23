@@ -5,7 +5,32 @@ api: "GET /schedules/{id}"
 
 This request returns one schedule with its settings and its state.
 
+## Request
+
 <ParamField path="id" type="string" required>A schedule's id: its file name.</ParamField>
+
+## Response
+
+<ResponseField name="id" type="string" />
+<ResponseField name="name" type="string" />
+<ResponseField name="schedule" type="string">The timetable, as five-field cron.</ResponseField>
+<ResponseField name="timezone" type="string" />
+<ResponseField name="projects" type="string[]">The repositories of the schedule that you can see.</ResponseField>
+<ResponseField name="pipeline" type="string" />
+<ResponseField name="prompt" type="string">The task.</ResponseField>
+<ResponseField name="owner" type="string">The email of the person accountable.</ResponseField>
+<ResponseField name="budgetUsd" type="number">The limit of one run, for each repository.</ResponseField>
+<ResponseField name="monthlyBudgetUsd" type="number">The limit of all runs in a month.</ResponseField>
+<ResponseField name="state" type="string">
+  `scheduled`, `paused` or `unscheduled`. An `unscheduled` schedule needs a restart of the worker.
+</ResponseField>
+<ResponseField name="note" type="string | null">Why it is paused, when it is.</ResponseField>
+<ResponseField name="nextRunAt" type="string | null">The next run, in ISO 8601.</ResponseField>
+<ResponseField name="spentUsd" type="number">Spent this month.</ResponseField>
+<ResponseField name="runs" type="object[]">
+  The latest runs, newest first. For all runs, see [`GET /schedules/{id}/runs`](/api/schedule-runs).
+</ResponseField>
+<ResponseField name="canControl" type="boolean">Whether you can run, pause and resume it.</ResponseField>
 
 <RequestExample>
 ```bash

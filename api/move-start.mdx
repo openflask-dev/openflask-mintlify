@@ -6,9 +6,13 @@ api: "POST /jobs/scheduled/{id}/move"
 This request changes when a waiting start begins. Only the person who asked for it or an administrator can use it.
 Give `startAt` or `startIn`.
 
+## Request
+
 <ParamField path="id" type="string" required>The id from [`GET /jobs/queue`](/api/queue).</ParamField>
 <ParamField body="startAt" type="string | number">A time: ISO 8601 with its zone, or epoch milliseconds.</ParamField>
 <ParamField body="startIn" type="string">A length of time from now: `15m`, `2h`, `1h30m`, `1d`.</ParamField>
+
+## Response
 
 <ResponseField name="startsAt" type="number">When it now starts, in epoch milliseconds.</ResponseField>
 

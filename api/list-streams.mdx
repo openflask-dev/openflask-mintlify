@@ -5,6 +5,14 @@ api: "GET /streams"
 
 This request lists all workstreams on the repositories that you can see.
 
+## Request
+
+This request has no parameters.
+
+## Response
+
+A list. Each item has these fields.
+
 <ResponseField name="id" type="string">The stream, such as `wst-1a2b3c4d`.</ResponseField>
 <ResponseField name="issueId" type="string">The parent issue.</ResponseField>
 <ResponseField name="state" type="string">How it is going.</ResponseField>

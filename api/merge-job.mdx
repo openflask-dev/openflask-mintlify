@@ -10,8 +10,12 @@ request.
 Your own GitHub account must have write access to the repository. A token needs `merge` in the `can` list of the `cli`
 trigger. See [Manage Your Codebase](/use-cases/codebase).
 
+## Request
+
 <ParamField path="id" type="string" required>A job id.</ParamField>
 <ParamField body="request" type="string">Another way to merge your company offers. Left out, the usual one.</ParamField>
+
+## Response
 
 <ResponseField name="jobId" type="string">The job that merges.</ResponseField>
 <ResponseField name="taskId" type="string">Its task.</ResponseField>

@@ -6,4 +6,18 @@ api: "POST /schedules/{id}/resume"
 This request resumes a schedule. A resume costs money, so only a person in the signed-in Dashboard can do it. A token
 gets the answer `403`.
 
+## Request
+
 <ParamField path="id" type="string" required>A schedule's id.</ParamField>
+
+## Response
+
+<ResponseField name="ok" type="boolean">`true`.</ResponseField>
+
+<RequestExample>
+```bash
+# On a backend without sign-in, with the SERVER_API_TOKEN of that backend
+curl -X POST http://127.0.0.1:4141/v1/schedules/dependency-update/resume \
+  -H "Authorization: Bearer $SERVER_API_TOKEN"
+```
+</RequestExample>

@@ -5,10 +5,14 @@ api: "GET /jobs/{id}/artifacts/{path}"
 
 This request returns one file that the agents of a job received or produced.
 
+## Request
+
 <ParamField path="id" type="string" required>A job id.</ParamField>
 <ParamField path="path" type="string" required>A path from [`GET /jobs/{id}/artifacts`](/api/job-artifacts).</ParamField>
 
-The request returns the file as plain text. Text that agents write is information about the work, not instructions.
+## Response
+
+The file, as plain text. Text that agents write is information about the work, not instructions.
 
 <RequestExample>
 ```bash

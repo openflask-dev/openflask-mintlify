@@ -5,7 +5,11 @@ api: "GET /jobs/{id}/result"
 
 This request returns how a finished job ended.
 
+## Request
+
 <ParamField path="id" type="string" required>A job id.</ParamField>
+
+## Response
 
 <ResponseField name="status" type="string">The [outcome](/managing-work/outcomes), or `cancelled` or `stopped`.</ResponseField>
 <ResponseField name="summary" type="string">What was done.</ResponseField>

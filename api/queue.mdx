@@ -5,6 +5,14 @@ api: "GET /jobs/queue"
 
 This request lists the tasks that wait for their start time and the jobs that wait for a free agent.
 
+## Request
+
+This request has no parameters.
+
+## Response
+
+A list. Each item has these fields.
+
 <ResponseField name="kind" type="string">`scheduled`: waiting for its time. `waiting`: its next step is waiting for an agent.</ResponseField>
 <ResponseField name="id" type="string">The start's id. For a scheduled start, the same as `jobId`.</ResponseField>
 <ResponseField name="jobId" type="string">The job it is, or will be.</ResponseField>

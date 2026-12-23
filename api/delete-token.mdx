@@ -5,7 +5,11 @@ api: "DELETE /tokens/{id}"
 
 This request revokes one of your tokens.
 
+## Request
+
 <ParamField path="id" type="string" required>The token's id, from [`GET /tokens`](/api/list-tokens).</ParamField>
+
+## Response
 
 <ResponseField name="ok" type="boolean">`true`. An unknown id answers `404`.</ResponseField>
 

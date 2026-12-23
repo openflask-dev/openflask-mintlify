@@ -6,8 +6,12 @@ api: "POST /jobs/{id}/message"
 This request sends a message to the agent of a job. Review steps do not accept messages. A token needs `steer` in the
 `can` list of the `cli` trigger.
 
+## Request
+
 <ParamField path="id" type="string" required>A job id.</ParamField>
 <ParamField body="text" type="string" required>The message.</ParamField>
+
+## Response
 
 <ResponseField name="node" type="string">The step it went to.</ResponseField>
 <ResponseField name="delivered" type="boolean">`true` when the agent has it now; `false` when it waits for that agent's next step.</ResponseField>

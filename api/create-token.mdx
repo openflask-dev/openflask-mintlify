@@ -4,12 +4,27 @@ api: "POST /tokens"
 ---
 
 This request creates a token. The answer shows the token only one time, so keep it. A token cannot create tokens. This
-request needs a signed-in browser session. **Configure account** in the Dashboard does the same.
+request needs a signed-in browser session. You can also create a token in the Dashboard under
+[**Configure account**](/client/account#create-an-access-token).
+
+## Request
 
 <ParamField body="name" type="string" required>What it is for, up to 128 characters.</ParamField>
 <ParamField body="scopes" type="string[]">`jobs:read`, `jobs:write`, or both. Left out, both.</ParamField>
 <ParamField body="expiresInDays" type="integer">1 to 365. Left out, 90.</ParamField>
 
-<ResponseField name="token" type="string">The token.</ResponseField>
+## Response
 
-The answer also describes the token: its id, name, scopes and expiry.
+<ResponseField name="token" type="string">The token. No other request shows it.</ResponseField>
+<ResponseField name="id" type="string">The id, for [`DELETE /tokens/{id}`](/api/delete-token).</ResponseField>
+<ResponseField name="name" type="string" />
+<ResponseField name="scopes" type="string[]" />
+<ResponseField name="createdAt" type="string">In ISO 8601.</ResponseField>
+<ResponseField name="lastUsedAt" type="string | null">`null` for a new token.</ResponseField>
+<ResponseField name="expiresAt" type="string | null">In ISO 8601.</ResponseField>
+
+<RequestExample>
+```json Body
+{ "name": "ci", "scopes": ["jobs:read", "jobs:write"], "expiresInDays": 90 }
+```
+</RequestExample>

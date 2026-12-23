@@ -5,6 +5,14 @@ api: "GET /projects"
 
 This request lists the repositories that you can work on.
 
+## Request
+
+This request has no parameters.
+
+## Response
+
+A list. Each item has these fields.
+
 <ResponseField name="id" type="string">What other requests take as `project`.</ResponseField>
 <ResponseField name="name" type="string" />
 <ResponseField name="repoUrl" type="string">Its git address. Empty for a local mirror.</ResponseField>

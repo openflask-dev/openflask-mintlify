@@ -5,8 +5,34 @@ api: "GET /projects/{project}/issues/{issue}/sub-issues"
 
 [`flask run --stream`](/cli/run) uses this request to work through a workstream locally.
 
+## Request
+
 <ParamField path="project" type="string" required>A repository id.</ParamField>
 <ParamField path="issue" type="string" required>The parent issue.</ParamField>
+
+## Response
+
+<ResponseField name="issue" type="string">The id of the parent issue.</ResponseField>
+<ResponseField name="ref" type="string">The parent issue as people write it.</ResponseField>
+<ResponseField name="title" type="string" />
+<ResponseField name="body" type="string" />
+<ResponseField name="closes" type="string">The line that links a pull request to the parent issue, if there is one.</ResponseField>
+<ResponseField name="refused" type="string">Why OpenFlask cannot run the workstream, if it cannot.</ResponseField>
+<ResponseField name="subs" type="object[]">
+  The sub-issues.
+  <Expandable title="each sub-issue">
+    <ResponseField name="id" type="string" />
+    <ResponseField name="ref" type="string">The sub-issue as people write it.</ResponseField>
+    <ResponseField name="title" type="string" />
+    <ResponseField name="text" type="string">The title, the body and the comments, as one text.</ResponseField>
+    <ResponseField name="open" type="boolean" />
+    <ResponseField name="blockedBy" type="string[]">The ids of the issues that must be complete first.</ResponseField>
+    <ResponseField name="closes" type="string">The line that links a pull request to the sub-issue, if there is one.</ResponseField>
+    <ResponseField name="pipeline" type="string">The pipeline that the labels select, if they select one.</ResponseField>
+  </Expandable>
+</ResponseField>
+
+An issue without sub-issues gets the answer `400`.
 
 <RequestExample>
 ```bash

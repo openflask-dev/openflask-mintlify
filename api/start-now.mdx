@@ -5,7 +5,13 @@ api: "POST /jobs/scheduled/{id}/start-now"
 
 This request starts a waiting task now. Only the person who asked for it or an administrator can use it.
 
+## Request
+
 <ParamField path="id" type="string" required>The id from [`GET /jobs/queue`](/api/queue).</ParamField>
+
+## Response
+
+<ResponseField name="jobId" type="string">The job that starts.</ResponseField>
 
 <RequestExample>
 ```bash

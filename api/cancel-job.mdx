@@ -10,7 +10,13 @@ A finished task can be ready but have no pull request, for example on the practi
 request closes the task. The task leaves Ready, and OpenFlask records it as closed. Until then, its status shows
 `closable: true`.
 
+## Request
+
 <ParamField path="id" type="string" required>A job id.</ParamField>
+
+## Response
+
+<ResponseField name="ok" type="boolean">`true`.</ResponseField>
 
 <RequestExample>
 ```bash

@@ -5,6 +5,8 @@ api: "POST /jobs"
 
 This request starts a job. The owner of the token is always the requester. You cannot set the requester in the body.
 
+## Request
+
 <ParamField body="project" type="string" required>A repository id from [`GET /projects`](/api/projects).</ParamField>
 <ParamField body="prompt" type="string" required>What to build or change, self-contained, and how to know it is done.</ParamField>
 <ParamField body="pipeline" type="string">A pipeline or request id from [`GET /pipelines`](/api/pipelines). Left out, the usual one.</ParamField>
@@ -14,6 +16,8 @@ This request starts a job. The owner of the token is always the requester. You c
 <ParamField body="continue" type="string">A pushed branch of the person's to finish, on a branch of OpenFlask's own.</ParamField>
 <ParamField body="startIn" type="string">Start after a while: `15m`, `2h`, `1h30m`, `1d`, up to 30 days.</ParamField>
 <ParamField body="startAt" type="string | number">Start at a time: ISO 8601 with its zone, or epoch milliseconds.</ParamField>
+
+## Response
 
 <ResponseField name="jobId" type="string">The job.</ResponseField>
 <ResponseField name="workflowId" type="string">Its workflow in Temporal.</ResponseField>
