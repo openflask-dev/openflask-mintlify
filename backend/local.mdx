@@ -7,8 +7,9 @@ icon: laptop
   The Dashboard and the Cloud Backend come from one repository: source, releases and issues.
 </Card>
 
-You can run the Cloud Backend on your own computer with npm. This is useful to try OpenFlask, to develop it, or to run
-a test instance next to another one. For a team, run it on a server with [Docker](/backend/docker).
+You can run the Cloud Backend on your own computer with npm. This is useful to try OpenFlask, to develop it, or to run a test instance next to another one. The backend runs as programs on your computer, and the database, Temporal and the agents run in Docker.
+
+If you do not want to install Node.js, [run everything in Docker](#run-everything-in-docker) instead. For a team, run it on a server with [Docker](/backend/docker).
 
 <Warning>
   Without sign-in, use this setup only on your own computer, because anyone who can reach the backend can start, stop
@@ -108,6 +109,20 @@ it through:
 
 `npm start` is the shortest way to a working Dashboard. See the [Quick Start](/quickstart).
 
+## Run Everything in Docker
+
+Docker Compose can run the backend and the Dashboard as containers. You then need only Docker, git and a settings file. Follow [Install](/backend/docker#install) on the Docker page.
+
+|  | npm | Docker Compose |
+| --- | --- | --- |
+| You need | Docker, Node.js and git | Docker and git |
+| Settings file | The setup command writes it | You copy the template and edit it |
+| Web chat | Included | Not included |
+| Practice repository `scratch` | Created for you | Not created. Add your own repository |
+| Best for | Trying OpenFlask and developing it | A server, or a computer without Node.js |
+
+Both ways use the same database, data folder and ports. Run only one of them at a time.
+
 ## Stop and Restart
 
 Keep the terminal open while the backend runs, and press Ctrl+C to stop it. To start it again, run the same command in
@@ -133,6 +148,6 @@ The addresses of every part are in [Ports](/backend/architecture#ports).
     Open the Dashboard on this backend and run your first task.
   </Card>
   <Card title="Deploy With Docker" icon="docker" href="/backend/docker">
-    Run the Cloud Backend for your team on one server.
+    Run the Cloud Backend and the Dashboard as containers, for you or your team.
   </Card>
 </CardGroup>

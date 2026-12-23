@@ -167,9 +167,23 @@ These override the agents' own settings for one deployment. See [Agents](/config
 
 See [Scaling Workers](/config/scaling).
 
+## Docker Compose
+
+Only the [containers](/backend/docker) use these settings, except `DOCKER_RESTART` and `MYSQL_ROOT_PASSWORD`, which also apply to the database that `npm start` runs in Docker.
+
+| Variable | Meaning |
+| --- | --- |
+| `SERVER_UID`, `SERVER_GID` | The user and group that the containers run as. They must own the data folder. `1000` |
+| `DOCKER_GID` | The group of the Docker socket, which the worker needs. `stat -c %g /var/run/docker.sock` shows it. `0` |
+| `SERVER_DATA_DIR` | The data folder on the host, as an absolute path. It must exist. `.flask-output` in the `openflask` folder. Use it instead of `SERVER_MIRRORS` |
+| `SERVER_IMAGE` | The image of the server, the worker and the Dashboard. `openflask:local`, which Compose builds |
+| `DOCKER_RESTART` | `unless-stopped` starts the database and Temporal again after a reboot. `no` |
+| `MYSQL_ROOT_PASSWORD` | The password that the database gets at its first start. Set `DB_PASSWORD` to the same value. `factory-local` |
+| `COMPOSE_ENV_FILES` | In your shell, not in the file: the settings file to use. `.env` |
+
 ## Example .env
 
-A team deployment with GitHub and Google sign-in uses a file like this one. It is the same for each way to deploy.
+A team deployment with GitHub and Google sign-in uses a file like this one. It is written for a server that runs OpenFlask with npm. With [Docker Compose](/backend/docker), give the key of the GitHub App [as text](/backend/docker#key-of-the-github-app), and leave out `DASHBOARD_BACKEND_URL` if the Dashboard runs beside the backend. If your TLS proxy runs on the same server, also leave out the lines with `0.0.0.0`.
 
 ```bash .env
 # required

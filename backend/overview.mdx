@@ -13,7 +13,7 @@ configuration stay on your own server.
 | Deployment | Best For | Runs On |
 |---|---|---|
 | [Run it locally with npm](/backend/local) | Trying it, developing, or using it alone | Your laptop, with no sign-in |
-| [Docker](/backend/docker) | A team | One Linux server for the backend, with sign-in and your GitHub organization. The [Dashboard](/dashboard/install) runs separately |
+| [Docker](/backend/docker) | A team, or a computer without Node.js | One Linux server, with sign-in and your GitHub organization for a team. The backend and, if you want it, the Dashboard run as containers |
 
 First, try OpenFlask on your computer. Then deploy it for your team with Docker. Kubernetes, AWS and Google Cloud are
 planned.
@@ -73,6 +73,6 @@ See [Cloud Backend Architecture](/backend/architecture) for every component and 
     Start the Cloud Backend on your machine with npm.
   </Card>
   <Card title="Deploy With Docker" icon="docker" href="/backend/docker">
-    Run the Cloud Backend for your team on one server.
+    Run the Cloud Backend and the Dashboard as containers.
   </Card>
 </CardGroup>
