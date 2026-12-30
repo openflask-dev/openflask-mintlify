@@ -36,8 +36,8 @@ the CLI Client with a connected agent. See [Install CLI Client](/client/install)
     The job gets its own branch and shows the first step.
   </Step>
   <Step title="Work Through the Steps">
-    Build steps run in your current conversation, so you can guide your agent as it works. Review steps start a new
-    conversation in a subagent for that OpenFlask agent. Each step ends with `flask done <outcome> "<summary>"`, which your agent runs for
+    Each step runs in a subagent for that OpenFlask agent, if your harness has subagents. In a step in which
+    [you take part](/client/automatic-pipelines#build-with-you), your agent proposes first and waits for you. Each step ends with `flask done <outcome> "<summary>"`, which your agent runs for
     you. A build ends with `done` or `blocked`, and a review with `approve` or `changes`. The command commits, runs
     the checks in your clone and shows the next step. `flask next` shows it again. To end a build:
 
@@ -49,13 +49,16 @@ the CLI Client with a connected agent. See [Install CLI Client](/client/install)
     checks' output, and the review running in a subagent. */}
   </Step>
   <Step title="Finish">
-    When the pipeline ends, push the branch and open a pull request from it, or
-    [give it to the server](/use-cases/delegate).
+    A job that ends `ready` pushes its branch and opens a pull request. You can also
+    [give the job to the server](/use-cases/delegate) before it ends.
   </Step>
 </Steps>
 
 If you are new to the team, run your first tasks as local jobs. They use the same steps, checks and review as all
 other jobs.
+
+To make your agent use a pipeline for every change, see
+[Pipelines for Every Change](/client/automatic-pipelines).
 
 ## Options
 

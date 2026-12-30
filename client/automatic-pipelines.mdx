@@ -1,0 +1,104 @@
+---
+title: "Pipelines for Every Change"
+icon: diagram-project
+---
+
+You can set up a project so that your coding agent runs every change as a [local job](/client/local-jobs). You ask for
+the change as you always do, and you do not have to name OpenFlask.
+
+## The Problem
+
+A coding agent alone does a change in one long conversation. You cannot easily see which work is done, and nothing
+makes sure that the checks and the review happen.
+
+## Set Up a Project
+
+Sign in and [install the CLI Client](/client/install) first. Then run this command one time in your clone:
+
+```bash
+flask init
+```
+
+Start a new session of your coding agent in the clone. It works with Claude Code, Codex and OpenCode.
+
+| Harness | What You Do After `flask init` |
+|---|---|
+| Claude Code | Start a new session |
+| Codex | Run `/hooks`, review the OpenFlask hooks and trust them. Do this again after they change |
+| OpenCode | Restart OpenCode, so that it loads the OpenFlask plugin |
+
+Then ask for a change:
+
+```text
+Show the version number in the page footer.
+```
+
+## How It Works
+
+The agent selects the pipeline that fits the request and says why. It then runs the pipeline phase by phase. A
+question is only answered, because it changes nothing.
+
+Each comment about a job has the same shape, so you can find it in a long conversation:
+
+```text
+◆ OpenFlask | Pipeline: Standard | REASON: a small change that should be checked and reviewed
+◆ OpenFlask | Pipeline: Standard | Phase 1/3: Build | PROPOSING
+◆ OpenFlask | Pipeline: Standard | Phase 1/3: Build | YOUR TURN
+◆ OpenFlask | Pipeline: Standard | Phase 2/3: Check code | PASSED (1s)
+◆ OpenFlask | Pipeline: Standard | Phase 3/3: Review | FINISHED: approve (24s)
+◆ OpenFlask | Pipeline: Standard | DONE: ready
+```
+
+## Build With You
+
+A pipeline step can name a person in its `by` setting, as in `by: [flask, person]`. You take part in such a step. In
+the default pipelines, these are the build and plan steps.
+
+<Steps>
+  <Step title="Read the Proposal">
+    The agent says how it would do the change. It changes no file.
+  </Step>
+  <Step title="Answer">
+    Agree, or say what must be different. The agent builds only after you answer.
+  </Step>
+  <Step title="Examine the Result">
+    Ask for changes until you agree with the result.
+  </Step>
+  <Step title="Let the Other Phases Run">
+    The checks and the review run without you. If they send the work back, the agent asks you again.
+  </Step>
+</Steps>
+
+The later phases get your decisions, so the review does not reject a change that you asked for.
+
+## The Result
+
+A job that ends `ready` pushes its branch and opens a pull request. You are the author of the commits, and
+`openflask <hello@openflask.dev>` is the co-author. More work on the same task goes to the same branch. After a merge,
+it goes to a new branch.
+
+## Differences Between Harnesses
+
+| Item | Claude Code | Codex | OpenCode |
+|---|---|---|---|
+| Phases run in subagents | Yes | No | Yes |
+| Edits are blocked before you agree | Yes | Yes | Yes |
+| Who shows you the overview | OpenFlask | OpenFlask | The agent |
+| Status line | Yes | No | No |
+
+<Warning>
+  The blocks keep an agent to the process. They are not a security boundary, because an agent that can run commands can
+  work around them.
+</Warning>
+
+## What `flask init` Changes
+
+`flask init` commits nothing to your repository.
+
+| Where | What |
+|---|---|
+| Your home folder | The hooks for Claude Code and Codex, the plugin for OpenCode, and the list of your projects |
+| `.claude/settings.local.json` in the clone | Settings of Claude Code for this project. Git ignores the file on your computer |
+
+The hooks and the plugin do nothing in a project that you did not set up. To pause or remove OpenFlask, see
+[`flask off` and `flask on`](/cli/off) and [`flask uninstall`](/cli/uninstall).

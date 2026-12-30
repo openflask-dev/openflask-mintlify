@@ -1,0 +1,25 @@
+---
+title: "flask worktree"
+sidebarTitle: "worktree"
+---
+
+```bash
+flask worktree [name] [--agent claude|codex|opencode] [--task "<what to do>"]
+```
+
+This command opens a session of your coding agent in a new Git worktree. It uses the worktree feature of that agent.
+
+| Argument or option | Meaning |
+|---|---|
+| `name` | A name for the worktree. Codex does not accept a name and selects its own |
+| `--agent` | The coding agent. Necessary when more than one installed agent has worktrees |
+| `--task` | The work that the new session starts with |
+
+For OpenCode, the command first makes the worktree with one short `opencode run`, which uses your model one time.
+Inside a session of Claude Code, the command tells Claude to move the session into a worktree.
+
+## Example
+
+```bash
+flask worktree fix-login --agent claude --task "Fix the login error on small screens"
+```

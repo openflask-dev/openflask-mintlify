@@ -80,6 +80,46 @@ maxRepairPrompts: 2
 You need the key of the provider in `.env`, and OpenFlask builds a new image for your configuration folder at the next
 `npm start`. The web chat uses the default model. To give it another model, set `webchat.model` in your `factory.yaml`.
 
+## Model Settings in Detail
+
+In an agent file or a pipeline step, `model` can be a name or a group of three settings:
+
+```yaml
+model:
+  prefer: anthropic/claude-opus-5-5   # a model of the list, or default
+  quality: high                       # low, medium, high, very-high or default
+  reasoning: high                     # low, medium, high, very-high or default
+```
+
+| Setting | Meaning |
+|---|---|
+| `prefer` | The model that the step uses. A name alone, such as `model: default`, is `prefer` |
+| `quality` | How strong a model the work needs, on a computer that cannot use `prefer` |
+| `reasoning` | The same as the `reasoning` setting |
+
+A pipeline step overrides the agent file. `SERVER_DEFAULT_QUALITY` sets the quality where a file gives none.
+
+## Models on a Developer's Computer
+
+The Cloud Backend always uses the preferred model. A [local job](/client/local-jobs) uses the models of the
+developer's harness. The `harnesses` section of `factory.yaml` says which:
+
+```yaml .flask/acme/factory.yaml
+harnesses:
+  claude:
+    provider: anthropic
+    quality: { low: haiku, medium: sonnet, high: opus, very-high: fable }
+    reasoning: { low: low, medium: medium, high: high, very-high: xhigh }
+```
+
+OpenFlask selects the model for a subagent in this order:
+
+1. The preferred model, if it is from the `provider` of the harness.
+2. The model of the harness for the `quality` of the step.
+3. The current model of the developer.
+
+A developer can limit the quality and the reasoning level with [`flask cap`](/cli/cap).
+
 ## The Model List
 
 `factory.yaml` lists the models that agents may use. Each entry gives the variable of the key, and the mapping of the

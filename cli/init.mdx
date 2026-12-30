@@ -1,0 +1,21 @@
+---
+title: "flask init"
+sidebarTitle: "init"
+---
+
+```bash
+flask init [--list | --remove]
+```
+
+This command sets up the project of your clone, so that your coding agent runs
+[every change as a pipeline](/client/automatic-pipelines). Sign in first. The Cloud Backend must know the repository.
+
+| Option | Meaning |
+|---|---|
+| `--list` | Show the projects that you set up |
+| `--remove` | Remove this project from your list and remove its settings |
+
+The setup applies to all your clones and worktrees of the repository. In a new clone, run `flask init` again, so that
+the first session of Claude Code has all the project settings.
+
+The command stops if `.claude/settings.local.json` is committed in the repository.

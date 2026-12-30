@@ -1,0 +1,23 @@
+---
+title: "flask cap"
+sidebarTitle: "cap"
+---
+
+```bash
+flask cap
+flask cap quality <low|medium|high|very-high>
+flask cap reasoning <low|medium|high|very-high>
+flask cap reset [quality|reasoning]
+```
+
+A cap stops the phases of a local job from using a stronger model, or a higher reasoning level, than you want. There
+is no cap until you set one. A cap applies to the subagents of Claude Code, not to your conversation.
+
+| Command | Does |
+|---|---|
+| `flask cap` | Show the caps |
+| `flask cap quality high` | Use no model that is stronger than `high` |
+| `flask cap reasoning medium` | Use no reasoning level above `medium` |
+| `flask cap reset` | Remove the caps |
+
+For the levels, see [Models](/config/models#models-on-a-developers-computer).

@@ -49,6 +49,7 @@ value. Until you change them, `npm run flask -- doctor` reports each one as `non
 | `SERVER_SECRET` | Any long random string, used for cookies and sandbox passwords. `openssl rand -hex 24` |
 | `DEEPSEEK_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `XAI_API_KEY` | The keys of the model providers. You need at least one: the `keyEnv` of each model in [`factory.yaml`](/config/factory) |
 | `SERVER_DEFAULT_MODEL` | The default model of agents and the web chat, such as `anthropic/claude-opus-5-5`. See [Models](/config/models) |
+| `SERVER_DEFAULT_QUALITY` | The quality of steps that give none, for [local jobs](/config/models#models-on-a-developers-computer): `low`, `medium`, `high` or `very-high` |
 | `SERVER_DEFAULT_REASONING` | The reasoning level of agents set to `default`: `low`, `medium`, `high` or `very-high`. See [Reasoning](/config/models#default-model-and-reasoning) |
 | `SERVER_CONFIG_NAMESPACE` | The name of your configuration folder in `.flask/`. Required once you have one |
 
@@ -117,8 +118,10 @@ value. Until you change them, `npm run flask -- doctor` reports each one as `non
 | `DASHBOARD_WEBCHAT_PROXY_URL` | The web chat's address, when it is not the Dashboard's host name |
 | `SERVER_INTAKE_DISABLED` | `1` stops labelled issues from starting work |
 | `SERVER_FOLLOWUP_SECONDS` | How often comments and checks are read. `30`; `0` never |
-| `SERVER_MIRRORS` | The folder of the repository copies that agents work on. `.flask-output/mirrors` |
-| `SERVER_ARTIFACTS_DIR`, `SERVER_SKILLS_CACHE` | The folders of job results and downloaded skills. By default, beside the mirrors folder |
+| `SERVER_DATA_DIR` | The data [folder](/backend/folders), as an absolute path. `.flask-data` in the `openflask` folder |
+| `SERVER_OUTPUT_DIR` | The output folder, as an absolute path. `.flask-output` in the `openflask` folder |
+| `SERVER_MIRRORS` | The folder of the repository copies that agents work on. `mirrors/` in the data folder |
+| `SERVER_ARTIFACTS_DIR`, `SERVER_SKILLS_CACHE` | The folders of job results and downloaded skills. By default, `history/artifacts/` and `cache/skills/` in the output folder |
 
 ## Web Chat
 
@@ -173,17 +176,16 @@ Only the [containers](/backend/docker) use these settings, except `DOCKER_RESTAR
 
 | Variable | Meaning |
 | --- | --- |
-| `SERVER_UID`, `SERVER_GID` | The user and group that the containers run as. They must own the data folder. `1000` |
-| `DOCKER_GID` | The group of the Docker socket, which the worker needs. `stat -c %g /var/run/docker.sock` shows it. `0` |
-| `SERVER_DATA_DIR` | The data folder on the host, as an absolute path. It must exist. `.flask-output` in the `openflask` folder. Use it instead of `SERVER_MIRRORS` |
+| `COMPOSE_FILE` | `docker-compose.yml:docker-compose.external.yml` uses your own MySQL and Temporal. See [Docker Enterprise](/backend/docker) |
+| `DB_SSL_CA_FILE` | With your own database, the certificates on the host that the database must prove itself with |
 | `SERVER_IMAGE` | The image of the server, the worker and the Dashboard. `openflask:local`, which Compose builds |
 | `DOCKER_RESTART` | `unless-stopped` starts the database and Temporal again after a reboot. `no` |
-| `MYSQL_ROOT_PASSWORD` | The password that the database gets at its first start. Set `DB_PASSWORD` to the same value. `factory-local` |
+| `MYSQL_ROOT_PASSWORD` | The password that the included database gets at its first start. The containers use it by themselves. For `npm start`, set `DB_PASSWORD` to the same value. `factory-local` |
 | `COMPOSE_ENV_FILES` | In your shell, not in the file: the settings file to use. `.env` |
 
 ## Example .env
 
-A team deployment with GitHub and Google sign-in uses a file like this one. It is written for a server that runs OpenFlask with npm. With [Docker Compose](/backend/docker), give the key of the GitHub App [as text](/backend/docker#key-of-the-github-app), and leave out `DASHBOARD_BACKEND_URL` if the Dashboard runs beside the backend. If your TLS proxy runs on the same server, also leave out the lines with `0.0.0.0`.
+A team deployment with GitHub and Google sign-in uses a file like this one. It is written for a server that runs OpenFlask with npm. With [Docker Compose](/backend/docker), give the key of the GitHub App [as text](/integrations/github#key-of-the-app-in-docker), and leave out `DASHBOARD_BACKEND_URL` if the Dashboard runs beside the backend. If your TLS proxy runs on the same server, also leave out the lines with `0.0.0.0`.
 
 ```bash .env
 # required

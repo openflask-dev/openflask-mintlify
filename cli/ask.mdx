@@ -1,0 +1,20 @@
+---
+title: "flask ask, approve and revise"
+sidebarTitle: "ask, approve, revise"
+---
+
+```bash
+flask ask
+flask approve ["<adjustment>"] [--commit "<message>"]
+flask revise "<what to change>"
+```
+
+Your coding agent runs these commands in a step in which [you take part](/client/automatic-pipelines#build-with-you).
+
+| Command | Does |
+|---|---|
+| `flask ask` | Gives the agent the proposal or the result to show you |
+| `flask approve` | Records your agreement. After a proposal, the agent builds. After a build, the job continues |
+| `flask revise` | Records what you want to be different |
+
+With the hooks or the plugin in place, OpenFlask refuses `approve` and `revise` until you send a message.

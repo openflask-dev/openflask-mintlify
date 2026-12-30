@@ -1,0 +1,268 @@
+---
+title: "AWS"
+icon: "aws"
+---
+
+<Card title="OpenFlask on GitHub" icon="github" horizontal href="https://github.com/embleo/openflask">
+  The Dashboard and the Cloud Backend come from one repository: source, releases and issues.
+</Card>
+
+Use one script to run the Cloud Backend and the Dashboard in your own AWS account. The script, `deploy/deploy.sh`, uses Terraform to create the AWS resources and to install the OpenFlask Helm chart in a Kubernetes cluster. The same command installs an environment and updates it. You can have several environments, such as staging and production.
+
+To use a cluster that you already have, see [Kubernetes](/backend/kubernetes).
+
+<Warning>
+  This setup is tested in a local Kubernetes cluster and against a simulated AWS. It is not yet tested in a real AWS account. Deploy a staging environment first, and read the plan that Terraform shows before you accept it.
+</Warning>
+
+<Note>
+  The web chat is not included. If you need it, [run OpenFlask with npm](/backend/local).
+</Note>
+
+## Before You Start
+
+| You Need | Notes |
+| --- | --- |
+| **An AWS account** | With a role that can create networks, EKS clusters, databases, IAM roles and the other [resources](#aws-resources). AWS charges you for these resources all the time, also when no task runs |
+| **A domain in Route 53** | A public hosted zone in the same AWS account. The script adds the DNS records and the TLS certificate |
+| **A fixed IP address** | Of your office or VPN. Only the addresses that you list can manage the cluster |
+| **A model provider key** | See [Models](/config/models) |
+| **Google Workspace or GitHub accounts** | For sign-in, which is required on AWS. See [Authentication](/backend/authentication) |
+| **Admin rights on your GitHub organization** | To create and install the [GitHub App](/integrations/github) |
+
+Install these tools on your computer: `aws`, `terraform` 1.11 or later, `docker`, `kubectl`, `jq` and `git`.
+
+## Install
+
+This example creates an environment with the name `staging`.
+
+<Steps>
+  <Step title="Get the code">
+    ```bash
+    git clone https://github.com/embleo/openflask.git
+    cd openflask
+    ```
+
+    Run all other commands on this page in this folder.
+  </Step>
+  <Step title="Describe the environment">
+    ```bash
+    cp deploy/environments/staging.tfvars.example deploy/environments/staging.tfvars
+    ```
+
+    Open the new file and set your values. Git ignores this file.
+
+    ```hcl deploy/environments/staging.tfvars
+    environment    = "staging"
+    account_id     = "111111111111"
+    region         = "eu-central-1"
+    domain         = "flask-staging.example.com"
+    hosted_zone_id = "Z0000000000000"
+
+    admin_cidrs   = ["203.0.113.7/32"]   # who can manage the cluster
+    allowed_cidrs = ["203.0.113.0/24"]   # who can open the Dashboard
+
+    highly_available = false
+    ```
+  </Step>
+  <Step title="Create the AWS resources">
+    Sign in to AWS and check the account:
+
+    ```bash
+    aws sts get-caller-identity
+    ```
+
+    Then run the script:
+
+    ```bash
+    deploy/deploy.sh staging
+    ```
+
+    Terraform shows its plan. Read it, and enter `yes` to accept it. The script then stops with the message `staging has no settings yet`. This is correct, because you add the settings in the next steps.
+  </Step>
+  <Step title="Write the settings file">
+    Create a file outside the repository, such as `~/openflask-staging.env`. This example uses GitHub sign-in:
+
+    ```bash ~/openflask-staging.env
+    ANTHROPIC_API_KEY=...
+    TRACKER_PROVIDER=none
+
+    IDENTITY_PROVIDER=github
+    IDENTITY_OWNER_EMAIL=you@acme.com
+    IDENTITY_ADMISSION_GITHUB_ORGS=acme
+    GITHUB_LOGIN_CLIENT_ID=...
+    GITHUB_LOGIN_CLIENT_SECRET=...
+
+    GITHUB_APP_ID=...
+    ```
+
+    In your sign-in app, register the callback address `https://flask-staging.example.com/auth/github/callback`. For Google, the address ends in `/auth/google/callback`. See [GitHub Sign-In](/integrations/github-sign-in) or [Google Sign-In](/integrations/google-sign-in).
+
+    Add the private key of the GitHub App as one line of text:
+
+    ```bash
+    printf "GITHUB_APP_PRIVATE_KEY='%s'\n" "$(awk '{printf "%s\\n", $0}' /path/to/openflask.pem)" >> ~/openflask-staging.env
+    ```
+  </Step>
+  <Step title="Save the settings in AWS">
+    ```bash
+    deploy/deploy.sh staging settings ~/openflask-staging.env
+    ```
+
+    The script checks the file and saves it in AWS Secrets Manager. Then keep the file in a password manager and delete it from your computer.
+  </Step>
+  <Step title="Install OpenFlask">
+    ```bash
+    deploy/deploy.sh staging
+    ```
+
+    The script builds the images, installs OpenFlask and starts a test agent container. If the test passes, it prints the address of the Dashboard.
+  </Step>
+  <Step title="Check it">
+    ```bash
+    deploy/deploy.sh staging kubectl -n openflask get pods
+    deploy/deploy.sh staging kubectl -n openflask exec openflask-worker-0 -c worker -- node dist/cli/flask.js doctor
+    ```
+
+    Open the Dashboard, sign in with the owner's account and start a small task. The task should push a `flask/…` branch and open a pull request.
+  </Step>
+</Steps>
+
+The Dashboard, the REST API, the MCP server and the [CLI Client](/client/install) all use the same address:
+
+```bash
+flask login https://flask-staging.example.com
+```
+
+## Environments
+
+Each environment has its own file, `deploy/environments/<name>.tfvars`. Environments do not share a network, cluster, database, bucket or key.
+
+To add production, copy `production.tfvars.example`, set your values, and do the steps above with `production` instead of `staging`. Use a separate AWS account for production. The script stops if you are signed in to a different account than the one in the file.
+
+| | Staging | Production |
+| --- | --- | --- |
+| `highly_available` | `false` | `true` |
+| **Database** | One, with backups for 7 days | One with a standby in another zone, with backups for 35 days |
+| **NAT gateways** | One | One in each of three zones |
+| **Protection against deletion** | Off | On |
+
+### Environment Settings
+
+| Setting | Purpose and Default |
+| --- | --- |
+| `admin_cidrs` | The IP ranges that can manage the cluster. A range cannot be larger than `/16`. Required |
+| `allowed_cidrs` | The IP ranges that can open the Dashboard. `["0.0.0.0/0"]`, which is everyone. People must still sign in |
+| `highly_available` | See the table above. Required |
+| `worker_count` | The number of workers. Each one has its own EC2 instance. `1` |
+| `worker_instance` | The EC2 instance type of a worker. `m7i.xlarge` |
+| `worker_jobs` | The number of runs that one worker does at the same time. `3` |
+| `database_instance` | The instance type of the database. `db.t4g.medium` |
+| `config_namespace` | The [configuration folder](/config/overview) in `.flask/`. `default` |
+| `kubernetes_version` | The Kubernetes version of the cluster. `1.36` |
+| `vpc_cidr` | The IP range of the network. `10.40.0.0/16` |
+
+## Everyday Commands
+
+| Task | Command |
+| --- | --- |
+| Update, or apply a change to the `.tfvars` file | `deploy/deploy.sh staging` |
+| Change the application settings | `deploy/deploy.sh staging settings <file>`, then `deploy/deploy.sh staging` |
+| See the pods | `deploy/deploy.sh staging kubectl -n openflask get pods` |
+| Follow the logs of the server | `deploy/deploy.sh staging kubectl -n openflask logs -f deploy/openflask-server` |
+| Follow the logs of a worker | `deploy/deploy.sh staging kubectl -n openflask logs -f openflask-worker-0 -c worker` |
+
+The settings file replaces all saved settings, so always include every setting. The script refuses settings that it makes itself, such as `DB_HOST`, `SERVER_SECRET` and `SERVER_STORAGE`.
+
+The script does not change your own `kubectl` configuration.
+
+## Upgrade
+
+Let running tasks finish first, because a task that started on the old version cannot continue on the new one.
+
+1. Run `git pull`.
+2. If you changed your configuration folder, commit the change. The script deploys only committed files.
+3. Run `deploy/deploy.sh staging` and test the environment.
+4. Run `deploy/deploy.sh production`.
+
+The Dashboard cannot reach the server for a short time during an upgrade, because only one server can run.
+
+To go back, check out the earlier commit and run the script again.
+
+## AWS Resources
+
+<Frame caption="The AWS resources of one environment">
+  <img className="block dark:hidden" src="/images/aws-architecture.svg" alt="Your team reaches an Application Load Balancer in public subnets over HTTPS. An EKS cluster in private subnets runs the Dashboard, the server and Temporal on service nodes, and the workers with their agent containers on worker nodes. The database is Amazon RDS for MySQL. The cluster uses Amazon S3, ECR, Secrets Manager and KMS, and reaches the internet through a NAT gateway." />
+  <img className="hidden dark:block" src="/images/aws-architecture-dark.svg" alt="Your team reaches an Application Load Balancer in public subnets over HTTPS. An EKS cluster in private subnets runs the Dashboard, the server and Temporal on service nodes, and the workers with their agent containers on worker nodes. The database is Amazon RDS for MySQL. The cluster uses Amazon S3, ECR, Secrets Manager and KMS, and reaches the internet through a NAT gateway." />
+</Frame>
+
+| Resource | Purpose |
+| --- | --- |
+| **VPC** | The network. Only the load balancer and the NAT gateways are in public subnets |
+| **EKS** | The Kubernetes cluster. The server, the Dashboard and Temporal use two instances. Each worker has its own instance |
+| **RDS MySQL** | The database of OpenFlask and Temporal |
+| **S3** | Task files and work that has not been pushed |
+| **Secrets Manager and KMS** | Your settings, the generated passwords and the encryption key |
+| **ECR** | The images |
+| **Load balancer, WAF, ACM and Route 53** | HTTPS access, the firewall, the certificate and the DNS records |
+
+The script also creates an S3 bucket for the state of Terraform.
+
+Agent containers work in the same way as on one server. Each worker has its own Docker in its pod and starts the containers there. See [Sandboxes](/features/sandboxes).
+
+## Security
+
+- **Access from the internet:** only the load balancer accepts connections, over HTTPS. It sends HTTP requests to HTTPS. The firewall blocks addresses with a bad reputation and addresses that send too many requests.
+- **Sign-in:** the script refuses to deploy without it.
+- **Traffic in the cluster:** network policies allow only the necessary connections. The Dashboard can reach only the server.
+- **Encryption:** the disks, the database, the bucket, the images and the secrets are encrypted. Connections to the database and to S3 use TLS.
+- **AWS credentials:** pods use temporary credentials that give access only to the bucket and the images of their environment.
+- **Agent containers:** after each deployment, a test checks that an agent container cannot directly reach the internet, AWS credentials, the database or Temporal. If the test fails, the script stops with an error.
+
+No setup is completely secure. Know these limits:
+
+<Warning>
+  The Docker in the worker's pod runs in privileged mode, because it must start containers. An agent that escapes from its container could control the instance of that worker and read its keys. For this reason, OpenFlask runs nothing else on these instances. Do not add other workloads to them.
+</Warning>
+
+- Traffic between the load balancer and the pods, and between the pods, is not encrypted. It stays in the private network.
+- Anyone who can read the secrets of the `openflask` namespace can read your keys. Give few people access to the cluster.
+- The script does not configure the AWS account. Turn on MFA, CloudTrail and GuardDuty yourself.
+
+## Logs and Backup
+
+- **Logs:** use `kubectl logs` for the logs of OpenFlask, which are not sent to CloudWatch. CloudWatch keeps the logs of the cluster's control plane and of the network for 90 days.
+- **Database:** RDS makes automatic backups. The table in [Environments](#environments) shows how long AWS keeps them.
+- **Task files:** the bucket keeps deleted and replaced files for 30 days.
+- **Your files:** back up your `.tfvars` files, your settings file and your configuration folder.
+
+Test a restore before you need it.
+
+## Remove an Environment
+
+<Danger>
+  This command deletes the database, the task files and all other data of the environment. You cannot undo it.
+</Danger>
+
+```bash
+deploy/deploy.sh staging destroy
+```
+
+Terraform shows what it will delete and asks you to confirm.
+
+- **Production:** AWS refuses the deletion while the protection is on. First, turn off deletion protection for the database, the cluster and the load balancer in AWS. Then empty the bucket and the image repositories. Terraform makes a last snapshot of the database.
+- **The same name again:** AWS keeps deleted secrets for 7 days, or for 30 days if `highly_available` is on. Until then, you cannot create an environment with the same name in this account and region.
+- **The state bucket:** it stays. Delete it yourself if you do not need it.
+
+## Fix Problems
+
+| You See | Fix |
+| --- | --- |
+| `you are signed in to AWS account …` | Sign in to the account in the `.tfvars` file, or set `AWS_PROFILE` |
+| `commit your changes first` | Commit or remove your local changes. The script deploys only committed files |
+| `staging has no settings yet` | Save the settings with `deploy/deploy.sh staging settings <file>` |
+| `leave these out of the settings` | Remove the listed settings from your file. The script sets them itself |
+| `the installation did not finish` | Run `deploy/deploy.sh staging kubectl -n openflask describe pods` and read the events |
+| `kubectl` cannot connect | Your IP address is not in `admin_cidrs`. Add it, then run `deploy/deploy.sh staging` |
+
+For other problems, see [Troubleshooting](/backend/troubleshooting).

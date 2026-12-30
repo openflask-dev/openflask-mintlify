@@ -32,7 +32,9 @@ FACTORY_WORKERS_MAX=3
 
 The server keeps enough workers for the running and waiting runs, within your limits, and lets a worker finish its
 work before it removes it. Workers on the same computer share its memory and processors, so they add little capacity.
-Running workers as Kubernetes pods is planned.
+
+On [Kubernetes](/backend/kubernetes) and [AWS](/backend/aws), each worker is a pod, and you set the number of workers
+yourself. OpenFlask does not yet add and remove these pods automatically.
 
 `FACTORY_WORKER_JOBS` limits how many runs one worker takes at the same time. The other runs wait in the
 [Queue](/dashboard/queue), and the one that has waited longest starts first.

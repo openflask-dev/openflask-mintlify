@@ -1,0 +1,52 @@
+---
+title: "Folders"
+icon: folder-tree
+---
+
+The Cloud Backend keeps files in two places, so that you know what you can delete. With `npm start`, they are two
+folders in the `openflask` folder. With [Docker Compose](/backend/docker-local), they are the volumes `factory_flask-data` and
+`factory_flask-output`, and OpenFlask writes no files to your computer outside Docker.
+
+```text
+.flask-data/                   back up this folder
+└── mirrors/<project>.git      copies of your repositories, with the job branches
+
+.flask-output/
+├── history/                   job results and logs
+│   ├── artifacts/<job-id>/    task, output, result, diff, report and transcript
+│   ├── logs/
+│   └── prebuilds/
+├── cache/                     downloaded again when necessary
+│   ├── skills/
+│   └── tools/
+└── temp/                      files that are only used while OpenFlask runs
+    ├── live/
+    └── policies/
+```
+
+## What You Can Delete
+
+Stop OpenFlask before you delete a folder.
+
+| Folder | If You Delete It |
+|---|---|
+| `.flask-data/` | You lose work that was not pushed |
+| `.flask-output/history/` | You lose job results and logs, but no code |
+| `.flask-output/cache/` | OpenFlask downloads the files again |
+| `.flask-output/temp/` | Nothing is lost |
+
+Both folders can contain source code. OpenFlask does not remove old history, so the folder grows.
+
+## Move From npm to Docker
+
+Stop OpenFlask. Then copy the two folders into the volumes. Run these commands in the `openflask` folder:
+
+```bash
+docker compose run --rm --no-deps -v "$PWD/.flask-data:/from:ro" server cp -r /from/. /data/flask-data/
+docker compose run --rm --no-deps -v "$PWD/.flask-output:/from:ro" server cp -r /from/. /data/flask-output/
+```
+
+## Change the Location
+
+With `npm start`, set `SERVER_DATA_DIR` or `SERVER_OUTPUT_DIR` to an absolute path. With shared storage (`SERVER_STORAGE`), job results,
+chat history and saved work are in the storage instead. See [Environment Variables](/config/environment).

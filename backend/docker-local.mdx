@@ -1,0 +1,86 @@
+---
+title: "Run Locally with Docker"
+icon: "docker"
+---
+
+Run all of OpenFlask in containers on your computer. You do not need Node.js. You configure it in your browser.
+MySQL and Temporal are included. For a team, see [Docker Enterprise](/backend/docker).
+
+## Start
+
+You need Docker 26 or later with Docker Compose, and git.
+
+<Steps>
+  <Step title="Get the Code">
+    ```bash
+    git clone https://github.com/embleo/openflask.git
+    cd openflask
+    ```
+  </Step>
+  <Step title="Start OpenFlask">
+    ```bash
+    docker compose up -d
+    ```
+
+    The first start takes a few minutes, mostly to build the images.
+  </Step>
+  <Step title="Set It Up">
+    Open [http://127.0.0.1:4140](http://127.0.0.1:4140). The setup page asks for your model key. It also asks for GitHub,
+    your issue tracker and sign-in, which you can leave off. Select **Save settings**, then **Open the dashboard**.
+  </Step>
+  <Step title="Run a First Task">
+    Start a task on the practice repository `scratch`.
+  </Step>
+</Steps>
+
+The setup page has no password. Complete it before other people use your computer.
+
+## Callback Addresses
+
+If you use sign-in or account linking, register the callback address with the provider. Use the address that you type to
+open the dashboard. `127.0.0.1` and `localhost` are different addresses.
+
+| For | Callback address |
+| --- | --- |
+| Sign in with GitHub (OAuth app) | `http://127.0.0.1:4140/auth/github/callback` |
+| Sign in with Google | `http://127.0.0.1:4140/auth/google/callback` |
+| Link a GitHub account (second OAuth app, optional) | `http://127.0.0.1:4140/profile/github/callback` |
+| Link a Linear account (optional) | `http://127.0.0.1:4140/profile/linear/callback` |
+
+A GitHub App needs no callback address and no webhook, because OpenFlask polls GitHub.
+
+## Change the Settings
+
+Add the setting to a `.env` file, then run `docker compose up -d`. A line in `.env` replaces the saved value.
+
+To do the setup again, remove the saved settings:
+
+```bash
+docker compose exec setup rm -rf /settings/settings.env /settings/config
+docker compose restart
+```
+
+## What Is Set Up for You
+
+| What | How |
+| --- | --- |
+| Database and Temporal | They start with OpenFlask. MySQL accepts connections only from your computer |
+| `SERVER_SECRET` | Made on the first start |
+| Docker socket | The worker finds its group |
+| Code host, tracker and sign-in | Off until you turn them on |
+| Practice repository | `scratch` |
+| Files | Kept in Docker [volumes](/backend/folders) |
+
+The ports accept connections only from your computer.
+
+## Everyday Commands
+
+| Task | Command |
+| --- | --- |
+| Start, or apply a change to `.env` | `docker compose up -d` |
+| Stop. Your data stays | `docker compose down` |
+| Update | `git pull`, then `docker compose up -d --build` |
+| Follow the logs | `docker logs -f factory-server`, or `factory-worker` |
+| Check every part | `docker exec factory-worker sh scripts/as-worker.sh node dist/cli/flask.js doctor` |
+
+The containers do not include the web chat. If you need it, [run OpenFlask with npm](/backend/local).

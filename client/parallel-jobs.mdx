@@ -1,0 +1,29 @@
+---
+title: "Run Two Jobs at Once"
+icon: code-branch
+---
+
+One folder holds one [local job](/client/local-jobs). For a second job, work in a Git worktree, which has its own files
+and branch.
+
+## The Problem
+
+Two jobs in one folder change the same files and the same branch. Jobs on the Cloud Backend do not have this problem,
+because each job has its own container.
+
+## Start a Session in a New Worktree
+
+Run this command in your clone:
+
+```bash
+flask worktree fix-login --agent claude
+```
+
+The command uses the worktree feature of your coding agent, so the agent decides where the folder is. See
+[`flask worktree`](/cli/worktree).
+
+Then install the dependencies of the project in the worktree. A worktree has only the files that Git tracks.
+
+## What a Worktree Does Not Separate
+
+A worktree is not a sandbox. Processes, network ports and your credentials are shared with your other work.

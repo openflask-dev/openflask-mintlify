@@ -1,0 +1,187 @@
+---
+title: "Kubernetes"
+icon: "dharmachakra"
+---
+
+<Card title="OpenFlask on GitHub" icon="github" horizontal href="https://github.com/embleo/openflask">
+  The Dashboard and the Cloud Backend come from one repository: source, releases and issues.
+</Card>
+
+Use the Helm chart to run the Cloud Backend and the Dashboard in a Kubernetes cluster that you already have. Each environment has a
+values file, and one command installs and upgrades OpenFlask. The chart includes MySQL and Temporal.
+
+To create a new cluster on AWS with everything it needs, use the script on the [AWS](/backend/aws) page instead.
+
+<Note>
+  The web chat is not included. If you need it, [run OpenFlask with npm](/backend/local).
+</Note>
+
+## Before You Start
+
+| You Need | Notes |
+| --- | --- |
+| **A Kubernetes cluster** | Version 1.29 or later, with x86-64 nodes. Its network must enforce network policies, and it must allow privileged containers for the workers |
+| **An S3 bucket** | Or a storage service that is compatible with S3 |
+| **An image registry** | From which the cluster can pull without a password, such as a registry in your private network, or Amazon ECR |
+| **An ingress or a load balancer** | With a host name and a TLS certificate |
+| **Your integrations** | An AI model provider, a code host, an issue tracker (optional) and sign-in |
+
+Install `docker`, `kubectl`, `helm` 3 or later and `git` on your computer.
+
+## Install
+
+<Steps>
+  <Step title="Build the Images">
+    Replace `registry.example.com` with your registry:
+
+    ```bash
+    git clone https://github.com/embleo/openflask.git
+    cd openflask
+
+    docker build --platform linux/amd64 -t openflask:local .
+    docker build --platform linux/amd64 -f deploy/Dockerfile --build-arg BASE=openflask:local -t registry.example.com/openflask:1 .
+    docker build --platform linux/amd64 -f src/sandbox/Dockerfile -t registry.example.com/openflask-sandbox:1 .
+
+    docker push registry.example.com/openflask:1
+    docker push registry.example.com/openflask-sandbox:1
+    ```
+
+    The first image contains OpenFlask and your [configuration folder](/config/overview). Agents work in the second image. If you use your own configuration folder, add `--build-arg NAMESPACE=<name>` to the build of the second image.
+  </Step>
+  <Step title="Edit the Values File">
+    Each environment has one values file, such as `deploy/environments/staging.values.yaml`. Set your images and settings in it.
+    Secrets are listed only by name, so you can commit the file to your own copy of the repository. Never commit real settings
+    to a public repository.
+
+    ```yaml deploy/environments/staging.values.yaml
+    settings:
+      SERVER_STORAGE: s3://your-bucket
+      IDENTITY_PROVIDER: github
+
+    secretName: openflask-keys
+    secretKeys:
+      - ANTHROPIC_API_KEY
+      - GITHUB_LOGIN_CLIENT_SECRET
+    ```
+
+    The names are the [environment variables](/config/environment).
+  </Step>
+  <Step title="Create the Secret">
+    Put the values of the listed secrets in a file that you do not commit, such as `keys.env`. Then create the Secret once:
+
+    ```bash
+    kubectl create namespace openflask
+    kubectl -n openflask create secret generic openflask-keys --from-env-file=keys.env
+    ```
+
+    The chart makes `SERVER_SECRET` and the database passwords, and keeps them.
+  </Step>
+  <Step title="Install">
+    ```bash
+    helm upgrade --install openflask deploy/helm/openflask -n openflask \
+      -f deploy/environments/staging.values.yaml --wait --timeout 15m
+    ```
+  </Step>
+  <Step title="Test an Agent Container">
+    ```bash
+    kubectl -n openflask exec -i openflask-worker-0 -c worker -- \
+      timeout 300 node --input-type=module - < scripts/docker-smoke.mjs
+    ```
+
+    The test starts an agent container. It also checks that the container cannot directly reach the internet, the database or Temporal.
+  </Step>
+  <Step title="Open the Dashboard to Your Team">
+    Send HTTPS traffic from your ingress or load balancer to the service `openflask-dashboard`, port `4140`. The service also has port `30080` on each node. The proxy must:
+
+    - end TLS and send the header `X-Forwarded-Proto: https`;
+    - pass the `Host` header through unchanged;
+    - wait at least 300 seconds for an answer.
+
+    In your sign-in app, register `https://<your-host>/auth/github/callback` or `https://<your-host>/auth/google/callback`.
+
+    <Warning>
+      The service accepts plain HTTP on port `30080` of each node. Use a firewall to let only your load balancer reach this port.
+    </Warning>
+  </Step>
+</Steps>
+
+The Dashboard, the REST API, the MCP server and the [CLI Client](/client/install) all use this one address.
+
+## Use Your Own Database
+
+The included MySQL is one copy, without backups or a standby. For production, use a managed MySQL 8.4 that accepts TLS. Add
+this to your values file:
+
+```yaml
+database:
+  host: mysql.example.com        # the name in the certificate of the database
+  adminUsername: admin           # a user that can create databases and users
+  adminPassword: "..."
+```
+
+Add the CA certificate of the database to the install command: `--set-file database.ca=ca.pem`. The chart removes its copy of the administrator password after it makes the tables.
+
+## Use Your Own Secret
+
+If your company manages secrets elsewhere, create one Secret with all keys and passwords, and name it in the values file:
+
+```yaml
+settingsSecret: openflask-settings
+```
+
+The Secret also needs `SERVER_SECRET`, `DB_PASSWORD` and `TEMPORAL_DB_PASSWORD`, each with 24 or more letters and digits.
+
+## Separate Nodes for Workers
+
+The Docker in a worker runs in privileged mode, so give workers their own nodes. Label and taint the nodes, then select them:
+
+```bash
+kubectl label node <node> openflask.dev/node=worker
+kubectl taint node <node> openflask.dev/node=worker:NoSchedule
+```
+
+```yaml
+worker:
+  nodeSelector:
+    openflask.dev/node: worker
+  tolerations:
+    - { key: openflask.dev/node, value: worker, effect: NoSchedule }
+```
+
+By default, a worker requests 3 processors and 12 GB of memory, and uses up to 80 GB of disk space. To do more work at the same
+time, increase `worker.replicas`. See [Scaling Workers](/config/scaling). All values are in `deploy/helm/openflask/values.yaml`.
+
+## Upgrade
+
+Let running tasks finish first, because a task that started on the old version cannot continue on the new one.
+
+1. Run `git pull`.
+2. Build and push the images with a new tag, and set the tag in your values file.
+3. Run the install command again.
+
+After a change to your settings, run the install command again. After a change to the Secret, restart the server and the
+workers: `kubectl -n openflask rollout restart deployment/openflask-server statefulset/openflask-worker`.
+
+## Back Up
+
+With the included database, back up its disk, and the Secrets `openflask-secrets` and `openflask-mysql-root`. With your own
+database, back up that database. In both cases, back up the bucket.
+
+## Security
+
+- **Network policies:** the chart blocks all incoming connections in its namespace and allows only the necessary ones. If your cluster does not enforce network policies, these rules have no effect.
+- **Permissions:** the server, the Dashboard and the worker run without root and with a read-only file system.
+- **Traffic between pods:** except to the database, it is not encrypted. Use a private network or a service mesh.
+
+<Warning>
+  An agent that escapes from its container in a worker could control that node. Run nothing else on the nodes of the workers.
+</Warning>
+
+## Uninstall
+
+```bash
+helm uninstall openflask -n openflask
+```
+
+The Secrets and the disk of the included database stay, so that a new installation finds your data. To remove them too, run
+`kubectl delete namespace openflask`. Your own database and your bucket stay.

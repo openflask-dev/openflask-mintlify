@@ -46,7 +46,7 @@ npm install
     npm run setup
     ```
 
-    The setup asks for each setting in turn. To accept a default value, press Enter. Secrets and keys that you type stay
+    The setup asks for each setting in turn, and says where to get each key and credential. To accept a default value, press Enter. Secrets and keys that you type stay
     hidden, and a generated secret goes into the file without appearing on the screen.
 
     | Question | Default |
@@ -60,6 +60,7 @@ npm install
     | Which model agents and the web chat use | The first listed model of a provider that you gave a key for |
     | The reasoning level of agents set to `default` | The own default of the model |
     | How people sign in | None. Or Google or GitHub |
+    | The address of your Dashboard, asked only with sign-in. It shows the callback address and is not saved | `http://127.0.0.1:4140` |
     | Where your code is | None. Or GitHub |
     | Where your issues are | None. Or GitHub Issues or Linear. GitHub Issues also makes GitHub your repository provider |
     | Which repositories to work on. The setup asks this only for GitHub with a named setup | None. `owner/name`, or an owner for all of its repositories |
@@ -103,7 +104,7 @@ include it. The Dashboard reads it from the settings file and sends it automatic
 
 | Option | Purpose |
 |---|---|
-| `--namespace acme` | Write `.env.acme` and create the configuration folder `.flask/acme/`. The database and the Temporal namespace are named `flask-acme`. Use it for [a test instance](/backend/docker#run-a-test-instance) or a separate setup |
+| `--namespace acme` | Write `.env.acme` and create the configuration folder `.flask/acme/`. The database and the Temporal namespace are named `flask-acme`. Use it for [a test instance](/backend/local#run-a-test-instance) or a separate setup |
 | `--env .env.test` | Set the name of the file yourself |
 | `--yes` | Accept all defaults and ask nothing. Model keys come from your shell environment |
 

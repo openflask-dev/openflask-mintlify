@@ -88,8 +88,8 @@ On the backend, agents run in [OpenCode](https://opencode.ai), with the model na
 |---|---|
 | Accounts, tokens, tasks and schedules | MySQL |
 | Workflows and their history | MySQL, in the database of Temporal |
-| Task files and work not yet pushed | `.flask-output/` in the `openflask` folder, or shared storage set by `SERVER_STORAGE` |
-| Copies of your repositories | `.flask-output/mirrors/` |
+| Copies of your repositories, and work not yet pushed | `.flask-data/mirrors/`, and shared storage if `SERVER_STORAGE` is set |
+| Job results and logs | `.flask-output/history/`, or for job results the shared storage |
 | Your configuration | `.flask/<namespace>/` |
 | Settings and secrets | `.env`, or `.env.<namespace>` for a named setup |
 
@@ -110,6 +110,7 @@ Back up all of these. See [Backup](/backend/docker#backup).
 | Pattern | What Changes |
 |---|---|
 | **One server** | `npm run start:backend` runs the server, the worker and the web chat on one computer. This is the [Docker](/backend/docker) deployment |
+| **Kubernetes** | The server, the Dashboard, Temporal and the workers run as pods, with S3 storage. The Helm chart includes MySQL, and AWS uses its managed database. See [Kubernetes](/backend/kubernetes) and [AWS](/backend/aws) |
 | **Separate Dashboard** | `npm run dashboard` runs the Dashboard on its own, in another pod or on another machine, against the backend's address. See [Install Dashboard](/dashboard/install) |
 | **Everything together** | `npm start` runs the backend and the Dashboard in one terminal. For your own machine only |
 | **More workers** | Add workers on other machines; they take work from the same queues. See [Scaling Workers](/config/scaling) |

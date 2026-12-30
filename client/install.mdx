@@ -82,6 +82,9 @@ Install [Node.js](https://nodejs.org) 22 or later and git, on Linux or macOS.
 {/* Screenshot: Claude Code calling the flask delegate tool and replying with the job id, the pipeline and the
 repository. */}
 
+To run every change of a project as a pipeline, run [`flask init`](/cli/init) in your clone. See
+[Pipelines for Every Change](/client/automatic-pipelines).
+
 ## Update the CLI Client
 
 In the `openflask-client` folder:
@@ -93,7 +96,7 @@ git pull && npm install
 ## Uninstall the CLI Client
 
 ```bash
-flask logout && npm unlink -g openflask-client
+flask uninstall && flask logout && npm unlink -g openflask-client
 ```
 
 To remove it from your agents as well, delete the `flask` MCP server from each agent and the `flask` skill link from

@@ -108,7 +108,10 @@
             "group": "Deployment",
             "pages": [
               "backend/local",
-              "backend/docker"
+              "backend/docker-local",
+              "backend/docker",
+              "backend/kubernetes",
+              "backend/aws"
             ]
           },
           {
@@ -138,7 +141,8 @@
                   "config/schedules"
                 ]
               },
-              "config/repositories"
+              "config/repositories",
+              "backend/folders"
             ]
           },
           {
@@ -417,6 +421,8 @@
               "client/delegate",
               "client/pull",
               "client/local-jobs",
+              "client/automatic-pipelines",
+              "client/parallel-jobs",
               "client/coding-with-openflask"
             ]
           },
@@ -435,6 +441,9 @@
                       "cli/logout",
                       "cli/whoami",
                       "cli/setup",
+                      "cli/init",
+                      "cli/off",
+                      "cli/uninstall",
                       "cli/doctor",
                       "cli/projects",
                       "cli/standards",
@@ -484,7 +493,10 @@
                     "pages": [
                       "cli/run",
                       "cli/next",
-                      "cli/done"
+                      "cli/done",
+                      "cli/ask",
+                      "cli/worktree",
+                      "cli/cap"
                     ]
                   }
                 ]

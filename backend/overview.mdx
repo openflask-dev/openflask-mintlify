@@ -13,10 +13,13 @@ configuration stay on your own server.
 | Deployment | Best For | Runs On |
 |---|---|---|
 | [Run it locally with npm](/backend/local) | Trying it, developing, or using it alone | Your laptop, with no sign-in |
-| [Docker](/backend/docker) | A team, or a computer without Node.js | One Linux server, with sign-in and your GitHub organization for a team. The backend and, if you want it, the Dashboard run as containers |
+| [Run Locally with Docker](/backend/docker-local) | Trying OpenFlask without Node.js | All parts in containers on your computer |
+| [Docker Enterprise](/backend/docker) | A team | One Linux server with sign-in and your integrations. MySQL and Temporal are included, or you use your own |
+| [Kubernetes](/backend/kubernetes) | A team that already has a cluster | Your cluster, with a Helm chart that includes MySQL. You provide S3 storage and HTTPS |
+| [AWS](/backend/aws) | A team that wants separate environments, such as staging and production | Your AWS account. One script creates the cluster, the database and HTTPS access. Not yet tested in a real AWS account |
 
-First, try OpenFlask on your computer. Then deploy it for your team with Docker. Kubernetes, AWS and Google Cloud are
-planned.
+First, try OpenFlask on your computer. Then deploy it for your team with Docker, on Kubernetes or on AWS. Google Cloud
+is planned.
 
 ## Requirements and Limitations
 
@@ -25,7 +28,8 @@ planned.
 - **Where your code goes**: to your model provider, to GitHub, and to the package registries and hosts that you allow.
   Agent containers cannot reach any other host, and the database and task files stay on your server. See
   [Sandboxes](/features/sandboxes).
-- **Availability**: one deployment is one server, so there is no failover. A restart loses little work, because each
+- **Availability**: a deployment has only one backend server, so it stops for a short time in an upgrade. With Docker,
+  everything is on one computer and there is no failover. A restart loses little work, because each
   task is a durable workflow that continues from its last completed step. New requests wait until the backend is
   running again.
 - **Access**: OpenFlask uses your GitHub roles, so you do not keep a separate user list. See
@@ -36,7 +40,7 @@ planned.
 - **Upgrades**: let running tasks finish first. A task that started on the old version cannot continue on the new one.
   See [Upgrade](/backend/docker#upgrade).
 - **Backups**: back up the database, the task files, your configuration and the settings file (`.env` or `.env.<namespace>`), which are all on the server. See
-  [Backup](/backend/docker#backup).
+  [Backup](/backend/docker#backup), or [Logs and Backup](/backend/aws#logs-and-backup) for AWS.
 
 ## Architecture
 
@@ -74,5 +78,11 @@ See [Cloud Backend Architecture](/backend/architecture) for every component and 
   </Card>
   <Card title="Deploy With Docker" icon="docker" href="/backend/docker">
     Run the Cloud Backend and the Dashboard as containers.
+  </Card>
+  <Card title="Deploy on Kubernetes" icon="dharmachakra" href="/backend/kubernetes">
+    Install the Helm chart in your own cluster.
+  </Card>
+  <Card title="Deploy on AWS" icon="aws" href="/backend/aws">
+    Create a complete environment with one script.
   </Card>
 </CardGroup>

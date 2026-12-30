@@ -60,6 +60,15 @@ Create it in your organization, or in your personal account if the repositories 
   </Step>
 </Steps>
 
+## Key of the App in Docker
+
+With [Docker Compose](/backend/docker), the guided installation asks you to paste the private key. In a `.env` file, give
+the key as text, because the containers cannot read other files of the server. This command adds it as one line:
+
+```bash
+printf "GITHUB_APP_PRIVATE_KEY='%s'\n" "$(awk '{printf "%s\\n", $0}' /path/to/openflask.pem)" >> .env
+```
+
 ## Add Repositories
 
 Declare single repositories or a full organization in your configuration. See [Repositories](/config/repositories).

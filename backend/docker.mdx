@@ -1,5 +1,6 @@
 ---
-title: "Docker"
+title: "Docker Enterprise"
+sidebarTitle: "Docker Enterprise"
 icon: "docker"
 ---
 
@@ -7,134 +8,82 @@ icon: "docker"
   The Dashboard and the Cloud Backend come from one repository: source, releases and issues.
 </Card>
 
-Use Docker Compose to run the Cloud Backend, and the Dashboard if you want it, as containers. You do not need Node.js or npm. The same commands work on your own computer and on a server for your team. For a team, you also connect sign-in and your GitHub organization, and most of your time goes into creating the GitHub App and the sign-in client.
+Run the Cloud Backend and the Dashboard as containers on a server for your team. MySQL and Temporal are included. If your
+company has its own, you can [use them instead](#use-your-own-mysql-and-temporal).
+
+To try OpenFlask on your own computer, use [Run Locally with Docker](/backend/docker-local).
 
 If a step fails, see [Troubleshooting](/backend/troubleshooting).
 
-<Note>
-  The containers do not include the web chat. If you need it, [run OpenFlask with npm](#run-with-npm-instead).
-</Note>
-
 ## Before You Start
 
-To run OpenFlask in Docker, you need:
+You need a Linux server with Docker 26 or later, Docker Compose and git 2.40 or later. With the default pipelines, each job
+uses up to two agent containers, so choose a server size for the number of jobs that run at the same time. See
+[Scaling Workers](/config/scaling).
 
-| You Need | Notes |
-| --- | --- |
-| **A computer or a server** | With Docker, Docker Compose and git 2.40 or later. The containers are tested on Linux. With the default pipelines, each job uses up to two agent containers, so choose a server size for the number of jobs that run at the same time. See [Scaling Workers](/config/scaling) |
-| **A model provider key** | The key for the model your agents use. See [Models](/config/models) |
+OpenFlask connects to four integrations. Have access to the ones that you use:
 
-For a team, you also need:
-
-| You Need | Notes |
-| --- | --- |
-| **A host name and a TLS certificate** | Such as `openflask.your-company.com`. OpenFlask polls GitHub, so it needs no inbound webhooks |
-| **Admin rights on your GitHub organization** | To create and install a GitHub App. If you are not an owner, ask an owner to create it and to send you its App ID and private key. OpenFlask works on the repositories where the App is installed |
-| **Google Workspace or GitHub accounts** | For sign-in. For Google, a Google Cloud project and an admin who can create the OAuth client |
-
-Check that Docker runs and that Compose is available:
-
-```bash
-docker info
-docker compose version
-git --version
-```
-
-### Required Applications
-
-A team deployment uses these applications. To try OpenFlask alone, you need none of them.
-
-| Where | What | When |
+| Integration | For Example | Guide |
 | --- | --- | --- |
-| GitHub | A **GitHub App**: OpenFlask works on your repositories as it. Keep its private key (a `.pem` file) on the server, outside of git repositories | Always |
-| Google Cloud | An **OAuth client** for sign-in | If people sign in with Google |
-| GitHub | An **OAuth app** for sign-in | If people sign in with GitHub |
-| GitHub | A second **OAuth app**, so people who sign in with Google can link their GitHub account | Optional. Without it, OpenFlask finds each person's GitHub account by their company email |
-| Linear | An **OAuth application** | If you use Linear for issues |
+| **AI model provider** | Anthropic, OpenAI or DeepSeek | [Models](/config/models) |
+| **Code host** | GitHub | [GitHub](/integrations/github), then [Repositories](/config/repositories) |
+| **Issue tracker**, optional | GitHub Issues or Linear | [GitHub Issues](/integrations/github-issues), [Linear](/integrations/linear) |
+| **Sign-in** | Google or GitHub | [Authentication](/backend/authentication) |
+
+For your team, you also need a host name and a TLS certificate, such as `openflask.your-company.com`.
 
 ## Install
 
-<Steps>
-  <Step title="Get the code">
+Get the code, and run all other commands on this page in this folder:
+
+```bash
+git clone https://github.com/embleo/openflask.git
+cd openflask
+```
+
+Then choose how to install.
+
+<Tabs>
+  <Tab title="Guided">
     ```bash
-    git clone https://github.com/embleo/openflask.git
-    cd openflask
+    sh scripts/install.sh
     ```
 
-    Run all other commands on this page in this folder.
-  </Step>
-  <Step title="Create the settings file">
-    ```bash
-    cp .env.example .env
-    ```
+    The installation guides you through each integration in your terminal. It says where to get each value, and it hides
+    the keys that you type or paste. Then it starts OpenFlask and checks each part.
 
-    Open `.env` in an editor and set at least these values:
-
-    ```bash .env
-    SERVER_SECRET=...            # a long random value: openssl rand -hex 24
-    ANTHROPIC_API_KEY=...        # or the key of another model provider
-    TRACKER_PROVIDER=none        # until you connect an issue tracker
-    ```
-
-    If Node.js is installed, you can also create the file with the [setup command](/config/basic-setup).
-  </Step>
-  <Step title="Give the containers access">
-    The containers run as a normal user, not as root. On Linux, add your user, your group and the group of the Docker socket to the settings file:
+    It also writes a `.env` file with a database password of its own, and the setting that starts OpenFlask again after a
+    restart of the server.
+  </Tab>
+  <Tab title="With Your Own Settings">
+    Use this when you have the settings ready, for example from your secrets manager or deployment tool. Put your `.env`
+    file in the `openflask` folder, then start OpenFlask and check it:
 
     ```bash
-    echo "SERVER_UID=$(id -u)" >> .env
-    echo "SERVER_GID=$(id -g)" >> .env
-    echo "DOCKER_GID=$(stat -c %g /var/run/docker.sock)" >> .env
+    docker compose up -d --build
+    docker exec factory-worker sh scripts/as-worker.sh node dist/cli/flask.js doctor
     ```
 
-    Then create the data folder, so that it belongs to you:
+    All settings are in [Environment Variables](/config/environment), with those for the containers in
+    [Docker Compose](/config/environment#docker-compose). The containers cannot read other files of the server, so give a
+    private key as text, not as a path.
+  </Tab>
+</Tabs>
 
-    ```bash
-    mkdir -p .flask-output
-    ```
-  </Step>
-  <Step title="Prepare a server">
-    Skip this step on your own computer. On a server, add these lines to `.env` before the first start:
+The first time takes a few minutes, mostly to build the images. The Dashboard is then at
+[http://127.0.0.1:4140](http://127.0.0.1:4140). Keep your `.env` file with your backups.
 
-    ```bash .env
-    DOCKER_RESTART=unless-stopped   # start the database and Temporal again after a reboot
-    MYSQL_ROOT_PASSWORD=...         # a password of your own
-    DB_PASSWORD=...                 # the same password
-    ```
-
-    MySQL keeps the password of its first start.
-  </Step>
-  <Step title="Start OpenFlask">
-    Start the backend and the Dashboard:
-
-    ```bash
-    docker compose --profile backend --profile dashboard up -d
-    ```
-
-    To start only the backend, leave out `--profile dashboard`. The first start takes a few minutes, mostly to build the images.
-  </Step>
-  <Step title="Check it">
-    ```bash
-    docker compose --profile backend --profile dashboard ps
-    curl http://127.0.0.1:4141/v1/health
-    docker exec factory-worker node dist/cli/flask.js doctor
-    ```
-
-    The Dashboard is at [http://127.0.0.1:4140](http://127.0.0.1:4140). The `doctor` command checks every part live. See [`npm run flask -- doctor`](/cli/server/doctor).
-  </Step>
-</Steps>
-
-Until you turn on sign-in, the backend and the Dashboard accept connections only from the computer that they run on. To work on your first repository, see [Use Your Own Repository](/dashboard/first-time-setup#use-your-own-repository). The containers do not create the practice repository `scratch`.
+Until you turn on sign-in, the backend and the Dashboard accept connections only from the computer that they run on. To work on your first repository, see [Use Your Own Repository](/dashboard/first-time-setup#use-your-own-repository).
 
 ## Everyday Commands
 
 | Task | Command |
 | --- | --- |
-| Start, or apply a change to `.env` | `docker compose --profile backend --profile dashboard up -d` |
-| Stop. Your data stays | `docker compose --profile backend --profile dashboard down` |
-| Apply a change to `.flask/` | `docker compose --profile backend restart server worker` |
+| Start, or apply a change to `.env` | `docker compose up -d` |
+| Stop. Your data stays | `docker compose down` |
+| Apply a change to `.flask/` | `docker compose restart server worker` |
 | Follow the logs | `docker logs -f factory-server`, or `factory-worker`, or `factory-dashboard` |
-| Run a [`flask` command](/cli/server/doctor) | `docker exec factory-worker node dist/cli/flask.js <command>` |
+| Run a [`flask` command](/cli/server/doctor) | `docker exec factory-worker sh scripts/as-worker.sh node dist/cli/flask.js <command>` |
 
 If your [configuration folder](/config/overview) has its own agents or skills, it needs its own sandbox image. Build the image before the first job, and again each time they change:
 
@@ -142,29 +91,15 @@ If your [configuration folder](/config/overview) has its own agents or skills, i
 docker compose --profile namespace build
 ```
 
-## Configure Integrations
+## Change the Settings
 
-Before you give your team access, configure authentication, repositories and issue trackers. Each guide contains the steps and the settings. Where a guide restarts OpenFlask with an npm command, use the commands above instead.
-
-| Configure | Purpose | Guide |
-| --- | --- | --- |
-| **Authentication** | Who can sign in, and who is the owner | [Authentication](/backend/authentication) |
-| **Repositories** | The repository provider, and the repositories that OpenFlask works on | [GitHub](/integrations/github), then [Repositories](/config/repositories) |
-| **Issue trackers** | Start work from issues. This is optional | [GitHub Issues](/integrations/github-issues) or [Linear](/integrations/linear) |
-
-### Key of the GitHub App
-
-The containers cannot read files from other folders of the server. Therefore, put the private key of the GitHub App in the settings file as text, and leave out `GITHUB_APP_PRIVATE_KEY_PATH`. This command adds the key as one line:
+After a change to `.env`, run `docker compose up -d`. A line in `.env` replaces the value that you gave in the guided
+installation. To do the guided installation again, remove the saved answers:
 
 ```bash
-printf "GITHUB_APP_PRIVATE_KEY='%s'\n" "$(awk '{printf "%s\\n", $0}' /path/to/openflask.pem)" >> .env
-```
-
-Then apply the settings and check the configuration:
-
-```bash
-docker compose --profile backend --profile dashboard up -d
-docker exec factory-worker node dist/cli/flask.js doctor
+docker compose run --rm setup rm -rf /settings/settings.env /settings/config
+sh scripts/install.sh
+docker compose restart server worker
 ```
 
 ## Network Access for Your Team
@@ -207,7 +142,7 @@ DASHBOARD_BACKEND_URL=https://flask-api.acme.com
 ```
 
 ```bash
-docker compose --profile dashboard up -d dashboard
+docker compose up -d --no-deps dashboard
 ```
 
 A Dashboard on another computer must use an `https://` address for the backend. See [Secure Connection to the Backend](/dashboard/install#secure-connection-to-the-backend).
@@ -224,15 +159,15 @@ Alternatively, send them to [Install CLI Client](/client/install). Developers do
 
 ## Settings File
 
-The settings of this page go into one `.env` file. For a complete file of a team deployment, see the [example](/config/environment#example-env). All variables are in [Environment Variables](/config/environment), and the ones that only the containers use are in [Docker Compose](/config/environment#docker-compose).
+The guided installation saves its answers in a Docker volume. All other settings go into one `.env` file. For a complete file of a team deployment, see the [example](/config/environment#example-env). All variables are in [Environment Variables](/config/environment), and the ones that only the containers use are in [Docker Compose](/config/environment#docker-compose).
 
-- To use another file, name it in `COMPOSE_ENV_FILES` for every command: `COMPOSE_ENV_FILES=.env.acme docker compose --profile backend up -d`. The option `--env-file` is not enough, because the containers would still read `.env`.
+- To use another file, name it in `COMPOSE_ENV_FILES` for every command: `COMPOSE_ENV_FILES=.env.acme docker compose up -d`. The option `--env-file` is not enough, because the containers would still read `.env`.
 - If a value contains a `$`, put it in single quotes. Otherwise Compose replaces it.
-- Compose sets the addresses of the database and Temporal inside the containers. To use your own database, set `DB_HOST` and `DB_PORT` for `migrate`, `server` and `worker` in a `docker-compose.override.yml` file.
+- `docker-compose.external.yml` gives the containers the addresses of your database and Temporal from this file.
 
 ## Security of the Containers
 
-The server, the worker and the Dashboard run without root, with a read-only file system and without extra Linux privileges. The Dashboard does not receive your model keys or the key of the GitHub App.
+The server, the worker and the Dashboard run as an ordinary user, with a read-only file system and without extra Linux privileges. The container of the worker starts as root for one step, to get the group of the Docker socket. The Dashboard does not receive your model keys or the key of the GitHub App.
 
 <Warning>
   The worker uses the Docker socket of the host to start agent containers. Whoever controls this socket controls the host. Treat the worker as part of the host, and do not run unrelated sensitive services on the same server.
@@ -248,9 +183,9 @@ Upgrade at a quiet time and let running tasks finish first. The reason is that a
 2. If your configuration folder has its own agents or skills, run `docker compose --profile namespace build`.
 3. Build and start the new version. This also updates the database:
    ```bash
-   docker compose --profile backend --profile dashboard up -d --build
+   docker compose up -d --build
    ```
-4. Open the Dashboard and run `docker exec factory-worker node dist/cli/flask.js doctor`.
+4. Open the Dashboard and run `docker exec factory-worker sh scripts/as-worker.sh node dist/cli/flask.js doctor`.
 
 Only the Rust image, if a repository uses it, needs a manual rebuild:
 
@@ -258,57 +193,45 @@ Only the Rust image, if a repository uses it, needs a manual rebuild:
 docker build -f src/sandbox/Dockerfile -t factory-sandbox-rust:dev --build-arg BASE=rust:slim-bookworm .
 ```
 
-Developers update the CLI Client with `git pull && npm install` in its folder.
+## Use Your Own MySQL and Temporal
 
-## Database
+This is optional. Before you run the install script, create a `.env` file with these settings. The included MySQL and
+Temporal then do not start, and the script does not change your file.
 
-MySQL accepts connections only on `127.0.0.1`, so other computers cannot reach it. Its default password is intended for local use. Set your own in `MYSQL_ROOT_PASSWORD` and `DB_PASSWORD` before the first start. A later change of these settings does not change the password in an existing database.
+```bash .env
+COMPOSE_FILE=docker-compose.yml:docker-compose.external.yml
+DOCKER_RESTART=unless-stopped
+
+DB_HOST=mysql.internal.example
+DB_PORT=3306
+DB_USER=openflask
+DB_PASSWORD=...
+DB_NAME=openflask
+DB_SSL_CA_FILE=/etc/openflask/ca.pem   # the certificates that your database must prove itself with
+
+TEMPORAL_ADDRESS=temporal.internal.example:7233
+TEMPORAL_NAMESPACE=openflask
+```
+
+| You Need | Notes |
+| --- | --- |
+| **MySQL 8** | A database, and a user with all rights on it. OpenFlask makes and updates the tables. `DB_SSL=1` in place of `DB_SSL_CA_FILE` encrypts the connection but does not check who answers |
+| **Temporal** | A namespace on a private network |
+
+<Warning>
+  OpenFlask connects to Temporal without TLS and without an API key. Temporal Cloud, and clusters that require TLS or
+  an API key, do not work.
+</Warning>
 
 ## Backup
 
 Back up these items:
 
-- the Docker volume `factory_mysql-data` (the database and the history of Temporal);
-- the `.flask-output/` folder in the `openflask` folder, or the folder in `SERVER_DATA_DIR` (task files and repository copies);
+- the database: the Docker volume `factory_mysql-data`, or your own MySQL and the data of your Temporal;
+- the Docker volume `factory_settings` (what the setup saved, keys among it);
+- the Docker volume `factory_flask-data` (repository copies);
+- the Docker volume `factory_flask-output`, if you want to keep the job results;
 - your configuration folder `.flask/<namespace>/`;
 - the settings file: `.env`, or `.env.<namespace>` for a named setup.
 
 Test a restore on another computer before you need it.
-
-## Run With npm Instead
-
-You can also run the backend and the Dashboard as programs on the server, with only the database, Temporal and the agents in Docker. Choose this if you need the web chat. You need Node.js 22 or later.
-
-```bash
-npm install
-npm run setup            # writes .env
-npm run start:backend    # in one terminal
-npm run dashboard        # in another terminal
-```
-
-[Run Locally](/backend/local) explains these commands. On a team server, these points are different from the containers:
-
-- **Web chat**: your TLS proxy must also serve port 4143 under the host name of the Dashboard. If the web chat has a different address, set it in `DASHBOARD_WEBCHAT_PROXY_URL`. If the proxy runs on another computer, also set `DASHBOARD_WEBCHAT_PROXY_HOST=0.0.0.0`.
-- **Restart**: press Ctrl+C and run the same command again.
-- **Upgrade**: stop OpenFlask, run `git pull` and start both commands again. They install the packages, build the code and update the database.
-- **Key of the GitHub App**: `GITHUB_APP_PRIVATE_KEY_PATH` works.
-
-Both ways use the same database, data folder and ports, so run only one of them at a time. To change from npm to the containers, stop the npm commands, add the settings from [Install](#install) to your `.env` file, and start the containers. Your tasks stay.
-
-<Tip>
-  Your coding agent can guide you through the installation with npm. On the server, give Claude Code, Codex, OpenCode or Cursor this sentence: _"Set up OpenFlask for our team from [https://github.com/embleo/openflask](https://github.com/embleo/openflask), following its guided install."_ The agent checks each result. You add the keys and secrets yourself.
-</Tip>
-
-## Run a Test Instance
-
-Each instance has its own settings file and configuration folder. The containers have fixed names, so one computer can run only one instance in Docker. Run a containerized test instance on another computer.
-
-With npm, a namespace gives the test instance its own settings file, configuration folder, database and Temporal namespace:
-
-```bash
-npm run setup -- --namespace test       # writes .env.test and creates .flask/test/
-npm run start:backend -- --env .env.test
-npm run dashboard -- --env .env.test
-```
-
-If the test instance runs on the same computer as another npm instance, change its ports in `.env.test`. See [Environment Variables](/config/environment).
