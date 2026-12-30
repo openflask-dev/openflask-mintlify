@@ -35,3 +35,7 @@ grep -rn "Screenshot:" --include=*.mdx .
 Replace the comment with `<Frame><img src="/images/<name>.png" alt="..." /></Frame>` and put the image in `images/`.
 
 Pushing to `main` publishes the site. The writing rules are in [`AGENTS.md`](AGENTS.md); read them before you change a page.
+
+## Licence
+
+[MIT](LICENSE). It does not cover the names and logos of OpenFlask and Embleo.
