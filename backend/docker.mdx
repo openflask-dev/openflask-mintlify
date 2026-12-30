@@ -17,7 +17,7 @@ If a step fails, see [Troubleshooting](/backend/troubleshooting).
 
 ## Before You Start
 
-You need a Linux server with Docker 26 or later, Docker Compose and git 2.40 or later. With the default pipelines, each job
+You need a Linux server with Docker 29 or later, Docker Compose and git 2.40 or later. With the default pipelines, each job
 uses up to two agent containers, so choose a server size for the number of jobs that run at the same time. See
 [Scaling Workers](/config/scaling).
 
@@ -179,6 +179,11 @@ The server, the Dashboard and the agent containers have no access to the socket,
 
 Upgrade at a quiet time and let running tasks finish first. The reason is that a task that started on the old version cannot continue on the new one. New tasks wait while OpenFlask restarts.
 
+<Warning>
+  OpenFlask now includes MySQL 8.4. An installation that was made with MySQL 8.0 is upgraded when it starts, and you cannot
+  undo this. [Make a backup](#backup) first.
+</Warning>
+
 1. Run `git pull`.
 2. If your configuration folder has its own agents or skills, run `docker compose --profile namespace build`.
 3. Build and start the new version. This also updates the database:
@@ -225,13 +230,35 @@ TEMPORAL_NAMESPACE=openflask
 
 ## Backup
 
-Back up these items:
+Make a backup regularly, and before each upgrade. OpenFlask continues to run:
 
-- the database: the Docker volume `factory_mysql-data`, or your own MySQL and the data of your Temporal;
-- the Docker volume `factory_settings` (what the setup saved, keys among it);
-- the Docker volume `factory_flask-data` (repository copies);
-- the Docker volume `factory_flask-output`, if you want to keep the job results;
-- your configuration folder `.flask/<namespace>/`;
-- the settings file: `.env`, or `.env.<namespace>` for a named setup.
+```bash
+sh scripts/backup.sh /path/to/backups
+```
+
+The command writes one file with the database, work that is not pushed, the job history, your settings, `.env` and `.flask/`.
+
+<Warning>
+  The file contains your keys. Keep a copy in a private place that is not on this server.
+</Warning>
+
+To make a backup each night, add this line with `crontab -e`:
+
+```text
+0 3 * * * cd /path/to/openflask && sh scripts/backup.sh /path/to/backups
+```
+
+The script does not delete old backups. If you use your own MySQL and Temporal, back up their databases separately.
+
+### Restore a Backup
+
+On a new server, get the code at the same version or a later one. Then run this command in the `openflask` folder:
+
+```bash
+sh scripts/restore.sh /path/to/backups/openflask-20270101-030000.tar.gz
+```
+
+If the server already has an installation, the script stops. To replace all of its data, add `--replace`. The script keeps a
+`.env` file and configuration files that exist.
 
 Test a restore on another computer before you need it.

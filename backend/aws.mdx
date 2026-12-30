@@ -7,7 +7,7 @@ icon: "aws"
   The Dashboard and the Cloud Backend come from one repository: source, releases and issues.
 </Card>
 
-Use one script to run the Cloud Backend and the Dashboard in your own AWS account. The script, `deploy/deploy.sh`, uses Terraform to create the AWS resources and to install the OpenFlask Helm chart in a Kubernetes cluster. The same command installs an environment and updates it. You can have several environments, such as staging and production.
+Use one script to run the Cloud Backend and the Dashboard in your own AWS account. The script, `deploy/deploy.sh`, uses Terraform to create the AWS resources and to install the OpenFlask Helm chart in a Kubernetes cluster. The same command installs an environment and updates it. You can have several environments, such as `staging` and `prod`.
 
 To use a cluster that you already have, see [Kubernetes](/backend/kubernetes).
 
@@ -21,20 +21,79 @@ To use a cluster that you already have, see [Kubernetes](/backend/kubernetes).
 
 ## Before You Start
 
+This page starts from an empty AWS account. You need:
+
 | You Need | Notes |
 | --- | --- |
-| **An AWS account** | With a role that can create networks, EKS clusters, databases, IAM roles and the other [resources](#aws-resources). AWS charges you for these resources all the time, also when no task runs |
-| **A domain in Route 53** | A public hosted zone in the same AWS account. The script adds the DNS records and the TLS certificate |
+| **An AWS account** | Best an account for OpenFlask only. AWS charges you for the [resources](#aws-resources) all the time, also when no task runs |
+| **A domain** | At any provider. OpenFlask uses one name in it, such as `flask.example.com` |
 | **A fixed IP address** | Of your office or VPN. Only the addresses that you list can manage the cluster |
 | **A model provider key** | See [Models](/config/models) |
 | **Google Workspace or GitHub accounts** | For sign-in, which is required on AWS. See [Authentication](/backend/authentication) |
 | **Admin rights on your GitHub organization** | To create and install the [GitHub App](/integrations/github) |
 
-Install these tools on your computer: `aws`, `terraform` 1.11 or later, `docker`, `kubectl`, `jq` and `git`.
+Install these tools on your computer: `aws` version 2, `terraform` 1.11 or later, `docker`, `kubectl`, `jq` and `git`. The images are for x86-64 processors, so the build is slower on a computer with an ARM processor.
+
+## Prepare the AWS Account
+
+Do these steps once for each AWS account. If your company already manages the account, do only the steps that are not done.
+
+<Steps>
+  <Step title="Protect the root user">
+    Sign in to the [AWS console](https://console.aws.amazon.com) as the root user. Open **Security credentials** and turn on multi-factor authentication (MFA). Use the root user only for the next two steps.
+  </Step>
+  <Step title="Create your own user">
+    Open [IAM Identity Center](https://console.aws.amazon.com/singlesignon), select the region that you will use, and choose **Enable**. Then:
+
+    1. Create a user for yourself, and accept the invitation in your email.
+    2. Create a permission set from the predefined policy `AdministratorAccess`.
+    3. Assign your user and this permission set to your AWS account.
+    4. Copy the **AWS access portal URL** from the dashboard of IAM Identity Center.
+
+    <Note>
+      If your account is on the AWS free plan, this step changes it to a paid plan, and the free credits end.
+    </Note>
+  </Step>
+  <Step title="Set a budget alert">
+    Open [Budgets](https://console.aws.amazon.com/billing/home?#/createbudget) and create a monthly cost budget with your email address. AWS then sends you an email when the costs get near the limit. The alert does not stop any resource.
+  </Step>
+  <Step title="Sign in on your computer">
+    ```bash
+    aws configure sso --profile openflask
+    ```
+
+    Enter the access portal URL as the start URL, and the region of IAM Identity Center. Your browser opens to confirm. Then select your account and the `AdministratorAccess` role.
+
+    Use this profile in each terminal in which you run the commands on this page:
+
+    ```bash
+    export AWS_PROFILE=openflask
+    aws sts get-caller-identity
+    ```
+
+    The answer shows your account number. When the session ends, run `aws sso login --profile openflask`.
+  </Step>
+  <Step title="Connect your domain">
+    Create a hosted zone for the name that OpenFlask will use:
+
+    ```bash
+    aws route53 create-hosted-zone --name flask-staging.example.com --caller-reference "$(date +%s)" \
+      --query '{zone: HostedZone.Id, servers: DelegationSet.NameServers}'
+    ```
+
+    The answer has the ID of the zone, after `/hostedzone/`, and four name servers. At the provider of your domain, add an `NS` record for `flask-staging` with these four name servers. Then check it:
+
+    ```bash
+    dig +short NS flask-staging.example.com
+    ```
+
+    Continue when the command shows the four name servers. If your domain is already in Route 53 in this account, use the ID of its zone instead.
+  </Step>
+</Steps>
 
 ## Install
 
-This example creates an environment with the name `staging`.
+This example creates an environment with the name `staging`. Start with this one, because you can remove it completely.
 
 <Steps>
   <Step title="Get the code">
@@ -48,9 +107,10 @@ This example creates an environment with the name `staging`.
   <Step title="Describe the environment">
     ```bash
     cp deploy/environments/staging.tfvars.example deploy/environments/staging.tfvars
+    curl https://checkip.amazonaws.com
     ```
 
-    Open the new file and set your values. Git ignores this file.
+    The second command shows your IP address. Open the new file and set your values. Git ignores this file.
 
     ```hcl deploy/environments/staging.tfvars
     environment    = "staging"
@@ -59,26 +119,18 @@ This example creates an environment with the name `staging`.
     domain         = "flask-staging.example.com"
     hosted_zone_id = "Z0000000000000"
 
-    admin_cidrs   = ["203.0.113.7/32"]   # who can manage the cluster
+    admin_cidrs   = ["203.0.113.7/32"]   # who can manage the cluster: your IP address and /32
     allowed_cidrs = ["203.0.113.0/24"]   # who can open the Dashboard
 
-    highly_available = false
+    protected = false
     ```
   </Step>
   <Step title="Create the AWS resources">
-    Sign in to AWS and check the account:
-
-    ```bash
-    aws sts get-caller-identity
-    ```
-
-    Then run the script:
-
     ```bash
     deploy/deploy.sh staging
     ```
 
-    Terraform shows its plan. Read it, and enter `yes` to accept it. The script then stops with the message `staging has no settings yet`. This is correct, because you add the settings in the next steps.
+    Terraform shows its plan. Read it, and enter `yes` to accept it. AWS needs 20 to 30 minutes, mostly for the cluster and the database. The script then stops with the message `staging has no settings yet`. This is correct, because you add the settings in the next steps.
   </Step>
   <Step title="Write the settings file">
     Create a file outside the repository, such as `~/openflask-staging.env`. This example uses GitHub sign-in:
@@ -138,29 +190,87 @@ flask login https://flask-staging.example.com
 
 Each environment has its own file, `deploy/environments/<name>.tfvars`. Environments do not share a network, cluster, database, bucket or key.
 
-To add production, copy `production.tfvars.example`, set your values, and do the steps above with `production` instead of `staging`. Use a separate AWS account for production. The script stops if you are signed in to a different account than the one in the file.
+To add production, copy `prod.tfvars.example`, set your values, and do the steps above with `prod` instead of `staging`. Use a separate AWS account for production. The script stops if you are signed in to a different account than the one in the file.
 
-| | Staging | Production |
+The setting `protected` is the difference between the two:
+
+|  | `protected = false` | `protected = true` |
 | --- | --- | --- |
-| `highly_available` | `false` | `true` |
-| **Database** | One, with backups for 7 days | One with a standby in another zone, with backups for 35 days |
-| **NAT gateways** | One | One in each of three zones |
-| **Protection against deletion** | Off | On |
+| **Backups of the database** | 7 days | 35 days |
+| **Protection against deletion** | Off. One command removes all | On |
 
-### Environment Settings
+It does not change the sizes or the costs of the machines. Without the setting, protection is on.
+
+### Sizes
+
+The default sizes are for a team that starts: one job at a time, and other jobs wait. When you need more, change a setting and run `deploy/deploy.sh <name>` again.
+
+| You Want | Setting | Default |
+| --- | --- | --- |
+| More jobs at the same time | `worker_count`. Each worker has its own machine | `1` |
+| Agents with more memory, for large builds | `worker_instance = "t3a.xlarge"` and `sandbox_memory = "6g"` | `t3a.large` and `3g` |
+| More jobs on one worker | `worker_jobs`, with a larger `worker_instance`. Each job needs two times `sandbox_memory` | `1` |
+| More disk space for agents | `worker_disk`, in GB | `80` |
+| The Dashboard and Temporal stay available when a machine fails | `service_count = 2` | `1` |
+| A larger machine for the server | `service_instance` | `t3.medium` |
+| A larger database | `database_instance` | `db.t4g.small` |
+| A second database that takes over when the first one fails | `database_standby = true` | `false` |
+| A NAT gateway in each zone | `nat_gateway_per_zone = true` | `false` |
+
+Before you add machines, [raise the EC2 vCPU limit](#raise-the-ec2-vcpu-limit). Worker machines must be x86-64. If you decrease `worker_count`, jobs on a removed machine start again on another one.
+
+### Raise the EC2 vCPU Limit
+
+AWS limits how many virtual processors (vCPUs) your machines can have in total. The default for a new account is 5. OpenFlask starts with two machines of 2 vCPUs each, so the first installation fits.
+
+Raise the limit before your first update or before you add workers. During some updates, AWS runs the old and the new machines at the same time. The request is free, and you pay only for machines that run:
+
+```bash
+aws service-quotas request-service-quota-increase --region eu-central-1 \
+  --service-code ec2 --quota-code L-1216C47A --desired-value 16
+```
+
+To see the current limit:
+
+```bash
+aws service-quotas get-service-quota --region eu-central-1 \
+  --service-code ec2 --quota-code L-1216C47A --query Quota.Value
+```
+
+### Other Settings
 
 | Setting | Purpose and Default |
 | --- | --- |
 | `admin_cidrs` | The IP ranges that can manage the cluster. A range cannot be larger than `/16`. Required |
 | `allowed_cidrs` | The IP ranges that can open the Dashboard. `["0.0.0.0/0"]`, which is everyone. People must still sign in |
-| `highly_available` | See the table above. Required |
-| `worker_count` | The number of workers. Each one has its own EC2 instance. `1` |
-| `worker_instance` | The EC2 instance type of a worker. `m7i.xlarge` |
-| `worker_jobs` | The number of runs that one worker does at the same time. `3` |
-| `database_instance` | The instance type of the database. `db.t4g.medium` |
 | `config_namespace` | The [configuration folder](/config/overview) in `.flask/`. `default` |
 | `kubernetes_version` | The Kubernetes version of the cluster. `1.36` |
 | `vpc_cidr` | The IP range of the network. `10.40.0.0/16` |
+
+### Use Your Own Database
+
+By default, AWS manages the database. To use your own MySQL 8.4, save the name and password of an administrator in Secrets Manager. This user must be able to create databases and users:
+
+```bash
+aws secretsmanager create-secret --region eu-central-1 --name openflask-database \
+  --secret-string file://admin.json
+```
+
+```json admin.json
+{ "username": "admin", "password": "..." }
+```
+
+Then delete `admin.json`, and add the database to your `.tfvars` file before the first installation:
+
+```hcl
+own_database = {
+  host         = "mysql.example.com"
+  admin_secret = "openflask-database"
+  ca_file      = "/home/you/mysql-ca.pem"   # the certificates that your database must prove itself with
+}
+```
+
+The database must accept TLS and must be reachable from the network of the environment. Make the backups yourself.
 
 ## Everyday Commands
 
@@ -180,14 +290,20 @@ The script does not change your own `kubectl` configuration.
 
 Let running tasks finish first, because a task that started on the old version cannot continue on the new one.
 
+Before your first upgrade, [raise the EC2 vCPU limit](#raise-the-ec2-vcpu-limit).
+
 1. Run `git pull`.
 2. If you changed your configuration folder, commit the change. The script deploys only committed files.
 3. Run `deploy/deploy.sh staging` and test the environment.
-4. Run `deploy/deploy.sh production`.
+4. Run `deploy/deploy.sh prod`.
 
 The Dashboard cannot reach the server for a short time during an upgrade, because only one server can run.
 
 To go back, check out the earlier commit and run the script again.
+
+### Kubernetes Versions
+
+AWS supports each Kubernetes version for 14 months. After that, the price of the cluster is much higher. New versions of OpenFlask increase the default version, so update OpenFlask at least two times a year. If you set `kubernetes_version` yourself, increase it by one version at a time.
 
 ## AWS Resources
 
@@ -199,7 +315,7 @@ To go back, check out the earlier commit and run the script again.
 | Resource | Purpose |
 | --- | --- |
 | **VPC** | The network. Only the load balancer and the NAT gateways are in public subnets |
-| **EKS** | The Kubernetes cluster. The server, the Dashboard and Temporal use two instances. Each worker has its own instance |
+| **EKS** | The Kubernetes cluster. The server, the Dashboard and Temporal use one instance. Each worker has its own instance |
 | **RDS MySQL** | The database of OpenFlask and Temporal |
 | **S3** | Task files and work that has not been pushed |
 | **Secrets Manager and KMS** | Your settings, the generated passwords and the encryption key |
@@ -207,6 +323,26 @@ To go back, check out the earlier commit and run the script again.
 | **Load balancer, WAF, ACM and Route 53** | HTTPS access, the firewall, the certificate and the DNS records |
 
 The script also creates an S3 bucket for the state of Terraform.
+
+### Find the Resources
+
+Each name starts with `openflask-` and the name of the environment, and then says what the resource is. For `staging`, search for these names in the AWS console:
+
+| Name | Resource |
+| --- | --- |
+| `openflask-staging-network` | The VPC. The names of its subnets and of the NAT gateway start with this name |
+| `openflask-staging-cluster` | The EKS cluster |
+| `openflask-staging-services` | The machine of the server, the Dashboard and Temporal |
+| `openflask-staging-workers` | The machines of the workers |
+| `openflask-staging-database` | The RDS database |
+| `openflask-staging-storage-<account>` | The S3 bucket for task files |
+| `openflask-staging-terraform-<account>` | The S3 bucket for the state of Terraform |
+| `openflask-staging-web` | The load balancer |
+| `openflask-staging-firewall` | The WAF rules |
+| `openflask-staging/settings` and `/generated` | The secrets. AWS chooses the name of the secret with the database password |
+| `openflask-staging/openflask` and `/sandbox` | The images |
+
+The resources also have the tags `Project = openflask` and `Environment = staging`. To see most of them in one list, open **Resource Groups & Tag Editor** in the console and search for these tags.
 
 Agent containers work in the same way as on one server. Each worker has its own Docker in its pod and starts the containers there. See [Sandboxes](/features/sandboxes).
 
@@ -231,7 +367,7 @@ No setup is completely secure. Know these limits:
 
 ## Logs and Backup
 
-- **Logs:** use `kubectl logs` for the logs of OpenFlask, which are not sent to CloudWatch. CloudWatch keeps the logs of the cluster's control plane and of the network for 90 days.
+- **Logs:** use `kubectl logs` for the logs of OpenFlask, which are not sent to CloudWatch. CloudWatch keeps the logs of the cluster, the network and the database for 30 days.
 - **Database:** RDS makes automatic backups. The table in [Environments](#environments) shows how long AWS keeps them.
 - **Task files:** the bucket keeps deleted and replaced files for 30 days.
 - **Your files:** back up your `.tfvars` files, your settings file and your configuration folder.
@@ -250,9 +386,9 @@ deploy/deploy.sh staging destroy
 
 Terraform shows what it will delete and asks you to confirm.
 
-- **Production:** AWS refuses the deletion while the protection is on. First, turn off deletion protection for the database, the cluster and the load balancer in AWS. Then empty the bucket and the image repositories. Terraform makes a last snapshot of the database.
-- **The same name again:** AWS keeps deleted secrets for 7 days, or for 30 days if `highly_available` is on. Until then, you cannot create an environment with the same name in this account and region.
-- **The state bucket:** it stays. Delete it yourself if you do not need it.
+- **With `protected = true`:** AWS refuses the deletion. First, set `protected = false` and run `deploy/deploy.sh <name>`. To keep the data, make a snapshot of the database and copy the bucket before you do this.
+- **The same name again:** AWS keeps deleted secrets for 7 days. Until then, you cannot create an environment with the same name in this account and region.
+- **The state bucket and the hosted zone:** they stay. Delete them yourself if you do not need them.
 
 ## Fix Problems
 
@@ -263,6 +399,8 @@ Terraform shows what it will delete and asks you to confirm.
 | `staging has no settings yet` | Save the settings with `deploy/deploy.sh staging settings <file>` |
 | `leave these out of the settings` | Remove the listed settings from your file. The script sets them itself |
 | `the installation did not finish` | Run `deploy/deploy.sh staging kubectl -n openflask describe pods` and read the events |
+| `VcpuLimitExceeded`, or no machines start | The vCPU limit of the account is too low. See [Raise the EC2 vCPU Limit](#raise-the-ec2-vcpu-limit) |
+| The certificate is not ready after 30 minutes | The `NS` record of your domain is wrong. Run the `dig` command again |
 | `kubectl` cannot connect | Your IP address is not in `admin_cidrs`. Add it, then run `deploy/deploy.sh staging` |
 
 For other problems, see [Troubleshooting](/backend/troubleshooting).
