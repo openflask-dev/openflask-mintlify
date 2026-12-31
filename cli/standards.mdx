@@ -17,6 +17,7 @@ fetched 12/11/2026, 3:18:05 PM from http://127.0.0.1:4141 (version …)
   plan             Plan pipeline - someone should approve the approach before anything is built
 agents: builder, reviewer, planner, triage, handoff
 repositories: web-app, billing
+Claude Code: subagents updated (5)
 ```
 
-After a refresh, run [`flask setup`](/cli/setup) to update the subagents of your agent.
+A refresh also updates the subagents of each connected coding agent. Start a new session of the agent to use them.

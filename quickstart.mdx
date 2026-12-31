@@ -126,24 +126,17 @@ Make sure that you have:
        npm install
        npm link
        ```
-    3. Sign the client in to your Cloud Backend:
+    3. Connect the client to your Cloud Backend and to your coding agents:
 
        ```bash
-       flask login http://127.0.0.1:4141 --token
+       flask setup http://127.0.0.1:4141 --token
        ```
        The command asks for a token. Paste the value of `SERVER_API_TOKEN` from your `.env` file. The client saves it,
        so you do this only one time. If your `.env` file has no `SERVER_API_TOKEN`, run the command without `--token`.
-    4. Connect your coding agents and check the result:
-
-       ```bash
-       flask standards refresh
-       flask setup
-       flask doctor
-       ```
-    5. Restart your coding agent. Then ask it: *"Delegate to OpenFlask: in scratch, add a function that reverses a
+    4. Restart your coding agent. Then ask it: *"Delegate to OpenFlask: in scratch, add a function that reverses a
        string, with tests."*
 
-    If a command fails, see [Install CLI Client](/client/install).
+    If a command fails, run `flask doctor`, or see [Install CLI Client](/client/install).
   </Step>
 </Steps>
 

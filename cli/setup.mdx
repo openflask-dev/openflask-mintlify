@@ -4,32 +4,62 @@ sidebarTitle: "setup"
 ---
 
 ```bash
-flask setup [agent...]
+flask setup [url] [agent...]
+flask setup <url> --token [agent...]
 ```
 
-For each coding agent, this command adds an MCP server named `flask` (the command `flask mcp`) and links the OpenFlask
-skill. It keeps an existing server. For Claude Code and OpenCode, it also writes a subagent for each OpenFlask agent, from
-the pipelines of [`flask standards`](/cli/standards).
+Run this command one time on a computer. It does all that the first start needs.
 
-| Argument | Meaning |
+<Steps>
+  <Step title="Sign In">
+    If you give the address of the server and you are not signed in to it, the command signs you in. See
+    [`flask login`](/cli/login).
+  </Step>
+  <Step title="Download the Pipelines">
+    It downloads the pipelines, agents, skills and check rules of your company.
+  </Step>
+  <Step title="Connect Your Coding Agents">
+    For each agent, it adds an MCP server named `flask` (the command `flask mcp`) and links the OpenFlask skill. It keeps
+    an existing server. For Claude Code and OpenCode, it also writes a subagent for each OpenFlask agent.
+  </Step>
+  <Step title="Show the Repositories">
+    It shows the repositories that you can work on.
+  </Step>
+</Steps>
+
+| Argument or option | Meaning |
 |---|---|
+| `url` | The address of the server. Left out, the saved one |
 | `agent` | `claude`, `codex`, `opencode` or `cursor`. Left out, every one found on this computer |
+| `--token` | Paste a token instead of using the browser. See [Sign In Without a Browser](/client/login#sign-in-without-a-browser) |
 
 ## Example
 
 ```bash
-flask setup claude codex
+flask setup http://127.0.0.1:4141 claude codex
 ```
 
 ```text
-ok     claude: …
-ok     codex: …
+logged in to http://127.0.0.1:4141 as you@acme.com (saved in ~/.config/openflask/config.json)
+ok     pipelines: standard, plan, bugfix
+ok     Claude Code: …
+ok     Codex: …
+ok     repositories: web-app, billing
 
-Restart the agent to see the OpenFlask tools.
+Restart your coding agent to see the OpenFlask tools.
 ```
 
-Then restart each agent. The command ends with an error if an agent failed. Run it again after
-`flask standards refresh` to update the subagents.
+Then restart each agent. The command ends with an error if a step failed.
+
+## After the First Time
+
+| To do this | Run |
+|---|---|
+| Get new pipelines, agents and skills | [`flask standards refresh`](/cli/standards) |
+| Sign in again | [`flask login`](/cli/login) |
+| Connect a coding agent that you installed later | `flask setup <agent>` |
+
+If you run `flask setup` again, it does not download new pipelines.
 
 For the changes of each agent, see [Harnesses](/integrations/harnesses). This command does not make your agent use a
 pipeline for every change. For that, run [`flask init`](/cli/init) in your project.

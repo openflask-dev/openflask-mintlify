@@ -47,35 +47,24 @@ Install [Node.js](https://nodejs.org) 22 or later and git, on Linux or macOS.
       `PATH` runs. `flask doctor` tells you if the `flask` command is not the CLI Client.
     </Warning>
   </Step>
-  <Step title="Sign In">
+  <Step title="Set Up the CLI Client">
     ```bash
-    flask login http://127.0.0.1:4141
+    flask setup http://127.0.0.1:4141       # or only some agents: flask setup http://127.0.0.1:4141 claude codex
     ```
-    Your browser opens. Sign in as you do in the Dashboard. For a backend without sign-in, such as the one on your
-    computer at `http://127.0.0.1:4141`, the command only saves the address. Also give the client the token of that
-    backend. See [Sign In to the Backend](/client/login#sign-in-with-your-browser).
-  </Step>
-  <Step title="Download Team Pipelines">
-    ```bash
-    flask standards refresh
-    ```
-    This command downloads the pipelines, agent instructions, skills and check rules. The next step uses them to set
-    up your agent.
-  </Step>
-  <Step title="Connect Your Coding Agents">
-    ```bash
-    flask setup                 # every agent it finds, or name some: flask setup claude codex
-    ```
-    Adds an MCP server named `flask` to each agent, links the OpenFlask skill, and sets up the review steps of
-    [local jobs](/client/local-jobs). See [Harnesses](/integrations/harnesses).
+    Your browser opens. Sign in as you do in the Dashboard. The command then downloads the pipelines of your team,
+    connects each coding agent that it finds, and shows the repositories that you can work on. See
+    [`flask setup`](/cli/setup).
+
+    A backend without sign-in, such as the one on your computer, does not open the browser. If it has a token, add
+    `--token` to the command and paste the token. See
+    [Sign In to the Backend](/client/login#sign-in-with-your-browser).
   </Step>
   <Step title="Check">
     ```bash
     flask doctor
-    flask projects
     ```
-    The list shows the repositories that you can work on. Restart your coding agent so that it loads the new server
-    and skill.
+    The command shows what is set up and how to correct what is missing. Restart your coding agent so that it loads the
+    new server and skill.
   </Step>
 </Steps>
 
