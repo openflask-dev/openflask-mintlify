@@ -35,7 +35,7 @@
       },
       {
         "label": "Code",
-        "href": "https://github.com/embleo/openflask"
+        "href": "https://github.com/openflask-dev/openflask"
       }
     ]
   },
@@ -570,7 +570,7 @@
   },
   "footer": {
     "socials": {
-      "github": "https://github.com/embleo/openflask"
+      "github": "https://github.com/openflask-dev/openflask"
     }
   },
   "redirects": [
