@@ -4,8 +4,8 @@ icon: folder-tree
 ---
 
 The Cloud Backend keeps files in two places, so that you know what you can delete. With `npm start`, they are two
-folders in the `openflask` folder. With [Docker Compose](/backend/docker-local), they are the volumes `factory_flask-data` and
-`factory_flask-output`, and OpenFlask writes no files to your computer outside Docker.
+folders in the `openflask` folder. With [Docker Compose](/backend/docker-local), they are the volumes `factory_openflask-data` and
+`factory_openflask-output`, and OpenFlask writes no files to your computer outside Docker.
 
 ```text
 .openflask-data/               back up this folder
@@ -42,8 +42,8 @@ Both folders can contain source code. OpenFlask does not remove old history, so 
 Stop OpenFlask. Then copy the two folders into the volumes. Run these commands in the `openflask` folder:
 
 ```bash
-docker compose run --rm --no-deps -v "$PWD/.openflask-data:/from:ro" server cp -r /from/. /data/flask-data/
-docker compose run --rm --no-deps -v "$PWD/.openflask-output:/from:ro" server cp -r /from/. /data/flask-output/
+docker compose run --rm --no-deps -v "$PWD/.openflask-data:/from:ro" server cp -r /from/. /data/openflask-data/
+docker compose run --rm --no-deps -v "$PWD/.openflask-output:/from:ro" server cp -r /from/. /data/openflask-output/
 ```
 
 ## Change the Location
