@@ -81,7 +81,7 @@ Until you turn on sign-in, the backend and the Dashboard accept connections only
 | --- | --- |
 | Start, or apply a change to `.env` | `docker compose up -d` |
 | Stop. Your data stays | `docker compose down` |
-| Apply a change to `.flask/` | `docker compose restart server worker` |
+| Apply a change to `.openflask/` | `docker compose restart server worker` |
 | Follow the logs | `docker logs -f factory-server`, or `factory-worker`, or `factory-dashboard` |
 | Run a [`flask` command](/cli/server/doctor) | `docker exec factory-worker sh scripts/as-worker.sh node dist/cli/flask.js <command>` |
 
@@ -236,7 +236,7 @@ Make a backup regularly, and before each upgrade. OpenFlask continues to run:
 sh scripts/backup.sh /path/to/backups
 ```
 
-The command writes one file with the database, work that is not pushed, the job history, your settings, `.env` and `.flask/`.
+The command writes one file with the database, work that is not pushed, the job history, your settings, `.env` and `.openflask/`.
 
 <Warning>
   The file contains your keys. Keep a copy in a private place that is not on this server.

@@ -31,7 +31,7 @@ finds nothing to update to end without a pull request.
 
 ## Request Definition
 
-```yaml .flask/acme/triggers/dependency-update.yaml
+```yaml .openflask/acme/triggers/dependency-update.yaml
 on: schedule                      # a schedule can name it
 takes: task
 pipeline: standard
@@ -48,7 +48,7 @@ display:
 
 ## Schedule Definition
 
-```yaml .flask/acme/schedules/weekly-dependencies.yaml
+```yaml .openflask/acme/schedules/weekly-dependencies.yaml
 name: Weekly dependency update
 schedule: "0 2 * * 1"             # Mondays at 02:00
 timezone: Europe/Warsaw

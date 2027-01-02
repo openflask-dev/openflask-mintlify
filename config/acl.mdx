@@ -86,7 +86,7 @@ repository.
 For people who do not have a GitHub account, such as product managers and directors, write `access.yaml` in your
 [configuration folder](/config/overview#configuration-location):
 
-```yaml .flask/acme/access.yaml
+```yaml .openflask/acme/access.yaml
 grants:
   - person: maria@acme.com    # their company email, as they sign in
     repos: [web-app, billing] # repository ids, or "*" for all
@@ -183,7 +183,7 @@ The two lists do not limit the Dashboard. It acts as the signed-in person. See
   <Tab title="User Without GitHub">
     Let Maria start work on `web-app`:
 
-    ```yaml .flask/acme/access.yaml
+    ```yaml .openflask/acme/access.yaml
     grants:
       - person: maria@acme.com
         repos: [web-app]
@@ -197,7 +197,7 @@ The two lists do not limit the Dashboard. It acts as the signed-in person. See
   <Tab title="Tokens Without Merge Permission">
     Copy the default `cli` trigger into your configuration folder. Remove `merge` from its `can` list:
 
-    ```yaml .flask/acme/triggers/cli.yaml
+    ```yaml .openflask/acme/triggers/cli.yaml
     on: asked
     provider: cli
     pipeline: standard
@@ -215,5 +215,5 @@ The two lists do not limit the Dashboard. It acts as the signed-in person. See
 - `flask whoami` shows a person's role and what their sign-in may do.
 - `flask projects` lists the repositories they may work on.
 - The Dashboard shows each person only what they may see.
-- The backend writes to `.flask-output/history/logs/` each access decision that it could not make and each grant that it
+- The backend writes to `.openflask-output/history/logs/` each access decision that it could not make and each grant that it
   ignored. These lines contain `[access]`.

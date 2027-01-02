@@ -33,7 +33,7 @@ restart does not repeat any event.
 
 ## Trigger Definition
 
-```yaml .flask/acme/triggers/auto-merge.yaml
+```yaml .openflask/acme/triggers/auto-merge.yaml
 on: task.ready
 repositories: [web-app, docs-site]   # required when the pipeline merges: nobody is asked
 takes: job                           # it acts on the task that became ready

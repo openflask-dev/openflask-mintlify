@@ -15,7 +15,7 @@ budget runs after the normal review approves. A change reaches **Ready** only wh
 | `pipelines/standard.yaml` | Your copy of the standard pipeline, with a `security-review` step |
 | `factory.yaml` | The board, with the new step in the Review column |
 
-Put all four files in your [configuration folder](/config/overview#configuration-location), here `.flask/acme/`.
+Put all four files in your [configuration folder](/config/overview#configuration-location), here `.openflask/acme/`.
 
 ## How It Works
 
@@ -35,7 +35,7 @@ The worker starts a queue for that agent, with its own limit on concurrent runs.
 
 ## Agent Definition
 
-```yaml .flask/acme/agents/security.yaml
+```yaml .openflask/acme/agents/security.yaml
 prototype: security                # the name of the instruction file: prototypes/security.md
 # model: anthropic/claude-opus-5-5   # optional: any model listed in factory.yaml
 shell: false                       # it reads; it never runs commands
@@ -52,7 +52,7 @@ label: Security
 color: "#cf222e"
 ```
 
-```markdown .flask/acme/agents/prototypes/security.md
+```markdown .openflask/acme/agents/prototypes/security.md
 ---
 description: Reviews a diff for security problems only. Read-only.
 mode: primary
@@ -78,10 +78,10 @@ problem: the file and line, what an attacker could do, and the fix.
 Copy the default pipeline. Then add the step and change two transitions:
 
 ```bash
-cp .flask/default/pipelines/standard.yaml .flask/acme/pipelines/standard.yaml
+cp .openflask/default/pipelines/standard.yaml .openflask/acme/pipelines/standard.yaml
 ```
 
-```yaml .flask/acme/pipelines/standard.yaml
+```yaml .openflask/acme/pipelines/standard.yaml
 nodes:
   # build, check-code, review, handoff and the end steps stay as shipped
   security-review:
@@ -92,7 +92,7 @@ nodes:
     commit: false
     prompt: |
       Review the change on branch {branch} against {baseBranch}, for security only. The diff is in
-      .flask-job/security-review/{visit}/diff.patch and the request is in .flask-job/task.md.
+      .openflask-job/security-review/{visit}/diff.patch and the request is in .openflask-job/task.md.
     display: { name: "Security review", description: "A second agent checks the diff for security problems." }
 
 transitions:
@@ -109,9 +109,9 @@ request, name the file `secure.yaml`. Then add `secure` to the `choices` of the 
 ## Board Columns
 
 A step that is in no column gets its own column. To show the new step in the Review column, copy the `board` block
-of `.flask/default/factory.yaml` into your `factory.yaml`. Then add `security-review` to the steps of the Review column:
+of `.openflask/default/factory.yaml` into your `factory.yaml`. Then add `security-review` to the steps of the Review column:
 
-```yaml .flask/acme/factory.yaml
+```yaml .openflask/acme/factory.yaml
 board:
   columns:
     # ... the other columns of the default file, unchanged

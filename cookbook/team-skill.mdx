@@ -31,7 +31,7 @@ agent lists a skill that is not installed.
 
 ## Skill Definition
 
-```markdown .flask/acme/skills/house-style/SKILL.md
+```markdown .openflask/acme/skills/house-style/SKILL.md
 ---
 name: House style
 description: How the Acme web team writes TypeScript, names things and handles errors.
@@ -53,11 +53,11 @@ The name of the folder, `house-style`, is the id of the skill. The Dashboard sho
 Copy the default builder and reviewer, and add the skill to each:
 
 ```bash
-mkdir -p .flask/acme/agents
-cp .flask/default/agents/builder.yaml .flask/default/agents/reviewer.yaml .flask/acme/agents/
+mkdir -p .openflask/acme/agents
+cp .openflask/default/agents/builder.yaml .openflask/default/agents/reviewer.yaml .openflask/acme/agents/
 ```
 
-```yaml .flask/acme/agents/reviewer.yaml
+```yaml .openflask/acme/agents/reviewer.yaml
 prototype: reviewer
 skills:
   - code-review
@@ -74,7 +74,7 @@ default files.
 Skills that several teams share are kept in a repository. Pin that repository to a full commit, so that every agent
 uses the same version until you change it:
 
-```yaml .flask/acme/skills/acme-shared.yaml
+```yaml .openflask/acme/skills/acme-shared.yaml
 repo: acme/engineering-skills
 ref: 5863806dd4e15c63174bee4e7515a4256792ecfa    # a full commit sha, not a branch
 paths: [typescript, testing]                     # folders under its skills/ tree

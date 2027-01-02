@@ -34,7 +34,7 @@ with a `/flask` comment, OpenFlask builds the plan as a follow-up and includes y
 
 Copy the default issue trigger and add a label that selects the plan:
 
-```yaml .flask/acme/triggers/issue-tracker.yaml
+```yaml .openflask/acme/triggers/issue-tracker.yaml
 on: issue.labeled
 pipeline: standard
 choices: [plan, bugfix]
@@ -67,7 +67,7 @@ The plan is built on the same branch and pull request, through the usual checks 
 If you trust the results of the planner in a repository, you can skip the approval. This trigger builds every proposed
 plan automatically in the repositories listed under `repositories`:
 
-```yaml .flask/acme/triggers/build-plan.yaml
+```yaml .openflask/acme/triggers/build-plan.yaml
 on: task.plan-proposed
 repositories: [web-app]           # only these repositories
 takes: job                        # it continues the task that proposed the plan

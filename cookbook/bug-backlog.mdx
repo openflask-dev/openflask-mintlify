@@ -34,7 +34,7 @@ that the test fails without the fix.
 
 ## Default Pipeline
 
-```yaml .flask/default/pipelines/bugfix.yaml
+```yaml .openflask/default/pipelines/bugfix.yaml
 entry: triage
 nodes:
   triage:
@@ -60,7 +60,7 @@ transitions:
 
 The shipped issue trigger maps the `bug` label:
 
-```yaml .flask/default/triggers/issue-tracker.yaml
+```yaml .openflask/default/triggers/issue-tracker.yaml
 on: issue.labeled
 pipeline: standard
 choices: [plan, bugfix]

@@ -74,7 +74,7 @@ and the web chat, and prints `Ready.` with the address of the backend:
 Ready.
 
   Backend    http://127.0.0.1:4141
-  Logs       .flask-output/history/logs/
+  Logs       .openflask-output/history/logs/
 ```
 
 {/* Screenshot: the terminal after npm run start:backend: Checking this machine, Settings, Database and Temporal, Building,
@@ -132,7 +132,7 @@ the `openflask` folder; your tasks are still there. Restart the backend after yo
 
 ## Options
 
-- Logs are in `.flask-output/history/logs/`, one file for each part.
+- Logs are in `.openflask-output/history/logs/`, one file for each part.
 - `BROWSER=none npm start` does not open the Dashboard.
 - `npm run start:backend -- --env .env.test` uses another settings file. See
   [Run a Test Instance](#run-a-test-instance).
@@ -146,7 +146,7 @@ The addresses of every part are in [Ports](/backend/architecture#ports).
 A namespace gives a test instance its own settings file, configuration folder, database and Temporal namespace:
 
 ```bash
-npm run setup -- --namespace test       # writes .env.test and creates .flask/test/
+npm run setup -- --namespace test       # writes .env.test and creates .openflask/test/
 npm run start:backend -- --env .env.test
 npm run dashboard -- --env .env.test
 ```

@@ -19,8 +19,8 @@ OpenFlask includes five agents.
 | **Triage** | Tries to reproduce a reported bug and decides if it is a bug | No |
 | **Handoff** | Writes a summary for a person when OpenFlask cannot finish a task | No |
 
-The default agents are in `.flask/default/agents/`. Do not edit these files. Instead, create your own agents, with your
-own names, in `.flask/<name>/agents/`. Your agent can also replace a default agent. See [Agents](/config/agents).
+The default agents are in `.openflask/default/agents/`. Do not edit these files. Instead, create your own agents, with your
+own names, in `.openflask/<name>/agents/`. Your agent can also replace a default agent. See [Agents](/config/agents).
 
 ## Skills
 
@@ -28,12 +28,12 @@ A **skill** is a set of instructions for one type of work, such as test-driven d
 follows the skills that its file names. OpenFlask uses a fixed version of each skill, so that all agents use the same
 text.
 
-The default skills are in `.flask/default/skills/`. Do not edit these files. Instead, create your own skills, with your
-own names, in `.flask/<name>/skills/`. See [Skills](/config/skills).
+The default skills are in `.openflask/default/skills/`. Do not edit these files. Instead, create your own skills, with your
+own names, in `.openflask/<name>/skills/`. See [Skills](/config/skills).
 
 ## Pipelines
 
-A pipeline is the procedure for a task. The default pipelines are in `.flask/default/pipelines/`, one YAML file for
+A pipeline is the procedure for a task. The default pipelines are in `.openflask/default/pipelines/`, one YAML file for
 each. The worker executes this file, and the Dashboard shows it as a diagram.
 
 ### Parts of a Pipeline
@@ -58,7 +58,7 @@ OpenFlask includes these pipelines.
 | `merge` | [Merge a pull request](/use-cases/codebase) and resolve conflicts |
 | `stream-merge` | Merge one task of a [workstream](/use-cases/complex-work) into the stream branch |
 
-Do not edit the default files. Instead, create your own pipelines, with your own names, in `.flask/<name>/pipelines/`.
+Do not edit the default files. Instead, create your own pipelines, with your own names, in `.openflask/<name>/pipelines/`.
 Your folder can also replace or remove a default pipeline. See [Pipelines Configuration](/config/pipelines).
 
 ## Example: The Standard Pipeline

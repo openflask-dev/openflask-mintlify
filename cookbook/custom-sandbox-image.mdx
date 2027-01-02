@@ -50,7 +50,7 @@ docker build -f src/sandbox/Dockerfile -t factory-sandbox-python:dev-acme \
 
 ## Repository Configuration
 
-```yaml .flask/acme/repositories/data-pipeline.yaml
+```yaml .openflask/acme/repositories/data-pipeline.yaml
 id: data-pipeline
 type: repo
 repoUrl: git@github.com:acme/data-pipeline.git
@@ -69,7 +69,7 @@ Because jobs start from this image, `setup` runs quickly.
 
 Repositories found by scanning a GitHub organization get settings by their language:
 
-```yaml .flask/acme/factory.yaml
+```yaml .openflask/acme/factory.yaml
 repoDefaults:
   python:
     checkCommand: python -m pytest -q

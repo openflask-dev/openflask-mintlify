@@ -45,7 +45,7 @@ With GitHub sign-in, each person needs a GitHub account. See [Authentication](/b
 
 ## Grant Repository Access
 
-```yaml .flask/acme/access.yaml
+```yaml .openflask/acme/access.yaml
 grants:
   - person: maria@acme.com                # product manager
     repos: [web-app, marketing-site]
@@ -66,14 +66,14 @@ account, their GitHub role applies instead.
 The agent behind the web chat, the webchat, only starts and steers work, because it has no shell and cannot change
 files. Choose a model for it that is good at conversation:
 
-```yaml .flask/acme/factory.yaml
+```yaml .openflask/acme/factory.yaml
 webchat:
   model: anthropic/claude-opus-5-5      # listed under models, with its key
 ```
 
 The default web chat can follow up, stop work and create Linear issues, but it cannot merge:
 
-```yaml .flask/default/triggers/webchat.yaml
+```yaml .openflask/default/triggers/webchat.yaml
 on: asked
 provider: webchat
 pipeline: standard

@@ -8,7 +8,7 @@ An agent is a model that follows instructions: it has skills, a budget and a tim
 
 ## Default Agents
 
-OpenFlask includes five agents. Their files are in `.flask/default/agents/`.
+OpenFlask includes five agents. Their files are in `.openflask/default/agents/`.
 
 | Agent | What It Does | Skills | Writes Code |
 |---|---|---|---|
@@ -21,7 +21,7 @@ OpenFlask includes five agents. Their files are in `.flask/default/agents/`.
 ## Create Your Own Agents
 
 You can add agents, change them and remove them. Do not edit the default files. Put your own files in the `agents`
-folder of your configuration folder, `.flask/<namespace>/agents/`.
+folder of your configuration folder, `.openflask/<namespace>/agents/`.
 
 An agent consists of two files:
 
@@ -33,7 +33,7 @@ An agent consists of two files:
 
 The wrapper file is a YAML file. This is the wrapper file of the default builder:
 
-```yaml .flask/default/agents/builder.yaml
+```yaml .openflask/default/agents/builder.yaml
 prototype: builder                 # the name of the instruction file: prototypes/builder.md
 model: default                     # a model from factory.yaml, or default: the one in your settings
 reasoning: medium                  # low, medium, high, very-high or default
@@ -61,7 +61,7 @@ color: "#1a7f37"                   # the color that the Dashboard shows
 The instruction file is a Markdown file. The `prototype` setting of the agent names it: `prototypes/reviewer.md` holds
 the instructions of an agent with `prototype: reviewer`. The part between the `---` lines sets the permissions of the agent. The text below it is the system prompt.
 
-```markdown .flask/default/agents/prototypes/reviewer.md
+```markdown .openflask/default/agents/prototypes/reviewer.md
 ---
 description: Reviews a diff for correctness and risk. Read-only.
 mode: primary
@@ -81,9 +81,9 @@ The file name is the id of the agent. Each agent has its own model, skills, limi
 follow the same instruction file:
 
 - **Replace an agent.** An agent file in your configuration folder with the same name as a default agent replaces
-  it. For example, `.flask/acme/agents/builder.yaml` replaces the default builder.
+  it. For example, `.openflask/acme/agents/builder.yaml` replaces the default builder.
 - **Add an agent.** An agent file with another name stands next to the default agents. For example,
-  `.flask/acme/agents/my-builder.yaml` with `prototype: builder` is a second builder, with its own model and limits.
+  `.openflask/acme/agents/my-builder.yaml` with `prototype: builder` is a second builder, with its own model and limits.
   A pipeline step chooses it with `agent: my-builder`. An agent with a new instruction file, such as `security.yaml`
   with `prototype: security` and `prototypes/security.md`, works the same way. See
   [Add a Security Review Step](/cookbook/security-review).

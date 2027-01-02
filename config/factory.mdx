@@ -3,14 +3,14 @@ title: "Other Settings"
 icon: gear
 ---
 
-Most of the behaviour of OpenFlask is set in `factory.yaml`. In your own `.flask/<namespace>/factory.yaml`, include
+Most of the behaviour of OpenFlask is set in `factory.yaml`. In your own `.openflask/<namespace>/factory.yaml`, include
 only the settings that you want to change. OpenFlask uses the default file for all other settings. If a setting is
 unknown, OpenFlask does not start.
 
 The settings for [models](/config/models) (`models` and `webchat.model`) and for [budgets](/config/budgets)
 (`limits.jobBudgetUsd`) are in their own pages. This page describes the other settings.
 
-```yaml .flask/acme/factory.yaml
+```yaml .openflask/acme/factory.yaml
 defaultBranch: dev
 
 repoDefaults:
@@ -76,17 +76,17 @@ A repository's own file overrides them. See [Repositories](/config/repositories)
   namespace except `default`, with these wildcard lines:
 
   ```text .gitignore
-  /.flask/*/factory.yaml
-  /.flask/*/access.yaml
+  /.openflask/*/factory.yaml
+  /.openflask/*/access.yaml
   ```
 
   Remove the lines to commit these files. The `access.yaml` file contains email addresses, so decide carefully before
   you commit it.
 
   To keep all files of one namespace out of git, add a `.gitignore` file to its folder, for example
-  `.flask/acme/.gitignore`, with this content:
+  `.openflask/acme/.gitignore`, with this content:
 
-  ```text .flask/acme/.gitignore
+  ```text .openflask/acme/.gitignore
   *
   ```
 </Accordion>

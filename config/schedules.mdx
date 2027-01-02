@@ -3,11 +3,11 @@ title: "Schedules"
 icon: calendar
 ---
 
-Each schedule is one file, `.flask/<namespace>/schedules/<id>.yaml`. OpenFlask supports schedules but does not
+Each schedule is one file, `.openflask/<namespace>/schedules/<id>.yaml`. OpenFlask supports schedules but does not
 include any by default, so you create your own. To learn how people use them, see
 [Recurring Automation](/automations/recurring).
 
-```yaml .flask/acme/schedules/dependency-update.yaml
+```yaml .openflask/acme/schedules/dependency-update.yaml
 name: Weekday dependency update
 schedule: "0 3 * * 1-5"
 timezone: Europe/Warsaw

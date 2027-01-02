@@ -12,7 +12,7 @@ failed CI check are all triggers. A trigger is one YAML file.
 
 ## Default Triggers
 
-OpenFlask includes these triggers. Their files are in `.flask/default/triggers/`.
+OpenFlask includes these triggers. Their files are in `.openflask/default/triggers/`.
 
 | Trigger | Fires on | Runs |
 |---|---|---|
@@ -29,7 +29,7 @@ OpenFlask includes these triggers. Their files are in `.flask/default/triggers/`
 ## Create Your Own Triggers
 
 You can add triggers, change them and remove them. Do not edit the default files. Put your own files in the `triggers`
-folder of your configuration folder, `.flask/<namespace>/triggers/`. The file name is the id of the trigger. If your
+folder of your configuration folder, `.openflask/<namespace>/triggers/`. The file name is the id of the trigger. If your
 file has the same name as a default trigger, it replaces that trigger completely. Therefore, copy the whole default
 file before you change it.
 
@@ -37,7 +37,7 @@ file before you change it.
 
 This trigger merges each task of one repository as soon as the task is ready:
 
-```yaml .flask/acme/triggers/auto-merge.yaml
+```yaml .openflask/acme/triggers/auto-merge.yaml
 on: task.ready                   # the event
 repositories: [web-app]          # the repositories that the trigger covers. A trigger that merges must name them
 takes: job                       # what the work starts from: a task, a job or commits
@@ -89,7 +89,7 @@ display:
 Triggers that react to task events let you build longer flows without a person between the steps. For example, you can
 build a plan as soon as it is proposed:
 
-```yaml .flask/acme/triggers/build-approved-plan.yaml
+```yaml .openflask/acme/triggers/build-approved-plan.yaml
 on: task.plan-proposed
 repositories: [web-app]
 takes: job                        # it acts on the task's last run
@@ -102,7 +102,7 @@ instructions: The plan is approved as written: build it.
 When a request names no pipeline, the trigger runs its `pipeline`. The `choices` list contains the other pipelines
 that a request may name, and the trigger refuses any other name:
 
-```yaml .flask/default/triggers/issue-tracker.yaml
+```yaml .openflask/default/triggers/issue-tracker.yaml
 on: issue.labeled
 pipeline: standard
 choices: [plan, bugfix]
@@ -121,7 +121,7 @@ A trigger with `takes` is a **request**, a named type of work. It defines the st
 task, an earlier job or commits) and the instructions for the agents. You can use the name of a request wherever you
 can use a pipeline name.
 
-```yaml .flask/default/triggers/finish.yaml
+```yaml .openflask/default/triggers/finish.yaml
 on: asked
 from: [cli]
 takes: commits                   # task, job (an earlier job) or commits (a pushed branch)

@@ -9,12 +9,12 @@ want the agents to work differently.
 
 ## Configuration Location
 
-All configuration is in the `.flask/` folder inside the OpenFlask folder on the server. Your company's settings go
+All configuration is in the `.openflask/` folder inside the OpenFlask folder on the server. Your company's settings go
 into a separate folder there, called your **configuration folder**, and `SERVER_CONFIG_NAMESPACE` sets its name:
 
 ```text
 openflask/
-  .flask/
+  .openflask/
     default/                shipped with OpenFlask: read it, don't edit it
       factory.yaml          models, budgets, the board, repository defaults
       agents/  skills/  pipelines/  triggers/  schedules/  repositories/

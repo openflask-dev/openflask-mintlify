@@ -34,14 +34,14 @@ sequenceDiagram
 
 ## Trigger Definition
 
-```yaml .flask/acme/triggers/review-comments.yaml
+```yaml .openflask/acme/triggers/review-comments.yaml
 on: pr.review-commented
 repositories: [web-app]           # remove this line to cover all repositories
 takes: job                        # it continues the task the pull request belongs to
 pipeline: standard
 instructions: |
-  A person commented on this task's pull request. Their comment is the new request in .flask-job/task.md.
-  The earlier work is on this branch, and the first request is in .flask-job/previous/original-task.md.
+  A person commented on this task's pull request. Their comment is the new request in .openflask-job/task.md.
+  The earlier work is on this branch, and the first request is in .openflask-job/previous/original-task.md.
   Do what the comment asks and keep the rest as it is. If the comment asks nothing, change nothing and say so.
 display:
   name: Answer review comments

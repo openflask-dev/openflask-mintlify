@@ -106,7 +106,7 @@ Make sure that you have:
     folder, run:
 
     ```bash
-    git clone .flask-data/mirrors/scratch.git ~/scratch
+    git clone .openflask-data/mirrors/scratch.git ~/scratch
     cd ~/scratch
     git log -p --remotes --not origin/main
     ```
@@ -179,7 +179,7 @@ it holds your code.
   <Step title="Declare a Repository">
     Make one YAML file for each repository:
 
-    ```yaml .flask/acme/repositories/web-app.yaml
+    ```yaml .openflask/acme/repositories/web-app.yaml
     id: web-app
     type: repo
     repoUrl: git@github.com:acme/web-app.git
@@ -195,7 +195,7 @@ it holds your code.
     The role of a person on GitHub sets their access to a repository. A person without a GitHub account needs an entry
     in your access file:
 
-    ```yaml .flask/acme/access.yaml
+    ```yaml .openflask/acme/access.yaml
     grants:
       - person: maria@acme.com
         repos: [web-app]

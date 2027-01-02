@@ -39,7 +39,7 @@ flowchart LR
 
 The shipped trigger tries twice. Copy it and raise `attempts`:
 
-```yaml .flask/acme/triggers/ci.yaml
+```yaml .openflask/acme/triggers/ci.yaml
 on: ci.failed
 pipeline: followup                # a follow-up on the same branch
 attempts: 3                       # tries per task before "over to you"
@@ -54,12 +54,12 @@ display:
 A CI fix is a follow-up, so it uses the default `followup` instructions. To tell the agent more, for example where
 your CI configuration is, write your own request and point the trigger at it:
 
-```yaml .flask/acme/triggers/ci-fix.yaml
+```yaml .openflask/acme/triggers/ci-fix.yaml
 on: asked
 takes: job                        # it continues the task whose check failed
 pipeline: standard
 instructions: |
-  A required CI check failed on this branch. What failed is the request in .flask-job/task.md.
+  A required CI check failed on this branch. What failed is the request in .openflask-job/task.md.
   Find the cause and fix it in the code, not in the CI configuration under .github/workflows/, unless the
   workflow itself is wrong. Never skip or delete a test to make it pass.
 display:
@@ -68,7 +68,7 @@ display:
   behavior: Reads the check's log and fixes the cause on the same branch.
 ```
 
-```yaml .flask/acme/triggers/ci.yaml
+```yaml .openflask/acme/triggers/ci.yaml
 on: ci.failed
 pipeline: ci-fix                  # the request above, instead of followup
 attempts: 3
@@ -80,7 +80,7 @@ display:
 
 ## Disable CI Fixes
 
-```yaml .flask/acme/triggers/ci.yaml
+```yaml .openflask/acme/triggers/ci.yaml
 enabled: false
 ```
 

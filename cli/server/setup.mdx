@@ -7,7 +7,7 @@ sidebarTitle: "setup"
 npm run flask -- setup <name> [--repo <url> | --namespace <org>] [options]
 ```
 
-This wizard writes a namespace with the name `<name>` in `.flask/<name>/repositories/`. The folder contains one
+This wizard writes a namespace with the name `<name>` in `.openflask/<name>/repositories/`. The folder contains one
 repository with the id `<name>`, or a GitHub organization to scan. The wizard asks for any required value that you did
 not include in the command. It writes the tracker choice to `.env` and prints each change. At the end, it tells you to use
 `SERVER_CONFIG_NAMESPACE=<name>`.

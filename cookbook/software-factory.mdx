@@ -25,7 +25,7 @@ add to make the factory more autonomous, in one configuration folder.
 ## Included Files
 
 ```text
-.flask/acme/                              your configuration folder
+.openflask/acme/                          your configuration folder
 ├── factory.yaml                          models, the board, budgets
 ├── access.yaml                           people without GitHub
 ├── repositories/
@@ -63,7 +63,7 @@ FACTORY_MAX_BUILDERS=6            # how many build at once; the rest wait in the
 
 ## Route Issues by Label
 
-```yaml .flask/acme/triggers/issue-tracker.yaml
+```yaml .openflask/acme/triggers/issue-tracker.yaml
 on: issue.labeled
 pipeline: standard
 choices: [plan, bugfix]
@@ -78,7 +78,7 @@ See [Fix a Bug Backlog](/cookbook/bug-backlog) and [Plan Before Building](/cookb
 
 ## Protect Acceptance Criteria
 
-```yaml .flask/acme/repositories/web-app.yaml
+```yaml .openflask/acme/repositories/web-app.yaml
 id: web-app
 type: repo
 repoUrl: git@github.com:acme/web-app.git
@@ -92,12 +92,12 @@ See [Protect Acceptance Tests](/cookbook/acceptance-tests).
 
 ## Pull Request Automation
 
-```yaml .flask/acme/triggers/review-comments.yaml
+```yaml .openflask/acme/triggers/review-comments.yaml
 on: pr.review-commented
 takes: job
 pipeline: standard
 instructions: |
-  A person commented on this task's pull request. Their comment is the new request in .flask-job/task.md.
+  A person commented on this task's pull request. Their comment is the new request in .openflask-job/task.md.
   Do what it asks and keep the rest as it is. If it asks nothing, change nothing and say so.
 display:
   name: Answer review comments
@@ -110,7 +110,7 @@ The default `ci` trigger fixes failed CI. See [Automatic CI Fixes](/cookbook/fix
 
 ## Automatic Merge
 
-```yaml .flask/acme/triggers/auto-merge.yaml
+```yaml .openflask/acme/triggers/auto-merge.yaml
 on: task.ready
 repositories: [docs-site, web-app]
 takes: job

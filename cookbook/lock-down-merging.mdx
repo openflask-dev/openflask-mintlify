@@ -37,7 +37,7 @@ flowchart TD
 
 Copy the default CLI trigger and remove `merge` from its `can` list:
 
-```yaml .flask/acme/triggers/cli.yaml
+```yaml .openflask/acme/triggers/cli.yaml
 on: asked
 provider: cli
 pipeline: standard
@@ -62,7 +62,7 @@ change it. See [Configure Your Account](/client/account#create-an-access-token).
 
 ## Strict Automatic Merge
 
-```yaml .flask/acme/triggers/auto-merge.yaml
+```yaml .openflask/acme/triggers/auto-merge.yaml
 on: task.ready
 repositories: [docs-site]         # required for a trigger that merges: name every repository
 takes: job

@@ -9,7 +9,7 @@ shows it as a diagram.
 
 ## Default Pipelines
 
-OpenFlask includes these pipelines. Their files are in `.flask/default/pipelines/`.
+OpenFlask includes these pipelines. Their files are in `.openflask/default/pipelines/`.
 
 | Pipeline | Use it for |
 |---|---|
@@ -23,7 +23,7 @@ OpenFlask includes these pipelines. Their files are in `.flask/default/pipelines
 ## Create Your Own Pipelines
 
 You can add pipelines, change them and remove them. Do not edit the default files. Put your own files in the
-`pipelines` folder of your configuration folder, `.flask/<namespace>/pipelines/`. The file name is the id of the
+`pipelines` folder of your configuration folder, `.openflask/<namespace>/pipelines/`. The file name is the id of the
 pipeline.
 
 If your file has the same name as a default pipeline, it replaces that pipeline completely. Therefore, copy the whole
@@ -44,7 +44,7 @@ check your change in the Pipelines panel of the Dashboard.
 A pipeline file lists the steps of the pipeline (`nodes`) and the transitions between them (`transitions`). This
 example is a pipeline with two reviews:
 
-```yaml .flask/acme/pipelines/careful.yaml
+```yaml .openflask/acme/pipelines/careful.yaml
 entry: build                     # the step a job starts at
 onBudgetExhausted: handoff       # where a job goes when its budget is spent
 useWhen: changes to billing code
@@ -59,7 +59,7 @@ nodes:
     commit: true                 # commit and push the work afterwards
     container: default           # the container steps share; the same as leaving it out
     tracker: { state: In Progress }
-    prompt: "Do the task in .flask-job/task.md."
+    prompt: "Do the task in .openflask-job/task.md."
   check-code:
     type: check-code
   review:
@@ -67,7 +67,7 @@ nodes:
     agent: reviewer
     outcomes: [approve, changes]
     container: review            # another container, apart from the step that writes
-    prompt: "Review .flask-job/review/{visit}/diff.patch against .flask-job/task.md."
+    prompt: "Review .openflask-job/review/{visit}/diff.patch against .openflask-job/task.md."
   second-review:
     type: agent
     agent: reviewer
@@ -75,13 +75,13 @@ nodes:
     reasoning: high
     outcomes: [approve, changes]
     container: review
-    prompt: "Review .flask-job/second-review/{visit}/diff.patch against .flask-job/task.md, for security only."
+    prompt: "Review .openflask-job/second-review/{visit}/diff.patch against .openflask-job/task.md, for security only."
   handoff:
     type: agent
     agent: handoff
     outcomes: [done]
     container: review
-    prompt: "Write the handoff for a person from .flask-job/."
+    prompt: "Write the handoff for a person from .openflask-job/."
   ready: { type: terminal, outcome: ready }
   rejected: { type: terminal, outcome: rejected }
   taken-over: { type: terminal, outcome: taken-over }
@@ -207,7 +207,7 @@ transitions:
 
 ## Agent Input Files
 
-OpenFlask does not paste earlier results into prompts. Instead, each agent finds them in a `.flask-job/` folder in its
+OpenFlask does not paste earlier results into prompts. Instead, each agent finds them in an `.openflask-job/` folder in its
 checkout, which is never committed. The folder contains `task.md` and, for each step, a folder `<step>/<visit>/` with
 `output.md`, `result.json` and `diff.patch`, plus `findings.json`, `responses.md`, `report.json` and `log.txt` where
 they exist.

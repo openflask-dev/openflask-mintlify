@@ -8,10 +8,10 @@ review. A skill is a `SKILL.md` file, in the same format as the skills of Claude
 
 ## Default Skills
 
-OpenFlask includes skills in a **skill package**. A package is a YAML file in `.flask/default/skills/`. It names a git
+OpenFlask includes skills in a **skill package**. A package is a YAML file in `.openflask/default/skills/`. It names a git
 repository, a fixed commit and the folders of that repository that hold skills:
 
-```yaml .flask/default/skills/engineering.yaml
+```yaml .openflask/default/skills/engineering.yaml
 repo: owner/repository
 ref: 5863806dd4e15c63174bee4e7515a4256792ecfa    # a full commit sha
 paths: [engineering, productivity]
@@ -23,7 +23,7 @@ it. Each folder under those paths that contains a `SKILL.md` is one skill.
 ## Create Your Own Skills
 
 You can add skills, change them and remove them. Do not edit the default files. Put your own skills in the `skills`
-folder of your configuration folder, `.flask/<namespace>/skills/`.
+folder of your configuration folder, `.openflask/<namespace>/skills/`.
 
 ### Custom Skills
 
@@ -31,7 +31,7 @@ A custom skill is a folder that contains a `SKILL.md` file. The name of the fold
 two parts: a header between `---` lines, with the `name` and the `description` of the skill, and the instructions in
 Markdown below it.
 
-```markdown .flask/acme/skills/house-style/SKILL.md
+```markdown .openflask/acme/skills/house-style/SKILL.md
 ---
 name: House style
 description: How the Acme web team writes TypeScript. Use it when you write or review TypeScript code.

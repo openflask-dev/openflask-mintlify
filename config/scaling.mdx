@@ -11,7 +11,7 @@ work together (see [Concurrent Agents](/config/agents#concurrent-agents)). Then 
 
 A worker takes work from the queues, so you can add one without changing anything on the server. Each worker needs:
 
-- the same version and the same `.flask/` configuration;
+- the same version and the same `.openflask/` configuration;
 - access to Temporal, the database and the shared storage (below);
 - the GitHub, tracker and model keys;
 - a name of its own. The name of the computer is the default, so set `FACTORY_WORKER_ID` if two workers run on one

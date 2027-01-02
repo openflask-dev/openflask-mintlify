@@ -3,7 +3,7 @@ title: "Repositories"
 icon: code-branch
 ---
 
-Each entry is one YAML file in `.flask/<namespace>/repositories/`, and it declares either one repository or a whole
+Each entry is one YAML file in `.openflask/<namespace>/repositories/`, and it declares either one repository or a whole
 GitHub organization. The Dashboard shows only the repositories that you declare.
 
 The `repoUrl` address only identifies the repository. The server uses HTTPS with the token of the GitHub App to fetch and
@@ -12,7 +12,7 @@ settings file.
 
 ## Single Repository
 
-```yaml .flask/acme/repositories/web-app.yaml
+```yaml .openflask/acme/repositories/web-app.yaml
 id: web-app
 type: repo
 name: Web app
@@ -25,7 +25,7 @@ protectedTestPaths:               # paths the builder may not change
 ```
 
 For a new namespace with one repository, the [setup wizard](/cli/server/setup) can write the file for you. Note that
-it names the namespace after the repository, so the file is `.flask/web-app/repositories/web-app.yaml`.
+it names the namespace after the repository, so the file is `.openflask/web-app/repositories/web-app.yaml`.
 
 ```bash
 npm run flask -- setup web-app --repo git@github.com:acme/web-app.git --check "npm test" --tracker github
@@ -33,7 +33,7 @@ npm run flask -- setup web-app --repo git@github.com:acme/web-app.git --check "n
 
 ## GitHub Organization
 
-```yaml .flask/acme/repositories/acme.yaml
+```yaml .openflask/acme/repositories/acme.yaml
 type: namespace
 id: acme
 url: https://github.com/acme

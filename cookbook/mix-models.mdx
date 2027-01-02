@@ -30,7 +30,7 @@ as before.
 
 Your list replaces the default list. List all models that your agents use, also the default ones:
 
-```yaml .flask/acme/factory.yaml
+```yaml .openflask/acme/factory.yaml
 models:
   deepseek/deepseek-v4-pro:
     keyEnv: DEEPSEEK_API_KEY
@@ -54,9 +54,9 @@ the model: `baseUrl: https://api.example.com/v1`. See [Models](/config/models).
 Copy the default planner and change its model:
 
 ```bash
-mkdir -p .flask/acme/agents
-cp .flask/default/agents/planner.yaml .flask/acme/agents/planner.yaml
-echo 'model: anthropic/claude-opus-5-5' >> .flask/acme/agents/planner.yaml
+mkdir -p .openflask/acme/agents
+cp .openflask/default/agents/planner.yaml .openflask/acme/agents/planner.yaml
+echo 'model: anthropic/claude-opus-5-5' >> .openflask/acme/agents/planner.yaml
 ```
 
 The strong model now writes each plan. Builders, reviewers, triage and handoffs keep the first model for which you
@@ -66,7 +66,7 @@ have a key.
 
 Two reviews by the same model can miss the same problems. In a pipeline, give the second review another model:
 
-```yaml .flask/acme/pipelines/careful.yaml
+```yaml .openflask/acme/pipelines/careful.yaml
 entry: build
 onBudgetExhausted: handoff
 useWhen: changes to billing code
@@ -80,26 +80,26 @@ nodes:
     outcomes: [done, blocked]
     commit: true
     tracker: { state: In Progress }
-    prompt: "Do the task in .flask-job/task.md.{protectedNote}"
+    prompt: "Do the task in .openflask-job/task.md.{protectedNote}"
   check-code:
     type: check-code
   review:
     type: agent
     agent: reviewer
     outcomes: [approve, changes]
-    prompt: "Review .flask-job/review/{visit}/diff.patch against .flask-job/task.md."
+    prompt: "Review .openflask-job/review/{visit}/diff.patch against .openflask-job/task.md."
   second-review:
     type: agent
     agent: reviewer
     model: anthropic/claude-opus-5-5     # this step only
     budgetUsd: 2                           # this step only
     outcomes: [approve, changes]
-    prompt: "Review .flask-job/second-review/{visit}/diff.patch against .flask-job/task.md. Look for what a first review missed."
+    prompt: "Review .openflask-job/second-review/{visit}/diff.patch against .openflask-job/task.md. Look for what a first review missed."
   handoff:
     type: agent
     agent: handoff
     outcomes: [done]
-    prompt: "Write the handoff for a person from .flask-job/."
+    prompt: "Write the handoff for a person from .openflask-job/."
   ready: { type: terminal, outcome: ready }
   rejected: { type: terminal, outcome: rejected }
   taken-over: { type: terminal, outcome: taken-over }

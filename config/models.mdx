@@ -59,7 +59,7 @@ default setting. The default agents use their own reasoning levels:
 To give one agent another model or level, copy its file into your configuration folder and change the two lines. Your
 file replaces the default file, so copy all of it. This example gives the planner another model:
 
-```yaml .flask/acme/agents/planner.yaml
+```yaml .openflask/acme/agents/planner.yaml
 prototype: planner
 model: anthropic/claude-opus-5-5     # a model of the list, or default
 reasoning: high                      # low, medium, high, very-high or default
@@ -104,7 +104,7 @@ A pipeline step overrides the agent file. `SERVER_DEFAULT_QUALITY` sets the qual
 The Cloud Backend always uses the preferred model. A [local job](/client/local-jobs) uses the models of the
 developer's harness. The `harnesses` section of `factory.yaml` says which:
 
-```yaml .flask/acme/factory.yaml
+```yaml .openflask/acme/factory.yaml
 harnesses:
   claude:
     provider: anthropic
@@ -125,7 +125,7 @@ A developer can limit the quality and the reasoning level with [`flask cap`](/cl
 `factory.yaml` lists the models that agents may use. Each entry gives the variable of the key, and the mapping of the
 reasoning levels to the names that the provider uses:
 
-```yaml .flask/acme/factory.yaml
+```yaml .openflask/acme/factory.yaml
 models:
   deepseek/deepseek-v4-pro:
     keyEnv: DEEPSEEK_API_KEY
@@ -144,7 +144,7 @@ them. Without that line, the reasoning levels have no effect on the model.
 To use a model that the default list does not contain, add it to the list. Set `keyEnv` to the variable name that
 OpenCode expects for that provider:
 
-```yaml .flask/acme/factory.yaml
+```yaml .openflask/acme/factory.yaml
 models:
   anthropic/claude-opus-5-5:
     keyEnv: ANTHROPIC_API_KEY

@@ -15,7 +15,7 @@ An administrator adds one file for each automation.
 
 <Tabs>
   <Tab title="Merge When Ready">
-    ```yaml .flask/acme/triggers/auto-merge.yaml
+    ```yaml .openflask/acme/triggers/auto-merge.yaml
     on: task.ready
     repositories: [web-app]
     takes: job
@@ -27,7 +27,7 @@ An administrator adds one file for each automation.
     ```
   </Tab>
   <Tab title="Build Approved Plans">
-    ```yaml .flask/acme/triggers/build-plan.yaml
+    ```yaml .openflask/acme/triggers/build-plan.yaml
     on: task.plan-proposed
     repositories: [web-app]
     takes: job

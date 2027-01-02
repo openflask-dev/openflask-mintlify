@@ -8,10 +8,10 @@ folders in the `openflask` folder. With [Docker Compose](/backend/docker-local),
 `factory_flask-output`, and OpenFlask writes no files to your computer outside Docker.
 
 ```text
-.flask-data/                   back up this folder
+.openflask-data/               back up this folder
 └── mirrors/<project>.git      copies of your repositories, with the job branches
 
-.flask-output/
+.openflask-output/
 ├── history/                   job results and logs
 │   ├── artifacts/<job-id>/    task, output, result, diff, report and transcript
 │   ├── logs/
@@ -30,10 +30,10 @@ Stop OpenFlask before you delete a folder.
 
 | Folder | If You Delete It |
 |---|---|
-| `.flask-data/` | You lose work that was not pushed |
-| `.flask-output/history/` | You lose job results and logs, but no code |
-| `.flask-output/cache/` | OpenFlask downloads the files again |
-| `.flask-output/temp/` | Nothing is lost |
+| `.openflask-data/` | You lose work that was not pushed |
+| `.openflask-output/history/` | You lose job results and logs, but no code |
+| `.openflask-output/cache/` | OpenFlask downloads the files again |
+| `.openflask-output/temp/` | Nothing is lost |
 
 Both folders can contain source code. OpenFlask does not remove old history, so the folder grows.
 
@@ -42,8 +42,8 @@ Both folders can contain source code. OpenFlask does not remove old history, so 
 Stop OpenFlask. Then copy the two folders into the volumes. Run these commands in the `openflask` folder:
 
 ```bash
-docker compose run --rm --no-deps -v "$PWD/.flask-data:/from:ro" server cp -r /from/. /data/flask-data/
-docker compose run --rm --no-deps -v "$PWD/.flask-output:/from:ro" server cp -r /from/. /data/flask-output/
+docker compose run --rm --no-deps -v "$PWD/.openflask-data:/from:ro" server cp -r /from/. /data/flask-data/
+docker compose run --rm --no-deps -v "$PWD/.openflask-output:/from:ro" server cp -r /from/. /data/flask-output/
 ```
 
 ## Change the Location

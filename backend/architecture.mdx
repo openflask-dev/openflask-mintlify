@@ -88,9 +88,9 @@ On the backend, agents run in [OpenCode](https://opencode.ai), with the model na
 |---|---|
 | Accounts, tokens, tasks and schedules | MySQL |
 | Workflows and their history | MySQL, in the database of Temporal |
-| Copies of your repositories, and work not yet pushed | `.flask-data/mirrors/`, and shared storage if `SERVER_STORAGE` is set |
-| Job results and logs | `.flask-output/history/`, or for job results the shared storage |
-| Your configuration | `.flask/<namespace>/` |
+| Copies of your repositories, and work not yet pushed | `.openflask-data/mirrors/`, and shared storage if `SERVER_STORAGE` is set |
+| Job results and logs | `.openflask-output/history/`, or for job results the shared storage |
+| Your configuration | `.openflask/<namespace>/` |
 | Settings and secrets | `.env`, or `.env.<namespace>` for a named setup |
 
 Back up all of these. See [Backup](/backend/docker#backup).
