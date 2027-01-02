@@ -13,9 +13,9 @@ add to make the factory more autonomous, in one configuration folder.
 
 | Capability | Without Configuration | With This Recipe |
 |---|---|---|
-| An issue with the `flask` label becomes a pull request that passed the checks and a review | Yes | The same |
+| An issue with the `openflask` label becomes a pull request that passed the checks and a review | Yes | The same |
 | A `bug` label reproduces the bug first | Yes | The same |
-| A plan before the build | The `flask:plan` label asks for it | The `epic` label also asks for it |
+| A plan before the build | The `openflask:plan` label asks for it | The `epic` label also asks for it |
 | An agent fixes failed CI checks | Yes | The same |
 | A comment becomes a follow-up | Only a comment that starts with `/flask` | Each comment of a person |
 | Acceptance tests that no agent can change | No | Yes, in the repository file |
@@ -43,7 +43,7 @@ add to make the factory more autonomous, in one configuration folder.
 
 ```mermaid
 flowchart LR
-  issue["Issue labelled flask"] --> route{"Labels"}
+  issue["Issue labelled openflask"] --> route{"Labels"}
   route -->|bug| triage["Triage reproduces it"] --> build
   route -->|epic| plan["Plan, approved with /flask go ahead"] --> build
   route -->|none| build["Build"]
@@ -70,7 +70,7 @@ choices: [plan, bugfix]
 byLabel: { bug: bugfix, epic: plan }
 display:
   name: Issue tracker
-  description: "Label an issue flask and a task starts for it."
+  description: "Label an issue openflask and a task starts for it."
   behavior: "Bugs are reproduced first; epics are planned first; everything else is built."
 ```
 
@@ -132,7 +132,7 @@ See [Merge Trusted Repositories Automatically](/cookbook/auto-merge).
     pipeline drawn.
   </Step>
   <Step title="Create a Small Issue">
-    Write an issue with clear acceptance criteria and label it `flask`. Follow it on [Live](/dashboard/live). Your
+    Write an issue with clear acceptance criteria and label it `openflask`. Follow it on [Live](/dashboard/live). Your
     part is the **Taken over** column, where each task waits with a summary of what was done and what remains.
   </Step>
 </Steps>

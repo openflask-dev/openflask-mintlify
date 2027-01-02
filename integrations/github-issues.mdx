@@ -3,7 +3,7 @@ title: "GitHub Issues"
 icon: github
 ---
 
-With GitHub Issues as your tracker, adding the `flask` label to an issue starts a task. OpenFlask then keeps the issue
+With GitHub Issues as your tracker, adding the `openflask` label to an issue starts a task. OpenFlask then keeps the issue
 up to date until the merge. See [Issue Intake](/features/issues) for how people use it.
 
 ## Connect
@@ -28,15 +28,15 @@ GitHub Issues uses the [GitHub App](/integrations/github). You do not create oth
 
 ## Labels
 
-OpenFlask creates the labels that it uses in every repository that it watches. These are `flask`, and
-`flask:<pipeline>` for each pipeline that an issue can request, such as `flask:plan` and `flask:bugfix`. An issue with
-both the `bug` and `flask` labels runs the bugfix pipeline.
+OpenFlask creates the labels that it uses in every repository that it watches. These are `openflask`, and
+`openflask:<pipeline>` for each pipeline that an issue can request, such as `openflask:plan` and `openflask:bugfix`. An issue with
+both the `bug` and `openflask` labels runs the bugfix pipeline.
 
-{/* Screenshot: a repository's labels page on GitHub showing flask, flask:plan and flask:bugfix. */}
+{/* Screenshot: a repository's labels page on GitHub showing openflask, openflask:plan and openflask:bugfix. */}
 
 ## Permission to Start Work
 
-Adding the `flask` label is how a person asks for work, and it requires write access to the repository, whether or not
+Adding the `openflask` label is how a person asks for work, and it requires write access to the repository, whether or not
 sign-in is on. With sign-in, OpenFlask must also admit the person. If anyone else adds the label, OpenFlask removes it
 and explains why in a comment. This also applies to public repositories and to labels that an issue template adds. A
 label on a pull request never starts work.
@@ -50,5 +50,5 @@ because the agent will follow it.
 
 ## Sub-Issues
 
-An issue with sub-issues and the `flask` label starts a [workstream](/use-cases/complex-work). All sub-issues must be
+An issue with sub-issues and the `openflask` label starts a [workstream](/use-cases/complex-work). All sub-issues must be
 in the same repository.

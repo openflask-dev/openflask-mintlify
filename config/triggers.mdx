@@ -16,7 +16,7 @@ OpenFlask includes these triggers. Their files are in `.flask/default/triggers/`
 
 | Trigger | Fires on | Runs |
 |---|---|---|
-| `issue-tracker` | An issue with the `flask` label | `standard`. A `flask:<pipeline>` label selects another pipeline |
+| `issue-tracker` | An issue with the `openflask` label | `standard`. An `openflask:<pipeline>` label selects another pipeline |
 | `bug-confirmed` | A confirmed bug | `bugfix` |
 | `cli` | The command line and your own agent over MCP | `standard` |
 | `webchat` | The web chat | `standard` |
@@ -76,7 +76,7 @@ display:
 |---|---|
 | `asked` | A person calls it by name, from `cli`, `chat`, `dashboard` or `comment` |
 | `schedule` | A schedule names it |
-| `issue.labeled` | A person adds the `flask` label. `byLabel: { bug: bugfix }` lets other labels select the pipeline |
+| `issue.labeled` | A person adds the `openflask` label. `byLabel: { bug: bugfix }` lets other labels select the pipeline |
 | `issue.commented` | A person writes a `/flask` comment |
 | `ci.failed` | A required check fails on a pull request of OpenFlask |
 | `task.ready`, `task.done`, `task.closed` | A task became ready, was merged, or was closed without a merge |
@@ -109,7 +109,7 @@ choices: [plan, bugfix]
 byLabel: { bug: bugfix }         # an issue also labelled "bug" runs bugfix
 ```
 
-- On an issue, `flask:<name>` asks for one by name, and wins over `byLabel`.
+- On an issue, `openflask:<name>` asks for one by name, and wins over `byLabel`.
 - From the terminal, use `--pipeline <name>`. From the chat or an agent, ask for it.
 - A new pipeline must be listed in `choices` before it can be asked for.
 - `from:` on a request lists the places that can use it (`cli`, `chat`, `dashboard`, `comment`). These places then

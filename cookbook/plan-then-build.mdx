@@ -18,7 +18,7 @@ you trust the planner, you can also have every plan built immediately.
 
 ```mermaid
 flowchart LR
-  issue["Issue labelled flask and epic"] --> plan[Planner writes a plan]
+  issue["Issue labelled openflask and epic"] --> plan[Planner writes a plan]
   plan --> wait([Waits for a person])
   wait -->|"/flask go ahead"| build[Build, check, review]
   wait -->|"/flask go ahead, but ..."| build
@@ -38,14 +38,14 @@ Copy the default issue trigger and add a label that selects the plan:
 on: issue.labeled
 pipeline: standard
 choices: [plan, bugfix]
-byLabel: { bug: bugfix, epic: plan }      # flask + epic runs the plan pipeline
+byLabel: { bug: bugfix, epic: plan }      # openflask + epic runs the plan pipeline
 display:
   name: Issue tracker
-  description: "Label an issue flask and a task starts for it."
+  description: "Label an issue openflask and a task starts for it."
   behavior: "Starts one task for the labelled issue. An issue also labelled epic is planned first."
 ```
 
-Your file replaces the full default file, so keep its `choices`. The label `flask:plan` also asks for the plan
+Your file replaces the full default file, so keep its `choices`. The label `openflask:plan` also asks for the plan
 pipeline, without this change.
 
 ## Approve or Correct the Plan
@@ -88,7 +88,7 @@ The plan step still runs. The builder starts from an agreed approach, and the pl
     Run `npm start`, then open [Pipelines](/dashboard/pipelines) to see the new label and trigger drawn.
   </Step>
   <Step title="Label an Issue">
-    Write an issue for a large change and add `flask` and `epic`. The planner starts within approximately 30 seconds,
+    Write an issue for a large change and add `openflask` and `epic`. The planner starts within approximately 30 seconds,
     and the plan appears on the issue.
   </Step>
   <Step title="Answer the Plan">

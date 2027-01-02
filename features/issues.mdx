@@ -3,7 +3,7 @@ title: "Issue Intake"
 icon: tag
 ---
 
-When you add the `flask` label to a GitHub or Linear issue, OpenFlask starts a task. The title and text of the issue
+When you add the `openflask` label to a GitHub or Linear issue, OpenFlask starts a task. The title and text of the issue
 are the request. As the work progresses, OpenFlask updates the state of the issue and a single status comment. It
 closes the issue when the pull request is merged.
 
@@ -23,10 +23,10 @@ For work that is not in an issue, use [the web chat](/dashboard/chat) or [your t
     only the issue and the repository.
   </Step>
   <Step title="Add the Label">
-    Add `flask` to the issue. A task starts within approximately 30 seconds, and OpenFlask adds a status comment to
+    Add `openflask` to the issue. A task starts within approximately 30 seconds, and OpenFlask adds a status comment to
     the issue.
 
-    {/* Screenshot: a GitHub issue with the flask label, and OpenFlask's status comment below it showing the task
+    {/* Screenshot: a GitHub issue with the openflask label, and OpenFlask's status comment below it showing the task
     in Build. */}
   </Step>
   <Step title="Monitor the Task">
@@ -46,11 +46,11 @@ For work that is not in an issue, use [the web chat](/dashboard/chat) or [your t
 
 | Labels on the issue | What runs |
 |---|---|
-| `flask` | The [standard](/managing-work/pipelines) pipeline: build, check, review |
-| `flask` and `bug` | [Fix a Bug](/use-cases/bugfix): reproduce it first |
-| `flask:plan` | [Ask for a Plan](/use-cases/plan-first), then wait for your go-ahead |
-| `flask:bugfix` | Fix a reported bug |
-| `flask` on an issue with sub-issues | A [workstream](/use-cases/complex-work): every sub-issue, into one pull request |
+| `openflask` | The [standard](/managing-work/pipelines) pipeline: build, check, review |
+| `openflask` and `bug` | [Fix a Bug](/use-cases/bugfix): reproduce it first |
+| `openflask:plan` | [Ask for a Plan](/use-cases/plan-first), then wait for your go-ahead |
+| `openflask:bugfix` | Fix a reported bug |
+| `openflask` on an issue with sub-issues | A [workstream](/use-cases/complex-work): every sub-issue, into one pull request |
 
 OpenFlask creates its labels in the GitHub repositories that it watches. For Linear, see
 [Linear](/integrations/linear).

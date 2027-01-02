@@ -19,7 +19,7 @@ one pull request waiting for you in the morning.
 
 ```mermaid
 flowchart TB
-  parent["Parent issue, labelled flask"] --> s1["Sub-issue 1: task"]
+  parent["Parent issue, labelled openflask"] --> s1["Sub-issue 1: task"]
   s1 -->|ready| m1["stream-merge into the stream branch"]
   m1 --> s2["Sub-issue 2: task, from the stream branch"]
   s2 -->|ready| m2["stream-merge"]
@@ -67,7 +67,7 @@ usually does not run on such a branch.
     [ask for a plan first](/cookbook/plan-then-build) and turn the steps of the plan into sub-issues.
   </Step>
   <Step title="Start the Stream">
-    Add `flask` to the parent issue, or run `flask stream web-app 412` with the parent's number.
+    Add `openflask` to the parent issue, or run `flask stream web-app 412` with the parent's number.
   </Step>
   <Step title="Review the Pull Request">
     Follow it on [Streams](/dashboard/streams) or with `flask streams`. Each sub-issue links the task that built it.

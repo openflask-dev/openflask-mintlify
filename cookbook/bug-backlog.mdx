@@ -13,7 +13,7 @@ with an explanation. An unclear report goes to a person.
 | File | What It Does |
 |---|---|
 | `pipelines/bugfix.yaml` | Shipped: triage, then build, check and review |
-| `triggers/issue-tracker.yaml` | Shipped: an issue labelled `flask` and `bug` runs `bugfix` |
+| `triggers/issue-tracker.yaml` | Shipped: an issue labelled `openflask` and `bug` runs `bugfix` |
 | `triggers/bug-confirmed.yaml` | Shipped: a request for reports a person already confirmed |
 | `.env` | Limits on how many agents work at once |
 
@@ -21,7 +21,7 @@ with an explanation. An unclear report goes to a person.
 
 ```mermaid
 flowchart LR
-  issue["Issue labelled flask and bug"] --> triage[Triage reproduces it]
+  issue["Issue labelled openflask and bug"] --> triage[Triage reproduces it]
   triage -->|bug| build[Build: failing test first, then the fix]
   triage -->|expected| unchanged([Unchanged: explained])
   triage -->|unclear| handoff[Handoff] --> person([Taken over])
@@ -64,13 +64,13 @@ The shipped issue trigger maps the `bug` label:
 on: issue.labeled
 pipeline: standard
 choices: [plan, bugfix]
-byLabel: { bug: bugfix }          # flask + bug runs bugfix
+byLabel: { bug: bugfix }          # openflask + bug runs bugfix
 ```
 
 | Labels | What Runs |
 |---|---|
-| `flask` and `bug` | `bugfix`: triage judges whether it is a bug |
-| `flask:bugfix` | `bugfix`, by name |
+| `openflask` and `bug` | `bugfix`: triage judges whether it is a bug |
+| `openflask:bugfix` | `bugfix`, by name |
 
 If a person has already confirmed a report, use the `bug-confirmed` request. The triage agent then does not question
 the report and only reproduces and documents it. You can use this request from the CLI, the chat and the Dashboard:
@@ -98,7 +98,7 @@ Other tasks wait in the [Queue](/dashboard/queue) as **no agent** and start when
 
 <Steps>
   <Step title="Label the Bugs">
-    Add `flask` to each issue that already has `bug`. Each task starts within approximately 30 seconds, and its issue
+    Add `openflask` to each issue that already has `bug`. Each task starts within approximately 30 seconds, and its issue
     shows a status comment.
   </Step>
   <Step title="Review the Results">
