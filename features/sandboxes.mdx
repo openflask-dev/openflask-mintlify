@@ -14,7 +14,8 @@ Agents run code, so OpenFlask keeps that code away from everything that it does 
 - **A closed network.** Each container has its own network. It cannot connect to the database of OpenFlask, Temporal,
   the host or other containers.
 - **A short list of destinations.** A container reaches the network through a small gateway. Only the package
-  registries (npm, PyPI, crates.io, Go) and your repository's declared hosts are open.
+  registries, the sources of [languages and tools](#languages-and-tools), and your repository's declared hosts are
+  open. GitHub is open for [downloads only](#download-addresses).
 - **No model keys.** The agent container holds only a placeholder. The gateway next to it inserts your real key into
   each request to the model provider, and it forwards only model calls. The agent can therefore use the model, but it
   has no key that it could copy. With `FACTORY_SANDBOX_EGRESS=open`, there is no gateway, and the container holds the
@@ -32,7 +33,85 @@ Agents run code, so OpenFlask keeps that code away from everything that it does 
 - **Protected paths.** Paths such as acceptance tests can be protected: an agent that changes one is rejected.
 - **No force-pushes.** OpenFlask does not rewrite a branch that a person pushed to.
 
+## Languages and Tools
+
+Developers choose the languages and tools in their repository, and the sandbox follows. Nobody has to build an image.
+OpenFlask reads these files in the root folder of the repository:
+
+| You Need | File in the Repository |
+|---|---|
+| Python | `.python-version`, or `requires-python` in `pyproject.toml` |
+| Node.js | `.nvmrc` or `.node-version` |
+| Go | `go.mod` or `go.work`, in any folder, if they need a newer version than the sandbox has |
+| Rust | `rust-toolchain.toml` |
+| Java | `.java-version` or `.sdkmanrc`. Without them, a Maven or Gradle project gets Java 21 |
+| Ruby | `.ruby-version` |
+| .NET | `global.json` |
+| PHP | `.php-version` |
+| Any of these, and other tools | `.tool-versions` |
+
+For example, this file adds Python 3.13 and two tools:
+
+```text .tool-versions
+python 3.13
+ffmpeg latest
+postgres 18
+```
+
+- Before the first agent starts, and before each code check, OpenFlask downloads what the sandbox does not have. Go,
+  Node.js and Rust come from the sites of their makers. The rest comes from
+  [conda-forge](https://conda-forge.org/packages/), and a name in `.tool-versions` can be any package there.
+- If a patch release is not available, you get the newest one of the same line, for example 3.12 for 3.12.99.
+- If a language is not available, the setup fails and the log says why. Another tool is left out, and the log says so.
+- An agent that changes one of these files during a task runs `openflask-prepare` to get the new version.
+
+Packages from npm, PyPI, crates.io, Maven Central, the Gradle plugin portal, RubyGems, NuGet and Hex can be installed.
+PHP packages from Packagist can also be installed.
+
+## Setup Script
+
+If the repository needs more than that, add the file `.openflask/setup.sh` to it:
+
+```bash .openflask/setup.sh
+set -e
+npm ci
+npm run generate
+```
+
+- Bash runs it in the root folder of the repository, once per sandbox and before the code check.
+- It runs as a normal user, without `sudo`, and on the same closed network as the agent. If it needs another
+  address, add it to the [download addresses](#download-addresses).
+- OpenFlask uses the script from the base branch. If a task changes the script, the change has an effect after the
+  merge.
+
+## Download Addresses
+
+Containers can download from GitHub, but cannot send anything to it. The gateway refuses a push, an API call that changes
+something and every other upload. It also removes sign-in data from each request, so only public files are available.
+
+If the repository needs downloads from other addresses, add the file `.openflask/network.yaml` to it:
+
+```yaml .openflask/network.yaml
+downloads:
+  - downloads.example.com
+  - example.com/releases          # only the files under this path
+```
+
+- These addresses are also for downloads only.
+- OpenFlask reads the file from the base branch, and the code check rejects a task that changes it. As a result, an agent
+  cannot open the network for itself.
+- To limit GitHub, list the parts of it that you need, such as `github.com/acme/widgets` or `github.com/acme`. The rest
+  of GitHub is then closed. Composer, Gradle and other tools download each package from its own GitHub repository, so
+  list all of these repositories.
+- An administrator can set `FACTORY_DOWNLOADS=0`. It closes GitHub and ignores this file.
+
+To check these requests, the gateway opens the encrypted connections to these addresses. Each container trusts the
+certificate of its own gateway for this purpose. All other connections stay encrypted from end to end.
+
 ## Repository Environment
+
+An administrator can also configure the setup of a repository in OpenFlask:
+
 
 ```yaml
 environment:
@@ -41,17 +120,18 @@ environment:
   egress: [api.stripe.com]         # hosts reachable besides package registries
 ```
 
-Tests that need services or credentials belong in the repository's own CI. You do not need to change anything in your
-repositories.
+The `setup` command runs after the repository's own script, if there is one. Tests that need services or credentials
+belong in the repository's own CI.
 
-- A failed `setup` does not end the job: the agent receives the log and can react to it. In the code check, however, a
-  failed `setup` fails the round. `flask status` shows the command, its exit code and the end of its output.
-- Commits do not include files that `setup` creates or changes in the checkout.
+- A failed setup does not end the job: the agent receives the log and can react to it. In the code check, however, a
+  failed setup fails the round. `flask status` shows the command, its exit code and the end of its output.
+- Commits do not include files that the setup creates or changes in the checkout.
 - Repositories of an organization entry have no environment. To set one, add a `type: repo` file for the repository.
 
 <Accordion title="Prebuilt Images">
-  A repository with a `setup` command gets a prebuilt image: the sandbox image with the checkout and the setup already
-  done. It is stored in your local Docker. Jobs start from this image and run `setup` again, which is fast because the
+  A repository that has a setup, or needs another language or version, gets a prebuilt image: the sandbox image with
+  the checkout and the setup already done. It is stored in your local Docker. Jobs start from this image and run the
+  setup again, which is fast because the
   dependencies are already installed.
 
   - Each 15 minutes (`FACTORY_PREBUILD_MINUTES`), OpenFlask builds the image again if the base branch, the setup
@@ -64,6 +144,7 @@ repositories.
 
 | You need | Do |
 |---|---|
+| A repository needs downloads from another address | Add the address to its [`.openflask/network.yaml`](#download-addresses) |
 | A repository's tests call an outside service | Add the host to the repository's `egress` list. See [Repositories](/features/sandboxes#repository-environment) |
 | Every task needs a host | `FACTORY_EGRESS_ALLOW` |
 | No restriction, for trusted local use | `FACTORY_SANDBOX_EGRESS=open` |
@@ -75,6 +156,7 @@ An agent can send any data to a listed host, so keep the list short. Refused des
 
 ## Notes
 
-- The gateway sends only HTTP and HTTPS. Tools must use `HTTPS_PROXY`. npm, pip, cargo, git and curl do.
+- The gateway sends only HTTP and HTTPS. Tools must use `HTTPS_PROXY`. npm, pip, cargo, git, curl, Java and
+  `fetch` in Node.js do.
 - Run tests that need databases or credentials in your own CI. See
   [Failing Checks Are Fixed for You](/use-cases/codebase#automatic-fixes-for-failed-checks).

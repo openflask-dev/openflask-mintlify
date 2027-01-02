@@ -192,11 +192,7 @@ Upgrade at a quiet time and let running tasks finish first. The reason is that a
    ```
 4. Open the Dashboard and run `docker exec factory-worker sh scripts/as-worker.sh node dist/cli/flask.js doctor`.
 
-Only the Rust image, if a repository uses it, needs a manual rebuild:
-
-```bash
-docker build -f src/sandbox/Dockerfile -t factory-sandbox-rust:dev --build-arg BASE=rust:slim-bookworm .
-```
+If you have [sandbox images of your own](/cookbook/custom-sandbox-image), build them again with the same commands.
 
 ## Use Your Own MySQL and Temporal
 

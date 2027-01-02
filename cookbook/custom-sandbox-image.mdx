@@ -3,9 +3,21 @@ title: "Build a Custom Sandbox Image"
 icon: box
 ---
 
-Agents and code checks run in containers created from the sandbox image, `factory-sandbox:dev`, which is based on
-Node.js 22. If a repository uses another language or needs a tool that this image lacks, build an image on another
-base. This recipe shows how, and how to point the repository at it.
+Agents and code checks run in containers created from the sandbox image, `factory-sandbox:dev`, which has the
+languages that most repositories use:
+
+| Language | In the Default Image |
+|---|---|
+| JavaScript, TypeScript | Node.js 22 with npm |
+| Python | Python 3.11 with pip |
+| Go | Go 1.27 |
+| Rust | Rust 1.101 with Cargo, Clippy and rustfmt |
+| C, C++ | GCC and make |
+
+Usually you do not need an image of your own. Other versions, other languages and tools are downloaded when a repository
+asks for them: see [Languages and Tools](/features/sandboxes#languages-and-tools). Build an image if you want a smaller
+one, one that downloads nothing, or one with software that is not available there. This recipe shows how, with Python
+3.12 as the example, and how to point the repository at it.
 
 ## Included Files
 
@@ -17,7 +29,8 @@ base. This recipe shows how, and how to point the repository at it.
 
 ## How It Works
 
-The Dockerfile of the sandbox image takes its base image from the build argument `BASE`. On top of a Debian-based
+The Dockerfile of the sandbox image takes its base image from the build argument `BASE`. Without it, the base has all
+the languages above. On top of a Debian-based
 image, it installs git, common command-line tools, the coding agent and the skills. A repository names the image for
 its agents in `sandboxImage` and the image for its code check in `gateImage`. By default, both are the same image.
 
@@ -34,10 +47,11 @@ From the `openflask` folder:
 docker build -f src/sandbox/Dockerfile -t factory-sandbox-python:dev --build-arg BASE=python:3.12-slim-bookworm .
 ```
 
-OpenFlask includes the same method for Rust:
+The same method makes a smaller image. This one has only Node.js, and is approximately one third of the size of the
+default image:
 
 ```bash
-docker build -f src/sandbox/Dockerfile -t factory-sandbox-rust:dev --build-arg BASE=rust:slim-bookworm .
+docker build -f src/sandbox/Dockerfile -t factory-sandbox-node:dev --build-arg BASE=node:22-bookworm-slim .
 ```
 
 If your configuration folder has its own agents or skills, OpenFlask uses a version of the image that is built for

@@ -9,6 +9,6 @@ npm run flask -- prebuild [repository...]
 
 This command builds the [prebuilt images](/features/sandboxes#repository-environment) now, before the next pass
 of the worker. Name repositories to build only their images. Without names, it builds each repository that has a
-`setup` command.
+setup or needs a language or tool that the sandbox image does not have.
 
 Logs are in `.openflask-output/history/prebuilds/<id>.log`.

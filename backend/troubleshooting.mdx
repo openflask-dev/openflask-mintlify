@@ -113,7 +113,9 @@ The work changed a protected path or contained a secret. Read the report of the 
 
 ### The Code Check Cannot Reach a Host
 
-The host is not on the allow list. Add it to the `egress` list of the repository. The `egress-blocked.log` file of the
+The host is not on the allow list. For downloads, add it to the
+[`.openflask/network.yaml`](/features/sandboxes#download-addresses) file of the repository. For other requests, an
+administrator adds it to the `egress` list of the repository. The `egress-blocked.log` file of the
 task shows the refused hosts. See [Sandboxes](/features/sandboxes).
 
 ### A Follow-Up Fails
