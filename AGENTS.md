@@ -9,7 +9,7 @@ The documentation of OpenFlask (Mintlify, MDX). This file is the only place with
 
 ## Writing rules
 
-- Names: the product is OpenFlask and the command is `flask`; folders and issue labels have the full name (`.openflask/`, `openflask`); configuration lives in `.openflask/` and the variables are named by the part they configure (`SERVER_`, `DASHBOARD_`, `DB_`, `IDENTITY_`, `FACTORY_`), never by the product.
+- Names: the product is OpenFlask, and only the command typed in a terminal is `flask`; everything else has the full name (`.openflask/`, the `openflask` label, `/openflask` comments, the `openflask` MCP server); configuration lives in `.openflask/` and the variables are named by the part they configure (`SERVER_`, `DASHBOARD_`, `DB_`, `IDENTITY_`, `FACTORY_`), never by the product.
   A request is a **task** (`tas-…`), one execution of a workflow is a **job** (`job-…`). Do not write ticket or run for these.
 - Describe what the product does today. No cost estimates, no promises, no roadmap claims outside the roadmap page.
 - Examples read like normal requests a person would type. Every command shown must work as written.

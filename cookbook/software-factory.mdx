@@ -17,7 +17,7 @@ add to make the factory more autonomous, in one configuration folder.
 | A `bug` label reproduces the bug first | Yes | The same |
 | A plan before the build | The `openflask:plan` label asks for it | The `epic` label also asks for it |
 | An agent fixes failed CI checks | Yes | The same |
-| A comment becomes a follow-up | Only a comment that starts with `/flask` | Each comment of a person |
+| A comment becomes a follow-up | Only a comment that starts with `/openflask` | Each comment of a person |
 | Acceptance tests that no agent can change | No | Yes, in the repository file |
 | Merge | A person asks for it | Automatic in the repositories that you name |
 | Dependency updates | No schedule | A weekly schedule |
@@ -45,7 +45,7 @@ add to make the factory more autonomous, in one configuration folder.
 flowchart LR
   issue["Issue labelled openflask"] --> route{"Labels"}
   route -->|bug| triage["Triage reproduces it"] --> build
-  route -->|epic| plan["Plan, approved with /flask go ahead"] --> build
+  route -->|epic| plan["Plan, approved with /openflask go ahead"] --> build
   route -->|none| build["Build"]
   build --> check["Code check: protected tests"] --> review["Review"] --> ready(["Ready"])
   ready -->|"trusted repository"| merge["Merge when CI passes"]

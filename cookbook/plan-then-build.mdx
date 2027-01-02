@@ -20,15 +20,15 @@ you trust the planner, you can also have every plan built immediately.
 flowchart LR
   issue["Issue labelled openflask and epic"] --> plan[Planner writes a plan]
   plan --> wait([Waits for a person])
-  wait -->|"/flask go ahead"| build[Build, check, review]
-  wait -->|"/flask go ahead, but ..."| build
+  wait -->|"/openflask go ahead"| build[Build, check, review]
+  wait -->|"/openflask go ahead, but ..."| build
   plan -.->|"build-plan trigger"| build
   build --> ready([Ready])
 ```
 
 The `plan` pipeline never changes the repository. The planner posts a plan on the issue that states the goal, the
 steps, the files that they touch and how to tell that the work is done. Then the task waits for you. When you answer
-with a `/flask` comment, OpenFlask builds the plan as a follow-up and includes your corrections.
+with an `/openflask` comment, OpenFlask builds the plan as a follow-up and includes your corrections.
 
 ## Route Issues by Label
 
@@ -53,11 +53,11 @@ pipeline, without this change.
 Comment on the issue:
 
 ```text
-/flask go ahead
+/openflask go ahead
 ```
 
 ```text
-/flask go ahead, but keep the old endpoint for one release
+/openflask go ahead, but keep the old endpoint for one release
 ```
 
 The plan is built on the same branch and pull request, through the usual checks and review.
@@ -92,7 +92,7 @@ The plan step still runs. The builder starts from an agreed approach, and the pl
     and the plan appears on the issue.
   </Step>
   <Step title="Answer the Plan">
-    Comment `/flask go ahead`, and follow the build on [Live](/dashboard/live).
+    Comment `/openflask go ahead`, and follow the build on [Live](/dashboard/live).
   </Step>
 </Steps>
 

@@ -3,7 +3,7 @@ title: "Answer Review Comments Automatically"
 icon: comments
 ---
 
-By default, a pull request comment starts work only when it begins with `/flask`. With the trigger in this recipe,
+By default, a pull request comment starts work only when it begins with `/openflask`. With the trigger in this recipe,
 every comment that a person writes on a task's pull request starts a follow-up on the same branch. You review the pull
 request as you normally do, and the changes arrive.
 
@@ -30,7 +30,7 @@ sequenceDiagram
 - Only comments from people with access to run work on the repository count. See [Securing Access](/config/acl).
 - OpenFlask answers each comment one time. It ignores comments from before the start of the task.
 - The comments of OpenFlask do not start work.
-- A comment that starts with `/flask` is still a normal follow-up.
+- A comment that starts with `/openflask` is still a normal follow-up.
 
 ## Trigger Definition
 
@@ -67,7 +67,7 @@ display:
 ## Extensions
 
 - **Questions are also comments**: a question such as *"why this approach?"* starts a follow-up that answers and
-  changes nothing. If your team has many discussions on pull requests, keep the `/flask` prefix.
+  changes nothing. If your team has many discussions on pull requests, keep the `/openflask` prefix.
 - **Also fix CI**: the default `ci` trigger fixes failed checks. See
   [Automatic CI Fixes](/cookbook/fix-the-build).
 

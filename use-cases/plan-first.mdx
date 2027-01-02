@@ -33,10 +33,10 @@ approaches. For a clear and small change, [perform the task](/use-cases/task) di
     To approve it:
 
     ```text
-    /flask go ahead
+    /openflask go ahead
     ```
 
-    To correct it: *"/flask go ahead, but keep the old endpoint for one release"*.
+    To correct it: *"/openflask go ahead, but keep the old endpoint for one release"*.
   </Step>
 </Steps>
 
@@ -46,8 +46,8 @@ approaches. For a clear and small change, [perform the task](/use-cases/task) di
 flowchart LR
   ask["You ask for a plan"] --> plan["Planner reads the repository"]
   plan --> post["Plan posted, task waits for you"]
-  post -->|"/flask go ahead"| build["Built as a follow-up: checks and review"]
-  post -->|"/flask go ahead, but ..."| build
+  post -->|"/openflask go ahead"| build["Built as a follow-up: checks and review"]
+  post -->|"/openflask go ahead, but ..."| build
 ```
 
 The planner agent reads the repository and your request. It writes a short plan and stops. It does not change files.

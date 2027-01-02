@@ -34,7 +34,7 @@ without a name to connect every harness that it finds. Finally, restart the harn
 
     This:
 
-    - adds an MCP server named `flask` for your user, the same as `claude mcp add --scope user flask -- flask mcp`;
+    - adds an MCP server named `openflask` for your user, the same as `claude mcp add --scope user openflask -- flask mcp`;
     - links the OpenFlask skill into `~/.claude/skills`, so that Claude knows when and how to use it;
     - writes a subagent for each OpenFlask agent into `~/.claude/agents`.
   </Tab>
@@ -45,7 +45,7 @@ without a name to connect every harness that it finds. Finally, restart the harn
 
     This:
 
-    - adds an MCP server named `flask`, the same as `codex mcp add flask -- flask mcp`;
+    - adds an MCP server named `openflask`, the same as `codex mcp add openflask -- flask mcp`;
     - links the OpenFlask skill into `~/.agents/skills`.
   </Tab>
   <Tab title="OpenCode">
@@ -55,7 +55,7 @@ without a name to connect every harness that it finds. Finally, restart the harn
 
     This:
 
-    - adds an MCP server named `flask` globally, the same as `opencode mcp add flask --global -- flask mcp`;
+    - adds an MCP server named `openflask` globally, the same as `opencode mcp add openflask --global -- flask mcp`;
     - links the OpenFlask skill into `~/.agents/skills`;
     - writes a subagent for each OpenFlask agent into `~/.config/opencode/agent`.
   </Tab>
@@ -66,13 +66,13 @@ without a name to connect every harness that it finds. Finally, restart the harn
 
     This:
 
-    - adds an MCP server named `flask` to `~/.cursor/mcp.json`. It uses full paths, because Cursor often starts
+    - adds an MCP server named `openflask` to `~/.cursor/mcp.json`. It uses full paths, because Cursor often starts
       without the `PATH` of your shell;
     - links the OpenFlask skill into `~/.agents/skills`.
   </Tab>
 </Tabs>
 
-{/* Screenshot: a harness's MCP list showing the flask server connected, with its tools. */}
+{/* Screenshot: a harness's MCP list showing the openflask server connected, with its tools. */}
 
 ## Usage
 
@@ -103,23 +103,23 @@ OpenFlask writes the subagents from the agents of your company. When your compan
 <Tabs>
   <Tab title="Claude Code">
     ```bash
-    claude mcp remove flask --scope user
+    claude mcp remove openflask --scope user
     ```
 
-    Then delete the `flask` link in `~/.claude/skills`.
+    Then delete the `openflask` link in `~/.claude/skills`.
   </Tab>
   <Tab title="Codex">
     ```bash
-    codex mcp remove flask
+    codex mcp remove openflask
     ```
 
-    Then delete the `flask` link in `~/.agents/skills`.
+    Then delete the `openflask` link in `~/.agents/skills`.
   </Tab>
   <Tab title="OpenCode">
-    Delete the `flask` server from the `mcp` section of `~/.config/opencode/opencode.json`, and the `flask` link in
+    Delete the `openflask` server from the `mcp` section of `~/.config/opencode/opencode.json`, and the `openflask` link in
     `~/.agents/skills`.
   </Tab>
   <Tab title="Cursor">
-    Delete the `flask` entry from `~/.cursor/mcp.json`, and the `flask` link in `~/.agents/skills`.
+    Delete the `openflask` entry from `~/.cursor/mcp.json`, and the `openflask` link in `~/.agents/skills`.
   </Tab>
 </Tabs>

@@ -26,7 +26,7 @@ This page starts from an empty AWS account. You need:
 | You Need | Notes |
 | --- | --- |
 | **An AWS account** | Best an account for OpenFlask only. AWS charges you for the [resources](#aws-resources) all the time, also when no task runs |
-| **A domain** | At any provider. OpenFlask uses one name in it, such as `flask.example.com` |
+| **A domain** | At any provider. OpenFlask uses one name in it, such as `openflask.example.com` |
 | **A fixed IP address** | Of your office or VPN. Only the addresses that you list can manage the cluster |
 | **A model provider key** | See [Models](/config/models) |
 | **Google Workspace or GitHub accounts** | For sign-in, which is required on AWS. See [Authentication](/backend/authentication) |
@@ -77,14 +77,14 @@ Do these steps once for each AWS account. If your company already manages the ac
     Create a hosted zone for the name that OpenFlask will use:
 
     ```bash
-    aws route53 create-hosted-zone --name flask.example.com --caller-reference "$(date +%s)" \
+    aws route53 create-hosted-zone --name openflask.example.com --caller-reference "$(date +%s)" \
       --query '{zone: HostedZone.Id, servers: DelegationSet.NameServers}'
     ```
 
-    The answer has the ID of the zone, after `/hostedzone/`, and four name servers. At the provider of your domain, add an `NS` record for `flask` with these four name servers. Then check it:
+    The answer has the ID of the zone, after `/hostedzone/`, and four name servers. At the provider of your domain, add an `NS` record for `openflask` with these four name servers. Then check it:
 
     ```bash
-    dig +short NS flask.example.com
+    dig +short NS openflask.example.com
     ```
 
     Continue when the command shows the four name servers. If your domain is already in Route 53 in this account, use the ID of its zone instead.
@@ -116,7 +116,7 @@ These steps create one environment with the name `prod`. It is a complete OpenFl
     environment    = "prod"
     account_id     = "111111111111"
     region         = "eu-central-1"
-    domain         = "flask.example.com"
+    domain         = "openflask.example.com"
     hosted_zone_id = "Z0000000000000"
 
     admin_cidrs   = ["203.0.113.7/32"]   # who can manage the cluster: your IP address and /32
@@ -148,7 +148,7 @@ These steps create one environment with the name `prod`. It is a complete OpenFl
     GITHUB_APP_ID=...
     ```
 
-    In your sign-in app, register the callback address `https://flask.example.com/auth/github/callback`. For Google, the address ends in `/auth/google/callback`. See [GitHub Sign-In](/integrations/github-sign-in) or [Google Sign-In](/integrations/google-sign-in).
+    In your sign-in app, register the callback address `https://openflask.example.com/auth/github/callback`. For Google, the address ends in `/auth/google/callback`. See [GitHub Sign-In](/integrations/github-sign-in) or [Google Sign-In](/integrations/google-sign-in).
 
     Add the private key of the GitHub App as one line of text:
 
@@ -176,7 +176,7 @@ These steps create one environment with the name `prod`. It is a complete OpenFl
     deploy/deploy.sh prod kubectl -n openflask exec openflask-worker-0 -c worker -- node dist/cli/flask.js doctor
     ```
 
-    Open the Dashboard, sign in with the owner's account and start a small task. The task should push a `flask/…` branch and open a pull request.
+    Open the Dashboard, sign in with the owner's account and start a small task. The task should push an `openflask/…` branch and open a pull request.
   </Step>
   <Step title="Turn on the protection">
     When the task is done and the pull request is open, set `protected = true` in `prod.tfvars` and run the script again:
@@ -192,7 +192,7 @@ These steps create one environment with the name `prod`. It is a complete OpenFl
 The Dashboard, the REST API, the MCP server and the [CLI Client](/client/install) all use the same address:
 
 ```bash
-flask setup https://flask.example.com
+flask setup https://openflask.example.com
 ```
 
 ## Environments
@@ -260,7 +260,7 @@ aws service-quotas get-service-quota --region eu-central-1 \
 
 A second environment lets you try an update before your team gets it. It costs as much as the first one, so create it when you need it and remove it afterwards.
 
-1. Copy `staging.tfvars.example` to `staging.tfvars` and set your values. Use a different domain name, such as `flask-staging.example.com`.
+1. Copy `staging.tfvars.example` to `staging.tfvars` and set your values. Use a different domain name, such as `openflask-staging.example.com`.
 2. Do the steps in [Install](#install) with `staging` instead of `prod`, but keep `protected = false`.
 3. For each update, run `deploy/deploy.sh staging` and test it. Then run `deploy/deploy.sh prod`.
 

@@ -27,7 +27,7 @@ Use the CLI Client in these situations:
 | Part | What It Is | What It Is For |
 |---|---|---|
 | **`flask` command** | A command for your terminal, scripts and CI | Start, follow and change work, and run local jobs |
-| **MCP server** | `flask mcp`, added to your coding agent as a server named `flask` | Lets your agent start and follow work when you ask in plain words |
+| **MCP server** | `flask mcp`, added to your coding agent as a server named `openflask` | Lets your agent start and follow work when you ask in plain words |
 | **OpenFlask skill** | Instructions linked into your coding agent | Tells your agent when and how to use OpenFlask |
 | **Team standards** | The team's pipelines, agent instructions, skills and check rules, kept on your machine | Lets local jobs follow the same steps as the backend |
 
@@ -35,7 +35,7 @@ Use the CLI Client in these situations:
 flowchart LR
   You["You"] --> Agent["Your coding agent"]
   You --> Flask["flask command"]
-  Agent --> MCP["flask MCP server"]
+  Agent --> MCP["openflask MCP server"]
   MCP --> Backend["Cloud Backend"]
   Flask --> Backend
 ```

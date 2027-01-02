@@ -141,7 +141,7 @@ The web chat is an OpenCode server that the backend reaches through a proxy.
 |---|---|
 | `FACTORY_SANDBOX_IMAGE` | The default sandbox image |
 | `FACTORY_GATE_IMAGE`, `FACTORY_GATEWAY_IMAGE` | The images of the code check and of the gateway beside each container. By default, the sandbox image |
-| `FACTORY_SANDBOX_NETWORK` | The Docker network of agent containers and code checks. `flask-sandbox` |
+| `FACTORY_SANDBOX_NETWORK` | The Docker network of agent containers and code checks. `openflask-sandbox` |
 | `FACTORY_SANDBOX_MEMORY`, `FACTORY_SANDBOX_CPUS` | Each container's size |
 | `FACTORY_SANDBOX_EGRESS` | `allowlist` (the default) or `open` |
 | `FACTORY_EGRESS_ALLOW` | More hosts every container may reach |
@@ -225,7 +225,7 @@ SERVER_API_HOST=0.0.0.0
 DASHBOARD_WEBCHAT_PROXY_HOST=0.0.0.0
 
 # The Dashboard, a separate program that reads the same file where it runs
-DASHBOARD_BACKEND_URL=https://flask-api.acme.com
+DASHBOARD_BACKEND_URL=https://openflask-api.acme.com
 DASHBOARD_HOST=0.0.0.0
 DASHBOARD_TRUST_PROXY=1
 ```

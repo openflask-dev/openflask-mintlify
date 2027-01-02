@@ -20,7 +20,7 @@ OpenFlask includes these triggers. Their files are in `.openflask/default/trigge
 | `bug-confirmed` | A confirmed bug | `bugfix` |
 | `cli` | The command line and your own agent over MCP | `standard` |
 | `webchat` | The web chat | `standard` |
-| `followup` | A `/flask` comment, or **Send follow-up** | `standard`, on the branch of the task |
+| `followup` | An `/openflask` comment, or **Send follow-up** | `standard`, on the branch of the task |
 | `ci` | A required check that fails on a pull request of OpenFlask | A follow-up: the `followup` [request](#requests) |
 | `finish` | "Complete it with OpenFlask" | `standard`, from your commits |
 | `maintenance` | A schedule | `standard`, which can end with nothing to change |
@@ -77,7 +77,7 @@ display:
 | `asked` | A person calls it by name, from `cli`, `chat`, `dashboard` or `comment` |
 | `schedule` | A schedule names it |
 | `issue.labeled` | A person adds the `openflask` label. `byLabel: { bug: bugfix }` lets other labels select the pipeline |
-| `issue.commented` | A person writes a `/flask` comment |
+| `issue.commented` | A person writes an `/openflask` comment |
 | `ci.failed` | A required check fails on a pull request of OpenFlask |
 | `task.ready`, `task.done`, `task.closed` | A task became ready, was merged, or was closed without a merge |
 | `task.plan-proposed` | A plan waits for approval |

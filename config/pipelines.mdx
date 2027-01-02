@@ -14,7 +14,7 @@ OpenFlask includes these pipelines. Their files are in `.openflask/default/pipel
 | Pipeline | Use it for |
 |---|---|
 | `standard` | A clear task: build, check code and review in a loop, then a pull request. It never merges |
-| `plan` | A large or unclear task: it posts a plan and waits. `/flask go ahead` has it built |
+| `plan` | A large or unclear task: it posts a plan and waits. `/openflask go ahead` has it built |
 | `bugfix` | A reported bug: triage reproduces it first, then the standard loop |
 | `verify` | A branch that a person pushed: check and review it, and change nothing |
 | `merge` | Merge a pull request and resolve conflicts |
@@ -112,7 +112,7 @@ To offer it, add it to a trigger's `choices`. See [Triggers](/config/triggers#re
 | `commit` | | Commit and push the work afterwards |
 | `container` | | The name of the container the step runs in. `default`, or left out: the one steps share. See [Containers](#containers) |
 | `tracker` | | The issue state to set, such as `{ state: In Progress }` |
-| `by` | | `[flask, person]` lets the person who starts a job run this step with their own agent. Not for steps that judge committed work, such as reviews |
+| `by` | | `[openflask, person]` lets the person who starts a job run this step with their own agent. Not for steps that judge committed work, such as reviews |
 | `budgetUsd`, `timeout`, `model` | | Override the agent's own for this step |
 | `display` | | How the step is named and described |
 

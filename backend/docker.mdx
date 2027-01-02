@@ -111,7 +111,7 @@ Run your TLS proxy on the same server, and let it serve two ports:
 | Port | Part | Example Address |
 | --- | --- | --- |
 | `4140` | The Dashboard | `https://openflask.acme.com` |
-| `4141` | The backend, for the [CLI Client](/client/install) and agents | `https://flask-api.acme.com` |
+| `4141` | The backend, for the [CLI Client](/client/install) and agents | `https://openflask-api.acme.com` |
 
 The proxy must pass the `Host` header through unchanged. Tell the Dashboard that the proxy handles TLS:
 
@@ -127,7 +127,7 @@ If the proxy runs on another computer, publish the ports on the network with `SE
   Ports that Docker publishes can bypass the firewall rules of the server, such as those of `ufw`. Use the firewall of your network or cloud provider, or keep the proxy on the same server.
 </Warning>
 
-Test the installation: open the Dashboard in a browser, sign in with the owner's account and start a small task. The task should push a `flask/…` branch and open a pull request. To test work from issues, add the `openflask` label to an issue.
+Test the installation: open the Dashboard in a browser, sign in with the owner's account and start a small task. The task should push an `openflask/…` branch and open a pull request. To test work from issues, add the `openflask` label to an issue.
 
 {/* Screenshot: the sign-in page at the company's address, with the "Sign in with Google" button. */}
 
@@ -138,7 +138,7 @@ If the Dashboard runs beside the backend, it finds the backend by itself. Leave 
 To run the Dashboard on another computer, clone the repository there, create a `.env` file with the address of the backend, and start only the Dashboard:
 
 ```bash .env
-DASHBOARD_BACKEND_URL=https://flask-api.acme.com
+DASHBOARD_BACKEND_URL=https://openflask-api.acme.com
 ```
 
 ```bash
